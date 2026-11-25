@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useMemo } from "react";
+import { Suspense, useEffect, useMemo, useState } from "react";
 import { Canvas } from "@react-three/fiber";
 import { OrbitControls, useGLTF } from "@react-three/drei";
 import * as THREE from "three";
@@ -11,6 +11,18 @@ export type RoomMedal = MedalVisual & {
   earnedAt: string;
   glbUrl?: string | null;
 };
+
+function useIsCompact() {
+  const [compact, setCompact] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 639px)");
+    const apply = () => setCompact(mq.matches);
+    apply();
+    mq.addEventListener("change", apply);
+    return () => mq.removeEventListener("change", apply);
+  }, []);
+  return compact;
+}
 
 function Pedestal({ lit }: { lit: boolean }) {
   return (
@@ -89,6 +101,7 @@ function MedalOnPedestal({
   selected,
   onSelect,
   onEnter,
+  targetSize,
 }: {
   medal: RoomMedal;
   angle: number;
@@ -96,6 +109,7 @@ function MedalOnPedestal({
   selected: boolean;
   onSelect: () => void;
   onEnter?: () => void;
+  targetSize: number;
 }) {
   const x = Math.sin(angle) * radius;
   const z = Math.cos(angle) * radius;
@@ -127,7 +141,7 @@ function MedalOnPedestal({
             selected={selected}
             glbUrl={medal.glbUrl}
             grounded
-            targetSize={1.0}
+            targetSize={targetSize}
           />
         </Suspense>
       </group>
@@ -140,26 +154,42 @@ function PreloadShared({ urls }: { urls: string[] }) {
   return null;
 }
 
+/** Locked framing — full ring of medals visible, same default on phone & desktop. */
+const VIEW = {
+  distance: 9.4,
+  targetY: 0.85,
+  polarMin: Math.PI * 0.28,
+  polarMax: Math.PI * 0.48,
+  fov: 42,
+  camY: 3.35,
+} as const;
+
 function Scene({
   medals,
   selectedId,
   onSelect,
   onEnter,
   preloadUrls,
+  compact,
 }: {
   medals: RoomMedal[];
   selectedId: string | null;
   onSelect: (id: string | null) => void;
   onEnter?: (id: string) => void;
   preloadUrls: string[];
+  compact: boolean;
 }) {
   const n = medals.length;
-  const radius = useMemo(() => Math.max(2.6, n * 0.38), [n]);
+  const radius = useMemo(
+    () => Math.max(compact ? 2.35 : 2.6, n * (compact ? 0.34 : 0.38)),
+    [n, compact],
+  );
+  const medalSize = compact ? 1.08 : 1.0;
 
   return (
     <>
       <color attach="background" args={["#050403"]} />
-      <fog attach="fog" args={["#050403", 14, 26]} />
+      <fog attach="fog" args={["#050403", 12, 24]} />
       <ambientLight intensity={0.85} />
       <hemisphereLight args={["#ffe2b8", "#1a1008", 0.7]} />
       <directionalLight position={[4, 8, 3]} intensity={1.8} color="#fff0d8" />
@@ -177,7 +207,8 @@ function Scene({
             radius={radius}
             selected={selectedId === m.id}
             onSelect={() => onSelect(selectedId === m.id ? null : m.id)}
-            onEnter={() => onEnter?.(m.id)}
+            onEnter={m.open ? () => onEnter?.(m.id) : undefined}
+            targetSize={medalSize}
           />
         );
       })}
@@ -186,15 +217,16 @@ function Scene({
         makeDefault
         enablePan={false}
         enableRotate
+        enableZoom={false}
         autoRotate={!selectedId}
-        autoRotateSpeed={0.5}
+        autoRotateSpeed={0.45}
         enableDamping
         dampingFactor={0.08}
-        minDistance={3.6}
-        maxDistance={10.5}
-        maxPolarAngle={Math.PI * 0.48}
-        minPolarAngle={Math.PI * 0.24}
-        target={[0, 1.05, 0]}
+        minDistance={VIEW.distance}
+        maxDistance={VIEW.distance}
+        maxPolarAngle={VIEW.polarMax}
+        minPolarAngle={VIEW.polarMin}
+        target={[0, VIEW.targetY, 0]}
       />
     </>
   );
@@ -211,6 +243,7 @@ export function MedalsRoom({
   onSelect: (id: string | null) => void;
   onEnter?: (id: string) => void;
 }) {
+  const compact = useIsCompact();
   const preloadUrls = useMemo(() => {
     const set = new Set<string>();
     for (const m of medals) if (m.glbUrl) set.add(m.glbUrl);
@@ -218,17 +251,28 @@ export function MedalsRoom({
   }, [medals]);
 
   return (
-    <div className="medal-hall relative h-[min(76vh,700px)] w-full overflow-hidden rounded-[28px] border border-[#c4a574]/40 bg-[#050403] shadow-[0_30px_80px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,224,168,0.12)]">
+    <div
+      className={`medal-hall relative w-full overflow-hidden rounded-[22px] border border-[#c4a574]/40 bg-[#050403] shadow-[0_30px_80px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,224,168,0.12)] sm:rounded-[28px] ${
+        compact
+          ? "h-[min(62svh,480px)]"
+          : "h-[min(70vh,640px)] md:h-[min(76vh,700px)]"
+      }`}
+    >
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 z-[1] bg-[radial-gradient(ellipse_at_center,transparent_42%,rgba(0,0,0,0.55)_100%)]"
       />
       <Canvas
-        dpr={[1, 1.5]}
+        dpr={compact ? [1, 1.25] : [1, 1.5]}
         shadows={false}
-        camera={{ position: [0, 2.4, 6.2], fov: 40, near: 0.1, far: 40 }}
+        camera={{
+          position: [0, VIEW.camY, VIEW.distance],
+          fov: VIEW.fov,
+          near: 0.1,
+          far: 40,
+        }}
         gl={{
-          antialias: true,
+          antialias: !compact,
           powerPreference: "high-performance",
           toneMapping: THREE.ACESFilmicToneMapping,
           toneMappingExposure: 1.35,
@@ -243,11 +287,14 @@ export function MedalsRoom({
             onSelect={onSelect}
             onEnter={onEnter}
             preloadUrls={preloadUrls}
+            compact={compact}
           />
         </Suspense>
       </Canvas>
-      <p className="pointer-events-none absolute bottom-3 start-3 z-[2] rounded-full border border-[#c4a574]/25 bg-black/55 px-3 py-1.5 text-[11px] tracking-wide text-[#d2c0b0] backdrop-blur-sm">
-        החדר מסתובב · גררו לסיבוב ידני · לחצו לבחירה · לחיצה כפולה לכניסה
+      <p className="pointer-events-none absolute inset-x-2 bottom-2 z-[2] rounded-full border border-[#c4a574]/25 bg-black/60 px-2.5 py-1.5 text-center text-[10px] leading-snug tracking-wide text-[#d2c0b0] backdrop-blur-sm sm:inset-x-auto sm:start-3 sm:bottom-3 sm:max-w-none sm:px-3 sm:text-start sm:text-[11px]">
+        {compact
+          ? "גררו לסיבוב · לחצו לבחירה · לחיצה כפולה לכניסה"
+          : "החדר מסתובב · גררו לסיבוב ידני · לחצו לבחירה · לחיצה כפולה לכניסה"}
       </p>
     </div>
   );

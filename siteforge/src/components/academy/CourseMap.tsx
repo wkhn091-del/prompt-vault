@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useMemo } from "react";
 import type { CourseId } from "../../lib/courses/types";
 import { examHref, stageHref, certificateHref } from "../../lib/courses/adapter";
+import { CourseMapMobile } from "./CourseMapMobile";
 
 export type MapPayload = {
   kicker: string;
@@ -100,7 +101,8 @@ function pathD(list: [number, number, NodeKind][]) {
     const [x0, y0, a] = list[i - 1];
     const [x1, y1, b] = list[i];
     if (a.band !== b.band) {
-      const side = a.x > W / 2 ? W + 10 : -10;
+      // Stay inside the artboard — old W+10 / -10 got clipped on the sides
+      const side = a.x > W / 2 ? W - 36 : 36;
       d += ` C${side},${y0} ${side},${y1} ${x1},${y1}`;
     } else {
       const mx = (x0 + x1) / 2;
@@ -189,10 +191,11 @@ export function CourseMap({
 }) {
   const layout = useMemo(() => {
     const W = 1440;
-    const X0 = 70;
-    const X1 = W - 70;
+    // Keep nodes clear of the viewBox edges so medals/path glow aren't clipped
+    const X0 = 120;
+    const X1 = W - 120;
     const BAND = 270;
-    const TOP = 40;
+    const TOP = 56;
     const modules = map.modules.map((m) => ({ ...m, _rtl: false as boolean, _y: 0 }));
     const nodes: NodeKind[] = [];
     const pts: [number, number, NodeKind][] = [];
@@ -287,19 +290,21 @@ export function CourseMap({
       <p className="font-mono text-[11px] font-bold tracking-[0.28em] text-[#ff7a45] [direction:ltr] [text-align:right]">
         {map.kicker}
       </p>
-      <h1 className="mt-3 text-[clamp(2rem,5vw,4.5rem)] font-black leading-[1.02] tracking-tight text-[#f5ede6]">
+      <h1 className="mt-2 text-[clamp(1.65rem,7vw,4.5rem)] font-black leading-[1.05] tracking-tight text-[#f5ede6] sm:mt-3">
         {map.title}{" "}
-        <em className="not-italic bg-gradient-to-l from-[#ffe0a8] via-[#ffb35c] to-[#ff7a45] bg-clip-text text-transparent">
+        <em className="mt-1 block not-italic bg-gradient-to-l from-[#ffe0a8] via-[#ffb35c] to-[#ff7a45] bg-clip-text text-transparent md:mt-0 md:inline">
           {map.titleEm}
         </em>
       </h1>
-      <p className="mt-3 max-w-3xl text-[15px] text-[#b9a89b] sm:text-[18px]">{map.sub}</p>
+      <p className="mt-2 max-w-3xl text-[14px] leading-relaxed text-[#b9a89b] sm:mt-3 sm:text-[18px]">
+        {map.sub}
+      </p>
 
-      <div className="mt-5 flex flex-wrap gap-2">
+      <div className="mt-4 flex min-w-0 gap-2 overflow-x-auto pb-1 sm:mt-5 sm:flex-wrap sm:overflow-visible">
         {map.stats.map(([n, label]) => (
           <span
             key={label}
-            className="rounded-full border border-[#2a211b] bg-[#16120f] px-4 py-2 text-[13px] text-[#b9a89b]"
+            className="shrink-0 rounded-full border border-[#2a211b] bg-[#16120f] px-3 py-1.5 text-[12px] text-[#b9a89b] sm:px-4 sm:py-2 sm:text-[13px]"
           >
             <b className="me-1.5 font-extrabold text-[#f5ede6]">{n}</b>
             {label}
@@ -307,7 +312,7 @@ export function CourseMap({
         ))}
       </div>
 
-      <div className="mt-5 flex flex-wrap items-center gap-5 text-[13px] text-[#b9a89b]">
+      <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-[12px] text-[#b9a89b] sm:mt-5 sm:gap-5 sm:text-[13px]">
         <span className="inline-flex items-center gap-2">
           <i className="inline-block size-[18px] rounded-full bg-gradient-to-br from-[#ffe0a8] to-[#ff7a45]" />
           הושלם
@@ -338,14 +343,28 @@ export function CourseMap({
         </span>
       </div>
 
-      {/* Desktop SVG map */}
-      <div className="mt-6 hidden overflow-x-auto md:block">
+      {/* Mobile S-curve map (<768px) — matches Drive mobile reference */}
+      <div className="md:hidden">
+        <CourseMapMobile
+          courseId={courseId}
+          map={map}
+          examPassed={examPassed}
+          examUnlocked={examUnlocked}
+          completedIds={completedIds}
+          slugById={slugById}
+          allowAllLinks={allowAllLinks}
+        />
+      </div>
+
+      {/* Desktop snake map (≥768px) — padded viewBox so medals / path glow aren't clipped */}
+      <div className="course-map-stage relative mt-6 hidden w-full min-w-0 overflow-visible md:block">
         <svg
-          className="map block min-w-[900px]"
-          width={W}
-          height={H}
-          viewBox={`0 0 ${W} ${H}`}
+          className="map mx-auto block h-auto w-full max-w-full overflow-visible"
+          viewBox={`-72 -48 ${W + 144} ${H + 96}`}
+          preserveAspectRatio="xMidYMin meet"
+          overflow="visible"
           xmlns="http://www.w3.org/2000/svg"
+          aria-label="מפת הדרך"
         >
           <defs>
             <linearGradient id="gDone" x1="0" y1="0" x2="1" y2="1">
@@ -785,63 +804,8 @@ export function CourseMap({
         </svg>
       </div>
 
-      {/* Mobile vertical list */}
-      <ol className="mt-6 space-y-2 md:hidden">
-        {map.modules.map((m) => (
-          <li key={m.id} className="rounded-2xl border border-[#2a211b] bg-[#16120f] p-3">
-            <p className="font-mono text-[11px] text-[#ff7a45]">
-              {m.id} · {m.title}
-            </p>
-            <ul className="mt-2 space-y-1.5">
-              {m.stages.map((s) => {
-                const st = stateOf(s.id);
-                const slug = slugById[s.id] ?? s.id;
-                const unlocked = isClickable(s.id);
-                const cls =
-                  st === "cur"
-                    ? "border-[#ffb35c] bg-[#ffb35c]/15 text-[#ffe0a8]"
-                    : st === "done"
-                      ? "border-[#ff7a45]/40 bg-[#241a0e] text-[#f5ede6]"
-                      : "border-[#3a2e26] text-[#6f6259]";
-                const inner = (
-                  <span className={`flex items-center gap-2 rounded-xl border px-3 py-2 text-[13px] ${cls}`}>
-                    <span className="font-mono font-bold">{s.n}</span>
-                    <span className="flex-1">{s.label}</span>
-                    {st === "lock" && <span>🔒</span>}
-                    {st === "done" && <span>✓</span>}
-                    {st === "cur" && <span className="text-[11px] font-bold">אתה כאן</span>}
-                  </span>
-                );
-                return (
-                  <li key={s.id}>
-                    {unlocked ? <Link href={stageHref(courseId, slug)}>{inner}</Link> : inner}
-                  </li>
-                );
-              })}
-            </ul>
-          </li>
-        ))}
-        <li className="rounded-2xl border border-[#ffe0a8]/35 bg-[#241a0e] p-3">
-          {examOpen ? (
-            <Link href={examHref(courseId)} className="block font-bold text-[#ffe0a8]">
-              מבחן סיום →
-            </Link>
-          ) : (
-            <span className="text-[#6f6259]">מבחן סיום 🔒</span>
-          )}
-          {examPassed && (
-            <Link
-              href={certificateHref(courseId)}
-              className="mt-2 block font-bold text-[#ffb35c]"
-            >
-              תעודה →
-            </Link>
-          )}
-        </li>
-      </ol>
-
       {map.bonusList.length > 0 && (
-        <section className="bonus-atelier relative mt-12 overflow-hidden rounded-[28px] border border-[#c4a574]/22 bg-[radial-gradient(ellipse_at_top,rgba(196,160,116,0.1),transparent_55%),linear-gradient(180deg,#14110e_0%,#0a0908_100%)] p-5 sm:p-7">
+        <section className="bonus-atelier relative mt-12 hidden overflow-hidden rounded-[28px] border border-[#c4a574]/22 bg-[radial-gradient(ellipse_at_top,rgba(196,160,116,0.1),transparent_55%),linear-gradient(180deg,#14110e_0%,#0a0908_100%)] p-5 md:block sm:p-7">
           <div
             aria-hidden
             className="pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-l from-transparent via-[#c4a574]/55 to-transparent"
