@@ -4,9 +4,19 @@ import { createBrowserClient, hasSupabaseEnv } from "@/lib/supabase";
 
 export type AuthResult = { error?: string; info?: string };
 
+/** Matches Supabase Auth default minimum (Dashboard → Auth → Providers → Email). */
+export const MIN_PASSWORD_LENGTH = 6;
+
 function ensureSupabase(): ReturnType<typeof createBrowserClient> | null {
   if (!hasSupabaseEnv()) return null;
   return createBrowserClient();
+}
+
+function passwordTooShort(password: string): string | null {
+  if (password.length < MIN_PASSWORD_LENGTH) {
+    return `Password must be at least ${MIN_PASSWORD_LENGTH} characters.`;
+  }
+  return null;
 }
 
 function redirectTo(nextPath = "/"): string {
@@ -35,6 +45,12 @@ export async function signInWithPassword(
           "Wrong email or password. If you signed up with Google, use Continue with Google — or create an account under Sign up.",
       };
     }
+    if (/email not confirmed/i.test(msg)) {
+      return {
+        error:
+          "Confirm your email first — open the link we sent, then sign in again.",
+      };
+    }
     return { error: msg };
   }
   if (data.user?.email) saveEmail(data.user.email);
@@ -50,9 +66,8 @@ export async function signUpWithPassword(
   if (!supabase) {
     return { error: "Supabase is not configured." };
   }
-  if (password.length < 12) {
-    return { error: "Password must be at least 12 characters." };
-  }
+  const tooShort = passwordTooShort(password);
+  if (tooShort) return { error: tooShort };
   const { data, error } = await supabase.auth.signUp({
     email: email.trim().toLowerCase(),
     password,
@@ -68,7 +83,22 @@ export async function signUpWithPassword(
           "Sign-ups are disabled in Supabase. Turn on Allow new users to sign up under Authentication → Providers → Email.",
       };
     }
+    if (/already registered|already been registered|user already exists/i.test(msg)) {
+      return {
+        error: "This email already has an account — switch to Sign in.",
+      };
+    }
+    if (/password/i.test(msg) && /(?:at least|least|characters|length|short)/i.test(msg)) {
+      return { error: msg };
+    }
     return { error: msg };
+  }
+  // Supabase returns a user with empty identities when the email is taken
+  // and "Confirm email" is on — treat as existing account, not a new signup.
+  if (data.user && (data.user.identities?.length ?? 0) === 0) {
+    return {
+      error: "This email already has an account — switch to Sign in.",
+    };
   }
   if (data.session?.user?.email) {
     saveEmail(data.session.user.email);
@@ -135,9 +165,8 @@ export async function updatePassword(password: string): Promise<AuthResult> {
   if (!supabase) {
     return { error: "Supabase is not configured." };
   }
-  if (password.length < 12) {
-    return { error: "Password must be at least 12 characters." };
-  }
+  const tooShort = passwordTooShort(password);
+  if (tooShort) return { error: tooShort };
   const { error } = await supabase.auth.updateUser({ password });
   if (error) return { error: error.message };
   return { info: "Password updated." };

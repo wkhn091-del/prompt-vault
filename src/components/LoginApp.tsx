@@ -21,6 +21,7 @@ import {
   User,
 } from "lucide-react";
 import {
+  MIN_PASSWORD_LENGTH,
   sendPasswordReset,
   signInWithMagicLink,
   signInWithPassword,
@@ -179,18 +180,20 @@ export function LoginApp() {
     }, 500);
   }
 
-  function commitProfile(): boolean {
+  function commitProfile(required: boolean): boolean {
     if (isAdminEmail(email) || isAdminEmail(saved)) {
       saveProfile(profile);
       setProfileReady(true);
       return true;
     }
-    if (!profileComplete(profile)) {
-      setError("Enter your full name and phone number before Connect.");
+    if (required && !profileComplete(profile)) {
+      setError("Enter your full name and phone number to create an account.");
       return false;
     }
-    saveProfile(profile);
-    setProfileReady(true);
+    if (profile.fullName.trim() || profile.phone.trim()) {
+      saveProfile(profile);
+      setProfileReady(profileComplete(profile));
+    }
     setError(null);
     return true;
   }
@@ -206,7 +209,8 @@ export function LoginApp() {
       return;
     }
 
-    if (!recoveryMode && !commitProfile()) return;
+    // Sign-in: email + password only. Name/phone required only for new accounts.
+    if (!recoveryMode && !commitProfile(mode === "signup")) return;
 
     if (!hasSupabaseEnv()) {
       setError("Auth is not configured (missing Supabase env).");
@@ -249,8 +253,10 @@ export function LoginApp() {
       }
 
       if (method === "password" && mode === "signup") {
-        if (password.length < 12) {
-          setError("Password must be at least 12 characters.");
+        if (password.length < MIN_PASSWORD_LENGTH) {
+          setError(
+            `Password must be at least ${MIN_PASSWORD_LENGTH} characters.`,
+          );
           return;
         }
         const result = await signUpWithPassword(value, password, nextPath);
@@ -312,7 +318,8 @@ export function LoginApp() {
   }
 
   function onOAuthBeforeStart(): boolean {
-    return commitProfile();
+    // OAuth can sign in existing users — only require profile when signing up.
+    return commitProfile(mode === "signup");
   }
 
   const showSignedIn =
@@ -335,7 +342,7 @@ export function LoginApp() {
             : "Welcome back";
 
   const subcopy = recoveryMode
-    ? "Choose a new password (12+ characters)."
+    ? `Choose a new password (${MIN_PASSWORD_LENGTH}+ characters).`
     : method === "reset"
       ? "Enter your email and we’ll send a reset link."
       : method === "magic"
@@ -526,52 +533,56 @@ export function LoginApp() {
                 >
                   {!recoveryMode && (
                     <>
-                      <label className="block">
-                        <span className="mb-1.5 block font-[family-name:var(--font-mono)] text-[10px] uppercase tracking-[0.16em] text-white/40">
-                          Full name
-                        </span>
-                        <div className="relative">
-                          <User className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-[#d4af7a]/45" />
-                          <input
-                            type="text"
-                            autoComplete="name"
-                            required={!isAdminEmail(email)}
-                            value={profile.fullName}
-                            onChange={(e) => {
-                              setProfile((p) => ({
-                                ...p,
-                                fullName: e.target.value,
-                              }));
-                              setProfileReady(false);
-                            }}
-                            placeholder="Your name"
-                            className={fieldClass}
-                          />
-                        </div>
-                      </label>
-                      <label className="block">
-                        <span className="mb-1.5 block font-[family-name:var(--font-mono)] text-[10px] uppercase tracking-[0.16em] text-white/40">
-                          Phone
-                        </span>
-                        <div className="relative">
-                          <Phone className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-[#d4af7a]/45" />
-                          <input
-                            type="tel"
-                            autoComplete="tel"
-                            required={!isAdminEmail(email)}
-                            value={profile.phone}
-                            onChange={(e) => {
-                              setProfile((p) => ({
-                                ...p,
-                                phone: e.target.value,
-                              }));
-                              setProfileReady(false);
-                            }}
-                            placeholder="+972…"
-                            className={fieldClass}
-                          />
-                        </div>
-                      </label>
+                      {mode === "signup" && (
+                        <>
+                          <label className="block">
+                            <span className="mb-1.5 block font-[family-name:var(--font-mono)] text-[10px] uppercase tracking-[0.16em] text-white/40">
+                              Full name
+                            </span>
+                            <div className="relative">
+                              <User className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-[#d4af7a]/45" />
+                              <input
+                                type="text"
+                                autoComplete="name"
+                                required={!isAdminEmail(email)}
+                                value={profile.fullName}
+                                onChange={(e) => {
+                                  setProfile((p) => ({
+                                    ...p,
+                                    fullName: e.target.value,
+                                  }));
+                                  setProfileReady(false);
+                                }}
+                                placeholder="Your name"
+                                className={fieldClass}
+                              />
+                            </div>
+                          </label>
+                          <label className="block">
+                            <span className="mb-1.5 block font-[family-name:var(--font-mono)] text-[10px] uppercase tracking-[0.16em] text-white/40">
+                              Phone
+                            </span>
+                            <div className="relative">
+                              <Phone className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-[#d4af7a]/45" />
+                              <input
+                                type="tel"
+                                autoComplete="tel"
+                                required={!isAdminEmail(email)}
+                                value={profile.phone}
+                                onChange={(e) => {
+                                  setProfile((p) => ({
+                                    ...p,
+                                    phone: e.target.value,
+                                  }));
+                                  setProfileReady(false);
+                                }}
+                                placeholder="+972…"
+                                className={fieldClass}
+                              />
+                            </div>
+                          </label>
+                        </>
+                      )}
                       <label className="block">
                         <span className="mb-1.5 block font-[family-name:var(--font-mono)] text-[10px] uppercase tracking-[0.16em] text-white/40">
                           Email
@@ -597,7 +608,9 @@ export function LoginApp() {
                       <div className="mb-1.5 flex items-center justify-between gap-3">
                         <span className="font-[family-name:var(--font-mono)] text-[10px] uppercase tracking-[0.16em] text-white/40">
                           Password
-                          {mode === "signup" ? " · 12+" : ""}
+                          {mode === "signup"
+                            ? ` · ${MIN_PASSWORD_LENGTH}+`
+                            : ""}
                         </span>
                         {mode === "signin" && (
                           <button
@@ -623,10 +636,12 @@ export function LoginApp() {
                               : "current-password"
                           }
                           required
-                          minLength={mode === "signup" ? 12 : 1}
+                          minLength={
+                            mode === "signup" ? MIN_PASSWORD_LENGTH : 1
+                          }
                           value={password}
                           onChange={(e) => setPassword(e.target.value)}
-                          placeholder="••••••••••••"
+                          placeholder="••••••••"
                           className={passwordFieldClass}
                         />
                         <button
@@ -650,7 +665,7 @@ export function LoginApp() {
                   {recoveryMode && (
                     <label className="block">
                       <span className="mb-1.5 block font-[family-name:var(--font-mono)] text-[10px] uppercase tracking-[0.16em] text-white/40">
-                        New password · 12+
+                        New password · {MIN_PASSWORD_LENGTH}+
                       </span>
                       <div className="relative">
                         <Lock className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-[#d4af7a]/45" />
@@ -658,10 +673,10 @@ export function LoginApp() {
                           type={showNewPassword ? "text" : "password"}
                           autoComplete="new-password"
                           required
-                          minLength={12}
+                          minLength={MIN_PASSWORD_LENGTH}
                           value={newPassword}
                           onChange={(e) => setNewPassword(e.target.value)}
-                          placeholder="••••••••••••"
+                          placeholder="••••••••"
                           className={passwordFieldClass}
                         />
                         <button
@@ -758,9 +773,11 @@ export function LoginApp() {
 
                 {!recoveryMode && (
                   <div className="mt-7">
-                    {!profileReady && !isAdminEmail(email) && (
+                    {mode === "signup" &&
+                      !profileReady &&
+                      !isAdminEmail(email) && (
                       <p className="mb-3 text-center text-[11px] text-white/35">
-                        Name + phone required before Connect
+                        Name + phone required to create an account
                       </p>
                     )}
                     <OAuthProviders
