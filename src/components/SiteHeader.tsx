@@ -28,7 +28,7 @@ const LEFT_LINKS = [
   { href: "/websites", label: "Sites", id: "websites" },
   { href: "/animations", label: "Animations", id: "animations" },
   { href: "/backgrounds", label: "Backgrounds", id: "backgrounds" },
-  { href: "/go/academy", label: "Academy", id: "learn" },
+  { href: "/go/academy", label: "Studies", id: "learn" },
   { href: "/mcp", label: "MCP", id: "mcp" },
 ] as const;
 
