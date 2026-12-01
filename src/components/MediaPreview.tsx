@@ -43,10 +43,13 @@ type MediaPreviewProps = {
  */
 function LoopVideo({
   src,
+  posterUrl,
   className = "",
   priority = false,
 }: {
   src: string;
+  /** Still frame so cards never look empty when the play budget pauses video. */
+  posterUrl?: string | null;
   className?: string;
   /** Modal / hero: start loading immediately */
   priority?: boolean;
@@ -54,6 +57,8 @@ function LoopVideo({
   const wrapRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [visible, setVisible] = useState(priority);
+  const [posterFailed, setPosterFailed] = useState(!posterUrl);
+  const [playing, setPlaying] = useState(false);
 
   useEffect(() => {
     const wrap = wrapRef.current;
@@ -83,6 +88,7 @@ function LoopVideo({
     video.disableRemotePlayback = true;
 
     if (!visible) {
+      setPlaying(false);
       unloadVideo(video);
       return () => unloadVideo(video);
     }
@@ -91,6 +97,11 @@ function LoopVideo({
       video.setAttribute("src", src);
       video.load();
     }
+
+    const markPlaying = () => {
+      if (!video.paused && !video.ended) setPlaying(true);
+    };
+    const markPaused = () => setPlaying(false);
 
     const play = () => requestVideoPlay(video, priority ? 3 : 2);
 
@@ -107,14 +118,23 @@ function LoopVideo({
 
     video.addEventListener("loadeddata", onMeta);
     video.addEventListener("canplay", play);
+    video.addEventListener("playing", markPlaying);
+    video.addEventListener("pause", markPaused);
+    video.addEventListener("emptied", markPaused);
     play();
 
     return () => {
       video.removeEventListener("loadeddata", onMeta);
       video.removeEventListener("canplay", play);
+      video.removeEventListener("playing", markPlaying);
+      video.removeEventListener("pause", markPaused);
+      video.removeEventListener("emptied", markPaused);
+      setPlaying(false);
       releaseVideo(video);
     };
   }, [visible, src, priority]);
+
+  const showPoster = Boolean(posterUrl) && !posterFailed && !playing;
 
   return (
     <div
@@ -122,6 +142,18 @@ function LoopVideo({
       className={`preview-video-wrap relative h-full w-full overflow-hidden bg-[#0d0d10] select-none ${className}`}
       onContextMenu={(e) => e.preventDefault()}
     >
+      {showPoster && (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={posterUrl!}
+          alt=""
+          className="pointer-events-none absolute inset-0 z-0 h-full w-full object-cover"
+          loading={priority ? "eager" : "lazy"}
+          decoding={priority ? "sync" : "async"}
+          draggable={false}
+          onError={() => setPosterFailed(true)}
+        />
+      )}
       {visible && (
         <video
           ref={videoRef}
@@ -129,13 +161,14 @@ function LoopVideo({
           loop
           playsInline
           preload="none"
+          poster={posterUrl && !posterFailed ? posterUrl : undefined}
           disablePictureInPicture
           controls={false}
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover"
+          className="pointer-events-none absolute inset-0 z-[1] h-full w-full object-cover"
           aria-hidden
         />
       )}
-      <div className="absolute inset-0 z-[1]" aria-hidden />
+      <div className="absolute inset-0 z-[2]" aria-hidden />
     </div>
   );
 }
@@ -304,8 +337,26 @@ export function MediaPreview({
     );
   }
 
-  if (isVideo) {
+  if (isVideo && mediaUrl) {
     if (!mounted) {
+      if (kitPosterUrl) {
+        return (
+          <div
+            className={`relative h-full w-full overflow-hidden bg-[#0d0d10] ${className}`}
+            aria-hidden
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={kitPosterUrl}
+              alt=""
+              className="absolute inset-0 h-full w-full object-cover"
+              loading={priority ? "eager" : "lazy"}
+              decoding={priority ? "sync" : "async"}
+              draggable={false}
+            />
+          </div>
+        );
+      }
       return (
         <div className={`h-full w-full bg-[#0d0d10] ${className}`} aria-hidden />
       );
@@ -313,8 +364,9 @@ export function MediaPreview({
     return (
       <LoopVideo
         src={mediaUrl}
+        posterUrl={kitPosterUrl}
         className={className}
-        priority={liveMode === "modal"}
+        priority={liveMode === "modal" || priority}
       />
     );
   }
