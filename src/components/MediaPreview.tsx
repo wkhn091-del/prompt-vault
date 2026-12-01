@@ -2,7 +2,10 @@
 
 import { Film } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { localLivePreviewHtml } from "@/lib/live-registry";
+import {
+  localLivePreviewHtml,
+  localLivePreviewSrc,
+} from "@/lib/live-registry";
 import type { MediaType } from "@/lib/types";
 import {
   releaseVideo,
@@ -23,6 +26,13 @@ type MediaPreviewProps = {
   liveMode?: "card" | "modal";
   /** When true and HTML exists, show live HTML even if a video is also present. */
   preferHtml?: boolean;
+  /**
+   * Card grid: run smart HTML demo-reel Loop (LoopHtmlPreview).
+   * OFF by default — many concurrent iframe loops freeze the vault.
+   * Pass true later when you want the Motionsites-style auto demo back.
+   * Never overrides a real preview video when media is video.
+   */
+  demoLoop?: boolean;
 };
 
 /**
@@ -128,6 +138,47 @@ function LoopVideo({
   );
 }
 
+function StaticLiveCardFace({
+  title,
+  backdropColor,
+  posterUrl,
+  className = "",
+}: {
+  title: string;
+  backdropColor?: string | null;
+  posterUrl?: string | null;
+  className?: string;
+}) {
+  const [posterFailed, setPosterFailed] = useState(!posterUrl);
+
+  return (
+    <div
+      className={`relative h-full w-full overflow-hidden ${className}`}
+      style={{ background: backdropColor || "#141416" }}
+    >
+      {!posterFailed && posterUrl ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={posterUrl}
+          alt={title}
+          className="absolute inset-0 h-full w-full object-cover"
+          loading="lazy"
+          decoding="async"
+          draggable={false}
+          onError={() => setPosterFailed(true)}
+        />
+      ) : (
+        <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 px-4 text-center">
+          <div className="size-7 rounded-full bg-white/12" />
+          <p className="text-[12px] font-medium text-white/45">
+            Live site · tap to open
+          </p>
+        </div>
+      )}
+    </div>
+  );
+}
+
 export function MediaPreview({
   mediaUrl,
   mediaType,
@@ -138,24 +189,82 @@ export function MediaPreview({
   className = "",
   liveMode = "card",
   preferHtml = false,
+  /** Kept for re-enable — default false so good videos (Haldoren, KV Freight, …) stay videos */
+  demoLoop = false,
 }: MediaPreviewProps) {
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
 
+  const liveSrc = useMemo(
+    () => (slug ? localLivePreviewSrc(slug) : null),
+    [slug],
+  );
+
   const resolvedHtml = useMemo(() => {
+    if (liveSrc) return null;
     if (previewHtml && previewHtml.length > 40) return previewHtml;
     if (slug) return localLivePreviewHtml(slug);
     return null;
-  }, [previewHtml, slug]);
+  }, [previewHtml, slug, liveSrc]);
 
   const isVideo =
     mediaType === "video" ||
     (!!mediaUrl && /\.(mp4|webm|mov)(\?|#|$)/i.test(mediaUrl));
-  const isLive =
-    Boolean(resolvedHtml) &&
-    (preferHtml || !isVideo || mediaType === "live_preview");
+  const hasHtmlPreview = Boolean(liveSrc) || Boolean(resolvedHtml);
+  const allowLiveHtml =
+    hasHtmlPreview &&
+    !isVideo &&
+    (preferHtml || mediaType === "live_preview" || demoLoop);
+  // Grid cards: never mount kit iframes (8+ heavy sites freeze Featured).
+  // Live HTML only in modal, or when preferHtml/demoLoop is explicit.
+  const shouldShowLiveHtml =
+    allowLiveHtml && (liveMode === "modal" || preferHtml || demoLoop);
+  const kitPosterUrl = slug ? `/kits/${slug.toLowerCase()}/poster.jpg` : null;
 
-  if (isLive && resolvedHtml) {
+  // Card grid: still image / kit poster — never a live iframe by default.
+  if (liveMode === "card" && !preferHtml && !demoLoop) {
+    if (mediaUrl && !isVideo) {
+      return (
+        <div
+          className={`relative h-full w-full overflow-hidden ${className}`}
+          style={{ background: backdropColor || "#141416" }}
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={mediaUrl}
+            alt={title}
+            className="absolute inset-0 h-full w-full object-cover"
+            loading="lazy"
+            decoding="async"
+            draggable={false}
+          />
+        </div>
+      );
+    }
+    if (allowLiveHtml || (hasHtmlPreview && !isVideo)) {
+      return (
+        <StaticLiveCardFace
+          title={title}
+          backdropColor={backdropColor}
+          posterUrl={kitPosterUrl}
+          className={className}
+        />
+      );
+    }
+  }
+
+  if (shouldShowLiveHtml && liveSrc) {
+    return (
+      <ScaledLivePreview
+        src={liveSrc}
+        title={title}
+        mode={liveMode}
+        className={className}
+      />
+    );
+  }
+
+  if (shouldShowLiveHtml && resolvedHtml) {
     return (
       <ScaledLivePreview
         html={resolvedHtml}
@@ -201,8 +310,9 @@ export function MediaPreview({
       <img
         src={mediaUrl}
         alt={title}
-        className="preview-float absolute inset-0 m-auto max-h-[78%] max-w-[70%] object-contain drop-shadow-2xl"
+        className="absolute inset-0 h-full w-full object-cover"
         loading="lazy"
+        decoding="async"
         draggable={false}
       />
     </div>

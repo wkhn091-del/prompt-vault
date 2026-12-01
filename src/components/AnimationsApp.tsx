@@ -7,21 +7,29 @@ import {
   Copy,
   Download,
   ExternalLink,
+  Lock,
   X,
 } from "lucide-react";
 import { ANIMATION_KITS, type AnimationKit } from "@/lib/animation-kits";
-import { requestHtmlSlot } from "@/lib/live-html-budget";
+import {
+  getShopCoins,
+  hydrateShopFromMeta,
+  isKitUnlocked,
+  KIT_SHOP_EVENT,
+  unlockKit,
+} from "@/lib/kit-shop";
 import {
   hasLocalLivePreview,
   localLivePreviewHtml,
   localLivePreviewSrc,
 } from "@/lib/live-registry";
+import { createBrowserClient, hasSupabaseEnv } from "@/lib/supabase";
 import type { PromptDTO } from "@/lib/types";
 import { useIsAdmin } from "@/hooks/useIsAdmin";
+import { GoldCoin } from "./GoldCoin";
 import { ModeSwitcher } from "./ModeSwitcher";
 import { PreviewModal } from "./PreviewModal";
 import { SiteHeader } from "./SiteHeader";
-import { LoopHtmlPreview } from "./LoopHtmlPreview";
 import { ScaledLivePreview } from "./ScaledLivePreview";
 import { Toast } from "./Toast";
 
@@ -141,71 +149,6 @@ function hasAnimationPreview(p: PromptDTO): boolean {
   );
 }
 
-function LazyHtmlFrame({
-  id,
-  html,
-  src,
-  title,
-  eager = false,
-}: {
-  id: string;
-  html?: string;
-  src?: string;
-  title: string;
-  /** Mount immediately — first-row cards should not wait on IO. */
-  eager?: boolean;
-}) {
-  const wrapRef = useRef<HTMLDivElement>(null);
-  const [near, setNear] = useState(eager);
-  const [live, setLive] = useState(false);
-
-  useEffect(() => {
-    if (eager) {
-      setNear(true);
-      return;
-    }
-    const wrap = wrapRef.current;
-    if (!wrap) return;
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) setNear(true);
-      },
-      { rootMargin: "400px 0px", threshold: 0.01 },
-    );
-    io.observe(wrap);
-    return () => io.disconnect();
-  }, [id, eager]);
-
-  useEffect(() => {
-    if (!near) return;
-    // Keep live once granted — tearing down heavy kits makes cards look stuck black.
-    return requestHtmlSlot(id, () => setLive(true));
-  }, [near, id]);
-
-  return (
-    <div ref={wrapRef} className="absolute inset-0 bg-[#111]">
-      {live ? (
-        <LoopHtmlPreview
-          html={html}
-          src={src}
-          title={title}
-          mode="card"
-          compact
-          eager
-          speed={1.4}
-        />
-      ) : (
-        <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-[#141416] px-4">
-          <div className="size-7 animate-pulse rounded-full bg-white/12" />
-          <p className="line-clamp-2 text-center text-[11px] font-medium text-white/35">
-            {title}
-          </p>
-        </div>
-      )}
-    </div>
-  );
-}
-
 function FormatButton({
   label,
   icon,
@@ -214,7 +157,7 @@ function FormatButton({
   primary,
   done,
 }: {
-  label: string;
+  label: React.ReactNode;
   icon: React.ReactNode;
   onClick?: (e: React.MouseEvent) => void;
   href?: string;
@@ -407,14 +350,25 @@ function KitBrowseModal({
 
 function CoinBadge({
   price,
+  unlocked,
   adminFree,
 }: {
   price: number;
+  unlocked: boolean;
   adminFree?: boolean;
 }) {
   return (
-    <span className="absolute right-3 top-3 z-10 inline-flex items-center gap-1 rounded-full border border-[#d4af7a]/35 bg-black/75 px-2.5 py-1 font-mono text-[11px] font-semibold text-[#f0d9a8] backdrop-blur-md">
-      {adminFree ? "Admin · Free" : `${price} 🪙`}
+    <span className="absolute right-3 top-3 z-10 inline-flex items-center gap-1 rounded-full border border-[#c4a574]/45 bg-[linear-gradient(160deg,#1a1410_0%,#0a0806_100%)] px-2 py-0.5 font-mono text-[11px] font-extrabold text-[#ffe0a8] shadow-[inset_0_1px_0_rgba(255,224,168,0.12)] backdrop-blur-md">
+      {adminFree
+        ? "Admin · Free"
+        : unlocked
+          ? "Unlocked"
+          : (
+              <>
+                {price}
+                <GoldCoin size={14} />
+              </>
+            )}
     </span>
   );
 }
@@ -423,21 +377,26 @@ function KitCard({
   kit,
   onOpen,
   onCopied,
+  onUnlock,
+  unlocked,
   eager = false,
   adminFree = false,
 }: {
   kit: AnimationKit;
   onOpen: () => void;
   onCopied: (msg: string) => void;
+  onUnlock: () => void;
+  unlocked: boolean;
   eager?: boolean;
   adminFree?: boolean;
 }) {
   const [copied, setCopied] = useState(false);
   const price = kit.coinPrice ?? 100;
+  const locked = !unlocked;
 
   async function copyMd(e: React.MouseEvent) {
     e.stopPropagation();
-    if (!kit.mdUrl) return;
+    if (locked || !kit.mdUrl) return;
     try {
       const res = await fetch(kit.mdUrl);
       const text = await res.text();
@@ -450,17 +409,25 @@ function KitCard({
     }
   }
 
-  const showPoster = Boolean(kit.posterOnly || kit.posterUrl);
+  const [posterFailed, setPosterFailed] = useState(false);
+  const showPoster =
+    Boolean(kit.posterOnly || kit.posterUrl) &&
+    Boolean(kit.posterUrl) &&
+    !posterFailed;
 
   return (
     <article
       role="button"
       tabIndex={0}
-      onClick={onOpen}
+      onClick={() => {
+        if (locked) onUnlock();
+        else onOpen();
+      }}
       onKeyDown={(e) => {
         if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
-          onOpen();
+          if (locked) onUnlock();
+          else onOpen();
         }
       }}
       className="group flex min-w-0 cursor-pointer flex-col overflow-hidden rounded-[22px] border border-white/[0.09] bg-[#0a0a0c] transition hover:border-white/20"
@@ -469,35 +436,53 @@ function KitCard({
         <span className="absolute left-3 top-3 z-10 inline-flex min-w-9 items-center justify-center rounded-[10px] border border-white/20 bg-black/75 px-2.5 py-1 font-mono text-[13px] font-bold tracking-tight text-white backdrop-blur-md">
           #{kit.number}
         </span>
-        <CoinBadge price={price} adminFree={adminFree} />
+        <CoinBadge price={price} unlocked={unlocked} adminFree={adminFree} />
         {showPoster && kit.posterUrl ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
             src={kit.posterUrl}
             alt=""
-            className="absolute inset-0 h-full w-full object-cover"
+            className={`absolute inset-0 h-full w-full object-cover ${locked ? "brightness-[0.72]" : ""}`}
             loading="lazy"
             decoding="async"
-          />
-        ) : kit.htmlUrl ? (
-          <LazyHtmlFrame
-            id={`kit-${kit.id}`}
-            src={kit.htmlUrl}
-            title={kit.title}
-            eager={eager}
+            onError={() => setPosterFailed(true)}
           />
         ) : (
+          /* Never mount live iframes in the grid — freezes Vault ~10s on open */
           <div className="flex h-full flex-col items-center justify-center gap-2 px-4 text-center">
-            <Download className="size-7 text-white/35" />
-            <p className="text-[12px] font-medium text-white/45">
-              {[
-                kit.zipUrl ? "ZIP" : null,
-                kit.mdUrl ? "MD" : null,
-                ...(kit.files?.map((f) => f.label) ?? []),
-              ]
-                .filter(Boolean)
-                .join(" · ") || "File pack"}
-            </p>
+            {kit.htmlUrl ? (
+              <>
+                <div className="size-7 rounded-full bg-white/12" />
+                <p className="text-[12px] font-medium text-white/45">
+                  Live kit · tap to open
+                </p>
+              </>
+            ) : (
+              <>
+                <Download className="size-7 text-white/35" />
+                <p className="text-[12px] font-medium text-white/45">
+                  {[
+                    kit.zipUrl ? "ZIP" : null,
+                    kit.mdUrl ? "MD" : null,
+                    ...(kit.files?.map((f) => f.label) ?? []),
+                  ]
+                    .filter(Boolean)
+                    .join(" · ") || "File pack"}
+                </p>
+              </>
+            )}
+          </div>
+        )}
+        {locked && (
+          <div className="pointer-events-none absolute inset-0 z-[5] flex flex-col items-center justify-center gap-1.5 bg-gradient-to-t from-black/55 via-black/20 to-black/10">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#c4a574]/45 bg-black/70 px-3 py-1.5 text-[12px] font-extrabold text-[#ffe0a8] shadow-[inset_0_1px_0_rgba(255,224,168,0.12)] backdrop-blur-[2px]">
+              <Lock className="size-3.5" />
+              {price}
+              <GoldCoin size={16} />
+            </span>
+            <span className="text-[10px] font-medium uppercase tracking-[0.14em] text-white/55">
+              Locked
+            </span>
           </div>
         )}
       </div>
@@ -513,42 +498,63 @@ function KitCard({
           <p className="mt-1 text-[11px] text-white/40">
             {adminFree
               ? "Unlocked for admin"
-              : "Earn coins in לימודים"}
+              : unlocked
+                ? "Owned · copy & download free"
+                : "Locked · earn coins in Learn"}
           </p>
         </div>
 
         <div className="flex flex-wrap gap-2">
-          {kit.htmlUrl && (
+          {locked ? (
             <FormatButton
-              label="Enter"
-              icon={<ExternalLink className="size-3.5" />}
-              onClick={onOpen}
+              label={
+                <>
+                  Unlock · {price}
+                  <GoldCoin size={14} />
+                </>
+              }
+              icon={<Lock className="size-3.5" />}
+              onClick={(e) => {
+                e.stopPropagation();
+                onUnlock();
+              }}
+              primary
             />
-          )}
-          {kit.zipUrl && (
-            <FormatButton
-              label="ZIP"
-              icon={<Download className="size-3.5" />}
-              href={kit.zipUrl}
-              primary={!kit.htmlUrl && !kit.mdUrl}
-            />
-          )}
-          {(kit.files ?? []).map((file) => (
-            <FormatButton
-              key={file.url}
-              label={file.label}
-              icon={<Download className="size-3.5" />}
-              href={file.url}
-            />
-          ))}
-          {kit.mdUrl && (
-            <FormatButton
-              label="Copy"
-              icon={<Copy className="size-3.5" />}
-              onClick={(e) => void copyMd(e)}
-              primary={!kit.htmlUrl}
-              done={copied}
-            />
+          ) : (
+            <>
+              {kit.htmlUrl && (
+                <FormatButton
+                  label="Enter"
+                  icon={<ExternalLink className="size-3.5" />}
+                  onClick={onOpen}
+                />
+              )}
+              {kit.zipUrl && (
+                <FormatButton
+                  label="ZIP"
+                  icon={<Download className="size-3.5" />}
+                  href={kit.zipUrl}
+                  primary={!kit.htmlUrl && !kit.mdUrl}
+                />
+              )}
+              {(kit.files ?? []).map((file) => (
+                <FormatButton
+                  key={file.url}
+                  label={file.label}
+                  icon={<Download className="size-3.5" />}
+                  href={file.url}
+                />
+              ))}
+              {kit.mdUrl && (
+                <FormatButton
+                  label="Copy"
+                  icon={<Copy className="size-3.5" />}
+                  onClick={(e) => void copyMd(e)}
+                  primary={!kit.htmlUrl}
+                  done={copied}
+                />
+              )}
+            </>
           )}
         </div>
       </div>
@@ -612,13 +618,23 @@ function PromptAnimationCard({
         <span className="absolute left-3 top-3 z-10 inline-flex min-w-9 items-center justify-center rounded-[10px] border border-white/20 bg-black/75 px-2.5 py-1 font-mono text-[13px] font-bold tracking-tight text-white backdrop-blur-md">
           #{number}
         </span>
-        <LazyHtmlFrame
-          id={prompt.id}
-          html={html}
-          src={src}
-          title={prompt.title}
-          eager={eager}
-        />
+        {prompt.mediaUrl ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={prompt.mediaUrl}
+            alt=""
+            className="absolute inset-0 h-full w-full object-cover"
+            loading="lazy"
+            decoding="async"
+          />
+        ) : (
+          <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-[#141416] px-4">
+            <div className="size-7 rounded-full bg-white/12" />
+            <p className="line-clamp-2 text-center text-[11px] font-medium text-white/35">
+              {html || src ? "Live · tap to open" : prompt.title}
+            </p>
+          </div>
+        )}
       </div>
 
       <div className="relative z-[1] flex flex-col gap-3 bg-[#0a0a0c] px-4 py-3.5">
@@ -658,6 +674,8 @@ export function AnimationsApp() {
   const [visibleCount, setVisibleCount] = useState(12);
   const [selected, setSelected] = useState<PromptDTO | null>(null);
   const [selectedKit, setSelectedKit] = useState<AnimationKit | null>(null);
+  const [shopTick, setShopTick] = useState(0);
+  const [coins, setCoins] = useState(0);
   const [toast, setToast] = useState<{
     message: string;
     variant: "success" | "error" | "info";
@@ -671,27 +689,73 @@ export function AnimationsApp() {
   );
 
   useEffect(() => {
+    const bump = () => {
+      setShopTick((t) => t + 1);
+      setCoins(getShopCoins());
+    };
+    bump();
+    window.addEventListener(KIT_SHOP_EVENT, bump);
+    window.addEventListener("storage", bump);
+    return () => {
+      window.removeEventListener(KIT_SHOP_EVENT, bump);
+      window.removeEventListener("storage", bump);
+    };
+  }, []);
+
+  useEffect(() => {
     let cancelled = false;
     (async () => {
+      if (!hasSupabaseEnv()) return;
       try {
-        const res = await fetch("/api/prompts");
-        const data = await res.json().catch(() => ({}));
-        if (cancelled) return;
-        if (!res.ok) {
-          setPrompts([]);
-          return;
-        }
-        setPrompts(
-          ((data as { prompts?: PromptDTO[] }).prompts ?? []) as PromptDTO[],
+        const supabase = createBrowserClient();
+        const { data } = await supabase.auth.getSession();
+        if (cancelled || !data.session?.user) return;
+        hydrateShopFromMeta(
+          data.session.user.user_metadata as Record<string, unknown>,
         );
+        setCoins(getShopCoins());
+        setShopTick((t) => t + 1);
       } catch {
-        if (!cancelled) setPrompts([]);
-      } finally {
-        if (!cancelled) setLoading(false);
+        /* ignore */
       }
     })();
     return () => {
       cancelled = true;
+    };
+  }, []);
+
+  async function tryUnlock(kit: AnimationKit) {
+    const price = kit.coinPrice ?? 100;
+    if (
+      !isAdmin &&
+      typeof window !== "undefined" &&
+      !window.confirm(`Unlock for ${price} coins?`)
+    ) {
+      return;
+    }
+    const result = await unlockKit(kit.id);
+    if (!result.ok) {
+      showToast(result.error, "error");
+      return;
+    }
+    setCoins(result.coinsLeft);
+    setShopTick((t) => t + 1);
+    showToast(
+      isAdmin ? "Unlocked (admin)" : `Unlocked · ${result.coinsLeft} 🪙 left`,
+    );
+  }
+
+  useEffect(() => {
+    const ctrl = new AbortController();
+    (async () => {
+      const { loadPromptsList } = await import("@/lib/fetch-prompts");
+      const result = await loadPromptsList(ctrl.signal);
+      if (ctrl.signal.aborted) return;
+      setPrompts(result.prompts);
+      setLoading(false);
+    })();
+    return () => {
+      ctrl.abort();
     };
   }, []);
 
@@ -757,18 +821,29 @@ export function AnimationsApp() {
               Animations
             </h1>
             <p className="mt-3 text-[14px] leading-relaxed text-white/45">
-              Click a card to enter and scroll inside. Use the source menu for
-              kits, vault HTML, or ZIP / non-HTML packs.
+              Kits are locked until you spend academy coins (earned in Learn).
+              Admin unlocks free.
             </p>
           </div>
 
-          <SourceMenu
-            source={source}
-            mineCount={htmlKits.length}
-            vaultCount={vaultAnimations.length}
-            filesCount={filePacks.length}
-            onChange={setSource}
-          />
+          <div className="flex flex-col items-stretch gap-3 sm:items-end">
+            <div
+              className="inline-flex min-h-[36px] items-center gap-2 self-end rounded-full border border-[#c4a574]/45 bg-[linear-gradient(160deg,#1a1410_0%,#0a0806_55%,#120e0a_100%)] py-1 ps-3.5 pe-1.5 shadow-[inset_0_1px_0_rgba(255,224,168,0.14),0_6px_18px_rgba(0,0,0,0.4)]"
+              title={isAdmin ? "Admin · Free" : `${coins} academy coins`}
+            >
+              <span className="font-mono text-[13px] font-extrabold tabular-nums text-[#ffe0a8] [direction:ltr]">
+                {isAdmin ? "∞" : coins}
+              </span>
+              <GoldCoin size={26} />
+            </div>
+            <SourceMenu
+              source={source}
+              mineCount={htmlKits.length}
+              vaultCount={vaultAnimations.length}
+              filesCount={filePacks.length}
+              onChange={setSource}
+            />
+          </div>
         </div>
 
         <p className="mb-5 font-mono text-[11px] uppercase tracking-[0.18em] text-white/35">
@@ -799,16 +874,23 @@ export function AnimationsApp() {
         ) : (
           <>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
-              {showKits.map((kit, i) => (
-                <KitCard
-                  key={kit.id}
-                  kit={kit}
-                  eager={i < 3 && !kit.posterOnly}
-                  adminFree={isAdmin}
-                  onOpen={() => setSelectedKit(kit)}
-                  onCopied={(msg) => showToast(msg)}
-                />
-              ))}
+              {showKits.map((kit, i) => {
+                const unlocked = isKitUnlocked(kit.id, isAdmin);
+                // shopTick forces re-read after unlock
+                void shopTick;
+                return (
+                  <KitCard
+                    key={kit.id}
+                    kit={kit}
+                    eager={false}
+                    adminFree={isAdmin}
+                    unlocked={unlocked}
+                    onOpen={() => setSelectedKit(kit)}
+                    onUnlock={() => tryUnlock(kit)}
+                    onCopied={(msg) => showToast(msg)}
+                  />
+                );
+              })}
               {showVault.map(({ prompt, html, src }, i) => (
                 <PromptAnimationCard
                   key={prompt.id}
@@ -816,7 +898,7 @@ export function AnimationsApp() {
                   html={html}
                   src={src}
                   number={i + 1}
-                  eager={i < 3}
+                  eager={false}
                   onOpen={() => setSelected(prompt)}
                   onCopied={() => showToast("Copied")}
                 />
@@ -837,7 +919,7 @@ export function AnimationsApp() {
         )}
       </main>
 
-      {selectedKit && (
+      {selectedKit && isKitUnlocked(selectedKit.id, isAdmin) && (
         <KitBrowseModal
           kit={selectedKit}
           onClose={() => setSelectedKit(null)}
@@ -850,6 +932,9 @@ export function AnimationsApp() {
         preferHtml
         onClose={() => setSelected(null)}
         onCopied={() => showToast("Copied")}
+        onToast={(message, kind) =>
+          showToast(message, kind === "error" ? "error" : "success")
+        }
         onUpdated={(p) => {
           setSelected(p);
           setPrompts((prev) => prev.map((x) => (x.id === p.id ? p : x)));

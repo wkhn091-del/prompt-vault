@@ -8,7 +8,9 @@
     "htmlUrl": "/kits/motion-kit-1/index.html",
     "zipUrl": "/kits/motion-kit-1/kit.zip",
     "mdUrl": null,
-    "coinPrice": 80
+    "coinPrice": 80,
+    "posterUrl": "/kits/motion-kit-1/poster.jpg",
+    "posterOnly": true
   },
   {
     "id": "motion-kit-2",
@@ -19,7 +21,9 @@
     "htmlUrl": "/kits/motion-kit-2/index.html",
     "zipUrl": "/kits/motion-kit-2/kit.zip",
     "mdUrl": null,
-    "coinPrice": 100
+    "coinPrice": 100,
+    "posterUrl": "/kits/motion-kit-2/poster.jpg",
+    "posterOnly": true
   },
   {
     "id": "ocean-live",
@@ -30,7 +34,9 @@
     "htmlUrl": "/kits/ocean-live/index.html",
     "zipUrl": "/kits/ocean-live/kit.zip",
     "mdUrl": null,
-    "coinPrice": 120
+    "coinPrice": 120,
+    "posterUrl": "/kits/ocean-live/poster.jpg",
+    "posterOnly": true
   },
   {
     "id": "motion-kit-3-scenes",
@@ -43,73 +49,33 @@
     "mdUrl": null,
     "coinPrice": 200,
     "posterOnly": true,
-    "posterUrl": "/kits/motion-kit-3-scenes/poster.svg"
-  },
-  {
-    "id": "maren",
-    "number": "7",
-    "title": "Maren",
-    "category": "Hero",
-    "slug": "maren",
-    "htmlUrl": "/kits/maren/index.html",
-    "zipUrl": null,
-    "mdUrl": null,
-    "coinPrice": 90
-  },
-  {
-    "id": "six-heroes",
-    "number": "8",
-    "title": "Six Heroes — שישה הירואים",
-    "category": "Hero",
-    "slug": "six-heroes",
-    "htmlUrl": "/kits/six-heroes/index.html",
-    "zipUrl": "/kits/six-heroes/kit.zip",
-    "mdUrl": null,
-    "coinPrice": 110
-  },
-  {
-    "id": "premium-heroes",
-    "number": "9",
-    "title": "Premium Heroes — ארבעה סגנונות",
-    "category": "Hero",
-    "slug": "premium-heroes",
-    "htmlUrl": "/kits/premium-heroes/index.html",
-    "zipUrl": "/kits/premium-heroes/kit.zip",
-    "mdUrl": null,
-    "coinPrice": 150
-  },
-  {
-    "id": "premium-sites",
-    "number": "10",
-    "title": "Premium Sites — ארבעה אתרים",
-    "category": "Landing Page",
-    "slug": "premium-sites",
-    "htmlUrl": null,
-    "zipUrl": null,
-    "mdUrl": "/kits/premium-sites/notes.md",
-    "coinPrice": 180
+    "posterUrl": "/kits/motion-kit-3-scenes/poster.jpg"
   },
   {
     "id": "motion-kit-3-showcase",
-    "number": "11",
+    "number": "7",
     "title": "Motion Kit 3 — Showcase",
     "category": "Animations",
     "slug": "motion-kit-3-showcase",
     "htmlUrl": "/kits/motion-kit-3-showcase/index.html",
     "zipUrl": "/kits/motion-kit-3-showcase/kit.zip",
     "mdUrl": null,
-    "coinPrice": 160
+    "coinPrice": 160,
+    "posterUrl": "/kits/motion-kit-3-showcase/poster.jpg",
+    "posterOnly": true
   },
   {
     "id": "motion-kit-4",
-    "number": "12",
+    "number": "8",
     "title": "Motion Kit 4 — Showcase",
     "category": "Animations",
     "slug": "motion-kit-4",
     "htmlUrl": "/kits/motion-kit-4/index.html",
     "zipUrl": "/kits/motion-kit-4/kit.zip",
     "mdUrl": null,
-    "coinPrice": 140
+    "coinPrice": 140,
+    "posterUrl": "/kits/motion-kit-4/poster.jpg",
+    "posterOnly": true
   },
   {
     "id": "barber-kit",
@@ -120,7 +86,9 @@
     "htmlUrl": "/kits/barber-kit/index.html",
     "zipUrl": "/kits/barber-kit/kit.zip",
     "mdUrl": null,
-    "coinPrice": 130
+    "coinPrice": 130,
+    "posterUrl": "/kits/barber-kit/poster.jpg",
+    "posterOnly": true
   },
   {
     "id": "barber-room-3d",
@@ -131,6 +99,8 @@
     "htmlUrl": "/kits/barber-room-3d/index.html",
     "zipUrl": "/kits/barber-room-3d/kit.zip",
     "mdUrl": null,
-    "coinPrice": 220
+    "coinPrice": 220,
+    "posterUrl": "/kits/barber-room-3d/poster.jpg",
+    "posterOnly": true
   }
 ]
