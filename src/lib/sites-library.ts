@@ -1860,7 +1860,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
       {
         id: "acd-fmt-post-claude-code-freellmapi",
         title: "פוסט לקבוצה: Claude Code בחינם דרך FreeLLMAPI במחשב",
-        summary: "פוסט מוכן: מתקינים FreeLLMAPI מה-Store, מוסיפים מפתח חינמי, ומריצים Claude Code מקומית — זו מעטפת על מודלים חינמיים, לא המוח של Claude."Claude Code בלי הגבלה\"? בדקתי…",
+        summary: "פוסט מוכן: מתקינים FreeLLMAPI מה-Store, מוסיפים מפתח חינמי, ומריצים Claude Code מקומית — זו מעטפת על מודלים חינמיים, לא המוח של Claude.",
         href: "https://drive.google.com/drive/folders/13fPksZjfZ1yJ4Fp3VzIByaIc0SFTq8PK",
         kind: "doc",
       }
