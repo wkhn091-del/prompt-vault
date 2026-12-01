@@ -94,7 +94,7 @@ export function VaultFilterBar({
           </button>
         </div>
 
-        <div className="ml-auto flex shrink-0 items-center gap-2">
+        <div className="ml-auto hidden shrink-0 items-center gap-2 lg:flex">
           <ModeSwitcher active="stats" />
           <button
             type="button"
@@ -104,6 +104,13 @@ export function VaultFilterBar({
             Clear all
           </button>
         </div>
+        <button
+          type="button"
+          onClick={onClear}
+          className="px-2 py-2 text-[13px] font-medium text-white/40 transition hover:text-white/70 lg:hidden"
+        >
+          Clear
+        </button>
       </div>
     </div>
   );

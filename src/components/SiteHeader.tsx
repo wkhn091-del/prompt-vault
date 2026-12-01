@@ -61,7 +61,7 @@ export function SiteHeader({
               </span>
             </Link>
 
-            <nav className="hidden min-w-0 items-center gap-1 overflow-x-auto md:flex">
+            <nav className="hidden min-w-0 items-center gap-1 overflow-x-auto lg:flex">
               {LEFT_LINKS.map((link) => {
                 const on =
                   (active === "sites" && link.id === "sites") ||
@@ -89,13 +89,13 @@ export function SiteHeader({
 
           <div className="flex shrink-0 items-center gap-2">
             {showSearch && (
-              <div className="relative hidden sm:block">
+              <div className="relative hidden lg:block">
                 <Search className="pointer-events-none absolute left-3.5 top-1/2 size-3.5 -translate-y-1/2 text-white/35" />
                 <input
                   value={searchValue}
                   onChange={(e) => onSearchChange?.(e.target.value)}
                   placeholder="Search…"
-                  className="h-9 w-[180px] rounded-full border border-white/[0.08] bg-white/[0.04] py-2 pl-10 pr-3 text-[13px] text-white outline-none transition placeholder:text-white/30 focus:border-white/20 focus:bg-white/[0.06] xl:w-[220px]"
+                  className="h-9 w-[160px] rounded-full border border-white/[0.08] bg-white/[0.04] py-2 pl-10 pr-3 text-[13px] text-white outline-none transition placeholder:text-white/30 focus:border-white/20 focus:bg-white/[0.06] xl:w-[220px]"
                 />
               </div>
             )}
@@ -103,7 +103,7 @@ export function SiteHeader({
             {rightAction ?? (
               <Link
                 href="/mcp"
-                className="hidden h-9 shrink-0 items-center whitespace-nowrap rounded-full border border-white/[0.12] bg-white/[0.04] px-3 text-[12px] font-medium text-white/85 transition hover:bg-white/[0.08] hover:text-white sm:inline-flex"
+                className="hidden h-9 shrink-0 items-center whitespace-nowrap rounded-full border border-white/[0.12] bg-white/[0.04] px-3 text-[12px] font-medium text-white/85 transition hover:bg-white/[0.08] hover:text-white lg:inline-flex"
               >
                 Connect MCP
               </Link>
@@ -114,7 +114,7 @@ export function SiteHeader({
         </div>
 
         {showSearch && (
-          <div className="mobile-pad-x border-t border-white/[0.05] pb-2.5 pt-2 sm:hidden">
+          <div className="mobile-pad-x border-t border-white/[0.05] pb-2.5 pt-2 lg:hidden">
             <div className="relative">
               <Search className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-white/35" />
               <input

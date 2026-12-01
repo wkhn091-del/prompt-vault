@@ -58,7 +58,7 @@ body {
   padding-bottom: calc(5.25rem + env(safe-area-inset-bottom));
 }
 
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
   .mobile-dock-clear {
     padding-bottom: 4rem;
   }

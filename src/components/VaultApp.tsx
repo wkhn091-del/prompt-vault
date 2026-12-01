@@ -3,7 +3,18 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Plus } from "lucide-react";
 import { useIsAdmin } from "@/hooks/useIsAdmin";
+import {
+  getShopCoins,
+  hydrateShopFromMeta,
+  isKitUnlocked,
+  KIT_SHOP_EVENT,
+  liveSiteKitId,
+  unlockKit,
+} from "@/lib/kit-shop";
+import { LIVE_SITE_COIN_PRICE } from "@/lib/kit-shop-constants";
+import { createBrowserClient, hasSupabaseEnv } from "@/lib/supabase";
 import type { PromptDTO } from "@/lib/types";
+import { GoldCoin } from "./GoldCoin";
 import { PasteModal } from "./PasteModal";
 import { PreviewModal } from "./PreviewModal";
 import { PromptCard } from "./PromptCard";
@@ -22,6 +33,8 @@ export function VaultApp() {
   );
   const [pasteOpen, setPasteOpen] = useState(false);
   const [selected, setSelected] = useState<PromptDTO | null>(null);
+  const [shopTick, setShopTick] = useState(0);
+  const [coins, setCoins] = useState(0);
   const [toast, setToast] = useState<{
     message: string;
     variant: "success" | "error" | "info";
@@ -34,6 +47,42 @@ export function VaultApp() {
     },
     [],
   );
+
+  useEffect(() => {
+    const bump = () => {
+      setShopTick((t) => t + 1);
+      setCoins(getShopCoins());
+    };
+    bump();
+    window.addEventListener(KIT_SHOP_EVENT, bump);
+    window.addEventListener("storage", bump);
+    return () => {
+      window.removeEventListener(KIT_SHOP_EVENT, bump);
+      window.removeEventListener("storage", bump);
+    };
+  }, []);
+
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      if (!hasSupabaseEnv()) return;
+      try {
+        const supabase = createBrowserClient();
+        const { data } = await supabase.auth.getSession();
+        if (cancelled || !data.session?.user) return;
+        hydrateShopFromMeta(
+          data.session.user.user_metadata as Record<string, unknown>,
+        );
+        setCoins(getShopCoins());
+        setShopTick((t) => t + 1);
+      } catch {
+        /* ignore */
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -54,7 +103,9 @@ export function VaultApp() {
         }
 
         setConfigError(null);
-        setPrompts(((data as { prompts?: PromptDTO[] }).prompts ?? []) as PromptDTO[]);
+        setPrompts(
+          ((data as { prompts?: PromptDTO[] }).prompts ?? []) as PromptDTO[],
+        );
       } catch {
         if (!cancelled) setConfigError("Failed to load prompts (network)");
       } finally {
@@ -122,11 +173,46 @@ export function VaultApp() {
       });
   }
 
+  async function handleUnlock(prompt: PromptDTO) {
+    const kitId = liveSiteKitId(prompt.slug);
+    if (isKitUnlocked(kitId, isAdmin)) {
+      setSelected(prompt);
+      openExisting(prompt.id);
+      return;
+    }
+    if (
+      !isAdmin &&
+      !window.confirm(
+        `Unlock “${prompt.title}” for ${LIVE_SITE_COIN_PRICE} coins?`,
+      )
+    ) {
+      return;
+    }
+    const result = await unlockKit(kitId);
+    if (!result.ok) {
+      showToast(result.error, "error");
+      return;
+    }
+    setCoins(result.coinsLeft);
+    setShopTick((t) => t + 1);
+    showToast(
+      isAdmin
+        ? "Unlocked (admin)"
+        : `Unlocked · ${result.coinsLeft} coins left`,
+    );
+    setSelected(prompt);
+    openExisting(prompt.id);
+  }
+
   function clearFilters() {
     setCategory("All");
     setSort("featured");
     setQuery("");
   }
+
+  const selectedLocked =
+    Boolean(selected?.isPremium) &&
+    !isKitUnlocked(liveSiteKitId(selected?.slug ?? ""), isAdmin);
 
   return (
     <div className="relative min-h-svh overflow-x-clip bg-black text-white">
@@ -140,6 +226,23 @@ export function VaultApp() {
         showSearch
         searchValue={query}
         onSearchChange={setQuery}
+        rightAction={
+          <div className="flex items-center gap-2">
+            <span
+              className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[#c4a574]/30 bg-white/[0.04] px-3 text-[12px] font-semibold text-[#ffe0a8]"
+              title={isAdmin ? "Admin · Free" : `${coins} academy coins`}
+            >
+              <GoldCoin size={16} />
+              {isAdmin ? "∞" : coins}
+            </span>
+            <a
+              href="/mcp"
+              className="hidden h-9 shrink-0 items-center whitespace-nowrap rounded-full border border-white/[0.12] bg-white/[0.04] px-3 text-[12px] font-medium text-white/85 transition hover:bg-white/[0.08] hover:text-white lg:inline-flex"
+            >
+              Connect MCP
+            </a>
+          </div>
+        }
       />
 
       <VaultFilterBar
@@ -157,8 +260,15 @@ export function VaultApp() {
           </div>
         )}
 
+        {!loading && prompts.length > 0 && (
+          <p className="mb-4 text-[12px] text-white/40">
+            Sites are locked until you spend academy coins (earned in Studies).
+            Admin unlocks free.
+          </p>
+        )}
+
         {loading ? (
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4">
             {Array.from({ length: 8 }).map((_, i) => (
               <div
                 key={i}
@@ -191,7 +301,7 @@ export function VaultApp() {
             )}
           </div>
         ) : (
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4">
             {filtered
               .filter(
                 (p) =>
@@ -201,27 +311,28 @@ export function VaultApp() {
                   Boolean(p.slug),
               )
               .map((p, i) => (
-              <PromptCard
-                key={p.id}
-                prompt={p}
-                number={i + 1}
-                priority={i < 8}
-                onOpen={(card) => {
-                  setSelected(card);
-                  // Hydrate full promptText from server (not in list payload)
-                  void openExisting(card.id);
-                }}
-                onCopied={() => showToast("Prompt copied!")}
-                onVideoCopied={(ok, error) =>
-                  showToast(
-                    ok
-                      ? "Video link copied — paste into chat"
-                      : error || "Copy video failed",
-                    ok ? "success" : "error",
-                  )
-                }
-              />
-            ))}
+                <PromptCard
+                  key={p.id}
+                  prompt={p}
+                  number={i + 1}
+                  priority={i < 8}
+                  shopTick={shopTick}
+                  onOpen={(card) => {
+                    setSelected(card);
+                    void openExisting(card.id);
+                  }}
+                  onUnlock={(card) => void handleUnlock(card)}
+                  onCopied={() => showToast("Prompt copied!")}
+                  onVideoCopied={(ok, error) =>
+                    showToast(
+                      ok
+                        ? "Video link copied — paste into chat"
+                        : error || "Copy video failed",
+                      ok ? "success" : "error",
+                    )
+                  }
+                />
+              ))}
           </div>
         )}
       </main>
@@ -240,6 +351,11 @@ export function VaultApp() {
 
       <PreviewModal
         prompt={selected}
+        locked={selectedLocked}
+        unlockPrice={LIVE_SITE_COIN_PRICE}
+        onUnlock={() => {
+          if (selected) void handleUnlock(selected);
+        }}
         onClose={() => setSelected(null)}
         onCopied={() => showToast("Copied!")}
         onVideoCopied={(ok, error) =>

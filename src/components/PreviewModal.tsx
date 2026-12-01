@@ -7,6 +7,7 @@ import {
   Film,
   Heart,
   Loader2,
+  Lock,
   X,
 } from "lucide-react";
 import { useIsAdmin } from "@/hooks/useIsAdmin";
@@ -19,6 +20,7 @@ import {
 } from "@/lib/live-registry";
 import type { PromptDTO } from "@/lib/types";
 import { CopyPromptMenu } from "./CopyPromptMenu";
+import { GoldCoin } from "./GoldCoin";
 import { MediaPreview } from "./MediaPreview";
 
 type PreviewModalProps = {
@@ -30,6 +32,10 @@ type PreviewModalProps = {
   onToast?: (message: string, kind?: "success" | "error") => void;
   /** Open on live HTML when companion HTML exists (Animations column). */
   preferHtml?: boolean;
+  /** Coin-locked for non-admin students. */
+  locked?: boolean;
+  unlockPrice?: number;
+  onUnlock?: () => void;
 };
 
 export function PreviewModal({
@@ -40,6 +46,9 @@ export function PreviewModal({
   onVideoCopied,
   onToast,
   preferHtml = false,
+  locked = false,
+  unlockPrice = 100,
+  onUnlock,
 }: PreviewModalProps) {
   const [htmlDraft, setHtmlDraft] = useState("");
   const [showHtmlEditor, setShowHtmlEditor] = useState(false);
@@ -270,49 +279,73 @@ export function PreviewModal({
               </p>
               <p className="mt-3 flex items-center gap-1.5 text-[13px] text-white/35">
                 <Heart className="size-3.5 fill-white/20 text-white/35" />
-                {hasHtml ? "HTML ready" : "Prompt vault"}
+                {locked
+                  ? "Locked · coins required"
+                  : hasHtml
+                    ? "HTML ready"
+                    : "Prompt vault"}
               </p>
             </div>
 
             <div className="mt-8 space-y-3">
-              {hasHtml && (
-                <button
-                  type="button"
-                  onClick={() => void browseHtml()}
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/[0.12] bg-white/[0.04] px-5 py-3.5 text-[13px] font-semibold text-white/85 transition hover:border-white/25 hover:bg-white/[0.08]"
-                >
-                  <ExternalLink className="size-4" />
-                  Browse HTML
-                </button>
-              )}
-
-              {hasVideo && (
-                <button
-                  type="button"
-                  onClick={() => void copyVideo()}
-                  disabled={videoBusy}
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/[0.12] bg-white/[0.04] px-5 py-3.5 text-[13px] font-semibold text-white/85 transition hover:border-white/25 hover:bg-white/[0.08] disabled:opacity-50"
-                  title="Copy the animation video URL"
-                >
-                  {videoBusy ? (
-                    <Loader2 className="size-4 animate-spin" />
-                  ) : videoOk ? (
-                    <Check className="size-4 text-emerald-400" />
-                  ) : (
-                    <Film className="size-4" />
+              {locked ? (
+                <>
+                  <p className="text-[13px] leading-relaxed text-white/45">
+                    Preview is visible. Unlock with academy coins to copy the
+                    prompt, video, and HTML.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => onUnlock?.()}
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-white px-5 py-3.5 text-[13px] font-bold text-black transition hover:bg-zinc-200"
+                  >
+                    <Lock className="size-4" />
+                    Unlock · {unlockPrice}
+                    <GoldCoin size={18} />
+                  </button>
+                </>
+              ) : (
+                <>
+                  {hasHtml && (
+                    <button
+                      type="button"
+                      onClick={() => void browseHtml()}
+                      className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/[0.12] bg-white/[0.04] px-5 py-3.5 text-[13px] font-semibold text-white/85 transition hover:border-white/25 hover:bg-white/[0.08]"
+                    >
+                      <ExternalLink className="size-4" />
+                      Browse HTML
+                    </button>
                   )}
-                  {videoOk ? "Video link copied" : "Copy video"}
-                </button>
-              )}
 
-              <CopyPromptMenu
-                promptText={prompt.promptText}
-                html={resolvedHtml}
-                onCopied={() => onCopied()}
-                className="w-full"
-                fullWidth
-                menuPlacement="below"
-              />
+                  {hasVideo && (
+                    <button
+                      type="button"
+                      onClick={() => void copyVideo()}
+                      disabled={videoBusy}
+                      className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/[0.12] bg-white/[0.04] px-5 py-3.5 text-[13px] font-semibold text-white/85 transition hover:border-white/25 hover:bg-white/[0.08] disabled:opacity-50"
+                      title="Copy the animation video URL"
+                    >
+                      {videoBusy ? (
+                        <Loader2 className="size-4 animate-spin" />
+                      ) : videoOk ? (
+                        <Check className="size-4 text-emerald-400" />
+                      ) : (
+                        <Film className="size-4" />
+                      )}
+                      {videoOk ? "Video link copied" : "Copy video"}
+                    </button>
+                  )}
+
+                  <CopyPromptMenu
+                    promptText={prompt.promptText}
+                    html={resolvedHtml}
+                    onCopied={() => onCopied()}
+                    className="w-full"
+                    fullWidth
+                    menuPlacement="below"
+                  />
+                </>
+              )}
             </div>
 
             {isAdmin && !hasHtml && !editingHtml && (

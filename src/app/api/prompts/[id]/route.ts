@@ -1,5 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
+import { createClient } from "@supabase/supabase-js";
+import { createServerClient } from "@supabase/ssr";
+import { isAdminEmail } from "@/lib/admin";
+import { liveSiteKitId } from "@/lib/kit-shop";
 import { toPromptDTO } from "@/lib/prompts";
 import {
   createServiceClient,
@@ -18,7 +22,44 @@ const patchSchema = z
   })
   .strict();
 
-/** Fetch a single prompt (prompt_text included for clipboard copy). Premium requires auth. */
+async function getRequestUser(req: NextRequest) {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim() || "";
+  const anon = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY?.trim() || "";
+  if (!url || !anon) return null;
+
+  const header = req.headers.get("authorization") || "";
+  const token = header.match(/^Bearer\s+(.+)$/i)?.[1]?.trim();
+  if (token) {
+    const client = createClient(url, anon, {
+      auth: { persistSession: false, autoRefreshToken: false },
+    });
+    const { data } = await client.auth.getUser(token);
+    if (data.user) return data.user;
+  }
+
+  const supabase = createServerClient(url, anon, {
+    cookies: {
+      getAll() {
+        return req.cookies.getAll();
+      },
+      setAll() {},
+    },
+  });
+  const { data } = await supabase.auth.getUser();
+  return data.user ?? null;
+}
+
+function hasUnlockedLiveSite(
+  meta: Record<string, unknown> | undefined,
+  slug: string,
+): boolean {
+  const kits = meta?.unlocked_kits;
+  if (!Array.isArray(kits)) return false;
+  const id = liveSiteKitId(slug);
+  return kits.some((x) => typeof x === "string" && x === id);
+}
+
+/** Fetch a single prompt (prompt_text for clipboard). Premium needs admin or coin unlock. */
 export async function GET(req: NextRequest, ctx: Ctx) {
   try {
     if (!hasSupabaseEnv()) {
@@ -45,18 +86,20 @@ export async function GET(req: NextRequest, ctx: Ctx) {
 
     const row = data as PromptRow;
     if (row.is_premium) {
-      const gate = await requireAdmin(req);
-      if ("response" in gate) {
-        return NextResponse.json(
-          {
-            error: "Premium prompt — sign in as admin to copy full text.",
-            prompt: {
-              ...toPromptDTO(row),
-              promptText: "",
-            },
+      const user = await getRequestUser(req);
+      const admin = isAdminEmail(user?.email);
+      const unlocked = hasUnlockedLiveSite(
+        (user?.user_metadata ?? {}) as Record<string, unknown>,
+        row.slug,
+      );
+      if (!admin && !unlocked) {
+        return NextResponse.json({
+          locked: true,
+          prompt: {
+            ...toPromptDTO(row),
+            promptText: "",
           },
-          { status: 401 },
-        );
+        });
       }
     }
 
