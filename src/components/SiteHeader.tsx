@@ -29,7 +29,7 @@ const LEFT_LINKS = [
   { href: "/animations", label: "Animations", id: "animations" },
   { href: "/backgrounds", label: "Backgrounds", id: "backgrounds" },
   { href: "/go/academy", label: "Academy", id: "learn" },
-  { href: "/mcp", label: "Dashboards", id: "mcp" },
+  { href: "/mcp", label: "MCP", id: "mcp" },
 ] as const;
 
 export function SiteHeader({
@@ -85,7 +85,7 @@ export function SiteHeader({
             })}
           </nav>
 
-          <div className="ml-auto flex items-center gap-2">
+          <div className="ml-auto flex items-center gap-2 xl:ml-3">
             {showSearch && (
               <div className="relative hidden sm:block">
                 <Search className="pointer-events-none absolute left-3.5 top-1/2 size-3.5 -translate-y-1/2 text-white/35" />
@@ -98,7 +98,15 @@ export function SiteHeader({
               </div>
             )}
 
-            {rightAction}
+            {rightAction ??
+              (active !== "mcp" ? (
+                <Link
+                  href="/mcp"
+                  className="hidden h-9 shrink-0 items-center whitespace-nowrap rounded-full border border-white/[0.12] bg-white/[0.04] px-3 text-[12px] font-medium text-white/85 transition hover:bg-white/[0.08] hover:text-white sm:inline-flex"
+                >
+                  Connect MCP
+                </Link>
+              ) : null)}
 
             <AccountMenu />
           </div>

@@ -6,6 +6,7 @@ import {
   GraduationCap,
   ImageIcon,
   LayoutGrid,
+  Plug,
   Wrench,
 } from "lucide-react";
 
@@ -15,6 +16,7 @@ const ITEMS = [
   { href: "/animations", label: "Motion", id: "animations", Icon: Clapperboard },
   { href: "/go/academy", label: "Academy", id: "learn", Icon: GraduationCap },
   { href: "/backgrounds", label: "BG", id: "backgrounds", Icon: ImageIcon },
+  { href: "/mcp", label: "MCP", id: "mcp", Icon: Plug },
 ] as const;
 
 type MobileNavProps = {
