@@ -23,7 +23,7 @@ const OPTIONS: { id: AppMode; label: string; href: string; external?: boolean }[
     { id: "websites", label: "Sites", href: "/websites" },
     { id: "animations", label: "Animations", href: "/animations" },
     { id: "backgrounds", label: "Backgrounds", href: "/backgrounds" },
-    { id: "learn", label: "לימודים", href: "/go/academy" },
+    { id: "learn", label: "Academy", href: "/go/academy" },
   ];
 
 export function BackHomeButton() {
