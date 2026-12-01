@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type MouseEvent } from "react";
 import {
   ArrowLeft,
   ArrowUpRight,
@@ -13,20 +13,28 @@ import {
   ACADEMY_COURSES,
   getAcademyFormatCards,
   isFormatPackCourse,
+  isHomeFlattenedPack,
   type AcademyCourse,
   type AcademyFormatCard,
   type SiteItem,
 } from "@/lib/sites-library";
 import {
+  copyTextToClipboard,
   getSiteBody,
   getSiteCopyText,
   hasSiteBody,
+  isCopyableScript,
 } from "@/lib/sites-bodies";
+import { MixedBidiText } from "@/lib/mixed-bidi-text";
 import { ModeSwitcher } from "./ModeSwitcher";
 import { SiteHeader } from "./SiteHeader";
 
 function stepCoverSrc(item: SiteItem): string | null {
   return item.cover ?? null;
+}
+
+function isDriveAsset(item: SiteItem): boolean {
+  return item.kind === "pdf" || item.kind === "zip" || item.kind === "folder";
 }
 
 function FormatReader({
@@ -39,17 +47,32 @@ function FormatReader({
   onCopied: () => void;
 }) {
   const [copied, setCopied] = useState(false);
-  const body = getSiteBody(item.id) || item.summary;
+  const [copyFailed, setCopyFailed] = useState(false);
+  const canCopyScript = isCopyableScript(item.id);
+  const assetLink = isDriveAsset(item) && item.href ? item.href : null;
+  const body = getSiteCopyText(item);
+  const copyTarget = assetLink && !canCopyScript ? assetLink : body;
 
   async function copy() {
-    try {
-      await navigator.clipboard.writeText(getSiteCopyText(item));
-      setCopied(true);
-      onCopied();
-      setTimeout(() => setCopied(false), 1600);
-    } catch {
-      /* ignore */
+    setCopyFailed(false);
+    const ok = await copyTextToClipboard(copyTarget);
+    if (!ok) {
+      setCopyFailed(true);
+      // Select the script text so Ctrl+C / Cmd+C still works
+      const el = document.getElementById(`format-body-${item.id}`);
+      if (el) {
+        const range = document.createRange();
+        range.selectNodeContents(el);
+        const sel = window.getSelection();
+        sel?.removeAllRanges();
+        sel?.addRange(range);
+      }
+      setTimeout(() => setCopyFailed(false), 2500);
+      return;
     }
+    setCopied(true);
+    onCopied();
+    setTimeout(() => setCopied(false), 1600);
   }
 
   return (
@@ -68,10 +91,12 @@ function FormatReader({
         <div className="flex items-start gap-3 border-b border-white/[0.08] px-4 py-3.5 sm:px-5">
           <div className="min-w-0 flex-1 text-right">
             <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#ff7a45]/60 [direction:ltr] [text-align:right]">
-              בתוך האתר · העתקה מלאה
+              {assetLink && !canCopyScript
+                ? "קובץ / תיקייה · העתקת קישור"
+                : "בתוך האתר · העתקה מלאה"}
             </p>
             <h2 className="mt-1 text-[17px] font-extrabold leading-snug text-white [font-family:var(--font-heebo),sans-serif] sm:text-[19px]">
-              {item.title}
+              <MixedBidiText text={item.title} />
             </h2>
           </div>
           <button
@@ -85,21 +110,43 @@ function FormatReader({
         </div>
         <div className="min-h-0 flex-1 overflow-y-auto px-4 py-4 sm:px-5">
           <pre
+            id={`format-body-${item.id}`}
             className="whitespace-pre-wrap break-words text-[13px] leading-relaxed text-white/80 [font-family:var(--font-heebo),ui-sans-serif,sans-serif]"
             dir="rtl"
           >
-            {body}
+            {assetLink && !canCopyScript
+              ? `${item.summary}\n\nקישור:\n${assetLink}`
+              : body}
           </pre>
         </div>
         <div className="border-t border-white/[0.08] p-3 sm:p-4">
-          <button
-            type="button"
-            onClick={() => void copy()}
-            className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#ff7a45] to-[#ffb35c] px-4 text-[14px] font-bold text-[#1a0e08]"
-          >
-            {copied ? <Check className="size-4" /> : <Copy className="size-4" />}
-            {copied ? "הועתק" : "העתק פורמט"}
-          </button>
+          <div className="flex flex-col gap-2 sm:flex-row">
+            <button
+              type="button"
+              onClick={() => void copy()}
+              className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#ff7a45] to-[#ffb35c] px-4 text-[14px] font-bold text-[#1a0e08]"
+            >
+              {copied ? <Check className="size-4" /> : <Copy className="size-4" />}
+              {copied
+                ? "הועתק"
+                : copyFailed
+                  ? "סמן את הטקסט והעתק ידנית (Ctrl+C)"
+                  : assetLink && !canCopyScript
+                    ? "העתק קישור"
+                    : "העתק פורמט"}
+            </button>
+            {assetLink ? (
+              <a
+                href={assetLink}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-full border border-[#ff7a45]/35 bg-white/[0.04] px-4 text-[14px] font-bold text-[#ffb08a]"
+              >
+                <ArrowUpRight className="size-4" />
+                פתח ב-Drive
+              </a>
+            ) : null}
+          </div>
         </div>
       </div>
     </div>
@@ -118,24 +165,35 @@ function StepRow({
   onOpen: (item: SiteItem) => void;
 }) {
   const [copied, setCopied] = useState(false);
+  const [copyFailed, setCopyFailed] = useState(false);
   const [coverBroken, setCoverBroken] = useState(false);
   const hasBody = hasSiteBody(item.id);
-  const canCopy = hasBody;
+  const canCopyScript = isCopyableScript(item.id);
+  const assetLink = isDriveAsset(item) && item.href ? item.href : null;
   const coverSrc = stepCoverSrc(item);
+  const copyPayload =
+    assetLink && !canCopyScript ? assetLink : getSiteCopyText(item);
 
-  async function copy() {
-    if (!hasBody) {
+  async function copy(e: MouseEvent) {
+    e.preventDefault();
+    e.stopPropagation();
+    setCopyFailed(false);
+    // PDF / ZIP / folder → copy Drive link. Real scripts → copy format body.
+    if (!canCopyScript && !assetLink) {
       onOpen(item);
       return;
     }
-    try {
-      await navigator.clipboard.writeText(getSiteCopyText(item));
-      setCopied(true);
-      onCopied();
-      setTimeout(() => setCopied(false), 1600);
-    } catch {
-      /* ignore */
+    const ok = await copyTextToClipboard(copyPayload);
+    if (!ok) {
+      // Clipboard blocked — open reader so the full script/link is visible to select
+      setCopyFailed(true);
+      onOpen(item);
+      setTimeout(() => setCopyFailed(false), 2200);
+      return;
     }
+    setCopied(true);
+    onCopied();
+    setTimeout(() => setCopied(false), 1600);
   }
 
   return (
@@ -160,14 +218,14 @@ function StepRow({
           <div className="min-w-0 flex-1">
             {item.kind && (
               <span className="mb-1 inline-block rounded-full border border-[#ff7a45]/25 bg-[#ff7a45]/10 px-2 py-0.5 text-[9px] font-semibold uppercase tracking-[0.12em] text-[#ffb08a] [direction:ltr]">
-                {hasBody ? "פורמט" : item.kind}
+                {canCopyScript ? "פורמט" : item.kind}
               </span>
             )}
             <h3 className="text-[14px] font-bold leading-snug text-white break-words [font-family:var(--font-heebo),sans-serif] sm:text-[15px]">
-              {item.title}
+              <MixedBidiText text={item.title} />
             </h3>
             <p className="mt-1 text-[12px] leading-relaxed text-white/45 break-words [font-family:var(--font-heebo),sans-serif]">
-              {item.summary}
+              <MixedBidiText text={item.summary} />
             </p>
           </div>
           {coverSrc && !coverBroken && (
@@ -191,12 +249,21 @@ function StepRow({
         </button>
         <button
           type="button"
-          disabled={!canCopy}
-          onClick={() => void copy()}
-          className="mt-2.5 inline-flex min-h-[40px] w-full items-center justify-center gap-1.5 rounded-full bg-gradient-to-r from-[#ff7a45] to-[#ffb35c] px-3 py-2 text-[12px] font-bold text-[#1a0e08] disabled:opacity-40 sm:w-auto sm:min-h-0 sm:py-1.5 sm:text-[11px]"
+          onClick={(e) => void copy(e)}
+          className="mt-2.5 inline-flex min-h-[40px] w-full items-center justify-center gap-1.5 rounded-full bg-gradient-to-r from-[#ff7a45] to-[#ffb35c] px-3 py-2 text-[12px] font-bold text-[#1a0e08] sm:w-auto sm:min-h-0 sm:py-1.5 sm:text-[11px]"
         >
           {copied ? <Check className="size-3.5" /> : <Copy className="size-3.5" />}
-          {copied ? "הועתק" : "העתק פורמט"}
+          {copied
+            ? "הועתק"
+            : copyFailed
+              ? "לא הועתק — נסה שוב"
+              : canCopyScript
+                ? "העתק פורמט"
+                : assetLink
+                  ? "העתק קישור"
+                  : hasBody
+                    ? "פתח הערה"
+                    : "העתק תקציר"}
         </button>
       </div>
     </li>
@@ -210,6 +277,7 @@ function CourseCard({
   course: AcademyCourse;
   onOpen: () => void;
 }) {
+  const asPack = isFormatPackCourse(course);
   return (
     <button
       type="button"
@@ -218,21 +286,29 @@ function CourseCard({
       className="academy-card group flex w-full max-w-full min-w-0 flex-col rounded-2xl border border-white/[0.1] bg-gradient-to-b from-[#16120f] to-[#0c0a09] px-3.5 py-3 text-right transition hover:border-[#ff7a45]/40 sm:rounded-[22px] sm:px-5 sm:py-4"
     >
       <div className="flex min-w-0 items-center justify-between gap-2">
-        <span className="shrink-0 font-mono text-[11px] text-[#ff7a45]/70 [direction:ltr]">
-          {course.number}
+        <span className="shrink-0 text-[11px] text-[#ff7a45]/70">
+          {asPack
+            ? navPackGroup(course) === "method"
+              ? "מהשיטה"
+              : navPackGroup(course) === "skills"
+                ? "סקילים"
+                : navPackGroup(course) === "games"
+                  ? "משחקים"
+                  : "מאגר"
+            : "מסלול"}
         </span>
-        <span className="shrink-0 font-mono text-[10px] uppercase tracking-[0.14em] text-white/35 [direction:ltr]">
-          {course.steps.length} steps
+        <span className="shrink-0 text-[10px] text-white/35">
+          {course.steps.length} {asPack ? "פריטים" : "שלבים"}
         </span>
       </div>
       <h3 className="mt-1.5 min-w-0 w-full text-[16px] font-extrabold leading-snug tracking-tight text-white [font-family:var(--font-heebo),sans-serif] sm:text-[19px]">
-        {course.title}
+        <MixedBidiText text={navCourseLabel(course)} />
       </h3>
       <p className="mt-1 min-w-0 w-full line-clamp-2 text-[12px] leading-relaxed text-white/50 [font-family:var(--font-heebo),sans-serif] sm:text-[13px]">
-        {course.blurb}
+        <MixedBidiText text={course.blurb} />
       </p>
       <span className="mt-2.5 inline-flex items-center gap-1.5 text-[12px] font-semibold text-[#ff9a6c]">
-        כניסה לקורס
+        {asPack ? "פתח חבילה" : "כניסה לקורס"}
         <ArrowUpRight className="size-3.5 rotate-180" />
       </span>
     </button>
@@ -267,18 +343,18 @@ function FormatCard({
       ) : null}
       <div className="flex flex-1 flex-col px-3.5 py-3 sm:px-5 sm:py-4">
         <div className="flex min-w-0 items-center justify-between gap-2">
-          <span className="truncate font-mono text-[10px] uppercase tracking-[0.12em] text-white/35 [direction:ltr]">
-            {item.courseTitle}
+          <span className="truncate font-mono text-[10px] uppercase tracking-[0.12em] text-white/35">
+            <MixedBidiText text={item.courseTitle} />
           </span>
           <span className="shrink-0 font-mono text-[11px] text-[#ff7a45]/70 [direction:ltr]">
             {item.courseNumber}
           </span>
         </div>
-        <h3 className="mt-1.5 min-w-0 w-full text-[16px] font-extrabold leading-snug tracking-tight text-white [font-family:var(--font-heebo),sans-serif] sm:text-[19px]">
-          {item.title}
+        <h3 className="mt-1.5 min-w-0 w-full text-right text-[16px] font-extrabold leading-snug tracking-tight text-white [font-family:var(--font-heebo),sans-serif] sm:text-[19px]">
+          <MixedBidiText text={item.title} />
         </h3>
         <p className="mt-1 min-w-0 w-full line-clamp-2 text-[12px] leading-relaxed text-white/50 [font-family:var(--font-heebo),sans-serif] sm:text-[13px]">
-          {item.summary}
+          <MixedBidiText text={item.summary} />
         </p>
         <span className="mt-2.5 inline-flex items-center gap-1.5 text-[12px] font-semibold text-[#ff9a6c]">
           פתח פורמט
@@ -292,6 +368,61 @@ function FormatCard({
 const ALL_FORMAT_CARDS = getAcademyFormatCards();
 const CURRICULUM_COURSES = ACADEMY_COURSES.filter((c) => !isFormatPackCourse(c));
 const PACK_COURSES = ACADEMY_COURSES.filter(isFormatPackCourse);
+/** Packs opened from Packs shelf only (not flattened on home). */
+const SHELF_PACK_COURSES = PACK_COURSES.filter((c) => !isHomeFlattenedPack(c));
+
+type NavPackGroup = "method" | "archive" | "skills" | "games";
+
+function navPackGroup(course: AcademyCourse): NavPackGroup {
+  if (course.id === "formats-38" || course.id.startsWith("method-")) {
+    return "method";
+  }
+  if (course.id.startsWith("pack-skills-")) return "skills";
+  if (course.id.startsWith("pack-games-")) return "games";
+  return "archive";
+}
+
+/** Shorter sidebar label — section header already says the family. */
+function navCourseLabel(course: AcademyCourse): string {
+  const group = isFormatPackCourse(course) ? navPackGroup(course) : null;
+  let t = course.title;
+  if (group === "method") {
+    t = t.replace(/^מהשיטה\s*[·\-–—]\s*/u, "");
+  } else if (group === "archive") {
+    t = t.replace(/^מאגר\s*[·\-–—]\s*/u, "");
+  } else if (group === "skills") {
+    t = t
+      .replace(/^מאגר\s*[·\-–—]\s*/u, "")
+      .replace(/^סקילים\s+/u, "");
+  } else if (group === "games") {
+    t = t
+      .replace(/^מאגר\s*[·\-–—]\s*/u, "")
+      .replace(/^משחקים\s*[·\-–—]\s*/u, "");
+  }
+  return t.trim() || course.title;
+}
+
+const METHOD_PACK_COURSES = PACK_COURSES.filter(
+  (c) => navPackGroup(c) === "method",
+);
+const ARCHIVE_PACK_COURSES = PACK_COURSES.filter(
+  (c) => navPackGroup(c) === "archive",
+);
+const SKILL_PACK_COURSES = PACK_COURSES.filter(
+  (c) => navPackGroup(c) === "skills",
+);
+const GAME_PACK_COURSES = PACK_COURSES.filter(
+  (c) => navPackGroup(c) === "games",
+);
+
+type NavSection = {
+  key: string;
+  label: string;
+  hint: string;
+  courses: AcademyCourse[];
+  /** Include «כל הפורמטים» only on the first section */
+  showAllFormats?: boolean;
+};
 
 export function SitesLibraryApp() {
   const [activeId, setActiveId] = useState<string | null>(null);
@@ -299,25 +430,48 @@ export function SitesLibraryApp() {
   const [toast, setToast] = useState(false);
   const [reading, setReading] = useState<SiteItem | null>(null);
 
+  // Deep-link from SiteForge: /websites?q=scriptId&step=scriptId
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const params = new URLSearchParams(window.location.search);
+    const q = params.get("q")?.trim();
+    const stepId = params.get("step")?.trim();
+    if (q) setQuery(q);
+    if (!stepId) return;
+    const course = ACADEMY_COURSES.find((c) =>
+      c.steps.some((s) => s.id === stepId),
+    );
+    if (course) {
+      setActiveId(course.id);
+      const step = course.steps.find((s) => s.id === stepId) ?? null;
+      if (step) setReading(step);
+    }
+  }, []);
+
   const activeCourse = useMemo(
     () => ACADEMY_COURSES.find((c) => c.id === activeId) ?? null,
     [activeId],
   );
   const activeIsPack = activeCourse ? isFormatPackCourse(activeCourse) : false;
 
+  function courseMatchesQuery(c: AcademyCourse, q: string): boolean {
+    if (!q) return true;
+    return (
+      c.title.toLowerCase().includes(q) ||
+      navCourseLabel(c).toLowerCase().includes(q) ||
+      c.blurb.toLowerCase().includes(q) ||
+      c.steps.some(
+        (s) =>
+          s.id.toLowerCase().includes(q) ||
+          s.title.toLowerCase().includes(q) ||
+          s.summary.toLowerCase().includes(q),
+      )
+    );
+  }
+
   const indexCurriculum = useMemo(() => {
     const q = query.trim().toLowerCase();
-    if (!q) return CURRICULUM_COURSES;
-    return CURRICULUM_COURSES.filter(
-      (c) =>
-        c.title.toLowerCase().includes(q) ||
-        c.blurb.toLowerCase().includes(q) ||
-        c.steps.some(
-          (s) =>
-            s.title.toLowerCase().includes(q) ||
-            s.summary.toLowerCase().includes(q),
-        ),
-    );
+    return CURRICULUM_COURSES.filter((c) => courseMatchesQuery(c, q));
   }, [query]);
 
   const indexFormats = useMemo(() => {
@@ -325,11 +479,80 @@ export function SitesLibraryApp() {
     if (!q) return ALL_FORMAT_CARDS;
     return ALL_FORMAT_CARDS.filter(
       (f) =>
+        f.id.toLowerCase().includes(q) ||
         f.title.toLowerCase().includes(q) ||
         f.summary.toLowerCase().includes(q) ||
         f.courseTitle.toLowerCase().includes(q),
     );
   }, [query]);
+
+  const indexShelfPacks = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return SHELF_PACK_COURSES.filter((c) => courseMatchesQuery(c, q));
+  }, [query]);
+
+  const indexMethodPacks = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return METHOD_PACK_COURSES.filter((c) => courseMatchesQuery(c, q));
+  }, [query]);
+
+  const indexArchivePacks = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return ARCHIVE_PACK_COURSES.filter((c) => courseMatchesQuery(c, q));
+  }, [query]);
+
+  const indexSkillPacks = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return SKILL_PACK_COURSES.filter((c) => courseMatchesQuery(c, q));
+  }, [query]);
+
+  const indexGamePacks = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return GAME_PACK_COURSES.filter((c) => courseMatchesQuery(c, q));
+  }, [query]);
+
+  const navSections = useMemo((): NavSection[] => {
+    const sections: NavSection[] = [
+      {
+        key: "path",
+        label: "מסלול",
+        hint: "שיעורים לפי סדר",
+        courses: indexCurriculum,
+        showAllFormats: true,
+      },
+      {
+        key: "method",
+        label: "מהשיטה",
+        hint: "פורמטים להעתקה",
+        courses: indexMethodPacks,
+      },
+      {
+        key: "archive",
+        label: "מאגרים",
+        hint: "סקריפטים לפי נושא",
+        courses: indexArchivePacks,
+      },
+      {
+        key: "games",
+        label: "משחקים",
+        hint: "Unity · Unreal · Quest",
+        courses: indexGamePacks,
+      },
+      {
+        key: "skills",
+        label: "סקילים",
+        hint: "הוראות לסוכן",
+        courses: indexSkillPacks,
+      },
+    ];
+    return sections.filter((s) => s.showAllFormats || s.courses.length > 0);
+  }, [
+    indexCurriculum,
+    indexMethodPacks,
+    indexArchivePacks,
+    indexGamePacks,
+    indexSkillPacks,
+  ]);
 
   const filteredSteps = useMemo(() => {
     if (!activeCourse) return [];
@@ -337,6 +560,7 @@ export function SitesLibraryApp() {
     if (!q) return activeCourse.steps;
     return activeCourse.steps.filter(
       (s) =>
+        s.id.toLowerCase().includes(q) ||
         s.title.toLowerCase().includes(q) ||
         s.summary.toLowerCase().includes(q),
     );
@@ -388,55 +612,36 @@ export function SitesLibraryApp() {
 
       <div className="relative z-10 mx-auto grid w-full min-w-0 max-w-[1400px] gap-0 lg:grid-cols-[240px_minmax(0,1fr)]">
         <aside className="min-w-0 w-full max-w-full overflow-hidden border-b border-white/[0.06] lg:sticky lg:top-[72px] lg:max-h-[calc(100svh-72px)] lg:overflow-y-auto lg:border-b-0 lg:border-r lg:border-[#ff7a45]/12">
-          <div className="min-w-0 px-3 py-4 sm:px-6 lg:px-4 lg:py-6">
-            <p className="mb-2.5 font-mono text-[10px] font-medium uppercase tracking-[0.22em] text-[#ff7a45]/55">
-              Curriculum
-            </p>
-            <div className="chip-rail scrollbar-none">
-              <button
-                type="button"
-                onClick={() => {
-                  setActiveId(null);
-                  setQuery("");
-                }}
-                className={`min-h-[40px] rounded-xl px-3 py-2 text-[13px] font-semibold transition lg:w-full lg:text-left ${
-                  activeId === null
-                    ? "bg-gradient-to-r from-[#ff7a45] to-[#ffb35c] text-[#1a0e08]"
-                    : "bg-white/[0.04] text-white/60 hover:bg-white/[0.06] hover:text-white"
-                }`}
+          <div className="min-w-0 px-3 py-4 sm:px-6 lg:px-4 lg:py-6" dir="rtl">
+            {navSections.map((section, sectionIdx) => (
+              <div
+                key={section.key}
+                className={sectionIdx === 0 ? undefined : "mt-5"}
               >
-                כל הפורמטים
-              </button>
-              {CURRICULUM_COURSES.map((c) => (
-                <button
-                  key={c.id}
-                  type="button"
-                  onClick={() => {
-                    setActiveId(c.id);
-                    setQuery("");
-                  }}
-                  className={`min-h-[40px] rounded-xl px-3 py-2 text-[13px] font-medium transition lg:w-full lg:text-left ${
-                    activeId === c.id
-                      ? "bg-[#ff7a45]/15 text-[#ffb08a] ring-1 ring-[#ff7a45]/35"
-                      : "bg-white/[0.03] text-white/55 hover:bg-white/[0.06] hover:text-white/85"
-                  }`}
-                >
-                  <span className="font-mono text-[10px] text-[#ff7a45]/55 [direction:ltr]">
-                    {c.number}
-                  </span>{" "}
-                  <span className="[font-family:var(--font-heebo),sans-serif]">
-                    {c.title}
-                  </span>
-                </button>
-              ))}
-            </div>
-            {PACK_COURSES.length > 0 && (
-              <>
-                <p className="mb-2.5 mt-5 font-mono text-[10px] font-medium uppercase tracking-[0.22em] text-[#ff7a45]/55">
-                  Packs
-                </p>
+                <div className="mb-2.5">
+                  <p className="text-[11px] font-semibold tracking-[0.04em] text-[#ff9a6c]/90">
+                    {section.label}
+                  </p>
+                  <p className="mt-0.5 text-[10px] text-white/35">{section.hint}</p>
+                </div>
                 <div className="chip-rail scrollbar-none">
-                  {PACK_COURSES.map((c) => (
+                  {section.showAllFormats ? (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setActiveId(null);
+                        setQuery("");
+                      }}
+                      className={`min-h-[40px] rounded-xl px-3 py-2 text-[13px] font-semibold transition lg:w-full lg:text-right ${
+                        activeId === null
+                          ? "bg-gradient-to-r from-[#ff7a45] to-[#ffb35c] text-[#1a0e08]"
+                          : "bg-white/[0.04] text-white/60 hover:bg-white/[0.06] hover:text-white"
+                      }`}
+                    >
+                      כל הפורמטים
+                    </button>
+                  ) : null}
+                  {section.courses.map((c, i) => (
                     <button
                       key={c.id}
                       type="button"
@@ -444,23 +649,29 @@ export function SitesLibraryApp() {
                         setActiveId(c.id);
                         setQuery("");
                       }}
-                      className={`min-h-[40px] rounded-xl px-3 py-2 text-[13px] font-medium transition lg:w-full lg:text-left ${
+                      className={`min-h-[40px] rounded-xl px-3 py-2 text-[13px] font-medium transition lg:w-full lg:text-right ${
                         activeId === c.id
                           ? "bg-[#ff7a45]/15 text-[#ffb08a] ring-1 ring-[#ff7a45]/35"
                           : "bg-white/[0.03] text-white/55 hover:bg-white/[0.06] hover:text-white/85"
                       }`}
                     >
-                      <span className="font-mono text-[10px] text-[#ff7a45]/55 [direction:ltr]">
-                        {c.number}
+                      <span
+                        className="font-mono text-[10px] text-[#ff7a45]/55"
+                        dir="ltr"
+                      >
+                        {String(i + 1).padStart(2, "0")}
                       </span>{" "}
-                      <span className="[font-family:var(--font-heebo),sans-serif]">
-                        {c.title}
+                      <span
+                        className="[font-family:var(--font-heebo),sans-serif]"
+                        dir="rtl"
+                      >
+                        <MixedBidiText text={navCourseLabel(c)} />
                       </span>
                     </button>
                   ))}
                 </div>
-              </>
-            )}
+              </div>
+            ))}
           </div>
         </aside>
 
@@ -477,7 +688,7 @@ export function SitesLibraryApp() {
                 </p>
                 <h1 className="lib-hero-title mt-2 font-extrabold">
                   <span className="bg-gradient-to-l from-[#ff7a45] via-[#ffb35c] to-[#ffe0a8] bg-clip-text text-transparent">
-                    אקדמיה
+                    Academy
                   </span>
                 </h1>
                 <p className="mt-2 max-w-lg text-[13px] leading-relaxed text-white/45 [font-family:var(--font-heebo),sans-serif] sm:text-[14px]">
@@ -497,13 +708,11 @@ export function SitesLibraryApp() {
               </div>
 
               {indexCurriculum.length > 0 && (
-                <section className="mb-8">
-                  <p
-                    className="mb-3 font-mono text-[10px] uppercase tracking-[0.18em] text-[#ff7a45]/55"
-                    dir="ltr"
-                  >
-                    Curriculum
+                <section className="mb-8" dir="rtl">
+                  <p className="mb-1 text-[11px] font-semibold text-[#ff9a6c]/90">
+                    מסלול
                   </p>
+                  <p className="mb-3 text-[10px] text-white/35">שיעורים לפי סדר</p>
                   <div className="grid w-full min-w-0 grid-cols-1 gap-2.5 sm:grid-cols-2 sm:gap-4 xl:grid-cols-3">
                     {indexCurriculum.map((course) => (
                       <CourseCard
@@ -516,25 +725,49 @@ export function SitesLibraryApp() {
                 </section>
               )}
 
-              <section>
-                <p
-                  className="mb-3 font-mono text-[10px] uppercase tracking-[0.18em] text-[#ff7a45]/55"
-                  dir="ltr"
-                >
-                  Formats · {indexFormats.length}
-                </p>
-                <div className="grid w-full min-w-0 grid-cols-1 gap-2.5 sm:grid-cols-2 sm:gap-4 xl:grid-cols-3">
-                  {indexFormats.map((item) => (
-                    <FormatCard
-                      key={item.id}
-                      item={item}
-                      onOpen={() => setReading(item)}
-                    />
-                  ))}
-                </div>
-              </section>
+              {indexFormats.length > 0 && (
+                <section className="mb-8" dir="rtl">
+                  <p className="mb-1 text-[11px] font-semibold text-[#ff9a6c]/90">
+                    פורמטים מהשיטה
+                  </p>
+                  <p className="mb-3 text-[10px] text-white/35">
+                    {indexFormats.length} כרטיסים להעתקה
+                  </p>
+                  <div className="grid w-full min-w-0 grid-cols-1 gap-2.5 sm:grid-cols-2 sm:gap-4 xl:grid-cols-3">
+                    {indexFormats.map((item) => (
+                      <FormatCard
+                        key={item.id}
+                        item={item}
+                        onOpen={() => setReading(item)}
+                      />
+                    ))}
+                  </div>
+                </section>
+              )}
 
-              {indexCurriculum.length === 0 && indexFormats.length === 0 && (
+              {indexShelfPacks.length > 0 && (
+                <section dir="rtl">
+                  <p className="mb-1 text-[11px] font-semibold text-[#ff9a6c]/90">
+                    מאגרים · משחקים · סקילים
+                  </p>
+                  <p className="mb-3 text-[10px] text-white/35">
+                    פתח חבילה · {indexShelfPacks.length}
+                  </p>
+                  <div className="grid w-full min-w-0 grid-cols-1 gap-2.5 sm:grid-cols-2 sm:gap-4 xl:grid-cols-3">
+                    {indexShelfPacks.map((course) => (
+                      <CourseCard
+                        key={course.id}
+                        course={course}
+                        onOpen={() => setActiveId(course.id)}
+                      />
+                    ))}
+                  </div>
+                </section>
+              )}
+
+              {indexCurriculum.length === 0 &&
+                indexFormats.length === 0 &&
+                indexShelfPacks.length === 0 && (
                 <p className="py-16 text-center text-white/40" dir="rtl">
                   לא נמצא — נסה חיפוש אחר
                 </p>
@@ -555,14 +788,22 @@ export function SitesLibraryApp() {
               </button>
 
               <div className="mb-5 min-w-0" dir="rtl">
-                <p className="font-mono text-[11px] text-[#ff7a45]/60 [direction:ltr] [text-align:right]">
-                  {activeIsPack ? "Pack" : "Course"} {activeCourse.number}
+                <p className="text-[11px] text-[#ff7a45]/70">
+                  {activeIsPack
+                    ? navPackGroup(activeCourse) === "method"
+                      ? "מהשיטה"
+                      : navPackGroup(activeCourse) === "skills"
+                        ? "סקילים"
+                        : navPackGroup(activeCourse) === "games"
+                          ? "משחקים"
+                          : "מאגר"
+                    : "מסלול"}
                 </p>
                 <h1 className="mt-1.5 text-[clamp(1.6rem,7vw,2.8rem)] font-extrabold leading-tight tracking-tight text-white break-words [font-family:var(--font-heebo),sans-serif]">
-                  {activeCourse.title}
+                  <MixedBidiText text={navCourseLabel(activeCourse)} />
                 </h1>
                 <p className="mt-2 max-w-xl text-[13px] leading-relaxed text-white/45 break-words [font-family:var(--font-heebo),sans-serif] sm:text-[14px]">
-                  {activeCourse.blurb}
+                  <MixedBidiText text={activeCourse.blurb} />
                 </p>
               </div>
 

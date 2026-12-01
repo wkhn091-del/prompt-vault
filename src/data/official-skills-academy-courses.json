@@ -1,0 +1,1222 @@
+[
+  {
+    "id": "pack-skills-anthropics",
+    "number": "40",
+    "title": "מאגר · סקילים Anthropic",
+    "blurb": "סקילים מ־anthropics/skills — עיצוב, מסמכים, ארטיפקטים ו־Claude Academy.",
+    "folderHref": "https://drive.google.com/drive/folders/1G9qglym6V0CLtI70d3Lz5wih7tM1bFkZ",
+    "steps": [
+      {
+        "id": "osk-academy-guide",
+        "title": "מדריך Claude Academy",
+        "summary": "לפני שעונים על «איך משתמשים ב־Claude» — בודקים קורסים ומדריכים רלוונטיים מ־Claude Academy וממליצים רק על התאמה חזקה.",
+        "href": "https://github.com/anthropics/skills/blob/HEAD/skills/academy-guide/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-algorithmic-art",
+        "title": "אמנות אלגוריתמית",
+        "summary": "יוצר אמנות גנרטיבית מקורית ב־p5.js עם seed ואקספלורציה של פרמטרים — בלי להעתיק עבודות של אמנים קיימים.",
+        "href": "https://github.com/anthropics/skills/blob/HEAD/skills/algorithmic-art/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-brand-guidelines",
+        "title": "מיתוג Anthropic",
+        "summary": "מיישם צבעים וטיפוגרפיה רשמיים של Anthropic על ארטיפקטים שצריכים להיראות «של המותג».",
+        "href": "https://github.com/anthropics/skills/blob/HEAD/skills/brand-guidelines/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-canvas-design",
+        "title": "עיצוב קנבס (PNG/PDF)",
+        "summary": "בונה פוסטרים ועיצובים סטטיים מקוריים כ־PNG/PDF לפי פילוסופיית עיצוב ברורה.",
+        "href": "https://github.com/anthropics/skills/blob/HEAD/skills/canvas-design/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-claude-api",
+        "title": "Claude API / SDK",
+        "summary": "מקור אמת ל־Claude API ו־Anthropic SDK: מודלים, מחירים, סטרימינג, כלים, MCP, קאשינג ומיגרציה.",
+        "href": "https://github.com/anthropics/skills/blob/HEAD/skills/claude-api/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-discernment-nudge",
+        "title": "שאלות ביקורתיות אחרי תשובה",
+        "summary": "אחרי תשובה או טיוטה שהמשתמש עלול לפעול לפיה — מוסיף 2–3 שאלות קצרות שמחדדות שיקול דעת.",
+        "href": "https://github.com/anthropics/skills/blob/HEAD/skills/discernment-nudge/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-doc-coauthoring",
+        "title": "כתיבת מסמכים משותפת",
+        "summary": "תהליך מובנה לכתיבה משותפת של מסמכים, הצעות ומפרטים — העברת הקשר, איטרציה ואימות לקוראים.",
+        "href": "https://github.com/anthropics/skills/blob/HEAD/skills/doc-coauthoring/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-docx",
+        "title": "מסמכי Word",
+        "summary": "יצירה, קריאה ועריכה של קבצי Word (.docx/.dotx) כולל עיצוב מקצועי, תוכן עניינים וכותרות.",
+        "href": "https://github.com/anthropics/skills/blob/HEAD/skills/docx/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-frontend-design",
+        "title": "עיצוב Frontend",
+        "summary": "מכוון לממשק עם כיוון אסתטי ברור וטיפוגרפיה מכוונת — לא תבנית AI גנרית.",
+        "href": "https://github.com/anthropics/skills/blob/HEAD/skills/frontend-design/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-internal-comms",
+        "title": "תקשורת פנים־ארגונית",
+        "summary": "כותב עדכוני סטטוס, ניוזלטרים פנימיים, דוחות תקריות ושאר תקשורת פנים בפורמטים ארגוניים.",
+        "href": "https://github.com/anthropics/skills/blob/HEAD/skills/internal-comms/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-mcp-builder",
+        "title": "בניית שרת MCP",
+        "summary": "מדריך לבניית שרתי MCP איכותיים ב־Python או TypeScript לחיבור שירותים חיצוניים לסוכן.",
+        "href": "https://github.com/anthropics/skills/blob/HEAD/skills/mcp-builder/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-pdf",
+        "title": "עבודה עם PDF",
+        "summary": "קריאה, מיזוג, פיצול, טפסים, OCR וכל פעולה על קבצי PDF.",
+        "href": "https://github.com/anthropics/skills/blob/HEAD/skills/pdf/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-pptx",
+        "title": "מצגות PowerPoint",
+        "summary": "יצירה ועריכה של מצגות PowerPoint מקצועיות.",
+        "href": "https://github.com/anthropics/skills/blob/HEAD/skills/pptx/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-skill-creator",
+        "title": "יצירת סקיל חדש",
+        "summary": "מלווה בבניית סקיל חדש לסוכן: מבנה תיקייה, frontmatter ו־SKILL.md ברור.",
+        "href": "https://github.com/anthropics/skills/blob/HEAD/skills/skill-creator/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-slack-gif-creator",
+        "title": "GIF ל־Slack",
+        "summary": "יוצר GIF-ים קצרים ומותאמים לשיתוף ב־Slack.",
+        "href": "https://github.com/anthropics/skills/blob/HEAD/skills/slack-gif-creator/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-template-skill",
+        "title": "תבנית סקיל",
+        "summary": "תבנית בסיס לסקיל חדש — נקודת התחלה להעתקה והתאמה.",
+        "href": "https://github.com/anthropics/skills/blob/HEAD/template/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-theme-factory",
+        "title": "מפעל ערכות נושא",
+        "summary": "מייצר ערכות נושא עיצוביות עקביות לארטיפקטים ולממשקים.",
+        "href": "https://github.com/anthropics/skills/blob/HEAD/skills/theme-factory/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-web-artifacts-builder",
+        "title": "בניית ארטיפקטי ווב",
+        "summary": "בונה ארטיפקטים אינטראקטיביים לאינטרנט לפי בקשת המשתמש.",
+        "href": "https://github.com/anthropics/skills/blob/HEAD/skills/web-artifacts-builder/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-webapp-testing",
+        "title": "בדיקות אפליקציית ווב",
+        "summary": "בודק אפליקציות ווב אוטומטית — זרימות, רגרסיות ווידוא התנהגות.",
+        "href": "https://github.com/anthropics/skills/blob/HEAD/skills/webapp-testing/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-xlsx",
+        "title": "גיליונות Excel",
+        "summary": "יצירה ועריכה של קבצי Excel (.xlsx) — טבלאות, נוסחאות וניתוח נתונים.",
+        "href": "https://github.com/anthropics/skills/blob/HEAD/skills/xlsx/SKILL.md",
+        "kind": "doc"
+      }
+    ]
+  },
+  {
+    "id": "pack-skills-vercel",
+    "number": "41",
+    "title": "מאגר · סקילים Vercel",
+    "blurb": "סקילים מ־vercel-labs — React/Next, עיצוב אתרים, פריסה וחיפוש סקילים.",
+    "folderHref": "https://drive.google.com/drive/folders/1G9qglym6V0CLtI70d3Lz5wih7tM1bFkZ",
+    "steps": [
+      {
+        "id": "osk-agent-browser",
+        "title": "Agent Browser",
+        "summary": "שולט בדפדפן עבור הסוכן — ניווט, קליקים ובדיקות מול האתר החי.",
+        "href": "https://github.com/vercel-labs/agent-browser/blob/HEAD/skills/agent-browser/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-deploy-to-vercel",
+        "title": "Deploy to Vercel",
+        "summary": "מעלה אתר/אפליקציה ל־Vercel. לא להריץ אוטומטית בקורס מתחילים.",
+        "href": "https://github.com/vercel-labs/agent-skills/blob/HEAD/skills/deploy-to-vercel/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-find-skills",
+        "title": "חיפוש סקילים",
+        "summary": "מוצא סקילים מתאימים כשמבקשים יכולת חדשה («איך עושים X») ומציג מקורות להתקנה ידנית.",
+        "href": "https://github.com/vercel-labs/skills/blob/HEAD/skills/find-skills/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-vercel-cli-with-tokens",
+        "title": "Vercel CLI עם טוקנים",
+        "summary": "עבודה מול Vercel CLI עם access token. רגיש לאבטחה — לא למתחילים.",
+        "href": "https://github.com/vercel-labs/agent-skills/blob/HEAD/skills/vercel-cli-with-tokens/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-vercel-composition-patterns",
+        "title": "React Composition Patterns",
+        "summary": "דפוסי קומפוזיציה ב־React שמתרחבים בלי ספגטי של props ו־state.",
+        "href": "https://github.com/vercel-labs/agent-skills/blob/HEAD/skills/composition-patterns/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-vercel-optimize",
+        "title": "Vercel Optimize",
+        "summary": "מושך נתוני שימוש מחשבון Vercel ומייעץ אופטימיזציה — דורש התחברות.",
+        "href": "https://github.com/vercel-labs/agent-skills/blob/HEAD/skills/vercel-optimize/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-vercel-react-best-practices",
+        "title": "React/Next Best Practices",
+        "summary": "כללי ביצועים ל־React ו־Next.js מצוות Vercel — הסוכן משפר קוד לפיהם.",
+        "href": "https://github.com/vercel-labs/agent-skills/blob/HEAD/skills/react-best-practices/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-vercel-react-native-skills",
+        "title": "React Native / Expo",
+        "summary": "פיתוח אפליקציות מובייל עם React Native ו־Expo לפי הנחיות Vercel.",
+        "href": "https://github.com/vercel-labs/agent-skills/blob/HEAD/skills/react-native-skills/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-vercel-react-view-transitions",
+        "title": "View Transitions",
+        "summary": "אנימציות מעבר חלקות בין מסכים ב־React עם View Transitions.",
+        "href": "https://github.com/vercel-labs/agent-skills/blob/HEAD/skills/react-view-transitions/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-web-design-guidelines",
+        "title": "בדיקת עיצוב אתר",
+        "summary": "בודק עיצוב וקוד מול כללי נגישות ו־UX — קורא ומדווח, לא בהכרח בונה.",
+        "href": "https://github.com/vercel-labs/agent-skills/blob/HEAD/skills/web-design-guidelines/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-writing-guidelines",
+        "title": "בדיקת כתיבה",
+        "summary": "בודק טקסטים ותיעוד מול כללי סגנון וטון.",
+        "href": "https://github.com/vercel-labs/agent-skills/blob/HEAD/skills/writing-guidelines/SKILL.md",
+        "kind": "doc"
+      }
+    ]
+  },
+  {
+    "id": "pack-skills-openai",
+    "number": "42",
+    "title": "מאגר · סקילים OpenAI",
+    "blurb": "סקילים מ־openai/skills (Codex) — Figma, Notion, אבטחה ופריסה.",
+    "folderHref": "https://drive.google.com/drive/folders/1G9qglym6V0CLtI70d3Lz5wih7tM1bFkZ",
+    "steps": [
+      {
+        "id": "osk-ai-image-generation",
+        "title": "יצירת תמונות AI",
+        "summary": "מלווה ביצירת תמונות עם מודלי AI — פרומפטים ותהליך עבודה.",
+        "href": "https://github.com/gencraft-labs/skills/blob/HEAD/ai-image-generation/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-aspnet-core",
+        "title": "ASP.NET Core",
+        "summary": "פיתוח ושיפור אפליקציות ASP.NET Core לפי דפוסים מומלצים.",
+        "href": "https://github.com/openai/skills/blob/HEAD/skills/.curated/aspnet-core/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-chatgpt-apps",
+        "title": "אפליקציות ChatGPT",
+        "summary": "בניית אפליקציות/הרחבות לסביבת ChatGPT לפי ההנחיות של OpenAI.",
+        "href": "https://github.com/openai/skills/blob/HEAD/skills/.curated/chatgpt-apps/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-cli-creator",
+        "title": "יצירת CLI",
+        "summary": "בונה כלי שורת פקודה נוח — ארגומנטים, עזרה וחוויית שימוש.",
+        "href": "https://github.com/openai/skills/blob/HEAD/skills/.curated/cli-creator/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-cloudflare-deploy",
+        "title": "פריסה ל־Cloudflare",
+        "summary": "פורס לאתר/עובדים ב־Cloudflare (Workers/Pages).",
+        "href": "https://github.com/openai/skills/blob/HEAD/skills/.curated/cloudflare-deploy/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-define-goal",
+        "title": "הגדרת מטרה",
+        "summary": "מחדד מטרת מוצר או משימה לפני שרצים למימוש.",
+        "href": "https://github.com/openai/skills/blob/HEAD/skills/.curated/define-goal/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-figma",
+        "title": "Figma",
+        "summary": "עבודה כללית מול Figma — קריאה מעיצוב והעברה לקוד.",
+        "href": "https://github.com/openai/skills/blob/HEAD/skills/.curated/figma/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-figma-code-connect-components",
+        "title": "Figma Code Connect",
+        "summary": "מחבר קומפוננטות עיצוב ב־Figma לקוד אמיתי דרך Code Connect.",
+        "href": "https://github.com/openai/skills/blob/HEAD/skills/.curated/figma-code-connect-components/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-figma-create-design-system-rules",
+        "title": "Figma · כללי Design System",
+        "summary": "מגדיר כללים למערכת עיצוב ב־Figma — טוקנים, קומפוננטות ועקביות.",
+        "href": "https://github.com/openai/skills/blob/HEAD/skills/.curated/figma-create-design-system-rules/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-figma-create-new-file",
+        "title": "Figma · קובץ חדש",
+        "summary": "יוצר קובץ Figma חדש במבנה נכון לתחילת עבודה.",
+        "href": "https://github.com/openai/skills/blob/HEAD/skills/.curated/figma-create-new-file/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-figma-generate-design",
+        "title": "Figma · יצירת עיצוב",
+        "summary": "מייצר מסכים ועיצובים ב־Figma לפי בריף.",
+        "href": "https://github.com/openai/skills/blob/HEAD/skills/.curated/figma-generate-design/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-figma-generate-library",
+        "title": "Figma · ספריית קומפוננטות",
+        "summary": "בונה ספריית קומפוננטות/סטיילים ב־Figma.",
+        "href": "https://github.com/openai/skills/blob/HEAD/skills/.curated/figma-generate-library/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-figma-implement-design",
+        "title": "Figma → קוד",
+        "summary": "מממש עיצוב Figma לקוד — נאמן לפיקסלים ולמערכת הקיימת.",
+        "href": "https://github.com/openai/skills/blob/HEAD/skills/.curated/figma-implement-design/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-figma-use",
+        "title": "שימוש ב־Figma",
+        "summary": "הנחיות שימוש יומיומי ב־Figma עם הסוכן — ניווט, קריאה ועדכון.",
+        "href": "https://github.com/openai/skills/blob/HEAD/skills/.curated/figma-use/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-gh-address-comments",
+        "title": "GitHub · מענה להערות",
+        "summary": "מטפל בהערות PR ב־GitHub — תיקונים ותשובות מסודרות.",
+        "href": "https://github.com/openai/skills/blob/HEAD/skills/.curated/gh-address-comments/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-gh-fix-ci",
+        "title": "GitHub · תיקון CI",
+        "summary": "מאבחן ומתקן כשלי CI ב־GitHub Actions.",
+        "href": "https://github.com/openai/skills/blob/HEAD/skills/.curated/gh-fix-ci/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-hatch-pet",
+        "title": "Hatch Pet",
+        "summary": "סקיל משחקי/יצירתי של OpenAI — «גידול» פט אינטראקטיבי.",
+        "href": "https://github.com/openai/skills/blob/HEAD/skills/.curated/hatch-pet/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-imagegen",
+        "title": "יצירת תמונות",
+        "summary": "מייצר תמונות דרך יכולות image generation של OpenAI.",
+        "href": "https://github.com/openai/skills/blob/HEAD/skills/.system/imagegen/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-jupyter-notebook",
+        "title": "Jupyter Notebook",
+        "summary": "יוצר ועורך מחברות Jupyter לניתוח נתונים ולניסויים.",
+        "href": "https://github.com/openai/skills/blob/HEAD/skills/.curated/jupyter-notebook/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-linear",
+        "title": "Linear",
+        "summary": "עבודה עם Linear — issues, סטטוסים ותכנון ספרינט.",
+        "href": "https://github.com/openai/skills/blob/HEAD/skills/.curated/linear/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-migrate-to-codex",
+        "title": "מעבר ל־Codex",
+        "summary": "מלווה במיגרציה לעבודה עם Codex / סקילים של OpenAI.",
+        "href": "https://github.com/openai/skills/blob/HEAD/skills/.curated/migrate-to-codex/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-netlify-deploy",
+        "title": "פריסה ל־Netlify",
+        "summary": "פורס אתר ל־Netlify — בילד, דומיין וסביבות.",
+        "href": "https://github.com/openai/skills/blob/HEAD/skills/.curated/netlify-deploy/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-notion-knowledge-capture",
+        "title": "Notion · לכידת ידע",
+        "summary": "לוכד ידע לשיחות ומסמכים ומארגן ב־Notion.",
+        "href": "https://github.com/openai/skills/blob/HEAD/skills/.curated/notion-knowledge-capture/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-notion-meeting-intelligence",
+        "title": "Notion · אינטליגנציית ישיבות",
+        "summary": "מסכם ישיבות ומפיק פעולות ישירות ל־Notion.",
+        "href": "https://github.com/openai/skills/blob/HEAD/skills/.curated/notion-meeting-intelligence/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-notion-research-documentation",
+        "title": "Notion · תיעוד מחקר",
+        "summary": "מתעד מחקר ב־Notion במבנה שניתן לשתף ולחפש.",
+        "href": "https://github.com/openai/skills/blob/HEAD/skills/.curated/notion-research-documentation/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-notion-spec-to-implementation",
+        "title": "Notion · מספק למימוש",
+        "summary": "הופך מפרט ב־Notion לתוכנית מימוש וכרטיסי עבודה.",
+        "href": "https://github.com/openai/skills/blob/HEAD/skills/.curated/notion-spec-to-implementation/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-openai-docs",
+        "title": "תיעוד OpenAI",
+        "summary": "שולף ומסביר מתוך תיעוד OpenAI הרשמי לפני שכותבים קוד מול ה־API.",
+        "href": "https://github.com/openai/skills/blob/HEAD/skills/.curated/openai-docs/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-playwright",
+        "title": "Playwright",
+        "summary": "בדיקות E2E ואוטומציית דפדפן עם Playwright.",
+        "href": "https://github.com/openai/skills/blob/HEAD/skills/.curated/playwright/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-playwright-interactive",
+        "title": "Playwright אינטראקטיבי",
+        "summary": "סשן Playwright אינטראקטיבי — ניווט, צילומים ובדיקות חיות.",
+        "href": "https://github.com/openai/skills/blob/HEAD/skills/.curated/playwright-interactive/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-plugin-creator",
+        "title": "יצירת פלאגין",
+        "summary": "בונה פלאגין/תוסף לסביבת OpenAI לפי המבנה הנדרש.",
+        "href": "https://github.com/openai/skills/blob/HEAD/skills/.system/plugin-creator/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-render-deploy",
+        "title": "פריסה ל־Render",
+        "summary": "פורס שירות ל־Render — ווב, וורקרים ומשתני סביבה.",
+        "href": "https://github.com/openai/skills/blob/HEAD/skills/.curated/render-deploy/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-screenshot",
+        "title": "צילום מסך",
+        "summary": "מצלם מסכים של אתרים/אפליקציות לתיעוד ובדיקה.",
+        "href": "https://github.com/openai/skills/blob/HEAD/skills/.curated/screenshot/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-security-best-practices",
+        "title": "אבטחה · Best Practices",
+        "summary": "מיישם שיטות אבטחה מומלצות בקוד ובפריסה.",
+        "href": "https://github.com/openai/skills/blob/HEAD/skills/.curated/security-best-practices/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-security-ownership-map",
+        "title": "אבטחה · מפת בעלות",
+        "summary": "ממפה מי אחראי על מה מבחינת אבטחה במערכת.",
+        "href": "https://github.com/openai/skills/blob/HEAD/skills/.curated/security-ownership-map/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-security-threat-model",
+        "title": "אבטחה · Threat Model",
+        "summary": "בונה מודל איומים — נכסים, תוקפים והגנות.",
+        "href": "https://github.com/openai/skills/blob/HEAD/skills/.curated/security-threat-model/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-sentry",
+        "title": "Sentry",
+        "summary": "חיבור ומעקב שגיאות עם Sentry — התראות ודיבאג בפרודקשן.",
+        "href": "https://github.com/openai/skills/blob/HEAD/skills/.curated/sentry/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-skill-installer",
+        "title": "מתקין סקילים",
+        "summary": "מתקין סקילים לסביבת הסוכן לפי ההנחיות של OpenAI.",
+        "href": "https://github.com/openai/skills/blob/HEAD/skills/.system/skill-installer/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-speech",
+        "title": "דיבור (TTS/STT)",
+        "summary": "עבודה עם דיבור — המרת טקסט לדיבור ודיבור לטקסט.",
+        "href": "https://github.com/openai/skills/blob/HEAD/skills/.curated/speech/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-transcribe",
+        "title": "תמלול",
+        "summary": "מתמלל אודיו/וידאו לטקסט מדויק.",
+        "href": "https://github.com/openai/skills/blob/HEAD/skills/.curated/transcribe/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-vercel-deploy",
+        "title": "פריסה ל־Vercel (OpenAI)",
+        "summary": "פורס פרויקט ל־Vercel מתוך זרימת הסקילים של OpenAI.",
+        "href": "https://github.com/openai/skills/blob/HEAD/skills/.curated/vercel-deploy/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-winui-app",
+        "title": "WinUI",
+        "summary": "פיתוח אפליקציות Windows עם WinUI.",
+        "href": "https://github.com/openai/skills/blob/HEAD/skills/.curated/winui-app/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-yeet",
+        "title": "Yeet (דיפלוי מהיר)",
+        "summary": "פריסה מהירה ואגרסיבית — סקיל «yeet» של OpenAI; להיזהר בפרודקשן.",
+        "href": "https://github.com/openai/skills/blob/HEAD/skills/.curated/yeet/SKILL.md",
+        "kind": "doc"
+      }
+    ]
+  },
+  {
+    "id": "pack-skills-microsoft",
+    "number": "43",
+    "title": "מאגר · סקילים Microsoft Azure",
+    "blurb": "סקילים מ־microsoft/azure-skills — פריסה, אבחון ותכנון בענן.",
+    "folderHref": "https://drive.google.com/drive/folders/1G9qglym6V0CLtI70d3Lz5wih7tM1bFkZ",
+    "steps": [
+      {
+        "id": "osk-airunway-aks-setup",
+        "title": "Azure · AI Runway / AKS",
+        "summary": "מגדיר סביבת AKS/AI Runway ב־Azure לפריסת עומסי AI.",
+        "href": "https://github.com/microsoft/azure-skills/blob/HEAD/skills/airunway-aks-setup/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-appinsights-instrumentation",
+        "title": "Azure · Application Insights",
+        "summary": "מוסיף אינסטרומנטציה וטלמטריה עם Application Insights.",
+        "href": "https://github.com/microsoft/azure-skills/blob/HEAD/skills/appinsights-instrumentation/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-azure-ai",
+        "title": "Azure AI",
+        "summary": "עבודה עם שירותי Azure AI — בחירה, חיבור ודפוסי שימוש.",
+        "href": "https://github.com/microsoft/azure-skills/blob/HEAD/skills/azure-ai/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-azure-aigateway",
+        "title": "Azure AI Gateway",
+        "summary": "מגדיר ומנהל AI Gateway ב־Azure לניתוב ובקרה על קריאות מודל.",
+        "href": "https://github.com/microsoft/azure-skills/blob/HEAD/skills/azure-aigateway/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-azure-app-onboard",
+        "title": "Azure · Onboard אפליקציה",
+        "summary": "תהליך העלאת אפליקציה ל־Azure מקצה לקצה.",
+        "href": "https://github.com/microsoft/azure-skills/blob/HEAD/skills/azure-app-onboard/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-azure-app-onboard-prereq",
+        "title": "Azure · דרישות מקדימות ל־Onboard",
+        "summary": "בודק ומכין תנאים מוקדמים לפני onboarding של אפליקציה ל־Azure.",
+        "href": "https://github.com/microsoft/azure-skills/blob/HEAD/skills/azure-app-onboard-prereq/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-azure-cloud-migrate",
+        "title": "Azure · מיגרציית ענן",
+        "summary": "מלווה במיגרציה לענן Azure — תכנון, שלבים וסיכונים.",
+        "href": "https://github.com/microsoft/azure-skills/blob/HEAD/skills/azure-cloud-migrate/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-azure-compliance",
+        "title": "Azure · Compliance",
+        "summary": "מסייע בעמידה בדרישות תאימות ורגולציה בסביבת Azure.",
+        "href": "https://github.com/microsoft/azure-skills/blob/HEAD/skills/azure-compliance/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-azure-compute",
+        "title": "Azure Compute",
+        "summary": "בחירה והגדרה של משאבי מחשוב ב־Azure (VM, App Service וכו').",
+        "href": "https://github.com/microsoft/azure-skills/blob/HEAD/skills/azure-compute/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-azure-deploy",
+        "title": "Azure · פריסה",
+        "summary": "פורס עומסים ל־Azure לפי דפוסי דיפלוי מומלצים.",
+        "href": "https://github.com/microsoft/azure-skills/blob/HEAD/skills/azure-deploy/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-azure-diagnostics",
+        "title": "Azure · אבחון",
+        "summary": "מאבחן בעיות ב־Azure עם לוגים, מדדים וכלי דיאגנוסטיקה.",
+        "href": "https://github.com/microsoft/azure-skills/blob/HEAD/skills/azure-diagnostics/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-azure-enterprise-infra-planner",
+        "title": "Azure · תכנון תשתית ארגונית",
+        "summary": "מתכנן תשתית Azure ארגונית — רשת, זהות, סביבות וגבולות.",
+        "href": "https://github.com/microsoft/azure-skills/blob/HEAD/skills/azure-enterprise-infra-planner/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-azure-kubernetes",
+        "title": "Azure Kubernetes (AKS)",
+        "summary": "עבודה עם AKS — אשכולות, עומסים ותפעול Kubernetes ב־Azure.",
+        "href": "https://github.com/microsoft/azure-skills/blob/HEAD/skills/azure-kubernetes/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-azure-kusto",
+        "title": "Azure Data Explorer (Kusto)",
+        "summary": "שאילתות וניתוח עם Kusto / Azure Data Explorer.",
+        "href": "https://github.com/microsoft/azure-skills/blob/HEAD/skills/azure-kusto/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-azure-messaging",
+        "title": "Azure Messaging",
+        "summary": "תורים, אירועים והודעות ב־Azure (Service Bus, Event Hubs וכו').",
+        "href": "https://github.com/microsoft/azure-skills/blob/HEAD/skills/azure-messaging/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-azure-prepare",
+        "title": "Azure · הכנה",
+        "summary": "מכין סביבה וחשבון Azure לפני פריסה או onboarding.",
+        "href": "https://github.com/microsoft/azure-skills/blob/HEAD/skills/azure-prepare/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-azure-quotas",
+        "title": "Azure Quotas",
+        "summary": "בודק ומנהל מכסות (quotas) ב־Azure כדי למנוע חסימות פריסה.",
+        "href": "https://github.com/microsoft/azure-skills/blob/HEAD/skills/azure-quotas/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-azure-reliability",
+        "title": "Azure · אמינות",
+        "summary": "משפר אמינות: זמינות גבוהה, גיבוי והתאוששות באזורי Azure.",
+        "href": "https://github.com/microsoft/azure-skills/blob/HEAD/skills/azure-reliability/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-azure-resource-lookup",
+        "title": "Azure · חיפוש משאבים",
+        "summary": "מוצא ומזהה משאבי Azure לפי שם, סוג או תגיות.",
+        "href": "https://github.com/microsoft/azure-skills/blob/HEAD/skills/azure-resource-lookup/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-azure-resource-visualizer",
+        "title": "Azure · ויזואליזציית משאבים",
+        "summary": "מציג וממפה קשרי משאבים ב־Azure להבנת הארכיטקטורה.",
+        "href": "https://github.com/microsoft/azure-skills/blob/HEAD/skills/azure-resource-visualizer/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-azure-storage",
+        "title": "Azure Storage",
+        "summary": "עבודה עם אחסון Azure — Blob, Files ודפוסי גישה.",
+        "href": "https://github.com/microsoft/azure-skills/blob/HEAD/skills/azure-storage/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-azure-upgrade",
+        "title": "Azure · שדרוג",
+        "summary": "מתכנן ומבצע שדרוגי גרסאות/שירותים ב־Azure בבטחה.",
+        "href": "https://github.com/microsoft/azure-skills/blob/HEAD/skills/azure-upgrade/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-azure-validate",
+        "title": "Azure · ולידציה",
+        "summary": "מוודא שהגדרות ופריסות Azure תקינות לפני עלייה לאוויר.",
+        "href": "https://github.com/microsoft/azure-skills/blob/HEAD/skills/azure-validate/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-discover-azure-skills",
+        "title": "גילוי סקילי Azure",
+        "summary": "עוזר לבחור איזה סקיל Azure מתאים למשימה הנוכחית.",
+        "href": "https://github.com/microsoft/azure-skills/blob/HEAD/skills/discover-azure-skills/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-entra-agent-id",
+        "title": "Entra · זהות לסוכן",
+        "summary": "מגדיר זהות והרשאות לסוכן מול Microsoft Entra.",
+        "href": "https://github.com/microsoft/azure-skills/blob/HEAD/skills/entra-agent-id/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-entra-app-registration",
+        "title": "Entra · רישום אפליקציה",
+        "summary": "רושם אפליקציה ב־Entra ID — app registration, scopes והרשאות.",
+        "href": "https://github.com/microsoft/azure-skills/blob/HEAD/skills/entra-app-registration/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-microsoft-foundry",
+        "title": "Microsoft Foundry",
+        "summary": "עבודה עם Microsoft Foundry לפיתוח ופריסת פתרונות AI.",
+        "href": "https://github.com/microsoft/azure-skills/blob/HEAD/skills/microsoft-foundry/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-python-appservice-deploy",
+        "title": "פריסת Python ל־App Service",
+        "summary": "פורס אפליקציית Python ל־Azure App Service צעד־אחר־צעד.",
+        "href": "https://github.com/microsoft/azure-skills/blob/HEAD/skills/python-appservice-deploy/SKILL.md",
+        "kind": "doc"
+      }
+    ]
+  },
+  {
+    "id": "pack-skills-gemini",
+    "number": "44",
+    "title": "מאגר · סקילים Google Gemini",
+    "blurb": "סקילים מ־google-gemini — פיתוח מול Gemini API ו־CLI.",
+    "folderHref": "https://drive.google.com/drive/folders/1G9qglym6V0CLtI70d3Lz5wih7tM1bFkZ",
+    "steps": [
+      {
+        "id": "osk-gemini-api-cli",
+        "title": "Gemini API · CLI",
+        "summary": "עבודה מול Gemini דרך CLI — הגדרה, קריאות API וזרימות פיתוח בטרמינל.",
+        "href": "https://github.com/google-gemini/gemini-skills/blob/HEAD/skills/gemini-api-cli/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-gemini-api-dev",
+        "title": "Gemini API · פיתוח",
+        "summary": "מדריך פיתוח ל־Gemini API — אינטגרציה באפליקציות ושימוש במודלים.",
+        "href": "https://github.com/google-gemini/gemini-skills/blob/HEAD/skills/gemini-api-dev/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-gemini-live-api-dev",
+        "title": "Gemini Live API",
+        "summary": "פיתוח מול Gemini Live API לשיחות ואינטראקציה בזמן אמת.",
+        "href": "https://github.com/google-gemini/gemini-skills/blob/HEAD/skills/gemini-live-api-dev/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-gemini-omni-flash-api",
+        "title": "Gemini Omni Flash",
+        "summary": "שימוש ב־Gemini Omni Flash API לתרחישים מהירים ורב־מודאליים.",
+        "href": "https://github.com/google-gemini/gemini-skills/blob/HEAD/skills/gemini-omni-flash-api/SKILL.md",
+        "kind": "doc"
+      }
+    ]
+  },
+  {
+    "id": "pack-skills-mattpocock",
+    "number": "45",
+    "title": "מאגר · סקילים Matt Pocock",
+    "blurb": "זרימות עבודה לסוכנים — TDD, אפיון, סקירת קוד ומסירה.",
+    "folderHref": "https://drive.google.com/drive/folders/1G9qglym6V0CLtI70d3Lz5wih7tM1bFkZ",
+    "steps": [
+      {
+        "id": "osk-ask-matt",
+        "title": "שאל את Matt",
+        "summary": "מפעיל את סגנון החשיבה של Matt Pocock — שאלות חדות לפני שרצים לקוד.",
+        "href": "https://github.com/mattpocock/skills/blob/HEAD/skills/engineering/ask-matt/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-code-review",
+        "title": "סקירת קוד",
+        "summary": "סוקר קוד בצורה ממוקדת: סיכונים, בהירות ושיפורים לפני מיזוג.",
+        "href": "https://github.com/mattpocock/skills/blob/HEAD/skills/engineering/code-review/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-codebase-design",
+        "title": "עיצוב מבנה קוד",
+        "summary": "מתכנן ארכיטקטורת קודבייס — גבולות מודולים וארגון שקל לתחזק.",
+        "href": "https://github.com/mattpocock/skills/blob/HEAD/skills/engineering/codebase-design/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-diagnosing-bugs",
+        "title": "אבחון באגים",
+        "summary": "תהליך שיטתי לאיתור באגים: השערה, ראיות ותיקון מדויק.",
+        "href": "https://github.com/mattpocock/skills/blob/HEAD/skills/engineering/diagnosing-bugs/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-domain-modeling",
+        "title": "מידול דומיין",
+        "summary": "מודל את עולם הבעיה לפני הקוד — ישויות, כללים וגבולות.",
+        "href": "https://github.com/mattpocock/skills/blob/HEAD/skills/engineering/domain-modeling/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-grill-me",
+        "title": "חקירה (Grill Me)",
+        "summary": "«צולה» את הרעיון בשאלות קשות כדי לחשוף חורים לפני מימוש.",
+        "href": "https://github.com/mattpocock/skills/blob/HEAD/skills/productivity/grill-me/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-grill-with-docs",
+        "title": "חקירה עם דוקומנטציה",
+        "summary": "חקירה מבוססת מסמכים — מוודא שההחלטות מגובות בתיעוד אמיתי.",
+        "href": "https://github.com/mattpocock/skills/blob/HEAD/skills/engineering/grill-with-docs/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-grilling",
+        "title": "תהליך Grill",
+        "summary": "זרימת חקירה מלאה לרעיונות ותכנון לפני שכותבים קוד.",
+        "href": "https://github.com/mattpocock/skills/blob/HEAD/skills/productivity/grilling/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-handoff",
+        "title": "מסירה בין שיחות",
+        "summary": "מכין handoff ברור לשיחה או סוכן הבא — הקשר, החלטות וצעדים פתוחים.",
+        "href": "https://github.com/mattpocock/skills/blob/HEAD/skills/productivity/handoff/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-implement",
+        "title": "מימוש",
+        "summary": "הופך אפיון או כרטיסים לקוד עובד בצורה ממושמעת.",
+        "href": "https://github.com/mattpocock/skills/blob/HEAD/skills/engineering/implement/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-improve-codebase-architecture",
+        "title": "שיפור ארכיטקטורה",
+        "summary": "משפר מבנה קיים בלי שכתוב מלא — חוב טכני, גבולות ומודולריות.",
+        "href": "https://github.com/mattpocock/skills/blob/HEAD/skills/engineering/improve-codebase-architecture/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-prototype",
+        "title": "פרוטוטיפ מהיר",
+        "summary": "בונה אב־טיפוס מהיר לבדיקת רעיון לפני השקעה כבדה.",
+        "href": "https://github.com/mattpocock/skills/blob/HEAD/skills/engineering/prototype/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-research",
+        "title": "מחקר",
+        "summary": "מחקר ממוקד לבעיה טכנית או מוצרית — מקורות, סיכום והמלצה.",
+        "href": "https://github.com/mattpocock/skills/blob/HEAD/skills/engineering/research/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-setup-matt-pocock-skills",
+        "title": "התקנת סקילים של Matt",
+        "summary": "מגדיר ומחבר את חבילת הסקילים של Matt Pocock לפרויקט.",
+        "href": "https://github.com/mattpocock/skills/blob/HEAD/skills/engineering/setup-matt-pocock-skills/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-tdd",
+        "title": "TDD",
+        "summary": "פיתוח מונחה בדיקות: אדום → ירוק → ריפקטור בלי לקצר פינות.",
+        "href": "https://github.com/mattpocock/skills/blob/HEAD/skills/engineering/tdd/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-teach",
+        "title": "הוראה",
+        "summary": "מסביר מושגים טכניים בצורה פדגוגית — שלבים, דוגמאות ותרגול.",
+        "href": "https://github.com/mattpocock/skills/blob/HEAD/skills/productivity/teach/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-to-spec",
+        "title": "לאפיון (Spec)",
+        "summary": "הופך רעיון למפרט ברור שניתן לממש ולבדוק.",
+        "href": "https://github.com/mattpocock/skills/blob/HEAD/skills/engineering/to-spec/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-to-tickets",
+        "title": "לכרטיסי עבודה",
+        "summary": "שובר עבודה לכרטיסים קטנים עם קריטריוני סיום.",
+        "href": "https://github.com/mattpocock/skills/blob/HEAD/skills/engineering/to-tickets/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-triage",
+        "title": "טריאז׳",
+        "summary": "ממיין באגים ובקשות לפי חומרה והשפעה — מה קודם ומה מחכים.",
+        "href": "https://github.com/mattpocock/skills/blob/HEAD/skills/engineering/triage/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-wayfinder",
+        "title": "Wayfinder",
+        "summary": "מנווט בין אפשרויות עבודה ובוחר מסלול נכון לפרויקט.",
+        "href": "https://github.com/mattpocock/skills/blob/HEAD/skills/engineering/wayfinder/SKILL.md",
+        "kind": "doc"
+      }
+    ]
+  },
+  {
+    "id": "pack-skills-lark",
+    "number": "46",
+    "title": "מאגר · סקילים Lark / Feishu",
+    "blurb": "סקילים ל־Lark — מסמכים, יומן, משימות ואוטומציות.",
+    "folderHref": "https://drive.google.com/drive/folders/1G9qglym6V0CLtI70d3Lz5wih7tM1bFkZ",
+    "steps": [
+      {
+        "id": "osk-lark-approval",
+        "title": "Lark · אישורים",
+        "summary": "מנהל תהליכי אישור (approval) ב־Lark/Feishu.",
+        "href": "https://open.feishu.cn/.well-known/skills/lark-approval/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-lark-apps",
+        "title": "Lark · אפליקציות",
+        "summary": "בונה ומחבר אפליקציות מותאמות ב־Lark.",
+        "href": "https://open.feishu.cn/.well-known/skills/lark-apps/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-lark-attendance",
+        "title": "Lark · נוכחות",
+        "summary": "עבודה עם נוכחות ודיווחי שעות ב־Lark.",
+        "href": "https://open.feishu.cn/.well-known/skills/lark-attendance/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-lark-base",
+        "title": "Lark Base",
+        "summary": "עבודה עם Lark Base — טבלאות נתונים ושדות כמו «מסד קל».",
+        "href": "https://open.feishu.cn/.well-known/skills/lark-base/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-lark-calendar",
+        "title": "Lark · לוח שנה",
+        "summary": "יומן ואירועים ב־Lark — יצירה, עדכון ותיאום פגישות.",
+        "href": "https://open.feishu.cn/.well-known/skills/lark-calendar/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-lark-contact",
+        "title": "Lark · אנשי קשר",
+        "summary": "ניהול אנשי קשר וארגון ב־Lark.",
+        "href": "https://open.feishu.cn/.well-known/skills/lark-contact/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-lark-doc",
+        "title": "Lark Docs",
+        "summary": "קריאה וכתיבה של מסמכי Lark Docs.",
+        "href": "https://open.feishu.cn/.well-known/skills/lark-doc/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-lark-drive",
+        "title": "Lark Drive",
+        "summary": "קבצים ותיקיות ב־Lark Drive.",
+        "href": "https://open.feishu.cn/.well-known/skills/lark-drive/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-lark-event",
+        "title": "Lark Events",
+        "summary": "האזנה וטיפול באירועי webhook/event של Lark.",
+        "href": "https://open.feishu.cn/.well-known/skills/lark-event/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-lark-im",
+        "title": "Lark הודעות",
+        "summary": "שליחת הודעות ובוטים בצ׳אט Lark.",
+        "href": "https://open.feishu.cn/.well-known/skills/lark-im/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-lark-mail",
+        "title": "Lark Mail",
+        "summary": "עבודה עם דוא״ל בתוך אקוסיסטם Lark.",
+        "href": "https://open.feishu.cn/.well-known/skills/lark-mail/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-lark-markdown",
+        "title": "Lark Markdown",
+        "summary": "כתיבה והמרה של תוכן Markdown לפורמטים של Lark.",
+        "href": "https://open.feishu.cn/.well-known/skills/lark-markdown/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-lark-minutes",
+        "title": "Lark Minutes",
+        "summary": "סיכומי פגישות ו־Minutes ב־Lark.",
+        "href": "https://open.feishu.cn/.well-known/skills/lark-minutes/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-lark-okr",
+        "title": "Lark OKR",
+        "summary": "ניהול יעדי OKR ב־Lark.",
+        "href": "https://open.feishu.cn/.well-known/skills/lark-okr/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-lark-openapi-explorer",
+        "title": "Lark OpenAPI Explorer",
+        "summary": "חוקר וקורא ל־OpenAPI של Lark בצורה מודרכת.",
+        "href": "https://open.feishu.cn/.well-known/skills/lark-openapi-explorer/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-lark-shared",
+        "title": "Lark · משותף",
+        "summary": "עזרים משותפים לסקילים של Lark — אותנטיקציה ודפוסים חוזרים.",
+        "href": "https://open.feishu.cn/.well-known/skills/lark-shared/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-lark-sheets",
+        "title": "Lark Sheets",
+        "summary": "גיליונות אלקטרוניים ב־Lark — קריאה וכתיבה של תאים.",
+        "href": "https://open.feishu.cn/.well-known/skills/lark-sheets/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-lark-skill-maker",
+        "title": "Lark · יצירת סקיל",
+        "summary": "עוזר לבנות סקילים חדשים סביב יכולות Lark.",
+        "href": "https://open.feishu.cn/.well-known/skills/lark-skill-maker/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-lark-slides",
+        "title": "Lark Slides",
+        "summary": "מצגות ב־Lark — יצירה ועדכון שקפים.",
+        "href": "https://open.feishu.cn/.well-known/skills/lark-slides/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-lark-task",
+        "title": "Lark Tasks",
+        "summary": "משימות ומעקב ביצוע ב־Lark.",
+        "href": "https://open.feishu.cn/.well-known/skills/lark-task/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-lark-vc",
+        "title": "Lark שיחות וידאו",
+        "summary": "ניהול פגישות וידאו (VC) ב־Lark.",
+        "href": "https://open.feishu.cn/.well-known/skills/lark-vc/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-lark-vc-agent",
+        "title": "Lark VC Agent",
+        "summary": "סוכן לפגישות וידאו ב־Lark — סיכום ופעולות נלוות.",
+        "href": "https://open.feishu.cn/.well-known/skills/lark-vc-agent/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-lark-whiteboard",
+        "title": "Lark Whiteboard",
+        "summary": "עבודה עם לוחות לבנים שיתופיים ב־Lark.",
+        "href": "https://open.feishu.cn/.well-known/skills/lark-whiteboard/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-lark-wiki",
+        "title": "Lark Wiki",
+        "summary": "ניהול ידע ב־Lark Wiki — דפים ומבנה תוכן.",
+        "href": "https://open.feishu.cn/.well-known/skills/lark-wiki/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-lark-workflow-meeting-summary",
+        "title": "Lark · סיכום ישיבה",
+        "summary": "זרימת עבודה שמסכמת ישיבות ומפיצה תוצרים ב־Lark.",
+        "href": "https://open.feishu.cn/.well-known/skills/lark-workflow-meeting-summary/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-lark-workflow-standup-report",
+        "title": "Lark · דוח סטנדאפ",
+        "summary": "מייצר ומפיץ דוחות סטנדאפ יומיים ב־Lark.",
+        "href": "https://open.feishu.cn/.well-known/skills/lark-workflow-standup-report/SKILL.md",
+        "kind": "doc"
+      }
+    ]
+  },
+  {
+    "id": "pack-skills-community",
+    "number": "47",
+    "title": "מאגר · סקילים קהילתיים",
+    "blurb": "HeyGen, Remotion, GenCraft וסקילים קהילתיים נוספים מהקטלוג.",
+    "folderHref": "https://drive.google.com/drive/folders/1G9qglym6V0CLtI70d3Lz5wih7tM1bFkZ",
+    "steps": [
+      {
+        "id": "osk-ai-music",
+        "title": "יצירת מוזיקה AI",
+        "summary": "עוזר לייצר מוזיקה עם כלי AI לפי סגנון ומטרה.",
+        "href": "https://github.com/gencraft-labs/skills/blob/HEAD/ai-music/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-ai-video-generation",
+        "title": "יצירת וידאו AI",
+        "summary": "מלווה ביצירת קליפי וידאו עם מודלי AI.",
+        "href": "https://github.com/gencraft-labs/skills/blob/HEAD/ai-video-generation/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-design-mobile-apps",
+        "title": "עיצוב אפליקציות מובייל",
+        "summary": "מכוון לעיצוב אפליקציות מובייל עם דפוסי UX ופריסות מסך ברורות.",
+        "href": "https://github.com/designed-by-ai/skills/blob/HEAD/skills/design-mobile-apps/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-design-taste-frontend",
+        "title": "טעם עיצובי ל־Frontend",
+        "summary": "נגד עיצוב AI גנרי — בונה דפי נחיתה וממשקים עם כיוון חזק ובדיקה לפני מסירה.",
+        "href": "https://drive.google.com/drive/folders/1G9qglym6V0CLtI70d3Lz5wih7tM1bFkZ",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-hyperframes",
+        "title": "Hyperframes",
+        "summary": "עבודה עם Hyperframes ליצירת וידאו ומסגרות מושן.",
+        "href": "https://github.com/heygen-com/hyperframes/blob/HEAD/skills/hyperframes/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-hyperframes-cli",
+        "title": "Hyperframes CLI",
+        "summary": "הפעלת Hyperframes משורת הפקודה — בנייה והרצה של פרויקטי וידאו.",
+        "href": "https://github.com/heygen-com/hyperframes/blob/HEAD/skills/hyperframes-cli/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-hyperframes-registry",
+        "title": "Hyperframes Registry",
+        "summary": "עבודה מול רגיסטרי של Hyperframes — רכיבים ותבניות מוכנים.",
+        "href": "https://github.com/heygen-com/hyperframes/blob/HEAD/skills/hyperframes-registry/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-image-to-video",
+        "title": "תמונה לווידאו",
+        "summary": "הופך תמונות סטילס לקליפי וידאו מונפשים.",
+        "href": "https://github.com/gencraft-labs/skills/blob/HEAD/image-to-video/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-media-use",
+        "title": "שימוש במדיה",
+        "summary": "הנחיות לשימוש נכון במדיה (תמונה/וידאו/אודיו) בתוך זרימות סוכן.",
+        "href": "https://github.com/heygen-com/hyperframes/blob/HEAD/skills/media-use/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-reddit-automation",
+        "title": "אוטומציית Reddit",
+        "summary": "עוזר באוטומציה וזרימות עבודה סביב Reddit (מקור קהילתי — לבדוק לפני שימוש).",
+        "href": "https://github.com/flowkit-labs/skills/blob/HEAD/reddit-automation/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-remotion-best-practices",
+        "title": "Remotion · Best Practices",
+        "summary": "שיטות עבודה מומלצות לווידאו בקוד עם Remotion — מבנה, ביצועים וקומפוזיציה.",
+        "href": "https://github.com/remotion-dev/skills/blob/HEAD/skills/remotion-best-practices/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-ui-taste",
+        "title": "טעם UI",
+        "summary": "משפר טעם עיצובי בממשק — היררכיה, ריווח והחלטות ויזואליות חדות.",
+        "href": "https://uizze.sh/.well-known/agent-skills/ui-taste/SKILL.md",
+        "kind": "doc"
+      },
+      {
+        "id": "osk-video-edit",
+        "title": "עריכת וידאו",
+        "summary": "מסייע בעריכת וידאו — חיתוך, קצב ומבנה קליפ.",
+        "href": "https://github.com/gencraft-labs/skills/blob/HEAD/video-edit/SKILL.md",
+        "kind": "doc"
+      }
+    ]
+  }
+]

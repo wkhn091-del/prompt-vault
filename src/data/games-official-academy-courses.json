@@ -1,0 +1,856 @@
+[
+  {
+    "id": "pack-games-unity",
+    "number": "48",
+    "title": "מאגר · משחקים · Unity",
+    "blurb": "סקילים רשמיים מ־Unity Technologies — בניית משחקים, workflows ותוספי סוכן.",
+    "folderHref": "https://drive.google.com/drive/folders/1hRFvxXCdJf4iGhMMiHaHXJu3xs3E3fOO",
+    "steps": [
+      {
+        "id": "acd-game-unity-asset-manager-authoring",
+        "title": "Unity · asset manager authoring",
+        "summary": "לבצע את המשימה שאבקש לפי ה-SKILL.md הרשמי למטה — בלי להמציא הוראות שלא כתובות שם.",
+        "href": "https://github.com/Unity-Technologies/industry-ai-workflows/tree/main/Asset_Manager_MCP/skills/asset-manager-authoring",
+        "kind": "doc"
+      },
+      {
+        "id": "acd-game-unity-at-scripting",
+        "title": "Unity · at scripting",
+        "summary": "לבצע את המשימה שאבקש לפי ה-SKILL.md הרשמי למטה — בלי להמציא הוראות שלא כתובות שם.",
+        "href": "https://github.com/Unity-Technologies/industry-ai-workflows/tree/main/Asset_Transformer_MCP/skills/at-scripting",
+        "kind": "doc"
+      },
+      {
+        "id": "acd-game-unity-at-upa-scripting",
+        "title": "Unity · at upa scripting",
+        "summary": "לבצע את המשימה שאבקש לפי ה-SKILL.md הרשמי למטה — בלי להמציא הוראות שלא כתובות שם.",
+        "href": "https://github.com/Unity-Technologies/industry-ai-workflows/tree/main/Asset_Transformer_MCP/skills/at-upa-scripting",
+        "kind": "doc"
+      },
+      {
+        "id": "acd-game-unity-pipeline-authoring",
+        "title": "Unity · pipeline authoring",
+        "summary": "לבצע את המשימה שאבקש לפי ה-SKILL.md הרשמי למטה — בלי להמציא הוראות שלא כתובות שם.",
+        "href": "https://github.com/Unity-Technologies/industry-ai-workflows/tree/main/Pipeline_Automation_MCP/skills/pipeline-authoring",
+        "kind": "doc"
+      },
+      {
+        "id": "acd-game-unity-build-gtk",
+        "title": "Unity · build gtk",
+        "summary": "לבצע את המשימה שאבקש לפי ה-SKILL.md הרשמי למטה — בלי להמציא הוראות שלא כתובות שם.",
+        "href": "https://github.com/Unity-Technologies/skills/tree/main/skills/build-gtk",
+        "kind": "doc"
+      },
+      {
+        "id": "acd-game-unity-build-live-game",
+        "title": "Unity · build live game",
+        "summary": "לבצע את המשימה שאבקש לפי ה-SKILL.md הרשמי למטה — בלי להמציא הוראות שלא כתובות שם.",
+        "href": "https://github.com/Unity-Technologies/skills/tree/main/skills/build-live-game",
+        "kind": "doc"
+      },
+      {
+        "id": "acd-game-unity-build-multiplayer-game",
+        "title": "Unity · build multiplayer game",
+        "summary": "לבצע את המשימה שאבקש לפי ה-SKILL.md הרשמי למטה — בלי להמציא הוראות שלא כתובות שם.",
+        "href": "https://github.com/Unity-Technologies/skills/tree/main/skills/build-multiplayer-game",
+        "kind": "doc"
+      },
+      {
+        "id": "acd-game-unity-configure-2d-pixel-perfect",
+        "title": "Unity · configure 2d pixel perfect",
+        "summary": "לבצע את המשימה שאבקש לפי ה-SKILL.md הרשמי למטה — בלי להמציא הוראות שלא כתובות שם.",
+        "href": "https://github.com/Unity-Technologies/skills/tree/main/skills/configure-2d-pixel-perfect",
+        "kind": "doc"
+      },
+      {
+        "id": "acd-game-unity-craft-game-floors",
+        "title": "Unity · craft game floors",
+        "summary": "לבצע את המשימה שאבקש לפי ה-SKILL.md הרשמי למטה — בלי להמציא הוראות שלא כתובות שם.",
+        "href": "https://github.com/Unity-Technologies/skills/tree/main/skills/craft-game-floors",
+        "kind": "doc"
+      },
+      {
+        "id": "acd-game-unity-create-2d-physics",
+        "title": "Unity · create 2d physics",
+        "summary": "לבצע את המשימה שאבקש לפי ה-SKILL.md הרשמי למטה — בלי להמציא הוראות שלא כתובות שם.",
+        "href": "https://github.com/Unity-Technologies/skills/tree/main/skills/create-2d-physics",
+        "kind": "doc"
+      },
+      {
+        "id": "acd-game-unity-create-tile-palette-or-rule-tiles",
+        "title": "Unity · create tile palette or rule tiles",
+        "summary": "לבצע את המשימה שאבקש לפי ה-SKILL.md הרשמי למטה — בלי להמציא הוראות שלא כתובות שם.",
+        "href": "https://github.com/Unity-Technologies/skills/tree/main/skills/create-tile-palette-or-rule-tiles",
+        "kind": "doc"
+      },
+      {
+        "id": "acd-game-unity-create-ui",
+        "title": "Unity · create ui",
+        "summary": "לבצע את המשימה שאבקש לפי ה-SKILL.md הרשמי למטה — בלי להמציא הוראות שלא כתובות שם.",
+        "href": "https://github.com/Unity-Technologies/skills/tree/main/skills/create-ui",
+        "kind": "doc"
+      },
+      {
+        "id": "acd-game-unity-create-xr",
+        "title": "Unity · create xr",
+        "summary": "לבצע את המשימה שאבקש לפי ה-SKILL.md הרשמי למטה — בלי להמציא הוראות שלא כתובות שם.",
+        "href": "https://github.com/Unity-Technologies/skills/tree/main/skills/create-xr",
+        "kind": "doc"
+      },
+      {
+        "id": "acd-game-unity-fix-3d-physics-collisions",
+        "title": "Unity · fix 3d physics collisions",
+        "summary": "לבצע את המשימה שאבקש לפי ה-SKILL.md הרשמי למטה — בלי להמציא הוראות שלא כתובות שם.",
+        "href": "https://github.com/Unity-Technologies/skills/tree/main/skills/fix-3d-physics-collisions",
+        "kind": "doc"
+      },
+      {
+        "id": "acd-game-unity-generate-editor-search-query",
+        "title": "Unity · generate editor search query",
+        "summary": "לבצע את המשימה שאבקש לפי ה-SKILL.md הרשמי למטה — בלי להמציא הוראות שלא כתובות שם.",
+        "href": "https://github.com/Unity-Technologies/skills/tree/main/skills/generate-editor-search-query",
+        "kind": "doc"
+      },
+      {
+        "id": "acd-game-unity-implement-in-app-purchases",
+        "title": "Unity · implement in app purchases",
+        "summary": "לבצע את המשימה שאבקש לפי ה-SKILL.md הרשמי למטה — בלי להמציא הוראות שלא כתובות שם.",
+        "href": "https://github.com/Unity-Technologies/skills/tree/main/skills/implement-in-app-purchases",
+        "kind": "doc"
+      },
+      {
+        "id": "acd-game-unity-import-and-optimize-cad-models",
+        "title": "Unity · import and optimize cad models",
+        "summary": "לבצע את המשימה שאבקש לפי ה-SKILL.md הרשמי למטה — בלי להמציא הוראות שלא כתובות שם.",
+        "href": "https://github.com/Unity-Technologies/skills/tree/main/skills/import-and-optimize-cad-models",
+        "kind": "doc"
+      },
+      {
+        "id": "acd-game-unity-initialize-ai-navigation",
+        "title": "Unity · initialize ai navigation",
+        "summary": "לבצע את המשימה שאבקש לפי ה-SKILL.md הרשמי למטה — בלי להמציא הוראות שלא כתובות שם.",
+        "href": "https://github.com/Unity-Technologies/skills/tree/main/skills/initialize-ai-navigation",
+        "kind": "doc"
+      },
+      {
+        "id": "acd-game-unity-instrument-game-telemetry",
+        "title": "Unity · instrument game telemetry",
+        "summary": "לבצע את המשימה שאבקש לפי ה-SKILL.md הרשמי למטה — בלי להמציא הוראות שלא כתובות שם.",
+        "href": "https://github.com/Unity-Technologies/skills/tree/main/skills/instrument-game-telemetry",
+        "kind": "doc"
+      },
+      {
+        "id": "acd-game-unity-levelplay-unity-integration",
+        "title": "Unity · levelplay unity integration",
+        "summary": "לבצע את המשימה שאבקש לפי ה-SKILL.md הרשמי למטה — בלי להמציא הוראות שלא כתובות שם.",
+        "href": "https://github.com/Unity-Technologies/skills/tree/main/skills/levelplay-unity-integration",
+        "kind": "doc"
+      },
+      {
+        "id": "acd-game-unity-localize-unity-project",
+        "title": "Unity · localize unity project",
+        "summary": "לבצע את המשימה שאבקש לפי ה-SKILL.md הרשמי למטה — בלי להמציא הוראות שלא כתובות שם.",
+        "href": "https://github.com/Unity-Technologies/skills/tree/main/skills/localize-unity-project",
+        "kind": "doc"
+      },
+      {
+        "id": "acd-game-unity-manage-cloud-build",
+        "title": "Unity · manage cloud build",
+        "summary": "לבצע את המשימה שאבקש לפי ה-SKILL.md הרשמי למטה — בלי להמציא הוראות שלא כתובות שם.",
+        "href": "https://github.com/Unity-Technologies/skills/tree/main/skills/manage-cloud-build",
+        "kind": "doc"
+      },
+      {
+        "id": "acd-game-unity-manage-sprite-atlas",
+        "title": "Unity · manage sprite atlas",
+        "summary": "לבצע את המשימה שאבקש לפי ה-SKILL.md הרשמי למטה — בלי להמציא הוראות שלא כתובות שם.",
+        "href": "https://github.com/Unity-Technologies/skills/tree/main/skills/manage-sprite-atlas",
+        "kind": "doc"
+      },
+      {
+        "id": "acd-game-unity-migrate-birp-to-urp",
+        "title": "Unity · migrate birp to urp",
+        "summary": "לבצע את המשימה שאבקש לפי ה-SKILL.md הרשמי למטה — בלי להמציא הוראות שלא כתובות שם.",
+        "href": "https://github.com/Unity-Technologies/skills/tree/main/skills/migrate-birp-to-urp",
+        "kind": "doc"
+      },
+      {
+        "id": "acd-game-unity-new-unity-project",
+        "title": "Unity · new unity project",
+        "summary": "לבצע את המשימה שאבקש לפי ה-SKILL.md הרשמי למטה — בלי להמציא הוראות שלא כתובות שם.",
+        "href": "https://github.com/Unity-Technologies/skills/tree/main/skills/new-unity-project",
+        "kind": "doc"
+      },
+      {
+        "id": "acd-game-unity-optimize-audio",
+        "title": "Unity · optimize audio",
+        "summary": "לבצע את המשימה שאבקש לפי ה-SKILL.md הרשמי למטה — בלי להמציא הוראות שלא כתובות שם.",
+        "href": "https://github.com/Unity-Technologies/skills/tree/main/skills/optimize-audio",
+        "kind": "doc"
+      },
+      {
+        "id": "acd-game-unity-optimize-text-mesh-pro",
+        "title": "Unity · optimize text mesh pro",
+        "summary": "לבצע את המשימה שאבקש לפי ה-SKILL.md הרשמי למטה — בלי להמציא הוראות שלא כתובות שם.",
+        "href": "https://github.com/Unity-Technologies/skills/tree/main/skills/optimize-text-mesh-pro",
+        "kind": "doc"
+      },
+      {
+        "id": "acd-game-unity-optimize-web",
+        "title": "Unity · optimize web",
+        "summary": "לבצע את המשימה שאבקש לפי ה-SKILL.md הרשמי למטה — בלי להמציא הוראות שלא כתובות שם.",
+        "href": "https://github.com/Unity-Technologies/skills/tree/main/skills/optimize-web",
+        "kind": "doc"
+      },
+      {
+        "id": "acd-game-unity-project-auditor-fixes",
+        "title": "Unity · project auditor fixes",
+        "summary": "לבצע את המשימה שאבקש לפי ה-SKILL.md הרשמי למטה — בלי להמציא הוראות שלא כתובות שם.",
+        "href": "https://github.com/Unity-Technologies/skills/tree/main/skills/project-auditor-fixes",
+        "kind": "doc"
+      },
+      {
+        "id": "acd-game-unity-route-audio-to-mixer-groups",
+        "title": "Unity · route audio to mixer groups",
+        "summary": "לבצע את המשימה שאבקש לפי ה-SKILL.md הרשמי למטה — בלי להמציא הוראות שלא כתובות שם.",
+        "href": "https://github.com/Unity-Technologies/skills/tree/main/skills/route-audio-to-mixer-groups",
+        "kind": "doc"
+      },
+      {
+        "id": "acd-game-unity-setup-vivox-voice-chat",
+        "title": "Unity · setup vivox voice chat",
+        "summary": "לבצע את המשימה שאבקש לפי ה-SKILL.md הרשמי למטה — בלי להמציא הוראות שלא כתובות שם.",
+        "href": "https://github.com/Unity-Technologies/skills/tree/main/skills/setup-vivox-voice-chat",
+        "kind": "doc"
+      },
+      {
+        "id": "acd-game-unity-shader-graph-create-custom-node",
+        "title": "Unity · shader graph create custom node",
+        "summary": "לבצע את המשימה שאבקש לפי ה-SKILL.md הרשמי למטה — בלי להמציא הוראות שלא כתובות שם.",
+        "href": "https://github.com/Unity-Technologies/skills/tree/main/skills/shader-graph-create-custom-node",
+        "kind": "doc"
+      },
+      {
+        "id": "acd-game-unity-sprite-editor",
+        "title": "Unity · sprite editor",
+        "summary": "לבצע את המשימה שאבקש לפי ה-SKILL.md הרשמי למטה — בלי להמציא הוראות שלא כתובות שם.",
+        "href": "https://github.com/Unity-Technologies/skills/tree/main/skills/sprite-editor",
+        "kind": "doc"
+      },
+      {
+        "id": "acd-game-unity-sprite-segment-3x3grid",
+        "title": "Unity · sprite segment 3x3grid",
+        "summary": "לבצע את המשימה שאבקש לפי ה-SKILL.md הרשמי למטה — בלי להמציא הוראות שלא כתובות שם.",
+        "href": "https://github.com/Unity-Technologies/skills/tree/main/skills/sprite-segment-3x3grid",
+        "kind": "doc"
+      },
+      {
+        "id": "acd-game-unity-unity-cli",
+        "title": "Unity · unity cli",
+        "summary": "לבצע את המשימה שאבקש לפי ה-SKILL.md הרשמי למטה — בלי להמציא הוראות שלא כתובות שם.",
+        "href": "https://github.com/Unity-Technologies/skills/tree/main/skills/unity-cli",
+        "kind": "doc"
+      },
+      {
+        "id": "acd-game-unity-unity-package-management",
+        "title": "Unity · unity package management",
+        "summary": "לבצע את המשימה שאבקש לפי ה-SKILL.md הרשמי למטה — בלי להמציא הוראות שלא כתובות שם.",
+        "href": "https://github.com/Unity-Technologies/skills/tree/main/skills/unity-package-management",
+        "kind": "doc"
+      },
+      {
+        "id": "acd-game-unity-unity-pipeline",
+        "title": "Unity · unity pipeline",
+        "summary": "לבצע את המשימה שאבקש לפי ה-SKILL.md הרשמי למטה — בלי להמציא הוראות שלא כתובות שם.",
+        "href": "https://github.com/Unity-Technologies/skills/tree/main/skills/unity-pipeline",
+        "kind": "doc"
+      },
+      {
+        "id": "acd-game-unity-urp-postprocessing",
+        "title": "Unity · urp postprocessing",
+        "summary": "לבצע את המשימה שאבקש לפי ה-SKILL.md הרשמי למטה — בלי להמציא הוראות שלא כתובות שם.",
+        "href": "https://github.com/Unity-Technologies/skills/tree/main/skills/urp-postprocessing",
+        "kind": "doc"
+      },
+      {
+        "id": "acd-game-unity-validate-urp-render-graph-renderer-feature",
+        "title": "Unity · validate urp render graph renderer feature",
+        "summary": "לבצע את המשימה שאבקש לפי ה-SKILL.md הרשמי למטה — בלי להמציא הוראות שלא כתובות שם.",
+        "href": "https://github.com/Unity-Technologies/skills/tree/main/skills/validate-urp-render-graph-renderer-feature",
+        "kind": "doc"
+      },
+      {
+        "id": "acd-game-unity-using-unity",
+        "title": "Unity · using unity",
+        "summary": "לבצע את המשימה שאבקש לפי ה-SKILL.md הרשמי למטה — בלי להמציא הוראות שלא כתובות שם.",
+        "href": "https://github.com/Unity-Technologies/unity-agent-plugin/tree/main/skills/using-unity",
+        "kind": "doc"
+      }
+    ]
+  },
+  {
+    "id": "pack-games-meta-quest",
+    "number": "49",
+    "title": "מאגר · משחקים · Meta Quest",
+    "blurb": "סקילים רשמיים מ־meta-quest/agentic-tools — VR / Horizon OS.",
+    "folderHref": "https://drive.google.com/drive/folders/1hRFvxXCdJf4iGhMMiHaHXJu3xs3E3fOO",
+    "steps": [
+      {
+        "id": "acd-game-meta-quest-hz-android-2d-porting",
+        "title": "Meta Quest · hz android 2d porting",
+        "summary": "לבצע את המשימה שאבקש לפי ה-SKILL.md הרשמי למטה — בלי להמציא הוראות שלא כתובות שם.",
+        "href": "https://github.com/meta-quest/agentic-tools/tree/main/skills/hz-android-2d-porting",
+        "kind": "doc"
+      },
+      {
+        "id": "acd-game-meta-quest-hz-api-upgrade",
+        "title": "Meta Quest · hz api upgrade",
+        "summary": "לבצע את המשימה שאבקש לפי ה-SKILL.md הרשמי למטה — בלי להמציא הוראות שלא כתובות שם.",
+        "href": "https://github.com/meta-quest/agentic-tools/tree/main/skills/hz-api-upgrade",
+        "kind": "doc"
+      },
+      {
+        "id": "acd-game-meta-quest-hz-immersive-designer",
+        "title": "Meta Quest · hz immersive designer",
+        "summary": "לבצע את המשימה שאבקש לפי ה-SKILL.md הרשמי למטה — בלי להמציא הוראות שלא כתובות שם.",
+        "href": "https://github.com/meta-quest/agentic-tools/tree/main/skills/hz-immersive-designer",
+        "kind": "doc"
+      },
+      {
+        "id": "acd-game-meta-quest-hz-iwsdk-webxr",
+        "title": "Meta Quest · hz iwsdk webxr",
+        "summary": "לבצע את המשימה שאבקש לפי ה-SKILL.md הרשמי למטה — בלי להמציא הוראות שלא כתובות שם.",
+        "href": "https://github.com/meta-quest/agentic-tools/tree/main/skills/hz-iwsdk-webxr",
+        "kind": "doc"
+      },
+      {
+        "id": "acd-game-meta-quest-hz-metavrx-layout-sdk",
+        "title": "Meta Quest · hz metavrx layout sdk",
+        "summary": "לבצע את המשימה שאבקש לפי ה-SKILL.md הרשמי למטה — בלי להמציא הוראות שלא כתובות שם.",
+        "href": "https://github.com/meta-quest/agentic-tools/tree/main/skills/hz-metavrx-layout-sdk",
+        "kind": "doc"
+      },
+      {
+        "id": "acd-game-meta-quest-hz-metavrx-ui-set",
+        "title": "Meta Quest · hz metavrx ui set",
+        "summary": "לבצע את המשימה שאבקש לפי ה-SKILL.md הרשמי למטה — בלי להמציא הוראות שלא כתובות שם.",
+        "href": "https://github.com/meta-quest/agentic-tools/tree/main/skills/hz-metavrx-ui-set",
+        "kind": "doc"
+      },
+      {
+        "id": "acd-game-meta-quest-hz-new-project-creation",
+        "title": "Meta Quest · hz new project creation",
+        "summary": "לבצע את המשימה שאבקש לפי ה-SKILL.md הרשמי למטה — בלי להמציא הוראות שלא כתובות שם.",
+        "href": "https://github.com/meta-quest/agentic-tools/tree/main/skills/hz-new-project-creation",
+        "kind": "doc"
+      },
+      {
+        "id": "acd-game-meta-quest-hz-perfetto-debug",
+        "title": "Meta Quest · hz perfetto debug",
+        "summary": "לבצע את המשימה שאבקש לפי ה-SKILL.md הרשמי למטה — בלי להמציא הוראות שלא כתובות שם.",
+        "href": "https://github.com/meta-quest/agentic-tools/tree/main/skills/hz-perfetto-debug",
+        "kind": "doc"
+      },
+      {
+        "id": "acd-game-meta-quest-hz-platform-sdk",
+        "title": "Meta Quest · hz platform sdk",
+        "summary": "לבצע את המשימה שאבקש לפי ה-SKILL.md הרשמי למטה — בלי להמציא הוראות שלא כתובות שם.",
+        "href": "https://github.com/meta-quest/agentic-tools/tree/main/skills/hz-platform-sdk",
+        "kind": "doc"
+      },
+      {
+        "id": "acd-game-meta-quest-hz-psdk-integration",
+        "title": "Meta Quest · hz psdk integration",
+        "summary": "לבצע את המשימה שאבקש לפי ה-SKILL.md הרשמי למטה — בלי להמציא הוראות שלא כתובות שם.",
+        "href": "https://github.com/meta-quest/agentic-tools/tree/main/skills/hz-psdk-integration",
+        "kind": "doc"
+      },
+      {
+        "id": "acd-game-meta-quest-hz-quest-verify-first",
+        "title": "Meta Quest · hz quest verify first",
+        "summary": "לבצע את המשימה שאבקש לפי ה-SKILL.md הרשמי למטה — בלי להמציא הוראות שלא כתובות שם.",
+        "href": "https://github.com/meta-quest/agentic-tools/tree/main/skills/hz-quest-verify-first",
+        "kind": "doc"
+      },
+      {
+        "id": "acd-game-meta-quest-hz-react-native-expo",
+        "title": "Meta Quest · hz react native expo",
+        "summary": "לבצע את המשימה שאבקש לפי ה-SKILL.md הרשמי למטה — בלי להמציא הוראות שלא כתובות שם.",
+        "href": "https://github.com/meta-quest/agentic-tools/tree/main/skills/hz-react-native-expo",
+        "kind": "doc"
+      },
+      {
+        "id": "acd-game-meta-quest-hz-simpleperf-debug",
+        "title": "Meta Quest · hz simpleperf debug",
+        "summary": "לבצע את המשימה שאבקש לפי ה-SKILL.md הרשמי למטה — בלי להמציא הוראות שלא כתובות שם.",
+        "href": "https://github.com/meta-quest/agentic-tools/tree/main/skills/hz-simpleperf-debug",
+        "kind": "doc"
+      },
+      {
+        "id": "acd-game-meta-quest-hz-spatial-sdk",
+        "title": "Meta Quest · hz spatial sdk",
+        "summary": "לבצע את המשימה שאבקש לפי ה-SKILL.md הרשמי למטה — בלי להמציא הוראות שלא כתובות שם.",
+        "href": "https://github.com/meta-quest/agentic-tools/tree/main/skills/hz-spatial-sdk",
+        "kind": "doc"
+      },
+      {
+        "id": "acd-game-meta-quest-hz-store-pwa",
+        "title": "Meta Quest · hz store pwa",
+        "summary": "לבצע את המשימה שאבקש לפי ה-SKILL.md הרשמי למטה — בלי להמציא הוראות שלא כתובות שם.",
+        "href": "https://github.com/meta-quest/agentic-tools/tree/main/skills/hz-store-pwa",
+        "kind": "doc"
+      },
+      {
+        "id": "acd-game-meta-quest-hz-store-submit",
+        "title": "Meta Quest · hz store submit",
+        "summary": "לבצע את המשימה שאבקש לפי ה-SKILL.md הרשמי למטה — בלי להמציא הוראות שלא כתובות שם.",
+        "href": "https://github.com/meta-quest/agentic-tools/tree/main/skills/hz-store-submit",
+        "kind": "doc"
+      },
+      {
+        "id": "acd-game-meta-quest-hz-unity-code-review",
+        "title": "Meta Quest · hz unity code review",
+        "summary": "לבצע את המשימה שאבקש לפי ה-SKILL.md הרשמי למטה — בלי להמציא הוראות שלא כתובות שם.",
+        "href": "https://github.com/meta-quest/agentic-tools/tree/main/skills/hz-unity-code-review",
+        "kind": "doc"
+      },
+      {
+        "id": "acd-game-meta-quest-hz-unity-device-readiness",
+        "title": "Meta Quest · hz unity device readiness",
+        "summary": "לבצע את המשימה שאבקש לפי ה-SKILL.md הרשמי למטה — בלי להמציא הוראות שלא כתובות שם.",
+        "href": "https://github.com/meta-quest/agentic-tools/tree/main/skills/hz-unity-device-readiness",
+        "kind": "doc"
+      },
+      {
+        "id": "acd-game-meta-quest-hz-unity-face-tracking",
+        "title": "Meta Quest · hz unity face tracking",
+        "summary": "לבצע את המשימה שאבקש לפי ה-SKILL.md הרשמי למטה — בלי להמציא הוראות שלא כתובות שם.",
+        "href": "https://github.com/meta-quest/agentic-tools/tree/main/skills/hz-unity-face-tracking",
+        "kind": "doc"
+      },
+      {
+        "id": "acd-game-meta-quest-hz-unity-fbx-import",
+        "title": "Meta Quest · hz unity fbx import",
+        "summary": "לבצע את המשימה שאבקש לפי ה-SKILL.md הרשמי למטה — בלי להמציא הוראות שלא כתובות שם.",
+        "href": "https://github.com/meta-quest/agentic-tools/tree/main/skills/hz-unity-fbx-import",
+        "kind": "doc"
+      },
+      {
+        "id": "acd-game-meta-quest-hz-unity-meta-core-sdk",
+        "title": "Meta Quest · hz unity meta core sdk",
+        "summary": "לבצע את המשימה שאבקש לפי ה-SKILL.md הרשמי למטה — בלי להמציא הוראות שלא כתובות שם.",
+        "href": "https://github.com/meta-quest/agentic-tools/tree/main/skills/hz-unity-meta-core-sdk",
+        "kind": "doc"
+      },
+      {
+        "id": "acd-game-meta-quest-hz-unity-meta-interaction-sdk",
+        "title": "Meta Quest · hz unity meta interaction sdk",
+        "summary": "לבצע את המשימה שאבקש לפי ה-SKILL.md הרשמי למטה — בלי להמציא הוראות שלא כתובות שם.",
+        "href": "https://github.com/meta-quest/agentic-tools/tree/main/skills/hz-unity-meta-interaction-sdk",
+        "kind": "doc"
+      },
+      {
+        "id": "acd-game-meta-quest-hz-unity-meta-mixed-reality-utility-kit",
+        "title": "Meta Quest · hz unity meta mixed reality utility kit",
+        "summary": "לבצע את המשימה שאבקש לפי ה-SKILL.md הרשמי למטה — בלי להמציא הוראות שלא כתובות שם.",
+        "href": "https://github.com/meta-quest/agentic-tools/tree/main/skills/hz-unity-meta-mixed-reality-utility-kit",
+        "kind": "doc"
+      },
+      {
+        "id": "acd-game-meta-quest-hz-unity-meta-movement-sdk-retargeting",
+        "title": "Meta Quest · hz unity meta movement sdk retargeting",
+        "summary": "לבצע את המשימה שאבקש לפי ה-SKILL.md הרשמי למטה — בלי להמציא הוראות שלא כתובות שם.",
+        "href": "https://github.com/meta-quest/agentic-tools/tree/main/skills/hz-unity-meta-movement-sdk-retargeting",
+        "kind": "doc"
+      },
+      {
+        "id": "acd-game-meta-quest-hz-unity-meta-quest-ui",
+        "title": "Meta Quest · hz unity meta quest ui",
+        "summary": "לבצע את המשימה שאבקש לפי ה-SKILL.md הרשמי למטה — בלי להמציא הוראות שלא כתובות שם.",
+        "href": "https://github.com/meta-quest/agentic-tools/tree/main/skills/hz-unity-meta-quest-ui",
+        "kind": "doc"
+      },
+      {
+        "id": "acd-game-meta-quest-hz-unity-passthrough-camera-access",
+        "title": "Meta Quest · hz unity passthrough camera access",
+        "summary": "לבצע את המשימה שאבקש לפי ה-SKILL.md הרשמי למטה — בלי להמציא הוראות שלא כתובות שם.",
+        "href": "https://github.com/meta-quest/agentic-tools/tree/main/skills/hz-unity-passthrough-camera-access",
+        "kind": "doc"
+      },
+      {
+        "id": "acd-game-meta-quest-hz-unity-placement",
+        "title": "Meta Quest · hz unity placement",
+        "summary": "לבצע את המשימה שאבקש לפי ה-SKILL.md הרשמי למטה — בלי להמציא הוראות שלא כתובות שם.",
+        "href": "https://github.com/meta-quest/agentic-tools/tree/main/skills/hz-unity-placement",
+        "kind": "doc"
+      },
+      {
+        "id": "acd-game-meta-quest-hz-unity-platform-sdk",
+        "title": "Meta Quest · hz unity platform sdk",
+        "summary": "לבצע את המשימה שאבקש לפי ה-SKILL.md הרשמי למטה — בלי להמציא הוראות שלא כתובות שם.",
+        "href": "https://github.com/meta-quest/agentic-tools/tree/main/skills/hz-unity-platform-sdk",
+        "kind": "doc"
+      },
+      {
+        "id": "acd-game-meta-quest-hz-unity-project-analyzer",
+        "title": "Meta Quest · hz unity project analyzer",
+        "summary": "לבצע את המשימה שאבקש לפי ה-SKILL.md הרשמי למטה — בלי להמציא הוראות שלא כתובות שם.",
+        "href": "https://github.com/meta-quest/agentic-tools/tree/main/skills/hz-unity-project-analyzer",
+        "kind": "doc"
+      },
+      {
+        "id": "acd-game-meta-quest-hz-unity-sdk-upgrade",
+        "title": "Meta Quest · hz unity sdk upgrade",
+        "summary": "לבצע את המשימה שאבקש לפי ה-SKILL.md הרשמי למטה — בלי להמציא הוראות שלא כתובות שם.",
+        "href": "https://github.com/meta-quest/agentic-tools/tree/main/skills/hz-unity-sdk-upgrade",
+        "kind": "doc"
+      },
+      {
+        "id": "acd-game-meta-quest-hz-unity-tmp-resources",
+        "title": "Meta Quest · hz unity tmp resources",
+        "summary": "לבצע את המשימה שאבקש לפי ה-SKILL.md הרשמי למטה — בלי להמציא הוראות שלא כתובות שם.",
+        "href": "https://github.com/meta-quest/agentic-tools/tree/main/skills/hz-unity-tmp-resources",
+        "kind": "doc"
+      },
+      {
+        "id": "acd-game-meta-quest-hz-vr-debug",
+        "title": "Meta Quest · hz vr debug",
+        "summary": "לבצע את המשימה שאבקש לפי ה-SKILL.md הרשמי למטה — בלי להמציא הוראות שלא כתובות שם.",
+        "href": "https://github.com/meta-quest/agentic-tools/tree/main/skills/hz-vr-debug",
+        "kind": "doc"
+      },
+      {
+        "id": "acd-game-meta-quest-hz-xr-simulator-control",
+        "title": "Meta Quest · hz xr simulator control",
+        "summary": "לבצע את המשימה שאבקש לפי ה-SKILL.md הרשמי למטה — בלי להמציא הוראות שלא כתובות שם.",
+        "href": "https://github.com/meta-quest/agentic-tools/tree/main/skills/hz-xr-simulator-control",
+        "kind": "doc"
+      },
+      {
+        "id": "acd-game-meta-quest-hz-xr-simulator-install-and-configure",
+        "title": "Meta Quest · hz xr simulator install and configure",
+        "summary": "לבצע את המשימה שאבקש לפי ה-SKILL.md הרשמי למטה — בלי להמציא הוראות שלא כתובות שם.",
+        "href": "https://github.com/meta-quest/agentic-tools/tree/main/skills/hz-xr-simulator-install-and-configure",
+        "kind": "doc"
+      },
+      {
+        "id": "acd-game-meta-quest-metavr-cli",
+        "title": "Meta Quest · metavr cli",
+        "summary": "לבצע את המשימה שאבקש לפי ה-SKILL.md הרשמי למטה — בלי להמציא הוראות שלא כתובות שם.",
+        "href": "https://github.com/meta-quest/agentic-tools/tree/main/skills/metavr-cli",
+        "kind": "doc"
+      },
+      {
+        "id": "acd-game-meta-quest-portal",
+        "title": "Meta Quest · portal",
+        "summary": "לבצע את המשימה שאבקש לפי ה-SKILL.md הרשמי למטה — בלי להמציא הוראות שלא כתובות שם.",
+        "href": "https://github.com/meta-quest/agentic-tools/tree/main/skills/portal",
+        "kind": "doc"
+      }
+    ]
+  },
+  {
+    "id": "pack-games-playcanvas",
+    "number": "50",
+    "title": "מאגר · משחקים · PlayCanvas",
+    "blurb": "סקילים רשמיים מ־PlayCanvas — מנוע ווב ו־Director.",
+    "folderHref": "https://drive.google.com/drive/folders/1hRFvxXCdJf4iGhMMiHaHXJu3xs3E3fOO",
+    "steps": [
+      {
+        "id": "acd-game-playcanvas-director-capabilities",
+        "title": "PlayCanvas · director capabilities",
+        "summary": "לבצע את המשימה שאבקש לפי ה-SKILL.md הרשמי למטה — בלי להמציא הוראות שלא כתובות שם.",
+        "href": "https://github.com/playcanvas/director/tree/main/plugins/playcanvas-director/skills/director-capabilities",
+        "kind": "doc"
+      },
+      {
+        "id": "acd-game-playcanvas-director-design",
+        "title": "PlayCanvas · director design",
+        "summary": "לבצע את המשימה שאבקש לפי ה-SKILL.md הרשמי למטה — בלי להמציא הוראות שלא כתובות שם.",
+        "href": "https://github.com/playcanvas/director/tree/main/plugins/playcanvas-director/skills/director-design",
+        "kind": "doc"
+      },
+      {
+        "id": "acd-game-playcanvas-add-effects",
+        "title": "PlayCanvas · add effects",
+        "summary": "לבצע את המשימה שאבקש לפי ה-SKILL.md הרשמי למטה — בלי להמציא הוראות שלא כתובות שם.",
+        "href": "https://github.com/playcanvas/skills/tree/main/plugins/playcanvas/skills/add-effects",
+        "kind": "doc"
+      },
+      {
+        "id": "acd-game-playcanvas-apply-conventions",
+        "title": "PlayCanvas · apply conventions",
+        "summary": "לבצע את המשימה שאבקש לפי ה-SKILL.md הרשמי למטה — בלי להמציא הוראות שלא כתובות שם.",
+        "href": "https://github.com/playcanvas/skills/tree/main/plugins/playcanvas/skills/apply-conventions",
+        "kind": "doc"
+      },
+      {
+        "id": "acd-game-playcanvas-assemble-scene",
+        "title": "PlayCanvas · assemble scene",
+        "summary": "לבצע את המשימה שאבקש לפי ה-SKILL.md הרשמי למטה — בלי להמציא הוראות שלא כתובות שם.",
+        "href": "https://github.com/playcanvas/skills/tree/main/plugins/playcanvas/skills/assemble-scene",
+        "kind": "doc"
+      },
+      {
+        "id": "acd-game-playcanvas-bake-lighting",
+        "title": "PlayCanvas · bake lighting",
+        "summary": "לבצע את המשימה שאבקש לפי ה-SKILL.md הרשמי למטה — בלי להמציא הוראות שלא כתובות שם.",
+        "href": "https://github.com/playcanvas/skills/tree/main/plugins/playcanvas/skills/bake-lighting",
+        "kind": "doc"
+      },
+      {
+        "id": "acd-game-playcanvas-build-app",
+        "title": "PlayCanvas · build app",
+        "summary": "לבצע את המשימה שאבקש לפי ה-SKILL.md הרשמי למטה — בלי להמציא הוראות שלא כתובות שם.",
+        "href": "https://github.com/playcanvas/skills/tree/main/plugins/playcanvas/skills/build-app",
+        "kind": "doc"
+      },
+      {
+        "id": "acd-game-playcanvas-calibrate-model",
+        "title": "PlayCanvas · calibrate model",
+        "summary": "לבצע את המשימה שאבקש לפי ה-SKILL.md הרשמי למטה — בלי להמציא הוראות שלא כתובות שם.",
+        "href": "https://github.com/playcanvas/skills/tree/main/plugins/playcanvas/skills/calibrate-model",
+        "kind": "doc"
+      },
+      {
+        "id": "acd-game-playcanvas-configure-animation",
+        "title": "PlayCanvas · configure animation",
+        "summary": "לבצע את המשימה שאבקש לפי ה-SKILL.md הרשמי למטה — בלי להמציא הוראות שלא כתובות שם.",
+        "href": "https://github.com/playcanvas/skills/tree/main/plugins/playcanvas/skills/configure-animation",
+        "kind": "doc"
+      },
+      {
+        "id": "acd-game-playcanvas-find-examples",
+        "title": "PlayCanvas · find examples",
+        "summary": "לבצע את המשימה שאבקש לפי ה-SKILL.md הרשמי למטה — בלי להמציא הוראות שלא כתובות שם.",
+        "href": "https://github.com/playcanvas/skills/tree/main/plugins/playcanvas/skills/find-examples",
+        "kind": "doc"
+      },
+      {
+        "id": "acd-game-playcanvas-inspect-glb",
+        "title": "PlayCanvas · inspect glb",
+        "summary": "לבצע את המשימה שאבקש לפי ה-SKILL.md הרשמי למטה — בלי להמציא הוראות שלא כתובות שם.",
+        "href": "https://github.com/playcanvas/skills/tree/main/plugins/playcanvas/skills/inspect-glb",
+        "kind": "doc"
+      },
+      {
+        "id": "acd-game-playcanvas-inspect-runtime",
+        "title": "PlayCanvas · inspect runtime",
+        "summary": "לבצע את המשימה שאבקש לפי ה-SKILL.md הרשמי למטה — בלי להמציא הוראות שלא כתובות שם.",
+        "href": "https://github.com/playcanvas/skills/tree/main/plugins/playcanvas/skills/inspect-runtime",
+        "kind": "doc"
+      },
+      {
+        "id": "acd-game-playcanvas-light-scene",
+        "title": "PlayCanvas · light scene",
+        "summary": "לבצע את המשימה שאבקש לפי ה-SKILL.md הרשמי למטה — בלי להמציא הוראות שלא כתובות שם.",
+        "href": "https://github.com/playcanvas/skills/tree/main/plugins/playcanvas/skills/light-scene",
+        "kind": "doc"
+      },
+      {
+        "id": "acd-game-playcanvas-load-assets",
+        "title": "PlayCanvas · load assets",
+        "summary": "לבצע את המשימה שאבקש לפי ה-SKILL.md הרשמי למטה — בלי להמציא הוראות שלא כתובות שם.",
+        "href": "https://github.com/playcanvas/skills/tree/main/plugins/playcanvas/skills/load-assets",
+        "kind": "doc"
+      },
+      {
+        "id": "acd-game-playcanvas-override-shader-chunks",
+        "title": "PlayCanvas · override shader chunks",
+        "summary": "לבצע את המשימה שאבקש לפי ה-SKILL.md הרשמי למטה — בלי להמציא הוראות שלא כתובות שם.",
+        "href": "https://github.com/playcanvas/skills/tree/main/plugins/playcanvas/skills/override-shader-chunks",
+        "kind": "doc"
+      },
+      {
+        "id": "acd-game-playcanvas-reduce-draw-calls",
+        "title": "PlayCanvas · reduce draw calls",
+        "summary": "לבצע את המשימה שאבקש לפי ה-SKILL.md הרשמי למטה — בלי להמציא הוראות שלא כתובות שם.",
+        "href": "https://github.com/playcanvas/skills/tree/main/plugins/playcanvas/skills/reduce-draw-calls",
+        "kind": "doc"
+      },
+      {
+        "id": "acd-game-playcanvas-reuse-scripts",
+        "title": "PlayCanvas · reuse scripts",
+        "summary": "לבצע את המשימה שאבקש לפי ה-SKILL.md הרשמי למטה — בלי להמציא הוראות שלא כתובות שם.",
+        "href": "https://github.com/playcanvas/skills/tree/main/plugins/playcanvas/skills/reuse-scripts",
+        "kind": "doc"
+      },
+      {
+        "id": "acd-game-playcanvas-verify-pixels",
+        "title": "PlayCanvas · verify pixels",
+        "summary": "לבצע את המשימה שאבקש לפי ה-SKILL.md הרשמי למטה — בלי להמציא הוראות שלא כתובות שם.",
+        "href": "https://github.com/playcanvas/skills/tree/main/plugins/playcanvas/skills/verify-pixels",
+        "kind": "doc"
+      }
+    ]
+  },
+  {
+    "id": "pack-games-nvidia",
+    "number": "51",
+    "title": "מאגר · משחקים · NVIDIA",
+    "blurb": "סקילים נבחרים מ־NVIDIA/skills — Omniverse / סימולציה / כלי פיתוח.",
+    "folderHref": "https://drive.google.com/drive/folders/1hRFvxXCdJf4iGhMMiHaHXJu3xs3E3fOO",
+    "steps": [
+      {
+        "id": "acd-game-nvidia-newton-performance",
+        "title": "NVIDIA · newton performance",
+        "summary": "לבצע את המשימה שאבקש לפי ה-SKILL.md הרשמי למטה — בלי להמציא הוראות שלא כתובות שם.",
+        "href": "https://github.com/NVIDIA/skills/tree/main/skills/newton-performance",
+        "kind": "doc"
+      },
+      {
+        "id": "acd-game-nvidia-newton-usage",
+        "title": "NVIDIA · newton usage",
+        "summary": "לבצע את המשימה שאבקש לפי ה-SKILL.md הרשמי למטה — בלי להמציא הוראות שלא כתובות שם.",
+        "href": "https://github.com/NVIDIA/skills/tree/main/skills/newton-usage",
+        "kind": "doc"
+      },
+      {
+        "id": "acd-game-nvidia-omniverse-cad-to-simready",
+        "title": "NVIDIA · omniverse cad to simready",
+        "summary": "לבצע את המשימה שאבקש לפי ה-SKILL.md הרשמי למטה — בלי להמציא הוראות שלא כתובות שם.",
+        "href": "https://github.com/NVIDIA/skills/tree/main/skills/omniverse-cad-to-simready",
+        "kind": "doc"
+      },
+      {
+        "id": "acd-game-nvidia-omniverse-content-services",
+        "title": "NVIDIA · omniverse content services",
+        "summary": "לבצע את המשימה שאבקש לפי ה-SKILL.md הרשמי למטה — בלי להמציא הוראות שלא כתובות שם.",
+        "href": "https://github.com/NVIDIA/skills/tree/main/skills/omniverse-content-services",
+        "kind": "doc"
+      },
+      {
+        "id": "acd-game-nvidia-omniverse-realtime-viewer",
+        "title": "NVIDIA · omniverse realtime viewer",
+        "summary": "לבצע את המשימה שאבקש לפי ה-SKILL.md הרשמי למטה — בלי להמציא הוראות שלא כתובות שם.",
+        "href": "https://github.com/NVIDIA/skills/tree/main/skills/omniverse-realtime-viewer",
+        "kind": "doc"
+      },
+      {
+        "id": "acd-game-nvidia-omniverse-usd-performance-tuning",
+        "title": "NVIDIA · omniverse usd performance tuning",
+        "summary": "לבצע את המשימה שאבקש לפי ה-SKILL.md הרשמי למטה — בלי להמציא הוראות שלא כתובות שם.",
+        "href": "https://github.com/NVIDIA/skills/tree/main/skills/omniverse-usd-performance-tuning",
+        "kind": "doc"
+      },
+      {
+        "id": "acd-game-nvidia-using-ovnewton",
+        "title": "NVIDIA · using ovnewton",
+        "summary": "לבצע את המשימה שאבקש לפי ה-SKILL.md הרשמי למטה — בלי להמציא הוראות שלא כתובות שם.",
+        "href": "https://github.com/NVIDIA/skills/tree/main/skills/ovnewton-usage",
+        "kind": "doc"
+      },
+      {
+        "id": "acd-game-nvidia-physical-ai-physics-selection",
+        "title": "NVIDIA · physical ai physics selection",
+        "summary": "לבצע את המשימה שאבקש לפי ה-SKILL.md הרשמי למטה — בלי להמציא הוראות שלא כתובות שם.",
+        "href": "https://github.com/NVIDIA/skills/tree/main/skills/physical-ai-physics-selection",
+        "kind": "doc"
+      },
+      {
+        "id": "acd-game-nvidia-rtx-remix-modding",
+        "title": "NVIDIA · rtx remix modding",
+        "summary": "לבצע את המשימה שאבקש לפי ה-SKILL.md הרשמי למטה — בלי להמציא הוראות שלא כתובות שם.",
+        "href": "https://github.com/NVIDIA/skills/tree/main/skills/rtx-remix-modding",
+        "kind": "doc"
+      }
+    ]
+  },
+  {
+    "id": "pack-games-google-ads",
+    "number": "52",
+    "title": "מאגר · משחקים · Google Mobile Ads",
+    "blurb": "סקילים רשמיים מ־google/skills — מודעות מובייל למשחקים.",
+    "folderHref": "https://drive.google.com/drive/folders/1hRFvxXCdJf4iGhMMiHaHXJu3xs3E3fOO",
+    "steps": [
+      {
+        "id": "acd-game-google-mobile-ads-google-mobile-ads-banner",
+        "title": "Google Ads · google mobile ads banner",
+        "summary": "לבצע את המשימה שאבקש לפי ה-SKILL.md הרשמי למטה — בלי להמציא הוראות שלא כתובות שם.",
+        "href": "https://github.com/google/skills/tree/main/skills/ads/google-mobile-ads-banner",
+        "kind": "doc"
+      },
+      {
+        "id": "acd-game-google-mobile-ads-google-mobile-ads-get-started",
+        "title": "Google Ads · google mobile ads get started",
+        "summary": "לבצע את המשימה שאבקש לפי ה-SKILL.md הרשמי למטה — בלי להמציא הוראות שלא כתובות שם.",
+        "href": "https://github.com/google/skills/tree/main/skills/ads/google-mobile-ads-get-started",
+        "kind": "doc"
+      },
+      {
+        "id": "acd-game-google-mobile-ads-google-mobile-ads-interstitial",
+        "title": "Google Ads · google mobile ads interstitial",
+        "summary": "לבצע את המשימה שאבקש לפי ה-SKILL.md הרשמי למטה — בלי להמציא הוראות שלא כתובות שם.",
+        "href": "https://github.com/google/skills/tree/main/skills/ads/google-mobile-ads-interstitial",
+        "kind": "doc"
+      },
+      {
+        "id": "acd-game-google-mobile-ads-google-mobile-ads-rewarded",
+        "title": "Google Ads · google mobile ads rewarded",
+        "summary": "לבצע את המשימה שאבקש לפי ה-SKILL.md הרשמי למטה — בלי להמציא הוראות שלא כתובות שם.",
+        "href": "https://github.com/google/skills/tree/main/skills/ads/google-mobile-ads-rewarded",
+        "kind": "doc"
+      },
+      {
+        "id": "acd-game-google-mobile-ads-google-mobile-ads-validate",
+        "title": "Google Ads · google mobile ads validate",
+        "summary": "לבצע את המשימה שאבקש לפי ה-SKILL.md הרשמי למטה — בלי להמציא הוראות שלא כתובות שם.",
+        "href": "https://github.com/google/skills/tree/main/skills/ads/google-mobile-ads-validate",
+        "kind": "doc"
+      }
+    ]
+  },
+  {
+    "id": "pack-games-unreal",
+    "number": "53",
+    "title": "מאגר · משחקים · Unreal",
+    "blurb": "סקילים רשמיים מ־EpicGames — Unreal Engine + MCP.",
+    "folderHref": "https://drive.google.com/drive/folders/1hRFvxXCdJf4iGhMMiHaHXJu3xs3E3fOO",
+    "steps": [
+      {
+        "id": "acd-game-unreal-create-toolset",
+        "title": "Unreal · create toolset",
+        "summary": "לבצע את המשימה שאבקש לפי ה-SKILL.md הרשמי למטה — בלי להמציא הוראות שלא כתובות שם.",
+        "href": "https://github.com/EpicGames/unreal-engine-skills-for-claude-code-plugin/tree/main/skills/create-toolset",
+        "kind": "doc"
+      },
+      {
+        "id": "acd-game-unreal-unreal-mcp",
+        "title": "Unreal · unreal mcp",
+        "summary": "לבצע את המשימה שאבקש לפי ה-SKILL.md הרשמי למטה — בלי להמציא הוראות שלא כתובות שם.",
+        "href": "https://github.com/EpicGames/unreal-engine-skills-for-claude-code-plugin/tree/main/skills/unreal-mcp",
+        "kind": "doc"
+      },
+      {
+        "id": "acd-game-unreal-unreal-skill",
+        "title": "Unreal · unreal skill",
+        "summary": "לבצע את המשימה שאבקש לפי ה-SKILL.md הרשמי למטה — בלי להמציא הוראות שלא כתובות שם.",
+        "href": "https://github.com/EpicGames/unreal-engine-skills-for-claude-code-plugin/tree/main/skills/unreal-skill",
+        "kind": "doc"
+      }
+    ]
+  },
+  {
+    "id": "pack-games-pmndrs",
+    "number": "54",
+    "title": "מאגר · משחקים · pmndrs (R3F)",
+    "blurb": "סקילים מ־pmndrs/claude-code-plugin — React Three Fiber.",
+    "folderHref": "https://drive.google.com/drive/folders/1hRFvxXCdJf4iGhMMiHaHXJu3xs3E3fOO",
+    "steps": [
+      {
+        "id": "acd-game-pmndrs-r3f-docs",
+        "title": "pmndrs · docs",
+        "summary": "לבצע את המשימה שאבקש לפי ה-SKILL.md הרשמי למטה — בלי להמציא הוראות שלא כתובות שם.",
+        "href": "https://github.com/pmndrs/claude-code-plugin/tree/main/skills/docs",
+        "kind": "doc"
+      },
+      {
+        "id": "acd-game-pmndrs-r3f-examples",
+        "title": "pmndrs · examples",
+        "summary": "לבצע את המשימה שאבקש לפי ה-SKILL.md הרשמי למטה — בלי להמציא הוראות שלא כתובות שם.",
+        "href": "https://github.com/pmndrs/claude-code-plugin/tree/main/skills/examples",
+        "kind": "doc"
+      }
+    ]
+  }
+]
