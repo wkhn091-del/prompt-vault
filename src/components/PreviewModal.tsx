@@ -12,7 +12,12 @@ import {
 } from "lucide-react";
 import { useIsAdmin } from "@/hooks/useIsAdmin";
 import { copyAnimationVideo } from "@/lib/copy-screenshot";
-import { localLivePreviewHtml } from "@/lib/live-registry";
+import {
+  fetchLivePreviewHtml,
+  hasLocalLivePreview,
+  localLivePreviewHtml,
+  localLivePreviewSrc,
+} from "@/lib/live-registry";
 import type { PromptDTO } from "@/lib/types";
 import { CopyPromptMenu } from "./CopyPromptMenu";
 import { MediaPreview } from "./MediaPreview";
@@ -45,6 +50,7 @@ export function PreviewModal({
   const [videoOk, setVideoOk] = useState(false);
   const [htmlCopied, setHtmlCopied] = useState(false);
   const [view, setView] = useState<"video" | "html">("video");
+  const [kitHtml, setKitHtml] = useState<string | null>(null);
   const { isAdmin } = useIsAdmin();
 
   useEffect(() => {
@@ -55,6 +61,7 @@ export function PreviewModal({
     setVideoBusy(false);
     setVideoOk(false);
     setHtmlCopied(false);
+    setKitHtml(null);
     setView(preferHtml ? "html" : "video");
   }, [prompt?.id, preferHtml]);
 
@@ -67,13 +74,41 @@ export function PreviewModal({
     return () => window.removeEventListener("keydown", onKey);
   }, [prompt, onClose]);
 
+  useEffect(() => {
+    if (!prompt) return;
+    const fromDb =
+      prompt.previewHtml && prompt.previewHtml.trim().length > 20
+        ? prompt.previewHtml
+        : null;
+    const fromBuilder = localLivePreviewHtml(prompt.slug);
+    if (fromDb || fromBuilder) {
+      setKitHtml(fromDb || fromBuilder);
+      return;
+    }
+    if (!hasLocalLivePreview(prompt.slug)) {
+      setKitHtml(null);
+      return;
+    }
+    let cancelled = false;
+    void fetchLivePreviewHtml(prompt.slug).then((html) => {
+      if (!cancelled) setKitHtml(html);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [prompt]);
+
   if (!prompt) return null;
 
   const resolvedHtml =
     (prompt.previewHtml && prompt.previewHtml.trim().length > 20
       ? prompt.previewHtml
-      : null) || localLivePreviewHtml(prompt.slug);
-  const hasHtml = Boolean(resolvedHtml && resolvedHtml.trim().length > 20);
+      : null) ||
+    kitHtml ||
+    localLivePreviewHtml(prompt.slug);
+  const hasKitSrc = hasLocalLivePreview(prompt.slug);
+  const hasHtml =
+    Boolean(resolvedHtml && resolvedHtml.trim().length > 20) || hasKitSrc;
   const editingHtml = showHtmlEditor && !hasHtml;
 
   const hasVideo = Boolean(
@@ -83,10 +118,16 @@ export function PreviewModal({
   );
   const showHtmlView = hasHtml && (view === "html" || !hasVideo);
 
+  async function resolveHtmlForExport(): Promise<string | null> {
+    if (resolvedHtml && resolvedHtml.trim().length > 20) return resolvedHtml;
+    return fetchLivePreviewHtml(prompt?.slug);
+  }
+
   async function copyHtml() {
-    if (!resolvedHtml) return;
+    const html = await resolveHtmlForExport();
+    if (!html) return;
     try {
-      await navigator.clipboard.writeText(resolvedHtml);
+      await navigator.clipboard.writeText(html);
       setHtmlCopied(true);
       onCopied();
       setTimeout(() => setHtmlCopied(false), 1600);
@@ -95,9 +136,15 @@ export function PreviewModal({
     }
   }
 
-  function browseHtml() {
-    if (!resolvedHtml) return;
-    const blob = new Blob([resolvedHtml], {
+  async function browseHtml() {
+    const kitSrc = prompt ? localLivePreviewSrc(prompt.slug) : null;
+    if (kitSrc) {
+      window.open(kitSrc, "_blank", "noopener,noreferrer");
+      return;
+    }
+    const html = await resolveHtmlForExport();
+    if (!html) return;
+    const blob = new Blob([html], {
       type: "text/html;charset=utf-8",
     });
     const url = URL.createObjectURL(blob);
@@ -250,7 +297,7 @@ export function PreviewModal({
                 <>
                   <button
                     type="button"
-                    onClick={browseHtml}
+                    onClick={() => void browseHtml()}
                     className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/[0.12] bg-white/[0.04] px-5 py-3.5 text-[13px] font-semibold text-white/85 transition hover:border-white/25 hover:bg-white/[0.08]"
                   >
                     <ExternalLink className="size-4" />

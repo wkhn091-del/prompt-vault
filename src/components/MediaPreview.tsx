@@ -220,10 +220,14 @@ export function MediaPreview({
   // List API omits preview_html — still treat live_preview / known kit slugs as live cards.
   const isLiveKitCard =
     mediaType === "live_preview" || Boolean(liveSrc) || hasHtmlPreview;
+  // Modal HTML tab may override video — preferHtml wins in modal only.
   const allowLiveHtml =
     isLiveKitCard &&
-    !isVideo &&
-    (preferHtml || mediaType === "live_preview" || demoLoop || hasHtmlPreview);
+    (preferHtml || !isVideo) &&
+    (preferHtml ||
+      mediaType === "live_preview" ||
+      demoLoop ||
+      hasHtmlPreview);
   // Grid cards: never mount kit iframes (8+ heavy sites freeze Featured).
   // Live HTML only in modal, or when preferHtml/demoLoop is explicit.
   const shouldShowLiveHtml =
