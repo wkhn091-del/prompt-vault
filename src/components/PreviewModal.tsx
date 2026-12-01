@@ -23,6 +23,7 @@ type PreviewModalProps = {
   onCopied: () => void;
   onUpdated?: (prompt: PromptDTO) => void;
   onVideoCopied?: (ok: boolean, error?: string) => void;
+  onToast?: (message: string, kind?: "success" | "error") => void;
   /** Open on live HTML when companion HTML exists (Animations column). */
   preferHtml?: boolean;
 };
@@ -33,6 +34,7 @@ export function PreviewModal({
   onCopied,
   onUpdated,
   onVideoCopied,
+  onToast,
   preferHtml = false,
 }: PreviewModalProps) {
   const [htmlDraft, setHtmlDraft] = useState("");
@@ -114,9 +116,11 @@ export function PreviewModal({
     if (result.ok) {
       setVideoOk(true);
       onVideoCopied?.(true);
+      onToast?.("Video copied", "success");
       setTimeout(() => setVideoOk(false), 1600);
     } else {
       onVideoCopied?.(false, result.error);
+      if (result.error) onToast?.(result.error, "error");
     }
   }
 
