@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 import {
   Check,
-  Code2,
   ExternalLink,
   Film,
   Heart,
@@ -48,7 +47,6 @@ export function PreviewModal({
   const [htmlError, setHtmlError] = useState<string | null>(null);
   const [videoBusy, setVideoBusy] = useState(false);
   const [videoOk, setVideoOk] = useState(false);
-  const [htmlCopied, setHtmlCopied] = useState(false);
   const [view, setView] = useState<"video" | "html">("video");
   const [kitHtml, setKitHtml] = useState<string | null>(null);
   const { isAdmin } = useIsAdmin();
@@ -60,7 +58,6 @@ export function PreviewModal({
     setSavingHtml(false);
     setVideoBusy(false);
     setVideoOk(false);
-    setHtmlCopied(false);
     setKitHtml(null);
     setView(preferHtml ? "html" : "video");
   }, [prompt?.id, preferHtml]);
@@ -118,31 +115,16 @@ export function PreviewModal({
   );
   const showHtmlView = hasHtml && (view === "html" || !hasVideo);
 
-  async function resolveHtmlForExport(): Promise<string | null> {
-    if (resolvedHtml && resolvedHtml.trim().length > 20) return resolvedHtml;
-    return fetchLivePreviewHtml(prompt?.slug);
-  }
-
-  async function copyHtml() {
-    const html = await resolveHtmlForExport();
-    if (!html) return;
-    try {
-      await navigator.clipboard.writeText(html);
-      setHtmlCopied(true);
-      onCopied();
-      setTimeout(() => setHtmlCopied(false), 1600);
-    } catch {
-      /* ignore */
-    }
-  }
-
   async function browseHtml() {
     const kitSrc = prompt ? localLivePreviewSrc(prompt.slug) : null;
     if (kitSrc) {
       window.open(kitSrc, "_blank", "noopener,noreferrer");
       return;
     }
-    const html = await resolveHtmlForExport();
+    const html =
+      (resolvedHtml && resolvedHtml.trim().length > 20
+        ? resolvedHtml
+        : null) || (await fetchLivePreviewHtml(prompt?.slug));
     if (!html) return;
     const blob = new Blob([html], {
       type: "text/html;charset=utf-8",
@@ -294,28 +276,14 @@ export function PreviewModal({
 
             <div className="mt-8 space-y-3">
               {hasHtml && (
-                <>
-                  <button
-                    type="button"
-                    onClick={() => void browseHtml()}
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/[0.12] bg-white/[0.04] px-5 py-3.5 text-[13px] font-semibold text-white/85 transition hover:border-white/25 hover:bg-white/[0.08]"
-                  >
-                    <ExternalLink className="size-4" />
-                    Browse HTML
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => void copyHtml()}
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-white px-5 py-3.5 text-[13px] font-bold text-black transition hover:bg-zinc-200"
-                  >
-                    {htmlCopied ? (
-                      <Check className="size-4 text-emerald-600" />
-                    ) : (
-                      <Code2 className="size-4" />
-                    )}
-                    {htmlCopied ? "HTML copied" : "Copy HTML"}
-                  </button>
-                </>
+                <button
+                  type="button"
+                  onClick={() => void browseHtml()}
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/[0.12] bg-white/[0.04] px-5 py-3.5 text-[13px] font-semibold text-white/85 transition hover:border-white/25 hover:bg-white/[0.08]"
+                >
+                  <ExternalLink className="size-4" />
+                  Browse HTML
+                </button>
               )}
 
               {hasVideo && (
