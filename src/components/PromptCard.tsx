@@ -13,6 +13,8 @@ type PromptCardProps = {
   onOpen: (prompt: PromptDTO) => void;
   onCopied: () => void;
   onVideoCopied?: (ok: boolean, error?: string) => void;
+  /** First-row / above-fold: eager media */
+  priority?: boolean;
 };
 
 export function PromptCard({
@@ -21,6 +23,7 @@ export function PromptCard({
   onOpen,
   onCopied,
   onVideoCopied,
+  priority = false,
 }: PromptCardProps) {
   const [copied, setCopied] = useState(false);
   const [videoBusy, setVideoBusy] = useState(false);
@@ -94,6 +97,7 @@ export function PromptCard({
           backdropColor={prompt.backdropColor}
           title={prompt.title}
           slug={prompt.slug}
+          priority={priority}
           className="transition-transform duration-700 ease-[cubic-bezier(0.22,0.8,0.24,1)] group-hover:scale-[1.03]"
         />
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/50 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />

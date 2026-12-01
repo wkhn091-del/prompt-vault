@@ -145,7 +145,11 @@ function hasAnimationPreview(p: PromptDTO): boolean {
   return Boolean(
     resolveLiveSrc(p) ||
       resolveHtml(p) ||
-      hasLocalLivePreview(p.slug),
+      hasLocalLivePreview(p.slug) ||
+      p.mediaType === "live_preview" ||
+      (p.mediaUrl &&
+        (p.mediaType === "video" ||
+          /\.(mp4|webm|mov)(\?|#|$)/i.test(p.mediaUrl))),
   );
 }
 

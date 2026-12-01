@@ -33,6 +33,8 @@ type MediaPreviewProps = {
    * Never overrides a real preview video when media is video.
    */
   demoLoop?: boolean;
+  /** Above-the-fold cards: eager image/video attach */
+  priority?: boolean;
 };
 
 /**
@@ -143,11 +145,13 @@ function StaticLiveCardFace({
   backdropColor,
   posterUrl,
   className = "",
+  priority = false,
 }: {
   title: string;
   backdropColor?: string | null;
   posterUrl?: string | null;
   className?: string;
+  priority?: boolean;
 }) {
   const [posterFailed, setPosterFailed] = useState(!posterUrl);
 
@@ -162,8 +166,9 @@ function StaticLiveCardFace({
           src={posterUrl}
           alt={title}
           className="absolute inset-0 h-full w-full object-cover"
-          loading="lazy"
-          decoding="async"
+          loading={priority ? "eager" : "lazy"}
+          decoding={priority ? "sync" : "async"}
+          fetchPriority={priority ? "high" : "auto"}
           draggable={false}
           onError={() => setPosterFailed(true)}
         />
@@ -191,6 +196,7 @@ export function MediaPreview({
   preferHtml = false,
   /** Kept for re-enable — default false so good videos (Haldoren, KV Freight, …) stay videos */
   demoLoop = false,
+  priority = false,
 }: MediaPreviewProps) {
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
@@ -211,15 +217,21 @@ export function MediaPreview({
     mediaType === "video" ||
     (!!mediaUrl && /\.(mp4|webm|mov)(\?|#|$)/i.test(mediaUrl));
   const hasHtmlPreview = Boolean(liveSrc) || Boolean(resolvedHtml);
+  // List API omits preview_html — still treat live_preview / known kit slugs as live cards.
+  const isLiveKitCard =
+    mediaType === "live_preview" || Boolean(liveSrc) || hasHtmlPreview;
   const allowLiveHtml =
-    hasHtmlPreview &&
+    isLiveKitCard &&
     !isVideo &&
-    (preferHtml || mediaType === "live_preview" || demoLoop);
+    (preferHtml || mediaType === "live_preview" || demoLoop || hasHtmlPreview);
   // Grid cards: never mount kit iframes (8+ heavy sites freeze Featured).
   // Live HTML only in modal, or when preferHtml/demoLoop is explicit.
   const shouldShowLiveHtml =
     allowLiveHtml && (liveMode === "modal" || preferHtml || demoLoop);
   const kitPosterUrl = slug ? `/kits/${slug.toLowerCase()}/poster.jpg` : null;
+  // Prefer a real still: media image → kit poster (never an iframe on the grid).
+  const cardStillUrl =
+    mediaUrl && !isVideo ? mediaUrl : kitPosterUrl;
 
   // Card grid: still image / kit poster — never a live iframe by default.
   if (liveMode === "card" && !preferHtml && !demoLoop) {
@@ -234,20 +246,22 @@ export function MediaPreview({
             src={mediaUrl}
             alt={title}
             className="absolute inset-0 h-full w-full object-cover"
-            loading="lazy"
-            decoding="async"
+            loading={priority ? "eager" : "lazy"}
+            decoding={priority ? "sync" : "async"}
+            fetchPriority={priority ? "high" : "auto"}
             draggable={false}
           />
         </div>
       );
     }
-    if (allowLiveHtml || (hasHtmlPreview && !isVideo)) {
+    if (isLiveKitCard && !isVideo) {
       return (
         <StaticLiveCardFace
           title={title}
           backdropColor={backdropColor}
-          posterUrl={kitPosterUrl}
+          posterUrl={cardStillUrl}
           className={className}
+          priority={priority}
         />
       );
     }
@@ -311,8 +325,9 @@ export function MediaPreview({
         src={mediaUrl}
         alt={title}
         className="absolute inset-0 h-full w-full object-cover"
-        loading="lazy"
-        decoding="async"
+        loading={priority ? "eager" : "lazy"}
+        decoding={priority ? "sync" : "async"}
+        fetchPriority={priority ? "high" : "auto"}
         draggable={false}
       />
     </div>

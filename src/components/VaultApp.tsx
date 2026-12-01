@@ -196,6 +196,7 @@ export function VaultApp() {
               .filter(
                 (p) =>
                   Boolean(p.mediaUrl?.trim()) ||
+                  p.mediaType === "live_preview" ||
                   Boolean(p.previewHtml && p.previewHtml.length > 40) ||
                   Boolean(p.slug),
               )
@@ -204,6 +205,7 @@ export function VaultApp() {
                 key={p.id}
                 prompt={p}
                 number={i + 1}
+                priority={i < 8}
                 onOpen={(card) => {
                   setSelected(card);
                   // Hydrate full promptText from server (not in list payload)

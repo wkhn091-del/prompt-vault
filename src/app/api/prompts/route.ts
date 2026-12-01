@@ -49,12 +49,15 @@ export async function GET(req: NextRequest) {
     const q = (searchParams.get("q") ?? "").trim().toLowerCase();
     const category = (searchParams.get("category") ?? "All").trim();
 
+    // List payload must stay light — never select preview_html here (multi‑MB HTML
+    // freezes the Vault grid). Full HTML is loaded on card open via /api/prompts/[id].
+    const listCols =
+      "id, title, slug, category, media_url, media_type, backdrop_color, is_premium, created_at";
+
     // Prefer public_prompts (safe view). Fall back to prompts table.
     const publicSelect = await supabase
       .from("public_prompts")
-      .select(
-        "id, title, slug, category, media_url, media_type, preview_html, backdrop_color, is_premium, created_at",
-      )
+      .select(listCols)
       .order("created_at", { ascending: false });
 
     let rows: PromptRow[] = [];
@@ -64,9 +67,7 @@ export async function GET(req: NextRequest) {
     } else {
       const full = await supabase
         .from("prompts")
-        .select(
-          "id, title, slug, category, media_url, media_type, preview_html, backdrop_color, is_premium, created_at",
-        )
+        .select(listCols)
         .order("created_at", { ascending: false });
 
       if (full.error) {
