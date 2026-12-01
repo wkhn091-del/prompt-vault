@@ -357,7 +357,7 @@ function FormatCard({
           <MixedBidiText text={item.summary} />
         </p>
         <span className="mt-2.5 inline-flex items-center gap-1.5 text-[12px] font-semibold text-[#ff9a6c]">
-          פתח פורמט
+          Open format
           <ArrowUpRight className="size-3.5 rotate-180" />
         </span>
       </div>
