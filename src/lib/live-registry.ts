@@ -23,7 +23,7 @@ const BUILDERS: Record<string, () => string> = {
 
 /**
  * Same-origin kit HTML (keeps scripts/CDN — better than sanitized srcdoc).
- * Keep in sync with `public/kits/*/index.html` site cards (not motion demos).
+ * Keep in sync with public/kits/<slug>/index.html site cards (not motion demos).
  */
 const LIVE_SRC: Record<string, string> = {
   "aperture-row": "/kits/aperture-row/index.html",
