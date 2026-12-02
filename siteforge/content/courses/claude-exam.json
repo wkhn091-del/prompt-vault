@@ -1,0 +1,73 @@
+{
+ "course": "claude",
+ "id": "claude-final-exam",
+ "title": "מבחן סיום Claude (טיוטה)",
+ "pass_percent": 80,
+ "pass_min_correct": 4,
+ "question_count": 5,
+ "shuffle_questions": true,
+ "shuffle_options": true,
+ "retries": "unlimited",
+ "questions": [
+  {
+   "id": "q1",
+   "module": "M1",
+   "q": "מי בנתה את Claude?",
+   "options": [
+    "OpenAI",
+    "Anthropic",
+    "Google",
+    "Meta"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "q2",
+   "module": "M1",
+   "q": "איפה נכנסים לשיחה חדשה ב־claude.ai?",
+   "options": [
+    "Settings",
+    "New",
+    "Projects",
+    "Artifacts"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "q3",
+   "module": "M1",
+   "q": "מה נכון לגבי הידע של Claude?",
+   "options": [
+    "הוא תמיד יודע חדשות מהיום",
+    "לכל מודל יש תאריך שבו הידע נעצר",
+    "הוא מחליף את גוגל לגמרי",
+    "אין לו מודלים שונים"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "q4",
+   "module": "M1",
+   "q": "איך עובדים עם הפרומפט בתרגילים בקורס?",
+   "options": [
+    "רק בעל־פה",
+    "מעתיקים מהשקף ומדביקים ב־Claude",
+    "שולחים בוואטסאפ",
+    "אין תרגילים"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "q5",
+   "module": "M1",
+   "q": "מה פותחים קודם בקורס?",
+   "options": [
+    "מבחן הסיום",
+    "מפת הדרך ואז שיעור",
+    "רק את ה־API",
+    "מדליות בלי שיעורים"
+   ],
+   "answer": 1
+  }
+ ]
+}

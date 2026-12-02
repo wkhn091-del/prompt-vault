@@ -10,7 +10,7 @@ function defaults(courseId: CourseId): CourseProgress {
   return {
     courseId,
     completed: [],
-    current: "st-1",
+    current: courseId === "claude" ? "CLA-001" : "st-1",
   };
 }
 

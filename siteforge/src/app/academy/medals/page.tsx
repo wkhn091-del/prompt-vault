@@ -41,7 +41,11 @@ async function MedalsInner({
 }) {
   const sp = await searchParams;
   const initial: CourseId =
-    sp.course === "agents" || sp.course === "sites" ? sp.course : "sites";
+    sp.course === "agents" ||
+    sp.course === "sites" ||
+    sp.course === "claude"
+      ? sp.course
+      : "sites";
   return <MedalsClient courses={buildCourses()} initialCourse={initial} />;
 }
 

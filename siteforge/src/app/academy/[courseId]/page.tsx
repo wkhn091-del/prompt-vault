@@ -1,9 +1,10 @@
 import { Suspense } from "react";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { Shell } from "../../../components/Shell";
 import { CourseMapClient } from "../../../components/academy/CourseMapClient";
 import { loadCourse, listCourseIds } from "../../../lib/courses/load";
 import { courseMapServerData } from "../../../lib/courses/summary";
+import { coreStages } from "../../../lib/courses/adapter";
 import type { CourseId } from "../../../lib/courses/types";
 
 export const metadata = {
@@ -22,8 +23,16 @@ async function MapInner({
   const { courseId: raw } = await params;
   if (!listCourseIds().includes(raw as CourseId)) notFound();
   const courseId = raw as CourseId;
+
+  // Claude is the built HTML map+lessons deck (same visual language as SiteForge).
+  // Full-page open — not iframe (X-Frame-Options: DENY on academy responses).
+  if (courseId === "claude") {
+    redirect("/academy/claude/course/index.html");
+  }
+
   const course = loadCourse(courseId);
-  const data = courseMapServerData(course, "st-1");
+  const current = coreStages(course)[0]?.id ?? "st-1";
+  const data = courseMapServerData(course, current);
   return <CourseMapClient data={data} />;
 }
 

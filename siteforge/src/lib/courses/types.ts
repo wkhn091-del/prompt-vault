@@ -1,6 +1,6 @@
 /** Raw course JSON from content/courses/*.json (ZIP source of truth). */
 
-export type CourseId = "sites" | "agents";
+export type CourseId = "sites" | "agents" | "claude";
 
 export type ScriptCard = {
   id: string;

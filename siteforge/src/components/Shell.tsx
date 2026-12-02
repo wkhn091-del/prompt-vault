@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { WalletBar } from "./academy/WalletBar";
 import { AuthBar } from "./auth/AuthBar";
+import { VaultBackButton } from "./VaultBackButton";
 
 export function Shell({
   children,
@@ -18,7 +19,11 @@ export function Shell({
       <div className="pointer-events-none fixed inset-0 z-0 academy-vignette" aria-hidden />
 
       <header className="sticky top-0 z-50 border-b border-[#ff7a45]/12 bg-[#070605]/90 backdrop-blur-xl">
-        <div className="mobile-pad-x mx-auto flex h-[57px] max-w-[1400px] items-center gap-3 sm:gap-4 sm:px-6 lg:px-8">
+        {/* dir=ltr: logo stays physical left, account physical right (page is rtl). */}
+        <div
+          dir="ltr"
+          className="mobile-pad-x mx-auto flex h-[57px] max-w-[1400px] items-center gap-3 sm:gap-4 sm:px-6 lg:px-8"
+        >
           <Link href="/" className="group flex min-w-0 items-center gap-2.5">
             <span className="flex size-8 items-center justify-center rounded-xl bg-gradient-to-br from-[#ff7a45] to-[#ffb35c] text-[13px] font-extrabold text-[#1a0e08]">
               SF
@@ -32,7 +37,7 @@ export function Shell({
 
           <div className="ms-auto flex items-center gap-1.5 sm:gap-2">
             <WalletBar />
-            <nav className="flex items-center gap-1">
+            <nav className="flex items-center gap-1" dir="rtl">
               <Link
                 href="/"
                 className={`rounded-xl px-2.5 py-2 text-[13px] font-semibold transition sm:px-3 ${
@@ -54,6 +59,12 @@ export function Shell({
                 אקדמיה
               </Link>
               <Link
+                href="/academy/claude"
+                className="hidden rounded-xl px-2.5 py-2 text-[13px] font-semibold text-white/55 transition hover:bg-white/[0.05] hover:text-white sm:inline-flex sm:px-3"
+              >
+                Claude
+              </Link>
+              <Link
                 href="/academy/medals"
                 className={`rounded-xl px-2.5 py-2 text-[13px] font-semibold transition sm:px-3 ${
                   active === "medals"
@@ -64,6 +75,7 @@ export function Shell({
                 מדליות
               </Link>
             </nav>
+            <VaultBackButton />
             <AuthBar />
           </div>
         </div>

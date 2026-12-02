@@ -1,0 +1,961 @@
+{
+ "id": "claude",
+ "title": "SiteForge — קורס Claude",
+ "version": "v1.0",
+ "lang": "he",
+ "dir": "rtl",
+ "source": {
+  "deck": "/academy/claude/course/index.html"
+ },
+ "final_exam": {
+  "id": "claude-final-exam",
+  "file": "claude-exam.json",
+  "after": "CLA-071",
+  "questions": 5,
+  "pass_percent": 80,
+  "certificate": false,
+  "title": "מבחן סיום (בקרוב)"
+ },
+ "modules": [
+  {
+   "id": "M1",
+   "title": "מאפס: מה זה Claude, כניסה ושיחה ראשונה",
+   "intro_md": "מאפס: מה זה Claude, כניסה ושיחה ראשונה",
+   "stages": [
+    "CLA-001",
+    "CLA-002",
+    "CLA-003",
+    "CLA-004",
+    "CLA-005",
+    "CLA-006",
+    "CLA-007"
+   ],
+   "lead": "מאפס: מה זה Claude, כניסה ושיחה ראשונה",
+   "medal": "medal-M1",
+   "medal_stage": "CLA-007"
+  },
+  {
+   "id": "M2",
+   "title": "שיחות: לנהל, לשתף, לייצא",
+   "intro_md": "שיחות: לנהל, לשתף, לייצא",
+   "stages": [
+    "CLA-009",
+    "CLA-010",
+    "CLA-011",
+    "CLA-012",
+    "CLA-013"
+   ],
+   "lead": "שיחות: לנהל, לשתף, לייצא",
+   "medal": "medal-M2",
+   "medal_stage": "CLA-013"
+  },
+  {
+   "id": "M3",
+   "title": "מודלים, חשיבה ומגבלות",
+   "intro_md": "מודלים, חשיבה ומגבלות",
+   "stages": [
+    "CLA-015",
+    "CLA-016",
+    "CLA-017",
+    "CLA-018",
+    "CLA-019",
+    "CLA-020"
+   ],
+   "lead": "מודלים, חשיבה ומגבלות",
+   "medal": "medal-M3",
+   "medal_stage": "CLA-020"
+  },
+  {
+   "id": "M4",
+   "title": "התאמה אישית",
+   "intro_md": "התאמה אישית",
+   "stages": [
+    "CLA-022",
+    "CLA-023",
+    "CLA-024",
+    "CLA-025",
+    "CLA-026"
+   ],
+   "lead": "התאמה אישית",
+   "medal": "medal-M4",
+   "medal_stage": "CLA-026"
+  },
+  {
+   "id": "M5",
+   "title": "כלים בתוך הצ'אט",
+   "intro_md": "כלים בתוך הצ'אט",
+   "stages": [
+    "CLA-028",
+    "CLA-029",
+    "CLA-030",
+    "CLA-031",
+    "CLA-032",
+    "CLA-033",
+    "CLA-034",
+    "CLA-035"
+   ],
+   "lead": "כלים בתוך הצ'אט",
+   "medal": "medal-M5",
+   "medal_stage": "CLA-035"
+  },
+  {
+   "id": "M6",
+   "title": "Projects",
+   "intro_md": "Projects",
+   "stages": [
+    "CLA-037"
+   ],
+   "lead": "Projects",
+   "medal": "medal-M6",
+   "medal_stage": "CLA-037"
+  },
+  {
+   "id": "M7",
+   "title": "Connectors, Plugins ו-Claude in Chrome",
+   "intro_md": "Connectors, Plugins ו-Claude in Chrome",
+   "stages": [
+    "CLA-039",
+    "CLA-040",
+    "CLA-041",
+    "CLA-042",
+    "CLA-043",
+    "CLA-044"
+   ],
+   "lead": "Connectors, Plugins ו-Claude in Chrome",
+   "medal": "medal-M7",
+   "medal_stage": "CLA-044"
+  },
+  {
+   "id": "M8",
+   "title": "Claude Cowork",
+   "intro_md": "Claude Cowork",
+   "stages": [
+    "CLA-046",
+    "CLA-047",
+    "CLA-048",
+    "CLA-049",
+    "CLA-050"
+   ],
+   "lead": "Claude Cowork",
+   "medal": "medal-M8",
+   "medal_stage": "CLA-050"
+  },
+  {
+   "id": "M9",
+   "title": "Claude Desktop, כולל לשונית Code",
+   "intro_md": "Claude Desktop, כולל לשונית Code",
+   "stages": [
+    "CLA-052",
+    "CLA-053",
+    "CLA-054"
+   ],
+   "lead": "Claude Desktop, כולל לשונית Code",
+   "medal": "medal-M9",
+   "medal_stage": "CLA-054"
+  },
+  {
+   "id": "M10",
+   "title": "אפליקציית הטלפון (צילומים: אבישי)",
+   "intro_md": "אפליקציית הטלפון (צילומים: אבישי)",
+   "stages": [
+    "CLA-056",
+    "CLA-057",
+    "CLA-058",
+    "CLA-059"
+   ],
+   "lead": "אפליקציית הטלפון (צילומים: אבישי)",
+   "medal": "medal-M10",
+   "medal_stage": "CLA-059"
+  },
+  {
+   "id": "M11",
+   "title": "תוכניות, חיוב ומנוי",
+   "intro_md": "תוכניות, חיוב ומנוי",
+   "stages": [
+    "CLA-061",
+    "CLA-062",
+    "CLA-063",
+    "CLA-064"
+   ],
+   "lead": "תוכניות, חיוב ומנוי",
+   "medal": "medal-M11",
+   "medal_stage": "CLA-064"
+  },
+  {
+   "id": "M12",
+   "title": "חשבון, פרטיות, בטיחות ותמיכה",
+   "intro_md": "חשבון, פרטיות, בטיחות ותמיכה",
+   "stages": [
+    "CLA-066",
+    "CLA-067",
+    "CLA-068",
+    "CLA-069",
+    "CLA-070",
+    "CLA-071"
+   ],
+   "lead": "חשבון, פרטיות, בטיחות ותמיכה",
+   "medal": "medal-M12",
+   "medal_stage": "CLA-071"
+  }
+ ],
+ "medals": [
+  {
+   "id": "medal-M1",
+   "module": "M1",
+   "emoji": "🏅",
+   "name": "מאפס: מה זה Claude, כניסה ושיחה ראשונה",
+   "icon": "star",
+   "tier": 1
+  },
+  {
+   "id": "medal-M2",
+   "module": "M2",
+   "emoji": "🏅",
+   "name": "שיחות: לנהל, לשתף, לייצא",
+   "icon": "star",
+   "tier": 2
+  },
+  {
+   "id": "medal-M3",
+   "module": "M3",
+   "emoji": "🏅",
+   "name": "מודלים, חשיבה ומגבלות",
+   "icon": "star",
+   "tier": 3
+  },
+  {
+   "id": "medal-M4",
+   "module": "M4",
+   "emoji": "🏅",
+   "name": "התאמה אישית",
+   "icon": "star",
+   "tier": 4
+  },
+  {
+   "id": "medal-M5",
+   "module": "M5",
+   "emoji": "🏅",
+   "name": "כלים בתוך הצ'אט",
+   "icon": "star",
+   "tier": 5
+  },
+  {
+   "id": "medal-M6",
+   "module": "M6",
+   "emoji": "🏅",
+   "name": "Projects",
+   "icon": "star",
+   "tier": 6
+  },
+  {
+   "id": "medal-M7",
+   "module": "M7",
+   "emoji": "🏅",
+   "name": "Connectors, Plugins ו-Claude in Chrome",
+   "icon": "star",
+   "tier": 7
+  },
+  {
+   "id": "medal-M8",
+   "module": "M8",
+   "emoji": "🏅",
+   "name": "Claude Cowork",
+   "icon": "star",
+   "tier": 8
+  },
+  {
+   "id": "medal-M9",
+   "module": "M9",
+   "emoji": "🏅",
+   "name": "Claude Desktop, כולל לשונית Code",
+   "icon": "star",
+   "tier": 9
+  },
+  {
+   "id": "medal-M10",
+   "module": "M10",
+   "emoji": "🏅",
+   "name": "אפליקציית הטלפון (צילומים: אבישי)",
+   "icon": "star",
+   "tier": 10
+  },
+  {
+   "id": "medal-M11",
+   "module": "M11",
+   "emoji": "🏅",
+   "name": "תוכניות, חיוב ומנוי",
+   "icon": "star",
+   "tier": 11
+  },
+  {
+   "id": "medal-M12",
+   "module": "M12",
+   "emoji": "🏅",
+   "name": "חשבון, פרטיות, בטיחות ותמיכה",
+   "icon": "star",
+   "tier": 12
+  }
+ ],
+ "stages": [
+  {
+   "id": "CLA-001",
+   "slug": "cla-001",
+   "n": 1,
+   "title": "מה זה Claude",
+   "module": "M1",
+   "bonus": false,
+   "goal": "מה זה Claude",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/claude/course/lessons/CLA-001.html)",
+   "scripts": []
+  },
+  {
+   "id": "CLA-002",
+   "slug": "cla-002",
+   "n": 2,
+   "title": "איפה Claude זמין",
+   "module": "M1",
+   "bonus": false,
+   "goal": "איפה Claude זמין",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/claude/course/lessons/CLA-002.html)",
+   "scripts": []
+  },
+  {
+   "id": "CLA-003",
+   "slug": "cla-003",
+   "n": 3,
+   "title": "כניסה לחשבון ואימות",
+   "module": "M1",
+   "bonus": false,
+   "goal": "כניסה לחשבון ואימות",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/claude/course/lessons/CLA-003.html)",
+   "scripts": []
+  },
+  {
+   "id": "CLA-004",
+   "slug": "cla-004",
+   "n": 4,
+   "title": "השיחה הראשונה ומה זה פרומפט",
+   "module": "M1",
+   "bonus": false,
+   "goal": "השיחה הראשונה ומה זה פרומפט",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/claude/course/lessons/CLA-004.html)",
+   "scripts": []
+  },
+  {
+   "id": "CLA-005",
+   "slug": "cla-005",
+   "n": 5,
+   "title": "לא להאמין לכל מילה",
+   "module": "M1",
+   "bonus": false,
+   "goal": "לא להאמין לכל מילה",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/claude/course/lessons/CLA-005.html)",
+   "scripts": []
+  },
+  {
+   "id": "CLA-006",
+   "slug": "cla-006",
+   "n": 6,
+   "title": "Claude בשפה שלך",
+   "module": "M1",
+   "bonus": false,
+   "goal": "Claude בשפה שלך",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/claude/course/lessons/CLA-006.html)",
+   "scripts": []
+  },
+  {
+   "id": "CLA-007",
+   "slug": "cla-007",
+   "n": 7,
+   "title": "שגיאות וחסימות תוכן",
+   "module": "M1",
+   "bonus": false,
+   "goal": "שגיאות וחסימות תוכן",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/claude/course/lessons/CLA-007.html)",
+   "scripts": []
+  },
+  {
+   "id": "CLA-009",
+   "slug": "cla-009",
+   "n": 9,
+   "title": "למחוק או לשנות שם לשיחה",
+   "module": "M2",
+   "bonus": false,
+   "goal": "למחוק או לשנות שם לשיחה",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/claude/course/lessons/CLA-009.html)",
+   "scripts": []
+  },
+  {
+   "id": "CLA-010",
+   "slug": "cla-010",
+   "n": 10,
+   "title": "שיחות אינקוגניטו",
+   "module": "M2",
+   "bonus": false,
+   "goal": "שיחות אינקוגניטו",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/claude/course/lessons/CLA-010.html)",
+   "scripts": []
+  },
+  {
+   "id": "CLA-011",
+   "slug": "cla-011",
+   "n": 11,
+   "title": "שיתוף שיחה",
+   "module": "M2",
+   "bonus": false,
+   "goal": "שיתוף שיחה",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/claude/course/lessons/CLA-011.html)",
+   "scripts": []
+  },
+  {
+   "id": "CLA-012",
+   "slug": "cla-012",
+   "n": 12,
+   "title": "ייצוא הנתונים שלך",
+   "module": "M2",
+   "bonus": false,
+   "goal": "ייצוא הנתונים שלך",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/claude/course/lessons/CLA-012.html)",
+   "scripts": []
+  },
+  {
+   "id": "CLA-013",
+   "slug": "cla-013",
+   "n": 13,
+   "title": "לדווח ולחסום תוכן",
+   "module": "M2",
+   "bonus": false,
+   "goal": "לדווח ולחסום תוכן",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/claude/course/lessons/CLA-013.html)",
+   "scripts": []
+  },
+  {
+   "id": "CLA-015",
+   "slug": "cla-015",
+   "n": 15,
+   "title": "לבחור מודל, effort וחשיבה",
+   "module": "M3",
+   "bonus": false,
+   "goal": "לבחור מודל, effort וחשיבה",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/claude/course/lessons/CLA-015.html)",
+   "scripts": []
+  },
+  {
+   "id": "CLA-016",
+   "slug": "cla-016",
+   "n": 16,
+   "title": "כש-Claude מחליף מודל או מודל…",
+   "module": "M3",
+   "bonus": false,
+   "goal": "כש-Claude מחליף מודל או מודל…",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/claude/course/lessons/CLA-016.html)",
+   "scripts": []
+  },
+  {
+   "id": "CLA-017",
+   "slug": "cla-017",
+   "n": 17,
+   "title": "מגבלות שימוש ומגבלות אורך",
+   "module": "M3",
+   "bonus": false,
+   "goal": "מגבלות שימוש ומגבלות אורך",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/claude/course/lessons/CLA-017.html)",
+   "scripts": []
+  },
+  {
+   "id": "CLA-018",
+   "slug": "cla-018",
+   "n": 18,
+   "title": "Fable בתוכנית שלך",
+   "module": "M3",
+   "bonus": false,
+   "goal": "Fable בתוכנית שלך",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/claude/course/lessons/CLA-018.html)",
+   "scripts": []
+  },
+  {
+   "id": "CLA-019",
+   "slug": "cla-019",
+   "n": 19,
+   "title": "Usage credits וחבילות שימוש",
+   "module": "M3",
+   "bonus": false,
+   "goal": "Usage credits וחבילות שימוש",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/claude/course/lessons/CLA-019.html)",
+   "scripts": []
+  },
+  {
+   "id": "CLA-020",
+   "slug": "cla-020",
+   "n": 20,
+   "title": "תכונות בטא ו-Release notes",
+   "module": "M3",
+   "bonus": false,
+   "goal": "תכונות בטא ו-Release notes",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/claude/course/lessons/CLA-020.html)",
+   "scripts": []
+  },
+  {
+   "id": "CLA-022",
+   "slug": "cla-022",
+   "n": 22,
+   "title": "תכונות ההתאמה האישית",
+   "module": "M4",
+   "bonus": false,
+   "goal": "תכונות ההתאמה האישית",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/claude/course/lessons/CLA-022.html)",
+   "scripts": []
+  },
+  {
+   "id": "CLA-023",
+   "slug": "cla-023",
+   "n": 23,
+   "title": "מראה ותצוגה",
+   "module": "M4",
+   "bonus": false,
+   "goal": "מראה ותצוגה",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/claude/course/lessons/CLA-023.html)",
+   "scripts": []
+  },
+  {
+   "id": "CLA-024",
+   "slug": "cla-024",
+   "n": 24,
+   "title": "זיכרון וחיפוש בשיחות קודמות",
+   "module": "M4",
+   "bonus": false,
+   "goal": "זיכרון וחיפוש בשיחות קודמות",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/claude/course/lessons/CLA-024.html)",
+   "scripts": []
+  },
+  {
+   "id": "CLA-025",
+   "slug": "cla-025",
+   "n": 25,
+   "title": "Skills",
+   "module": "M4",
+   "bonus": false,
+   "goal": "Skills",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/claude/course/lessons/CLA-025.html)",
+   "scripts": []
+  },
+  {
+   "id": "CLA-026",
+   "slug": "cla-026",
+   "n": 26,
+   "title": "הפסקות, שעות שקט וסיכום חודשי",
+   "module": "M4",
+   "bonus": false,
+   "goal": "הפסקות, שעות שקט וסיכום חודשי",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/claude/course/lessons/CLA-026.html)",
+   "scripts": []
+  },
+  {
+   "id": "CLA-028",
+   "slug": "cla-028",
+   "n": 28,
+   "title": "חיפוש ברשת",
+   "module": "M5",
+   "bonus": false,
+   "goal": "חיפוש ברשת",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/claude/course/lessons/CLA-028.html)",
+   "scripts": []
+  },
+  {
+   "id": "CLA-029",
+   "slug": "cla-029",
+   "n": 29,
+   "title": "Research",
+   "module": "M5",
+   "bonus": false,
+   "goal": "Research",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/claude/course/lessons/CLA-029.html)",
+   "scripts": []
+  },
+  {
+   "id": "CLA-030",
+   "slug": "cla-030",
+   "n": 30,
+   "title": "העלאת קבצים ושליחה לאפליקציות…",
+   "module": "M5",
+   "bonus": false,
+   "goal": "העלאת קבצים ושליחה לאפליקציות…",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/claude/course/lessons/CLA-030.html)",
+   "scripts": []
+  },
+  {
+   "id": "CLA-031",
+   "slug": "cla-031",
+   "n": 31,
+   "title": "יצירה ועריכה של קבצים",
+   "module": "M5",
+   "bonus": false,
+   "goal": "יצירה ועריכה של קבצים",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/claude/course/lessons/CLA-031.html)",
+   "scripts": []
+  },
+  {
+   "id": "CLA-032",
+   "slug": "cla-032",
+   "n": 32,
+   "title": "Artifacts ותוכן חזותי",
+   "module": "M5",
+   "bonus": false,
+   "goal": "Artifacts ותוכן חזותי",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/claude/course/lessons/CLA-032.html)",
+   "scripts": []
+  },
+  {
+   "id": "CLA-033",
+   "slug": "cla-033",
+   "n": 33,
+   "title": "האם Claude יוצר תמונות",
+   "module": "M5",
+   "bonus": false,
+   "goal": "האם Claude יוצר תמונות",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/claude/course/lessons/CLA-033.html)",
+   "scripts": []
+  },
+  {
+   "id": "CLA-034",
+   "slug": "cla-034",
+   "n": 34,
+   "title": "Claude Docs, Sheets, Whiteboa…",
+   "module": "M5",
+   "bonus": false,
+   "goal": "Claude Docs, Sheets, Whiteboa…",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/claude/course/lessons/CLA-034.html)",
+   "scripts": []
+  },
+  {
+   "id": "CLA-035",
+   "slug": "cla-035",
+   "n": 35,
+   "title": "Claude Science, Personal Fina…",
+   "module": "M5",
+   "bonus": false,
+   "goal": "Claude Science, Personal Fina…",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/claude/course/lessons/CLA-035.html)",
+   "scripts": []
+  },
+  {
+   "id": "CLA-037",
+   "slug": "cla-037",
+   "n": 37,
+   "title": "Projects",
+   "module": "M6",
+   "bonus": false,
+   "goal": "Projects",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/claude/course/lessons/CLA-037.html)",
+   "scripts": []
+  },
+  {
+   "id": "CLA-039",
+   "slug": "cla-039",
+   "n": 39,
+   "title": "Connectors",
+   "module": "M7",
+   "bonus": false,
+   "goal": "Connectors",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/claude/course/lessons/CLA-039.html)",
+   "scripts": []
+  },
+  {
+   "id": "CLA-040",
+   "slug": "cla-040",
+   "n": 40,
+   "title": "Google Workspace, GitHub, Mic…",
+   "module": "M7",
+   "bonus": false,
+   "goal": "Google Workspace, GitHub, Mic…",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/claude/course/lessons/CLA-040.html)",
+   "scripts": []
+  },
+  {
+   "id": "CLA-041",
+   "slug": "cla-041",
+   "n": 41,
+   "title": "Custom connectors ו-MCP מקומי…",
+   "module": "M7",
+   "bonus": false,
+   "goal": "Custom connectors ו-MCP מקומי…",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/claude/course/lessons/CLA-041.html)",
+   "scripts": []
+  },
+  {
+   "id": "CLA-042",
+   "slug": "cla-042",
+   "n": 42,
+   "title": "Plugins והמדריך המרכזי",
+   "module": "M7",
+   "bonus": false,
+   "goal": "Plugins והמדריך המרכזי",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/claude/course/lessons/CLA-042.html)",
+   "scripts": []
+  },
+  {
+   "id": "CLA-043",
+   "slug": "cla-043",
+   "n": 43,
+   "title": "Claude in Chrome",
+   "module": "M7",
+   "bonus": false,
+   "goal": "Claude in Chrome",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/claude/course/lessons/CLA-043.html)",
+   "scripts": []
+  },
+  {
+   "id": "CLA-044",
+   "slug": "cla-044",
+   "n": 44,
+   "title": "Claude Duet, Link by Stripe ו…",
+   "module": "M7",
+   "bonus": false,
+   "goal": "Claude Duet, Link by Stripe ו…",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/claude/course/lessons/CLA-044.html)",
+   "scripts": []
+  },
+  {
+   "id": "CLA-046",
+   "slug": "cla-046",
+   "n": 46,
+   "title": "Cowork",
+   "module": "M8",
+   "bonus": false,
+   "goal": "Cowork",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/claude/course/lessons/CLA-046.html)",
+   "scripts": []
+  },
+  {
+   "id": "CLA-047",
+   "slug": "cla-047",
+   "n": 47,
+   "title": "Cowork בבטחה",
+   "module": "M8",
+   "bonus": false,
+   "goal": "Cowork בבטחה",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/claude/course/lessons/CLA-047.html)",
+   "scripts": []
+  },
+  {
+   "id": "CLA-048",
+   "slug": "cla-048",
+   "n": 48,
+   "title": "משימות מתוזמנות, הקצאה ופרויק…",
+   "module": "M8",
+   "bonus": false,
+   "goal": "משימות מתוזמנות, הקצאה ופרויק…",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/claude/course/lessons/CLA-048.html)",
+   "scripts": []
+  },
+  {
+   "id": "CLA-049",
+   "slug": "cla-049",
+   "n": 49,
+   "title": "Computer use ודפדפן מובנה ב-C…",
+   "module": "M8",
+   "bonus": false,
+   "goal": "Computer use ודפדפן מובנה ב-C…",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/claude/course/lessons/CLA-049.html)",
+   "scripts": []
+  },
+  {
+   "id": "CLA-050",
+   "slug": "cla-050",
+   "n": 50,
+   "title": "Live artifacts ב-Cowork",
+   "module": "M8",
+   "bonus": false,
+   "goal": "Live artifacts ב-Cowork",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/claude/course/lessons/CLA-050.html)",
+   "scripts": []
+  },
+  {
+   "id": "CLA-052",
+   "slug": "cla-052",
+   "n": 52,
+   "title": "להתקין את Claude Desktop",
+   "module": "M9",
+   "bonus": false,
+   "goal": "להתקין את Claude Desktop",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/claude/course/lessons/CLA-052.html)",
+   "scripts": []
+  },
+  {
+   "id": "CLA-053",
+   "slug": "cla-053",
+   "n": 53,
+   "title": "Quick entry ופתיחה בקישור",
+   "module": "M9",
+   "bonus": false,
+   "goal": "Quick entry ופתיחה בקישור",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/claude/course/lessons/CLA-053.html)",
+   "scripts": []
+  },
+  {
+   "id": "CLA-054",
+   "slug": "cla-054",
+   "n": 54,
+   "title": "לשונית Code ב-Desktop, כמו שה…",
+   "module": "M9",
+   "bonus": false,
+   "goal": "לשונית Code ב-Desktop, כמו שה…",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/claude/course/lessons/CLA-054.html)",
+   "scripts": []
+  },
+  {
+   "id": "CLA-056",
+   "slug": "cla-056",
+   "n": 56,
+   "title": "התקנה ועדכון ב-iOS וב-Android",
+   "module": "M10",
+   "bonus": false,
+   "goal": "התקנה ועדכון ב-iOS וב-Android",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/claude/course/lessons/CLA-056.html)",
+   "scripts": []
+  },
+  {
+   "id": "CLA-057",
+   "slug": "cla-057",
+   "n": 57,
+   "title": "מצב קולי והכתבה",
+   "module": "M10",
+   "bonus": false,
+   "goal": "מצב קולי והכתבה",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/claude/course/lessons/CLA-057.html)",
+   "scripts": []
+  },
+  {
+   "id": "CLA-058",
+   "slug": "cla-058",
+   "n": 58,
+   "title": "ווידג'טים, קיצורים ואפליקציות…",
+   "module": "M10",
+   "bonus": false,
+   "goal": "ווידג'טים, קיצורים ואפליקציות…",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/claude/course/lessons/CLA-058.html)",
+   "scripts": []
+  },
+  {
+   "id": "CLA-059",
+   "slug": "cla-059",
+   "n": 59,
+   "title": "הרשמה ל-Pro מתוך האפליקציה",
+   "module": "M10",
+   "bonus": false,
+   "goal": "הרשמה ל-Pro מתוך האפליקציה",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/claude/course/lessons/CLA-059.html)",
+   "scripts": []
+  },
+  {
+   "id": "CLA-061",
+   "slug": "cla-061",
+   "n": 61,
+   "title": "Free, Pro, Max, Ultra לפי העמ…",
+   "module": "M11",
+   "bonus": false,
+   "goal": "Free, Pro, Max, Ultra לפי העמ…",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/claude/course/lessons/CLA-061.html)",
+   "scripts": []
+  },
+  {
+   "id": "CLA-062",
+   "slug": "cla-062",
+   "n": 62,
+   "title": "חיוב, חשבוניות, מס, ביטול והח…",
+   "module": "M11",
+   "bonus": false,
+   "goal": "חיוב, חשבוניות, מס, ביטול והח…",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/claude/course/lessons/CLA-062.html)",
+   "scripts": []
+  },
+  {
+   "id": "CLA-063",
+   "slug": "cla-063",
+   "n": 63,
+   "title": "מתנות וקופונים",
+   "module": "M11",
+   "bonus": false,
+   "goal": "מתנות וקופונים",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/claude/course/lessons/CLA-063.html)",
+   "scripts": []
+  },
+  {
+   "id": "CLA-064",
+   "slug": "cla-064",
+   "n": 64,
+   "title": "Team ו-Enterprise מנקודת המבט…",
+   "module": "M11",
+   "bonus": false,
+   "goal": "Team ו-Enterprise מנקודת המבט…",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/claude/course/lessons/CLA-064.html)",
+   "scripts": []
+  },
+  {
+   "id": "CLA-066",
+   "slug": "cla-066",
+   "n": 66,
+   "title": "סשנים פעילים ויציאה מכל המכשי…",
+   "module": "M12",
+   "bonus": false,
+   "goal": "סשנים פעילים ויציאה מכל המכשי…",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/claude/course/lessons/CLA-066.html)",
+   "scripts": []
+  },
+  {
+   "id": "CLA-067",
+   "slug": "cla-067",
+   "n": 67,
+   "title": "פרטיות ונתונים",
+   "module": "M12",
+   "bonus": false,
+   "goal": "פרטיות ונתונים",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/claude/course/lessons/CLA-067.html)",
+   "scripts": []
+  },
+  {
+   "id": "CLA-068",
+   "slug": "cla-068",
+   "n": 68,
+   "title": "מחיקת חשבון",
+   "module": "M12",
+   "bonus": false,
+   "goal": "מחיקת חשבון",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/claude/course/lessons/CLA-068.html)",
+   "scripts": []
+  },
+  {
+   "id": "CLA-069",
+   "slug": "cla-069",
+   "n": 69,
+   "title": "בטיחות אישית והונאות",
+   "module": "M12",
+   "bonus": false,
+   "goal": "בטיחות אישית והונאות",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/claude/course/lessons/CLA-069.html)",
+   "scripts": []
+  },
+  {
+   "id": "CLA-070",
+   "slug": "cla-070",
+   "n": 70,
+   "title": "מדיניות שימוש ותנאים",
+   "module": "M12",
+   "bonus": false,
+   "goal": "מדיניות שימוש ותנאים",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/claude/course/lessons/CLA-070.html)",
+   "scripts": []
+  },
+  {
+   "id": "CLA-071",
+   "slug": "cla-071",
+   "n": 71,
+   "title": "פנייה לתמיכה",
+   "module": "M12",
+   "bonus": false,
+   "goal": "פנייה לתמיכה",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/claude/course/lessons/CLA-071.html)",
+   "scripts": []
+  }
+ ]
+}

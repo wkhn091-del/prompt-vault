@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { Shell } from "../../../../components/Shell";
 import { LessonClient } from "../../../../components/academy/LessonClient";
 import { loadCourse, listCourseIds } from "../../../../lib/courses/load";
@@ -43,6 +43,11 @@ async function LessonInner({
   const course = loadCourse(courseId);
   const stage = getStage(course, slug);
   if (!stage) notFound();
+
+  // Claude lessons are the built HTML decks (screens + slides).
+  if (courseId === "claude") {
+    redirect(`/academy/claude/course/lessons/${stage.id}.html`);
+  }
 
   const lesson = stageLessonPayload(course, stage);
   const next = nextCoreStage(course, stage.id);
