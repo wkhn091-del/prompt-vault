@@ -45,11 +45,14 @@ export function PromptCard({
   const locked = Boolean(prompt.isPremium) && !unlocked;
   const price = LIVE_SITE_COIN_PRICE;
 
-  const hasVideo = Boolean(
-    prompt.mediaUrl &&
-      (prompt.mediaType === "video" ||
-        /\.(mp4|webm|mov)(\?|#|$)/i.test(prompt.mediaUrl)),
-  );
+  const hasVideo =
+    !locked &&
+    Boolean(
+      prompt.mediaUrl &&
+        (prompt.mediaType === "video" ||
+          /\/media(\?|$)/i.test(prompt.mediaUrl) ||
+          /\.(mp4|webm|mov)(\?|#|$)/i.test(prompt.mediaUrl)),
+    );
 
   async function copyPrompt(e: React.MouseEvent) {
     e.stopPropagation();
@@ -121,13 +124,14 @@ export function PromptCard({
           </span>
         )}
         <MediaPreview
-          mediaUrl={prompt.mediaUrl}
+          mediaUrl={locked ? null : prompt.mediaUrl}
           mediaType={prompt.mediaType}
-          previewHtml={prompt.previewHtml}
+          previewHtml={null}
           backdropColor={prompt.backdropColor}
           title={prompt.title}
           slug={prompt.slug}
           priority={priority}
+          locked={locked}
           className={`transition-transform duration-700 ease-[cubic-bezier(0.22,0.8,0.24,1)] group-hover:scale-[1.03] ${
             locked ? "brightness-[0.72]" : ""
           }`}

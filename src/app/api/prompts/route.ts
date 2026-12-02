@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { extractFromPrompt, normalizePromptText } from "@/lib/extract";
+import { getRequestUser, userHasLiveUnlock } from "@/lib/kit-access";
 import {
   buildGenericLivePreviewHtml,
   extractBackdropColor,
@@ -13,7 +14,7 @@ import {
 import { createServiceClient, hasSupabaseEnv, type PromptRow } from "@/lib/supabase";
 import { requireAdmin } from "@/lib/supabase-server";
 import { mirrorToSupabase } from "@/lib/storage";
-import type { DuplicateMatch, MediaType } from "@/lib/types";
+import type { DuplicateMatch, MediaType, PromptDTO } from "@/lib/types";
 
 export const runtime = "nodejs";
 
@@ -85,7 +86,19 @@ export async function GET(req: NextRequest) {
       rows = (full.data as PromptRow[] | null) ?? [];
     }
 
-    let filtered = rows.map(toPublicPromptDTO);
+    const user = await getRequestUser(req);
+    let filtered: PromptDTO[] = rows.map((row) => {
+      const dto = toPublicPromptDTO(row);
+      // Never leak raw Storage URLs for locked premium cards.
+      if (dto.isPremium && !userHasLiveUnlock(user, dto.slug)) {
+        return { ...dto, mediaUrl: null };
+      }
+      // Unlocked: serve via gated media proxy (hides Storage path until paid).
+      if (dto.isPremium && dto.mediaUrl) {
+        return { ...dto, mediaUrl: `/api/prompts/${dto.id}/media` };
+      }
+      return dto;
+    });
 
     if (category && category !== "All") {
       filtered = filtered.filter((p) => p.category === category);

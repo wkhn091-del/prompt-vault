@@ -1,9 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
-import { createClient } from "@supabase/supabase-js";
-import { createServerClient } from "@supabase/ssr";
-import { isAdminEmail } from "@/lib/admin";
-import { liveSiteKitId } from "@/lib/kit-shop";
+import { getRequestUser, userHasLiveUnlock } from "@/lib/kit-access";
 import { toPromptDTO } from "@/lib/prompts";
 import {
   createServiceClient,
@@ -22,44 +19,21 @@ const patchSchema = z
   })
   .strict();
 
-async function getRequestUser(req: NextRequest) {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim() || "";
-  const anon = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY?.trim() || "";
-  if (!url || !anon) return null;
-
-  const header = req.headers.get("authorization") || "";
-  const token = header.match(/^Bearer\s+(.+)$/i)?.[1]?.trim();
-  if (token) {
-    const client = createClient(url, anon, {
-      auth: { persistSession: false, autoRefreshToken: false },
-    });
-    const { data } = await client.auth.getUser(token);
-    if (data.user) return data.user;
+function gateMediaUrl(
+  dto: ReturnType<typeof toPromptDTO>,
+  unlocked: boolean,
+) {
+  if (!dto.isPremium) return dto;
+  if (!unlocked) {
+    return { ...dto, promptText: "", mediaUrl: null, previewHtml: null };
   }
-
-  const supabase = createServerClient(url, anon, {
-    cookies: {
-      getAll() {
-        return req.cookies.getAll();
-      },
-      setAll() {},
-    },
-  });
-  const { data } = await supabase.auth.getUser();
-  return data.user ?? null;
+  if (dto.mediaUrl) {
+    return { ...dto, mediaUrl: `/api/prompts/${dto.id}/media` };
+  }
+  return dto;
 }
 
-function hasUnlockedLiveSite(
-  meta: Record<string, unknown> | undefined,
-  slug: string,
-): boolean {
-  const kits = meta?.unlocked_kits;
-  if (!Array.isArray(kits)) return false;
-  const id = liveSiteKitId(slug);
-  return kits.some((x) => typeof x === "string" && x === id);
-}
-
-/** Fetch a single prompt (prompt_text for clipboard). Premium needs admin or coin unlock. */
+/** Fetch a single prompt. Premium needs admin or coin unlock. */
 export async function GET(req: NextRequest, ctx: Ctx) {
   try {
     if (!hasSupabaseEnv()) {
@@ -85,25 +59,20 @@ export async function GET(req: NextRequest, ctx: Ctx) {
     }
 
     const row = data as PromptRow;
-    if (row.is_premium) {
-      const user = await getRequestUser(req);
-      const admin = isAdminEmail(user?.email);
-      const unlocked = hasUnlockedLiveSite(
-        (user?.user_metadata ?? {}) as Record<string, unknown>,
-        row.slug,
-      );
-      if (!admin && !unlocked) {
-        return NextResponse.json({
-          locked: true,
-          prompt: {
-            ...toPromptDTO(row),
-            promptText: "",
-          },
-        });
-      }
+    const user = await getRequestUser(req);
+    const unlocked = userHasLiveUnlock(user, row.slug);
+    const dto = toPromptDTO(row);
+
+    if (row.is_premium && !unlocked) {
+      return NextResponse.json({
+        locked: true,
+        prompt: gateMediaUrl(dto, false),
+      });
     }
 
-    return NextResponse.json({ prompt: toPromptDTO(row) });
+    return NextResponse.json({
+      prompt: gateMediaUrl(dto, true),
+    });
   } catch (e) {
     return NextResponse.json(
       { error: e instanceof Error ? e.message : "Failed to load prompt" },
@@ -112,7 +81,7 @@ export async function GET(req: NextRequest, ctx: Ctx) {
   }
 }
 
-/** Attach / replace companion HTML (keeps video/image preview as-is). Admin only. */
+/** Attach / replace companion HTML. Admin only. */
 export async function PATCH(req: NextRequest, ctx: Ctx) {
   try {
     if (!hasSupabaseEnv()) {

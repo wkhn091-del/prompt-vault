@@ -19,7 +19,7 @@ function isPublicPath(pathname: string): boolean {
     pathname === "/apple-icon.png"
   )
     return true;
-  if (pathname === "/kits" || pathname.startsWith("/kits/")) return true;
+  // /kits is NOT public — rewritten to /api/kit (auth + unlock).
   return PUBLIC_PREFIXES.some(
     (p) => pathname === p || pathname.startsWith(`${p}/`),
   );
@@ -45,6 +45,22 @@ function hasSupabaseAuthCookie(request: NextRequest): boolean {
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
+  // Legacy public kit URLs → gated API (cookie checked inside the route).
+  if (pathname === "/kits" || pathname.startsWith("/kits/")) {
+    if (!hasSupabaseAuthCookie(request)) {
+      const login = new URL("/login", request.url);
+      login.searchParams.set("next", pathname);
+      return NextResponse.redirect(login);
+    }
+    const rest = pathname.replace(/^\/kits\/?/, "");
+    if (!rest) {
+      return NextResponse.json({ error: "Not found" }, { status: 404 });
+    }
+    const url = request.nextUrl.clone();
+    url.pathname = `/api/kit/${rest}`;
+    return NextResponse.rewrite(url);
+  }
+
   if (isPublicPath(pathname)) {
     return NextResponse.next();
   }
@@ -55,7 +71,6 @@ export async function middleware(request: NextRequest) {
 
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim() || "";
   const anon = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY?.trim() || "";
-  // No Supabase configured → don't lock the app
   if (!url || !anon) {
     return NextResponse.next();
   }
@@ -70,7 +85,9 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
+  // Include /kits and html assets so they cannot bypass the gate.
   matcher: [
-    "/((?!_next/static|_next/image|kits/|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico|zip|html|md)$).*)",
+    "/((?!_next/static|_next/image|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico)$).*)",
+    "/kits/:path*",
   ],
 };

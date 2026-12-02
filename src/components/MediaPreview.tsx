@@ -3,6 +3,7 @@
 import { Film } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
+  kitPosterSrc,
   localLivePreviewHtml,
   localLivePreviewSrc,
 } from "@/lib/live-registry";
@@ -35,6 +36,8 @@ type MediaPreviewProps = {
   demoLoop?: boolean;
   /** Above-the-fold cards: eager image/video attach */
   priority?: boolean;
+  /** When true, never mount gated live kit iframes (poster only). */
+  locked?: boolean;
 };
 
 /**
@@ -230,13 +233,14 @@ export function MediaPreview({
   /** Kept for re-enable — default false so good videos (Haldoren, KV Freight, …) stay videos */
   demoLoop = false,
   priority = false,
+  locked = false,
 }: MediaPreviewProps) {
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
 
   const liveSrc = useMemo(
-    () => (slug ? localLivePreviewSrc(slug) : null),
-    [slug],
+    () => (!locked && slug ? localLivePreviewSrc(slug) : null),
+    [slug, locked],
   );
 
   const resolvedHtml = useMemo(() => {
@@ -246,13 +250,21 @@ export function MediaPreview({
     return null;
   }, [previewHtml, slug, liveSrc]);
 
-  const isVideo =
-    mediaType === "video" ||
-    (!!mediaUrl && /\.(mp4|webm|mov)(\?|#|$)/i.test(mediaUrl));
+  const isVideo = Boolean(
+    mediaUrl &&
+      (mediaType === "video" ||
+        /\/media(\?|$)/i.test(mediaUrl) ||
+        /\.(mp4|webm|mov)(\?|#|$)/i.test(mediaUrl)),
+  );
   const hasHtmlPreview = Boolean(liveSrc) || Boolean(resolvedHtml);
   // List API omits preview_html — still treat live_preview / known kit slugs as live cards.
+  // Premium locked cards strip mediaUrl → fall back to kit poster teaser.
   const isLiveKitCard =
-    mediaType === "live_preview" || Boolean(liveSrc) || hasHtmlPreview;
+    mediaType === "live_preview" ||
+    mediaType === "video" ||
+    Boolean(liveSrc) ||
+    hasHtmlPreview ||
+    Boolean(slug);
   // Modal HTML tab may override video — preferHtml wins in modal only.
   const allowLiveHtml =
     isLiveKitCard &&
@@ -265,7 +277,7 @@ export function MediaPreview({
   // Live HTML only in modal, or when preferHtml/demoLoop is explicit.
   const shouldShowLiveHtml =
     allowLiveHtml && (liveMode === "modal" || preferHtml || demoLoop);
-  const kitPosterUrl = slug ? `/kits/${slug.toLowerCase()}/poster.jpg` : null;
+  const kitPosterUrl = slug ? kitPosterSrc(slug) : null;
   // Prefer a real still: media image → kit poster (never an iframe on the grid).
   const cardStillUrl =
     mediaUrl && !isVideo ? mediaUrl : kitPosterUrl;

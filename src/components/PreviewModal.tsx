@@ -117,11 +117,14 @@ export function PreviewModal({
     Boolean(resolvedHtml && resolvedHtml.trim().length > 20) || hasKitSrc;
   const editingHtml = showHtmlEditor && !hasHtml;
 
-  const hasVideo = Boolean(
-    prompt.mediaUrl &&
-      (prompt.mediaType === "video" ||
-        /\.(mp4|webm|mov)(\?|#|$)/i.test(prompt.mediaUrl)),
-  );
+  const hasVideo =
+    !locked &&
+    Boolean(
+      prompt.mediaUrl &&
+        (prompt.mediaType === "video" ||
+          /\/media(\?|$)/i.test(prompt.mediaUrl) ||
+          /\.(mp4|webm|mov)(\?|#|$)/i.test(prompt.mediaUrl)),
+    );
   const showHtmlView = hasHtml && (view === "html" || !hasVideo);
 
   async function browseHtml() {
@@ -247,14 +250,15 @@ export function PreviewModal({
             </div>
           )}
           <MediaPreview
-            mediaUrl={prompt.mediaUrl}
+            mediaUrl={locked ? null : prompt.mediaUrl}
             mediaType={prompt.mediaType}
-            previewHtml={resolvedHtml}
+            previewHtml={locked ? null : resolvedHtml}
             backdropColor={prompt.backdropColor}
             title={prompt.title}
             slug={prompt.slug}
             liveMode="modal"
-            preferHtml={showHtmlView}
+            preferHtml={showHtmlView && !locked}
+            locked={locked}
           />
         </div>
 

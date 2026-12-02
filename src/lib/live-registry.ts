@@ -22,42 +22,50 @@ const BUILDERS: Record<string, () => string> = {
 };
 
 /**
- * Same-origin kit HTML (keeps scripts/CDN — better than sanitized srcdoc).
+ * Gated kit HTML via /api/kit (auth + coin unlock). Files still live under public/kits.
  * Keep in sync with public/kits/<slug>/index.html site cards (not motion demos).
  */
+function kitIndex(slug: string): string {
+  return `/api/kit/${slug}/index.html`;
+}
+
 const LIVE_SRC: Record<string, string> = {
-  "aperture-row": "/kits/aperture-row/index.html",
-  axon: "/kits/axon/index.html",
-  "beit-kodesh": "/kits/beit-kodesh/index.html",
-  berrywell: "/kits/berrywell/index.html",
-  blendy: "/kits/blendy/index.html",
-  butterly: "/kits/butterly/index.html",
-  "embers-foundry": "/kits/embers-foundry/index.html",
-  "facet-glass-hero": "/kits/facet-glass-hero/index.html",
-  fernhollow: "/kits/fernhollow/index.html",
-  frostgate: "/kits/frostgate/index.html",
-  haldoren: "/kits/haldoren/index.html",
-  harborlux: "/kits/harborlux/index.html",
-  "helio-co": "/kits/helio-co/index.html",
-  hiven: "/kits/hiven/index.html",
-  jack: "/kits/jack/index.html",
-  "krung-travel": "/kits/krung-travel/index.html",
-  "kv-freight": "/kits/kv-freight/index.html",
-  "leon-vasari": "/kits/leon-vasari/index.html",
-  "maison-vell": "/kits/maison-vell/index.html",
-  maren: "/kits/maren/index.html",
-  "moo-moo": "/kits/moo-moo/index.html",
-  mossline: "/kits/mossline/index.html",
-  "noa-ellsworth": "/kits/noa-ellsworth/index.html",
-  "novu-london": "/kits/novu-london/index.html",
-  nowhere: "/kits/nowhere/index.html",
-  stride: "/kits/stride/index.html",
-  tidewell: "/kits/tidewell/index.html",
-  "try-the-look": "/kits/try-the-look/index.html",
-  vell: "/kits/vell/index.html",
-  virtualfit: "/kits/virtualfit/index.html",
-  zestwell: "/kits/zestwell/index.html",
+  "aperture-row": kitIndex("aperture-row"),
+  axon: kitIndex("axon"),
+  "beit-kodesh": kitIndex("beit-kodesh"),
+  berrywell: kitIndex("berrywell"),
+  blendy: kitIndex("blendy"),
+  butterly: kitIndex("butterly"),
+  "embers-foundry": kitIndex("embers-foundry"),
+  "facet-glass-hero": kitIndex("facet-glass-hero"),
+  fernhollow: kitIndex("fernhollow"),
+  frostgate: kitIndex("frostgate"),
+  haldoren: kitIndex("haldoren"),
+  harborlux: kitIndex("harborlux"),
+  "helio-co": kitIndex("helio-co"),
+  hiven: kitIndex("hiven"),
+  jack: kitIndex("jack"),
+  "krung-travel": kitIndex("krung-travel"),
+  "kv-freight": kitIndex("kv-freight"),
+  "leon-vasari": kitIndex("leon-vasari"),
+  "maison-vell": kitIndex("maison-vell"),
+  maren: kitIndex("maren"),
+  "moo-moo": kitIndex("moo-moo"),
+  mossline: kitIndex("mossline"),
+  "noa-ellsworth": kitIndex("noa-ellsworth"),
+  "novu-london": kitIndex("novu-london"),
+  nowhere: kitIndex("nowhere"),
+  stride: kitIndex("stride"),
+  tidewell: kitIndex("tidewell"),
+  "try-the-look": kitIndex("try-the-look"),
+  vell: kitIndex("vell"),
+  virtualfit: kitIndex("virtualfit"),
+  zestwell: kitIndex("zestwell"),
 };
+
+export function kitPosterSrc(slug: string): string {
+  return `/api/kit/${slug.toLowerCase()}/poster.jpg`;
+}
 
 export function localLivePreviewHtml(slug: string): string | null {
   const build = BUILDERS[slug.toLowerCase()];
@@ -84,7 +92,10 @@ export async function fetchLivePreviewHtml(
   const src = localLivePreviewSrc(slug);
   if (!src) return null;
   try {
-    const res = await fetch(src, { cache: "force-cache" });
+    const res = await fetch(src, {
+      cache: "no-store",
+      credentials: "include",
+    });
     if (!res.ok) return null;
     const text = await res.text();
     return text.trim().length > 20 ? text : null;
