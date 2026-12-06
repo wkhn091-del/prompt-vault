@@ -9,8 +9,8 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { isAdminEmail } from "../../lib/admin";
 import { setAcademyAdminUnlock } from "../../lib/courses/progress";
+import { ensureFreshSession, startAuthKeepAlive } from "../../lib/auth-keepalive";
 import { signInWithGoogle, signOut as oauthSignOut } from "../../lib/auth-oauth";
 import { createBrowserClient, hasSupabaseEnv } from "../../lib/supabase";
 import { vaultLoginUrl } from "../../lib/vault-url";
@@ -21,7 +21,7 @@ type AuthState = {
   fullName: string | null;
   phone: string | null;
   isAdmin: boolean;
-  /** Admin 091 (or env unlock) — all stages/medals open, no coin gates. */
+  /** Admin (or env unlock) — all stages/medals open, no coin gates. */
   unlockAll: boolean;
   signInGoogle: () => Promise<void>;
   signInViaVault: () => void;
@@ -53,19 +53,42 @@ function metaFromUser(user: {
   };
 }
 
+async function fetchServerAdminFlag(): Promise<boolean> {
+  try {
+    const supabase = createBrowserClient();
+    const { data } = await supabase.auth.getSession();
+    const token = data.session?.access_token;
+    const res = await fetch("/api/me", {
+      headers: token ? { Authorization: `Bearer ${token}` } : {},
+      cache: "no-store",
+    });
+    if (!res.ok) return false;
+    const body = (await res.json()) as { isAdmin?: boolean };
+    return Boolean(body.isAdmin);
+  } catch {
+    return false;
+  }
+}
+
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [ready, setReady] = useState(!hasSupabaseEnv());
   const [email, setEmail] = useState<string | null>(null);
   const [fullName, setFullName] = useState<string | null>(null);
   const [phone, setPhone] = useState<string | null>(null);
+  const [isAdmin, setIsAdmin] = useState(false);
 
   const applyUser = useCallback(
-    (user: Parameters<typeof metaFromUser>[0]) => {
+    async (user: Parameters<typeof metaFromUser>[0]) => {
       const next = metaFromUser(user);
       setEmail(next.email);
       setFullName(next.fullName);
       setPhone(next.phone);
-      setAcademyAdminUnlock(isAdminEmail(next.email) || ENV_UNLOCK);
+      let admin = false;
+      if (next.email) {
+        admin = await fetchServerAdminFlag();
+      }
+      setIsAdmin(admin);
+      setAcademyAdminUnlock(admin || ENV_UNLOCK);
     },
     [],
   );
@@ -73,6 +96,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     let cancelled = false;
     let unsub: (() => void) | undefined;
+    let stopKeepAlive: (() => void) | undefined;
 
     async function run() {
       if (!hasSupabaseEnv()) {
@@ -82,14 +106,26 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       }
       try {
         const supabase = createBrowserClient();
-        const { data } = await supabase.auth.getSession();
+        stopKeepAlive = startAuthKeepAlive(() => createBrowserClient());
+        await ensureFreshSession(supabase);
+        const { data } = await supabase.auth.getUser();
         if (!cancelled) {
-          applyUser(data.session?.user ?? null);
+          await applyUser(data.user ?? null);
           setReady(true);
         }
-        const { data: sub } = supabase.auth.onAuthStateChange((_e, session) => {
-          applyUser(session?.user ?? null);
-          setReady(true);
+        const { data: sub } = supabase.auth.onAuthStateChange((event, session) => {
+          // Ignore transient nulls during token refresh — only clear on real sign-out.
+          if (!session?.user) {
+            if (event === "SIGNED_OUT") {
+              void applyUser(null).then(() => {
+                if (!cancelled) setReady(true);
+              });
+            }
+            return;
+          }
+          void applyUser(session.user).then(() => {
+            if (!cancelled) setReady(true);
+          });
         });
         unsub = () => sub.subscription.unsubscribe();
       } catch {
@@ -102,10 +138,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return () => {
       cancelled = true;
       unsub?.();
+      stopKeepAlive?.();
     };
   }, [applyUser]);
 
-  const isAdmin = isAdminEmail(email);
   const unlockAll = isAdmin || ENV_UNLOCK;
 
   const signInGoogle = useCallback(async () => {
@@ -125,6 +161,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setEmail(null);
     setFullName(null);
     setPhone(null);
+    setIsAdmin(false);
     setAcademyAdminUnlock(ENV_UNLOCK);
   }, []);
 

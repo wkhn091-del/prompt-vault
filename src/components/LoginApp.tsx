@@ -2,6 +2,7 @@
 
 import {
   FormEvent,
+  useCallback,
   useEffect,
   useMemo,
   useState,
@@ -27,6 +28,7 @@ import {
   signInWithPassword,
   signUpWithPassword,
   updatePassword,
+  verifyEmailOtp,
 } from "@/lib/auth-email";
 import {
   clearEmail,
@@ -39,10 +41,19 @@ import {
   saveProfile,
   type AuthProfile,
 } from "@/lib/auth-profile";
-import { isExternalNext, safeNextPath } from "@/lib/safe-next";
+import {
+  isExternalNext,
+  postAuthDestination,
+  safeNextPath,
+} from "@/lib/safe-next";
 import { createBrowserClient, hasSupabaseEnv } from "@/lib/supabase";
-import { isAdminEmail } from "@/lib/admin";
 import { OAuthProviders } from "./OAuthProviders";
+import { OtpCodeInput } from "./OtpCodeInput";
+import {
+  TurnstileField,
+  resetTurnstile,
+  turnstileConfigured,
+} from "./TurnstileField";
 
 type Mode = "signin" | "signup";
 type Method = "password" | "magic" | "reset";
@@ -76,6 +87,12 @@ export function LoginApp() {
     phone: "",
   });
   const [profileReady, setProfileReady] = useState(false);
+  const [captchaToken, setCaptchaToken] = useState<string | null>(null);
+  const [otpCode, setOtpCode] = useState("");
+  const [magicSent, setMagicSent] = useState(false);
+  const onCaptcha = useCallback((token: string | null) => {
+    setCaptchaToken(token);
+  }, []);
 
   useEffect(() => {
     const savedProfile = getSavedProfile();
@@ -103,16 +120,42 @@ export function LoginApp() {
         }
       }
 
+      const codeFromUrl = (
+        searchParams.get("code") ||
+        searchParams.get("otp") ||
+        ""
+      )
+        .replace(/\D/g, "")
+        .slice(0, 8);
+      if (codeFromUrl.length >= 6 && !cancelled) {
+        setMethod("magic");
+        setOtpCode(codeFromUrl);
+        setMagicSent(true);
+        setInfo("הקוד מהמייל הוזן — אפשר לאמת עכשיו");
+        if (local) setEmail(local);
+      }
+
       if (!hasSupabaseEnv()) return;
       try {
         const supabase = createBrowserClient();
-        const { data } = await supabase.auth.getSession();
+        const { ensureFreshSession } = await import("@/lib/auth-keepalive");
+        const session = await ensureFreshSession(supabase);
+        const data = { session };
         const sessionEmail = data.session?.user?.email;
         if (sessionEmail) {
           saveEmail(sessionEmail);
           if (!cancelled) {
             setSaved(sessionEmail);
             setRealSession(true);
+            // Already signed in → enter vault (or next) without another form submit.
+            if (
+              searchParams.get("type") !== "recovery" &&
+              !searchParams.get("error")
+            ) {
+              const dest = postAuthDestination(nextPath || "/");
+              if (isExternalNext(dest)) window.location.assign(dest);
+              else router.replace(dest.startsWith("/") ? dest : "/");
+            }
           }
         } else if (!cancelled) {
           setRealSession(false);
@@ -132,6 +175,7 @@ export function LoginApp() {
             } else if (event === "SIGNED_OUT") {
               setRealSession(false);
             }
+            // Ignore transient null sessions during token refresh.
           },
         );
         unsub = () => sub.subscription.unsubscribe();
@@ -145,7 +189,7 @@ export function LoginApp() {
       cancelled = true;
       unsub?.();
     };
-  }, [searchParams]);
+  }, [searchParams, nextPath, router]);
 
   async function signOut() {
     clearEmail();
@@ -166,26 +210,23 @@ export function LoginApp() {
   }
 
   function goAfterSignIn() {
+    const dest = postAuthDestination(nextPath || "/");
     setInfo(
-      isExternalNext(nextPath)
+      dest.startsWith("/go/academy")
         ? "Signed in — opening academy…"
         : "Signed in — entering vault…",
     );
     setTimeout(() => {
-      if (isExternalNext(nextPath)) {
-        window.location.assign(nextPath);
+      if (isExternalNext(dest)) {
+        window.location.assign(dest);
       } else {
-        router.push(nextPath);
+        router.push(dest);
       }
     }, 500);
   }
 
   function commitProfile(required: boolean): boolean {
-    if (isAdminEmail(email) || isAdminEmail(saved)) {
-      saveProfile(profile);
-      setProfileReady(true);
-      return true;
-    }
+    // No client-side admin bypass — profile rules are the same for everyone.
     if (required && !profileComplete(profile)) {
       setError("Enter your full name and phone number to create an account.");
       return false;
@@ -217,6 +258,18 @@ export function LoginApp() {
       return;
     }
 
+    const verifyingOtp =
+      method === "magic" && otpCode.trim().length >= 6 && !recoveryMode;
+    if (
+      turnstileConfigured() &&
+      !captchaToken &&
+      !recoveryMode &&
+      !verifyingOtp
+    ) {
+      setError("Complete the captcha challenge first.");
+      return;
+    }
+
     setBusy(true);
     try {
       if (recoveryMode && method === "reset") {
@@ -229,8 +282,9 @@ export function LoginApp() {
         setRecoveryMode(false);
         setNewPassword("");
         setTimeout(() => {
-          if (isExternalNext(nextPath)) window.location.assign(nextPath);
-          else router.push(nextPath);
+          const dest = postAuthDestination(nextPath || "/");
+          if (isExternalNext(dest)) window.location.assign(dest);
+          else router.push(dest);
         }, 900);
         return;
       }
@@ -240,8 +294,14 @@ export function LoginApp() {
           setError("Enter your password.");
           return;
         }
-        const result = await signInWithPassword(value, password);
+        const result = await signInWithPassword(
+          value,
+          password,
+          captchaToken,
+        );
         if (result.error) {
+          setCaptchaToken(null);
+          resetTurnstile();
           setError(result.error);
           return;
         }
@@ -259,8 +319,15 @@ export function LoginApp() {
           );
           return;
         }
-        const result = await signUpWithPassword(value, password, nextPath);
+        const result = await signUpWithPassword(
+          value,
+          password,
+          nextPath,
+          captchaToken,
+        );
         if (result.error) {
+          setCaptchaToken(null);
+          resetTurnstile();
           setError(result.error);
           return;
         }
@@ -276,22 +343,45 @@ export function LoginApp() {
       }
 
       if (method === "magic") {
+        // Prefer verifying a pasted email code when present.
+        if (otpCode.trim().length >= 6) {
+          const result = await verifyEmailOtp(value, otpCode);
+          if (result.error) {
+            setError(result.error);
+            return;
+          }
+          await syncProfileToSession();
+          setSaved(value);
+          setRealSession(true);
+          goAfterSignIn();
+          return;
+        }
+
         const result = await signInWithMagicLink(
           value,
           nextPath,
           mode === "signup",
+          captchaToken,
         );
         if (result.error) {
+          setCaptchaToken(null);
+          resetTurnstile();
           setError(result.error);
           return;
         }
-        setInfo(result.info ?? "Check your email.");
+        setMagicSent(true);
+        setInfo(
+          result.info ??
+            "Link sent — open it, or type the code from the email below.",
+        );
         return;
       }
 
       if (method === "reset") {
-        const result = await sendPasswordReset(value, "/login");
+        const result = await sendPasswordReset(value, "/login", captchaToken);
         if (result.error) {
+          setCaptchaToken(null);
+          resetTurnstile();
           setError(result.error);
           return;
         }
@@ -354,7 +444,7 @@ export function LoginApp() {
             : "Sign in with email and password.";
 
   const fieldClass =
-    "h-12 w-full rounded-xl border border-[#d4af7a]/12 bg-black/45 py-3 pl-11 pr-4 text-[14px] text-white outline-none transition placeholder:text-white/25 focus:border-[#d4af7a]/50 focus:bg-black/60 focus:ring-1 focus:ring-[#d4af7a]/25";
+    "h-[52px] w-full rounded-2xl border border-[#d4af7a]/14 bg-black/40 py-3.5 pl-11 pr-4 text-[14px] text-white outline-none transition placeholder:text-white/25 focus:border-[#d4af7a]/55 focus:bg-black/55 focus:ring-1 focus:ring-[#d4af7a]/30";
   const passwordFieldClass = `${fieldClass} pr-12`;
 
   return (
@@ -428,7 +518,7 @@ export function LoginApp() {
           </div>
 
           <p className="font-[family-name:var(--font-mono)] text-[11px] tracking-[0.12em] text-[#d4af7a]/35">
-            Secure access · email · Google · Apple · GitHub
+            Secure access · email · Google · GitHub
           </p>
         </section>
 
@@ -442,7 +532,7 @@ export function LoginApp() {
           </div>
 
           <div
-            className="login-panel relative mx-auto w-full max-w-[420px] overflow-hidden rounded-[24px] border border-[#d4af7a]/22 bg-[#0a0908]/94 p-7 shadow-[0_40px_100px_-40px_rgba(0,0,0,0.95),0_0_80px_-48px_rgba(212,175,122,0.35),0_0_0_1px_rgba(240,217,168,0.06)_inset] backdrop-blur-2xl sm:p-8"
+            className="login-panel relative mx-auto w-full max-w-[420px] overflow-hidden rounded-[28px] border border-[#d4af7a]/22 bg-[#0a0908]/94 p-8 shadow-[0_40px_100px_-40px_rgba(0,0,0,0.95),0_0_80px_-48px_rgba(212,175,122,0.35),0_0_0_1px_rgba(240,217,168,0.06)_inset] backdrop-blur-2xl sm:p-9"
             style={{ ["--login-panel-bg" as string]: "#0a0908" }}
           >
             <div
@@ -471,23 +561,19 @@ export function LoginApp() {
                     {saved}
                   </p>
                 </div>
-                {isExternalNext(nextPath) ? (
-                  <a
-                    href={nextPath}
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-b from-[#f0d9a8] to-[#d4af7a] px-4 py-3.5 text-[13px] font-semibold text-[#1a140c] transition hover:brightness-105"
-                  >
-                    Open academy
-                    <ArrowRight className="size-3.5" />
-                  </a>
-                ) : (
-                  <Link
-                    href={nextPath}
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-b from-[#f0d9a8] to-[#d4af7a] px-4 py-3.5 text-[13px] font-semibold text-[#1a140c] transition hover:brightness-105"
-                  >
-                    Enter vault
-                    <ArrowRight className="size-3.5" />
-                  </Link>
-                )}
+                {(() => {
+                  const dest = postAuthDestination(nextPath || "/");
+                  const toAcademy = dest.startsWith("/go/academy");
+                  return (
+                    <Link
+                      href={dest.startsWith("/") ? dest : "/"}
+                      className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-b from-[#f0d9a8] to-[#d4af7a] px-4 py-3.5 text-[13px] font-semibold text-[#1a140c] transition hover:brightness-105"
+                    >
+                      {toAcademy ? "Open academy" : "Enter vault"}
+                      <ArrowRight className="size-3.5" />
+                    </Link>
+                  );
+                })()}
                 <button
                   type="button"
                   onClick={() => void signOut()}
@@ -512,6 +598,8 @@ export function LoginApp() {
                         onClick={() => {
                           setMode(item.id);
                           setMethod("password");
+                          setOtpCode("");
+                          setMagicSent(false);
                           setError(null);
                           setInfo(null);
                         }}
@@ -529,7 +617,7 @@ export function LoginApp() {
 
                 <form
                   onSubmit={(e) => void onSubmit(e)}
-                  className="mt-5 space-y-4"
+                  className="mt-6 space-y-5"
                 >
                   {!recoveryMode && (
                     <>
@@ -544,7 +632,7 @@ export function LoginApp() {
                               <input
                                 type="text"
                                 autoComplete="name"
-                                required={!isAdminEmail(email)}
+                                required
                                 value={profile.fullName}
                                 onChange={(e) => {
                                   setProfile((p) => ({
@@ -567,7 +655,7 @@ export function LoginApp() {
                               <input
                                 type="tel"
                                 autoComplete="tel"
-                                required={!isAdminEmail(email)}
+                                required
                                 value={profile.phone}
                                 onChange={(e) => {
                                   setProfile((p) => ({
@@ -700,11 +788,22 @@ export function LoginApp() {
                   )}
 
                   {method === "magic" && !recoveryMode && (
-                    <p className="flex items-start gap-2 text-[12px] leading-relaxed text-white/40">
-                      <Sparkles className="mt-0.5 size-3.5 shrink-0 text-[#d4af7a]/50" />
-                      Check your inbox after sending — the link signs you in
-                      instantly.
-                    </p>
+                    <div className="space-y-3">
+                      <div className="flex items-end justify-between gap-3">
+                        <span className="font-[family-name:var(--font-mono)] text-[10px] uppercase tracking-[0.16em] text-white/40">
+                          Verification code
+                        </span>
+                        <span className="text-[11px] text-white/35">
+                          8 digits
+                        </span>
+                      </div>
+                      <OtpCodeInput value={otpCode} onChange={setOtpCode} />
+                      <p className="text-center text-[12px] leading-relaxed text-white/40">
+                        {magicSent
+                          ? "המייל בדרך — פתחו את הקישור, או הזינו את הקוד כאן"
+                          : "אחרי השליחה אפשר להיכנס עם הקישור או עם הקוד מהמייל"}
+                      </p>
+                    </div>
                   )}
 
                   {error && (
@@ -718,10 +817,22 @@ export function LoginApp() {
                     </p>
                   )}
 
+                  {!recoveryMode && (
+                    <div className="mb-1">
+                      <TurnstileField onToken={onCaptcha} />
+                    </div>
+                  )}
+
                   <button
                     type="submit"
-                    disabled={busy}
-                    className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-gradient-to-b from-[#f0d9a8] to-[#d4af7a] text-[13px] font-semibold text-[#1a140c] shadow-[0_12px_32px_-14px_rgba(212,175,122,0.9)] transition hover:brightness-105 disabled:opacity-60"
+                    disabled={
+                      busy ||
+                      (turnstileConfigured() &&
+                        !captchaToken &&
+                        !recoveryMode &&
+                        !(method === "magic" && otpCode.trim().length >= 6))
+                    }
+                    className="inline-flex h-[52px] w-full items-center justify-center gap-2 rounded-full bg-gradient-to-b from-[#f0d9a8] to-[#d4af7a] text-[13px] font-semibold text-[#1a140c] shadow-[0_12px_32px_-14px_rgba(212,175,122,0.9)] transition hover:brightness-105 disabled:opacity-60"
                   >
                     {busy ? (
                       <Loader2 className="size-4 animate-spin" />
@@ -733,7 +844,11 @@ export function LoginApp() {
                       : recoveryMode
                         ? "Save password"
                         : method === "magic"
-                          ? "Send magic link"
+                          ? otpCode.trim().length >= 6
+                            ? "Verify code & sign in"
+                            : magicSent
+                              ? "Send link again"
+                              : "Send magic link"
                           : method === "reset"
                             ? "Send reset email"
                             : mode === "signup"
@@ -747,6 +862,8 @@ export function LoginApp() {
                     type="button"
                     onClick={() => {
                       setMethod("password");
+                      setOtpCode("");
+                      setMagicSent(false);
                       setError(null);
                       setInfo(null);
                     }}
@@ -761,6 +878,8 @@ export function LoginApp() {
                     type="button"
                     onClick={() => {
                       setMethod("magic");
+                      setOtpCode("");
+                      setMagicSent(false);
                       setError(null);
                       setInfo(null);
                     }}
@@ -773,9 +892,7 @@ export function LoginApp() {
 
                 {!recoveryMode && (
                   <div className="mt-7">
-                    {mode === "signup" &&
-                      !profileReady &&
-                      !isAdminEmail(email) && (
+                    {mode === "signup" && !profileReady && (
                       <p className="mb-3 text-center text-[11px] text-white/35">
                         Name + phone required to create an account
                       </p>

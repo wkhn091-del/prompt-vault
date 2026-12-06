@@ -13,6 +13,20 @@ function publicSupabaseAnonKey(): string {
 
 let browserClient: SupabaseClient | null = null;
 
+/** ~90 days — stay signed in; re-login only after long idle, not mid-class. */
+export const AUTH_COOKIE_MAX_AGE = 60 * 60 * 24 * 90;
+
+export function longLivedAuthCookieOptions<
+  T extends Record<string, unknown> | undefined,
+>(options?: T) {
+  return {
+    path: "/",
+    sameSite: "lax" as const,
+    ...(options || {}),
+    maxAge: AUTH_COOKIE_MAX_AGE,
+  };
+}
+
 export function hasSupabaseEnv(): boolean {
   return Boolean(publicSupabaseUrl() && publicSupabaseAnonKey());
 }
@@ -27,14 +41,18 @@ export function createBrowserClient(): SupabaseClient {
     );
   }
   browserClient = createSupabaseBrowserClient(url, anon, {
-    cookieOptions: {
-      path: "/",
-      sameSite: "lax",
+    auth: {
+      persistSession: true,
+      autoRefreshToken: true,
+      detectSessionInUrl: true,
+      flowType: "pkce",
+    },
+    cookieOptions: longLivedAuthCookieOptions({
       secure:
         typeof window !== "undefined"
           ? window.location.protocol === "https:"
           : true,
-    },
+    }),
   });
   return browserClient;
 }

@@ -1,14 +1,27 @@
-<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>מפת הדרך — קורס Claude</title><style>html,body{margin:0;background:#070605}iframe{border:0;display:block;width:100%}
-.d{display:block}.m{display:none}@media (max-width:767px){.d{display:none}.m{display:block}}
-.dw,.mw{width:100%;overflow:hidden}.dw iframe{width:1600px;height:4430px;transform-origin:top right}.mw iframe{height:9998px;transform-origin:top right}</style></head><body>
-<div class="dw d"><iframe id="fd" src="map/map-claude.html" scrolling="no" title="מפת דסקטופ"></iframe></div>
-<div class="mw m"><iframe id="fm" src="map/map-claude-mobile.html" scrolling="no" title="מפת מובייל"></iframe></div>
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מפת הדרך — קורס Claude</title>
+<style>
+  html,body{margin:0;min-height:100%;background:#070605;color:#f5ede6;font-family:Heebo,Assistant,system-ui,sans-serif}
+  .boot{display:grid;place-items:center;min-height:100vh;padding:24px;text-align:center}
+  .boot p{margin:0;opacity:.7;font-size:14px}
+  a{color:#ffb35c}
+</style>
 <script>
-// map heights measured at build time (tools/map_index.py): desktop map at 1600px, mobile map at 390px
-const HD=4430,HM=9998;
-function fit(){const fd=document.getElementById('fd'),fm=document.getElementById('fm'),W=document.documentElement.clientWidth;
- const s=Math.min(1,W/1600);fd.style.transform='scale('+s+')';fd.parentElement.style.height=(HD*s)+'px';
- const m=Math.min(1,W/390);fm.style.width=m<1?'390px':'100%';fm.style.transform=m<1?'scale('+m+')':'';fm.parentElement.style.height=(HM*m)+'px';}
-fit();addEventListener('resize',fit);
-</script></body></html>
+  // No iframes — SiteForge sends X-Frame-Options: DENY, which blanked the old map embeds.
+  (function () {
+    var mobile = window.matchMedia("(max-width: 767px)").matches;
+    var target = mobile ? "map/map-claude-mobile.html" : "map/map-claude.html";
+    location.replace(target);
+  })();
+</script>
+</head>
+<body>
+  <div class="boot">
+    <p>פותחים את מפת הקורס… <a href="map/map-claude.html">דסקטופ</a> · <a href="map/map-claude-mobile.html">מובייל</a></p>
+  </div>
+</body>
+</html>

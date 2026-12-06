@@ -1,8 +1,18 @@
 import { createHmac, randomBytes, timingSafeEqual } from "crypto";
 import type { CourseId, ExamQuestion, RawExam } from "./types";
 
-const SESSION = () => process.env.SESSION_SECRET || "dev-session-secret-change-me";
-const CERT = () => process.env.CERT_SECRET || "dev-cert-secret-change-me";
+function requireSecret(name: string, fallbackDev: string): string {
+  const v = process.env[name]?.trim();
+  if (v) return v;
+  if (process.env.NODE_ENV === "production" || process.env.VERCEL === "1") {
+    throw new Error(`${name} is required in production`);
+  }
+  return fallbackDev;
+}
+
+const SESSION = () =>
+  requireSecret("SESSION_SECRET", "dev-session-secret-change-me");
+const CERT = () => requireSecret("CERT_SECRET", "dev-cert-secret-change-me");
 
 export type ShuffledOption = { id: string; text: string };
 

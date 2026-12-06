@@ -4,14 +4,17 @@ const supabaseHost =
   process.env.NEXT_PUBLIC_SUPABASE_URL?.replace(/^https?:\/\//, "").replace(
     /\/$/,
     "",
-  ) || "*.supabase.co";
+  ) || "";
+
+const academyOrigin =
+  process.env.NEXT_PUBLIC_ACADEMY_URL?.replace(/\/$/, "") ||
+  "https://siteforge-mu-five.vercel.app";
 
 /**
- * CSP hosts allowed for existing features:
- * - connect-src: Supabase Auth/API/Realtime
- * - img-src / media-src: Higgs, CloudFront, Supabase storage, Motionsites R2
- * - script/style: Next.js + inline (srcdoc previews run under sandbox alone)
- * - frame-src 'self': Animations embeds /kits/*.html in sandboxed iframes
+ * App CSP — single Supabase project host; Turnstile for captcha.
+ * Kit iframes keep a separate CSP (wasm / cdn.jsdelivr).
+ * Nonces for Next inline are not wired yet — keep 'unsafe-inline' for App Router.
+ * Drop 'unsafe-eval' on the main app shell (kits still need it).
  */
 const contentSecurityPolicy = [
   "default-src 'self'",
@@ -19,30 +22,40 @@ const contentSecurityPolicy = [
   "frame-ancestors 'none'",
   "object-src 'none'",
   "form-action 'self'",
-  "script-src 'self' 'unsafe-inline' 'unsafe-eval'",
+  "script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com",
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https://images.higgs.ai https://*.cloudfront.net https://*.supabase.co https://*.r2.dev",
   "media-src 'self' blob: https://*.cloudfront.net https://*.supabase.co https://*.r2.dev https://pub-86dc5b5484314368ac5436a674b0d919.r2.dev",
-  `connect-src 'self' https://${supabaseHost} wss://${supabaseHost} https://*.supabase.co wss://*.supabase.co`,
+  `connect-src 'self' ${academyOrigin} ${
+    supabaseHost
+      ? `https://${supabaseHost} wss://${supabaseHost}`
+      : "https://*.supabase.co wss://*.supabase.co"
+  } https://challenges.cloudflare.com`,
   "font-src 'self' data:",
   "worker-src 'self' blob:",
-  "frame-src 'self'",
+  "frame-src 'self' https://challenges.cloudflare.com",
 ].join("; ");
 
-/** Kit HTML must be frameable by this app (Browse / live preview). */
 const kitEmbedCsp = [
   "default-src 'self' data: blob:",
   "base-uri 'self'",
   "frame-ancestors 'self'",
   "object-src 'none'",
-  "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net",
+  "script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' https://cdn.jsdelivr.net",
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
   "img-src 'self' data: blob: https:",
   "media-src 'self' data: blob: https:",
   "font-src 'self' data: https://fonts.gstatic.com",
-  "connect-src 'self' https://cdn.jsdelivr.net",
+  `connect-src 'self' https://cdn.jsdelivr.net ${
+    supabaseHost ? `https://${supabaseHost}` : "https://*.supabase.co"
+  } https://*.cloudfront.net`,
   "worker-src 'self' blob:",
 ].join("; ");
+
+const noAiRobotsTag = {
+  key: "X-Robots-Tag",
+  value: "noai, noimageai, noindex, nofollow",
+};
 
 const securityHeaders = [
   { key: "X-Frame-Options", value: "DENY" },
@@ -52,7 +65,14 @@ const securityHeaders = [
     key: "Permissions-Policy",
     value: "camera=(), microphone=(), geolocation=()",
   },
+  {
+    key: "Strict-Transport-Security",
+    value: "max-age=63072000; includeSubDomains; preload",
+  },
+  { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
+  { key: "X-DNS-Prefetch-Control", value: "off" },
   { key: "Content-Security-Policy", value: contentSecurityPolicy },
+  noAiRobotsTag,
 ];
 
 const kitEmbedHeaders = [
@@ -60,15 +80,15 @@ const kitEmbedHeaders = [
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
   { key: "Content-Security-Policy", value: kitEmbedCsp },
+  noAiRobotsTag,
 ];
 
-/** Standalone demo HTML (Embers / Krung): fonts, Higgs images, CloudFront video. */
 const demoPageCsp = [
   "default-src 'self' data: blob:",
   "base-uri 'self'",
   "frame-ancestors 'self'",
   "object-src 'none'",
-  "script-src 'self' 'unsafe-inline' 'unsafe-eval'",
+  "script-src 'self' 'unsafe-inline'",
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
   "img-src 'self' data: blob: https:",
   "media-src 'self' data: blob: https:",
@@ -82,11 +102,12 @@ const demoPageHeaders = [
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
   { key: "Content-Security-Policy", value: demoPageCsp },
+  noAiRobotsTag,
 ];
 
 const nextConfig: NextConfig = {
-  // Keep the app simple — Cache Components + partial prefetch caused
-  // repeated RSC/Suspense remounts that looked like a full page refresh.
+  poweredByHeader: false,
+  productionBrowserSourceMaps: false,
   turbopack: {
     root: process.cwd(),
     rules: {
@@ -112,7 +133,6 @@ const nextConfig: NextConfig = {
         source: "/krung-travel.html",
         headers: demoPageHeaders,
       },
-      // Exclude /kits — those need SAMEORIGIN framing for live preview
       {
         source:
           "/((?!kits(?:/|$)|embers-foundry\\.html$|krung-travel\\.html$).*)",
@@ -120,6 +140,10 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/kits/:path*",
+        headers: kitEmbedHeaders,
+      },
+      {
+        source: "/api/kit/:path*",
         headers: kitEmbedHeaders,
       },
     ];

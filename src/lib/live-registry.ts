@@ -22,11 +22,12 @@ const BUILDERS: Record<string, () => string> = {
 };
 
 /**
- * Gated kit HTML via /api/kit (auth + coin unlock). Files still live under public/kits.
- * Keep in sync with public/kits/<slug>/index.html site cards (not motion demos).
+ * Public /kits URL — middleware rewrites to /api/kit (auth + coin unlock).
+ * Keep /kits/ prefix so LoopHtmlPreview treats it as a trusted live iframe src
+ * (relative assets + director injection). Do not point at /api/kit directly.
  */
 function kitIndex(slug: string): string {
-  return `/api/kit/${slug}/index.html`;
+  return `/kits/${slug}/index.html`;
 }
 
 const LIVE_SRC: Record<string, string> = {
@@ -63,8 +64,12 @@ const LIVE_SRC: Record<string, string> = {
   zestwell: kitIndex("zestwell"),
 };
 
+/**
+ * Public teaser stills (not under /kits — no auth gate on static images).
+ * Files live in public/kit-posters/<slug>.{jpg,webp,png}
+ */
 export function kitPosterSrc(slug: string): string {
-  return `/api/kit/${slug.toLowerCase()}/poster.jpg`;
+  return `/kit-posters/${slug.toLowerCase()}.jpg`;
 }
 
 export function localLivePreviewHtml(slug: string): string | null {

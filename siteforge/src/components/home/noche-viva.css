@@ -32,11 +32,11 @@
   direction: ltr;
 }
 
-/* Always-visible SiteForge mark — bottom-left of the street viewport */
+/* Always-visible SiteForge mark — top-left (LTR physical), profile stays top-right */
 .nv-brand {
   position: absolute;
   left: max(14px, env(safe-area-inset-left));
-  bottom: max(14px, env(safe-area-inset-bottom));
+  top: max(14px, env(safe-area-inset-top));
   z-index: 40;
   display: inline-flex;
   align-items: center;
@@ -184,19 +184,25 @@
   user-select: none;
 }
 
-/* Overlaid on the sticky night street — no page section below */
+/* Overlaid on the sticky night street — high enough that course 3 isn't clipped */
 .nv-courses {
   position: absolute;
   left: 50%;
-  top: clamp(22%, 24vh, 28%);
+  top: clamp(10%, 12vh, 16%);
   z-index: 5;
-  width: min(880px, calc(100% - 32px));
+  width: min(1040px, calc(100% - 28px));
+  max-height: min(78svh, 720px);
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   transform: translate(-50%, 36px);
   opacity: 0;
   pointer-events: none;
-  padding: 0;
+  padding: 0 2px 12px;
   color: #f4f2ee;
   will-change: opacity, transform;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(224, 138, 74, 0.45) transparent;
 }
 
 .nv-courses-intro {
@@ -225,13 +231,20 @@
 
 .nv-course-grid {
   display: grid;
-  gap: 14px;
+  gap: 12px;
   grid-template-columns: 1fr;
 }
 
 @media (min-width: 720px) {
   .nv-course-grid {
     grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Three courses: one row on wide screens so Claude isn't cut under the fold */
+@media (min-width: 980px) {
+  .nv-course-grid {
+    grid-template-columns: 1fr 1fr 1fr;
   }
 }
 
@@ -244,7 +257,7 @@
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   border-radius: 16px;
-  padding: 22px 20px;
+  padding: 18px 16px;
   text-decoration: none;
   color: inherit;
   box-shadow:
@@ -267,7 +280,7 @@
 .nv-card-en {
   margin: 0;
   font-family: "Black Ops One", Impact, fantasy;
-  font-size: clamp(24px, 4.2vw, 36px);
+  font-size: clamp(20px, 3.2vw, 28px);
   letter-spacing: 0.04em;
   color: #f4f2ee;
   text-shadow: 0 0 18px rgba(255, 140, 60, 0.28);
@@ -279,7 +292,7 @@
 .nv-card-he {
   margin: 8px 0 0;
   font-family: var(--font-heebo), sans-serif;
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 700;
   color: #ebe1d7;
 }
@@ -287,9 +300,13 @@
 .nv-card-blurb {
   margin: 10px 0 0;
   font-family: var(--font-heebo), sans-serif;
-  font-size: 13px;
-  line-height: 1.5;
+  font-size: 12.5px;
+  line-height: 1.45;
   color: rgba(235, 225, 215, 0.62);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .nv-card-stats {
@@ -318,11 +335,9 @@
 
 @media (max-width: 719px) {
   .nv-courses {
-    top: 20%;
+    top: 14%;
     width: min(100% - 24px, 420px);
-    max-height: 68svh;
-    overflow-y: auto;
-    overscroll-behavior: contain;
+    max-height: 72svh;
   }
 
   .nv-card-blurb {

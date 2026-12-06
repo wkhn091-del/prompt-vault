@@ -1,43 +1,71 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { isAdminEmail } from "@/lib/admin";
+import { authFetch } from "@/lib/auth-fetch";
 import { createBrowserClient, hasSupabaseEnv } from "@/lib/supabase";
 
-/** True only when the signed-in user email is in NEXT_PUBLIC_ADMIN_EMAILS. */
-export function useIsAdmin(): { isAdmin: boolean; ready: boolean; email: string | null } {
+/**
+ * Admin UI flag from server `/api/me` — never compares against an email list
+ * in the browser bundle.
+ */
+export function useIsAdmin(): {
+  isAdmin: boolean;
+  ready: boolean;
+  email: string | null;
+} {
   const [email, setEmail] = useState<string | null>(null);
+  const [isAdmin, setIsAdmin] = useState(false);
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
     let unsub: (() => void) | undefined;
 
-    async function run() {
+    async function refresh() {
       if (!hasSupabaseEnv()) {
         if (!cancelled) {
           setEmail(null);
+          setIsAdmin(false);
           setReady(true);
         }
         return;
       }
       try {
-        const supabase = createBrowserClient();
-        const { data } = await supabase.auth.getSession();
+        const res = await authFetch("/api/me");
+        if (!res.ok) {
+          if (!cancelled) {
+            setIsAdmin(false);
+            setReady(true);
+          }
+          return;
+        }
+        const body = (await res.json()) as {
+          email?: string | null;
+          isAdmin?: boolean;
+        };
         if (!cancelled) {
-          setEmail(data.session?.user?.email ?? null);
+          setEmail(body.email ?? null);
+          setIsAdmin(Boolean(body.isAdmin));
           setReady(true);
         }
-        const { data: sub } = supabase.auth.onAuthStateChange((_e, session) => {
-          setEmail(session?.user?.email ?? null);
+      } catch {
+        if (!cancelled) {
+          setIsAdmin(false);
           setReady(true);
+        }
+      }
+    }
+
+    async function run() {
+      await refresh();
+      try {
+        const supabase = createBrowserClient();
+        const { data: sub } = supabase.auth.onAuthStateChange(() => {
+          void refresh();
         });
         unsub = () => sub.subscription.unsubscribe();
       } catch {
-        if (!cancelled) {
-          setEmail(null);
-          setReady(true);
-        }
+        /* ignore */
       }
     }
 
@@ -48,9 +76,5 @@ export function useIsAdmin(): { isAdmin: boolean; ready: boolean; email: string 
     };
   }, []);
 
-  return {
-    isAdmin: isAdminEmail(email),
-    ready,
-    email,
-  };
+  return { isAdmin, ready, email };
 }

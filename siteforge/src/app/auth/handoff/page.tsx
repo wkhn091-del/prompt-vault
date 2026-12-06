@@ -1,29 +1,78 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { PremiumHandoff } from "../../../components/PremiumHandoff";
 import { createBrowserClient, hasSupabaseEnv } from "../../../lib/supabase";
+import { safeNextPath } from "../../../lib/safe-next";
+
+const SSO_KEY = "sf-sso-pending-v1";
+const SSO_NEXT_KEY = "sf-sso-next-v1";
+
+type Pending = { access_token: string; refresh_token: string };
+
+function readPendingFromHash(): Pending | null {
+  const hash =
+    typeof window !== "undefined" ? window.location.hash.slice(1) : "";
+  if (!hash) return null;
+  const params = new URLSearchParams(hash);
+  const access_token = params.get("access_token");
+  const refresh_token = params.get("refresh_token");
+  if (!access_token || !refresh_token) return null;
+  return { access_token, refresh_token };
+}
+
+function readPendingFromStorage(): Pending | null {
+  try {
+    const raw = sessionStorage.getItem(SSO_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as Pending;
+    if (!parsed?.access_token || !parsed?.refresh_token) return null;
+    return parsed;
+  } catch {
+    return null;
+  }
+}
 
 /**
  * Receives Vault SSO tokens from the URL hash and establishes a local session.
+ * Tokens are mirrored to sessionStorage first so React Strict Mode remount
+ * (which clears the hash) does not drop the SSO mid-flight.
  */
-export default function AuthHandoffPage() {
+function AuthHandoffInner() {
+  const searchParams = useSearchParams();
   const [status, setStatus] = useState("מתחברים…");
 
   useEffect(() => {
     let cancelled = false;
 
     async function run() {
-      const hash = typeof window !== "undefined" ? window.location.hash.slice(1) : "";
-      const params = new URLSearchParams(hash);
-      const access_token = params.get("access_token");
-      const refresh_token = params.get("refresh_token");
-
-      // Clear tokens from the address bar ASAP
-      if (hash) {
-        window.history.replaceState(null, "", "/auth/handoff");
+      const resumeFromQuery = safeNextPath(searchParams.get("next"));
+      if (resumeFromQuery && resumeFromQuery !== "/") {
+        try {
+          sessionStorage.setItem(SSO_NEXT_KEY, resumeFromQuery);
+        } catch {
+          /* private mode */
+        }
       }
 
-      if (!access_token || !refresh_token) {
+      let pending = readPendingFromHash();
+      if (pending) {
+        try {
+          sessionStorage.setItem(SSO_KEY, JSON.stringify(pending));
+        } catch {
+          /* private mode */
+        }
+        const keepNext =
+          resumeFromQuery && resumeFromQuery !== "/"
+            ? `?next=${encodeURIComponent(resumeFromQuery)}`
+            : "";
+        window.history.replaceState(null, "", `/auth/handoff${keepNext}`);
+      } else {
+        pending = readPendingFromStorage();
+      }
+
+      if (!pending) {
         window.location.replace("/");
         return;
       }
@@ -33,20 +82,35 @@ export default function AuthHandoffPage() {
         return;
       }
 
+      let landOn = "/";
+      try {
+        landOn = safeNextPath(
+          sessionStorage.getItem(SSO_NEXT_KEY) || resumeFromQuery || "/",
+        );
+      } catch {
+        landOn = resumeFromQuery || "/";
+      }
+
       try {
         const supabase = createBrowserClient();
         const { error } = await supabase.auth.setSession({
-          access_token,
-          refresh_token,
+          access_token: pending.access_token,
+          refresh_token: pending.refresh_token,
         });
         if (cancelled) return;
+        try {
+          sessionStorage.removeItem(SSO_KEY);
+          sessionStorage.removeItem(SSO_NEXT_KEY);
+        } catch {
+          /* ignore */
+        }
         if (error) {
           setStatus(error.message);
           window.setTimeout(() => window.location.replace("/"), 1500);
           return;
         }
         setStatus("מחוברים — נכנסים…");
-        window.location.replace("/");
+        window.location.replace(landOn.startsWith("/") ? landOn : "/");
       } catch (e) {
         if (cancelled) return;
         setStatus(e instanceof Error ? e.message : "שגיאת התחברות");
@@ -58,14 +122,27 @@ export default function AuthHandoffPage() {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [searchParams]);
 
   return (
-    <div
-      className="flex min-h-svh items-center justify-center bg-[#070605] text-white"
-      dir="rtl"
+    <PremiumHandoff
+      status={status}
+      subtitle="חיבור מאובטח · Prompt Vault → SiteForge"
+    />
+  );
+}
+
+export default function AuthHandoffPage() {
+  return (
+    <Suspense
+      fallback={
+        <PremiumHandoff
+          status="מתחברים…"
+          subtitle="חיבור מאובטח · Prompt Vault → SiteForge"
+        />
+      }
     >
-      <p className="text-[14px] text-white/55">{status}</p>
-    </div>
+      <AuthHandoffInner />
+    </Suspense>
   );
 }

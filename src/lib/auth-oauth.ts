@@ -1,6 +1,10 @@
 import { createBrowserClient, hasSupabaseEnv } from "@/lib/supabase";
 
-/** Google / Apple / GitHub via Supabase OAuth — shown on the login page. */
+/**
+ * Social login buttons — only list providers enabled in Supabase
+ * (Authentication → Providers). Disabled ones return
+ * "Unsupported provider: provider is not enabled".
+ */
 export const SHOW_SOCIAL_LOGIN = true;
 
 export type OAuthProviderId = "google" | "apple" | "github";
@@ -10,9 +14,9 @@ export type OAuthProvider = {
   label: string;
 };
 
+/** Providers we wire in the UI — GitHub must also be ON in Supabase. */
 export const OAUTH_PROVIDERS: OAuthProvider[] = [
   { id: "google", label: "Continue with Google" },
-  { id: "apple", label: "Continue with Apple" },
   { id: "github", label: "Continue with GitHub" },
 ];
 

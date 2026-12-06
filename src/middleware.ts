@@ -1,12 +1,15 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { isAiScraperRequest } from "@/lib/ai-scraper-guard";
 
 const PUBLIC_PREFIXES = [
   "/login",
-  "/auth/callback",
+  "/auth",
   "/api/mcp",
   "/api/oauth",
   "/.well-known",
   "/robots.txt",
+  "/manifest.webmanifest",
+  "/sw.js",
 ];
 
 function isPublicPath(pathname: string): boolean {
@@ -35,15 +38,28 @@ function isPublicPath(pathname: string): boolean {
  * Token refresh stays on the browser client (autoRefreshToken).
  */
 function hasSupabaseAuthCookie(request: NextRequest): boolean {
-  return request.cookies.getAll().some((c) => {
+  const cookies = request.cookies.getAll();
+  // Full token or chunked sb-*-auth-token.0 / .1 cookies from @supabase/ssr.
+  return cookies.some((c) => {
     const n = c.name;
     if (!n.includes("auth-token")) return false;
-    return c.value.length > 10;
+    return Boolean(c.value && c.value.length > 5);
   });
 }
 
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
+
+  // AI URL-fetch scrapers: hard deny (does not affect real browsers).
+  if (isAiScraperRequest(request.headers.get("user-agent"))) {
+    return new NextResponse("Forbidden", {
+      status: 403,
+      headers: {
+        "X-Robots-Tag": "noai, noimageai, noindex, nofollow",
+        "Cache-Control": "no-store",
+      },
+    });
+  }
 
   // Legacy public kit URLs → gated API (cookie checked inside the route).
   if (pathname === "/kits" || pathname.startsWith("/kits/")) {

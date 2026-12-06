@@ -1,12 +1,14 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createReadStream, existsSync, statSync } from "fs";
-import { extname, join, normalize, resolve, sep } from "path";
+import { extname, normalize, resolve, sep } from "path";
 import { Readable } from "stream";
+import { auditLog } from "@/lib/audit-log";
 import {
   getRequestUser,
   isKitTeaserPath,
-  userHasLiveUnlock,
+  userHasLiveUnlockAsync,
 } from "@/lib/kit-access";
+import { clientIp, rateLimit } from "@/lib/rate-limit";
 
 export const runtime = "nodejs";
 
@@ -32,6 +34,9 @@ const MIME: Record<string, string> = {
   ".map": "application/json",
   ".txt": "text/plain; charset=utf-8",
   ".md": "text/markdown; charset=utf-8",
+  ".zip": "application/zip",
+  ".glb": "model/gltf-binary",
+  ".gltf": "model/gltf+json",
 };
 
 function safeJoinKits(slug: string, parts: string[]): string | null {
@@ -48,17 +53,32 @@ function safeJoinKits(slug: string, parts: string[]): string | null {
 }
 
 async function serveKit(req: NextRequest, ctx: Ctx) {
+  const ip = clientIp(req);
   const { slug, path: pathParts } = await ctx.params;
   const parts = pathParts?.length ? pathParts : ["index.html"];
   const rel = parts.join("/");
 
   const user = await getRequestUser(req);
+  // Prefer per-user bucket so classroom NAT (shared IP) does not 429 students.
+  const rlKey = user?.id ? `kit:u:${user.id}` : `kit:ip:${ip}`;
+  const limited = rateLimit(rlKey, 900, 60_000);
+  if (!limited.ok) {
+    auditLog("rate_limited", { route: "kit", ip });
+    return NextResponse.json({ error: "Too many requests." }, { status: 429 });
+  }
+
   if (!user) {
+    auditLog("kit.denied", { reason: "auth", slug, ip });
     return NextResponse.json({ error: "Sign in required." }, { status: 401 });
   }
 
   const teaser = isKitTeaserPath(rel);
-  if (!teaser && !userHasLiveUnlock(user, slug)) {
+  if (!teaser && !(await userHasLiveUnlockAsync(user, slug))) {
+    auditLog("kit.denied", {
+      reason: "locked",
+      slug,
+      email: user.email,
+    });
     return NextResponse.json(
       { error: "Unlock this site with academy coins first." },
       { status: 402 },
@@ -83,6 +103,9 @@ async function serveKit(req: NextRequest, ctx: Ctx) {
         ? "private, max-age=300"
         : "private, no-store",
       "X-Content-Type-Options": "nosniff",
+      // Kits are framed by this app (Browse / live preview).
+      // Full kit CSP (incl. wasm for Butterly GLB) comes from next.config headers.
+      "X-Frame-Options": "SAMEORIGIN",
     },
   });
 }

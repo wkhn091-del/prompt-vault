@@ -1,7 +1,6 @@
-/* Prompt Vault installability SW — network-first; shell fallback offline. */
-const CACHE = "prompt-vault-shell-v12";
+/* Prompt Vault SW — icons only. Never cache HTML/auth (breaks classroom sessions). */
+const CACHE = "prompt-vault-shell-v14";
 const PRECACHE = [
-  "/",
   "/icons/icon-192-v2.png",
   "/icons/icon-512-v2.png",
   "/manifest.webmanifest",
@@ -40,26 +39,33 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
+  // Let the network handle pages, APIs, auth, RSC — cookies stay correct.
   if (
+    req.mode === "navigate" ||
     url.pathname.startsWith("/api") ||
     url.pathname.startsWith("/auth") ||
+    url.pathname.startsWith("/login") ||
+    url.pathname.startsWith("/_next") ||
     url.searchParams.has("_rsc")
   ) {
     return;
   }
 
+  // Cache only static icons / manifest.
+  if (
+    !url.pathname.startsWith("/icons/") &&
+    url.pathname !== "/manifest.webmanifest"
+  ) {
+    return;
+  }
+
   event.respondWith(
-    fetch(req)
-      .then((res) => {
-        if (
-          res.ok &&
-          (req.mode === "navigate" || url.pathname.startsWith("/icons/"))
-        ) {
-          const copy = res.clone();
-          caches.open(CACHE).then((cache) => cache.put(req, copy));
-        }
-        return res;
-      })
-      .catch(() => caches.match(req).then((hit) => hit || caches.match("/"))),
+    caches.open(CACHE).then(async (cache) => {
+      const hit = await cache.match(req);
+      if (hit) return hit;
+      const res = await fetch(req);
+      if (res.ok) void cache.put(req, res.clone());
+      return res;
+    }),
   );
 });

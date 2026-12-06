@@ -28,6 +28,7 @@ function redirectTo(nextPath = "/"): string {
 export async function signInWithPassword(
   email: string,
   password: string,
+  captchaToken?: string | null,
 ): Promise<AuthResult> {
   const supabase = ensureSupabase();
   if (!supabase) {
@@ -36,6 +37,7 @@ export async function signInWithPassword(
   const { data, error } = await supabase.auth.signInWithPassword({
     email: email.trim().toLowerCase(),
     password,
+    options: { captchaToken: captchaToken || undefined },
   });
   if (error) {
     const msg = error.message || "Sign in failed.";
@@ -61,6 +63,7 @@ export async function signUpWithPassword(
   email: string,
   password: string,
   nextPath = "/",
+  captchaToken?: string | null,
 ): Promise<AuthResult> {
   const supabase = ensureSupabase();
   if (!supabase) {
@@ -73,6 +76,7 @@ export async function signUpWithPassword(
     password,
     options: {
       emailRedirectTo: redirectTo(nextPath),
+      ...(captchaToken ? { captchaToken } : {}),
     },
   });
   if (error) {
@@ -114,6 +118,7 @@ export async function signInWithMagicLink(
   email: string,
   nextPath = "/",
   createUser = false,
+  captchaToken?: string | null,
 ): Promise<AuthResult> {
   const supabase = ensureSupabase();
   if (!supabase) {
@@ -124,6 +129,7 @@ export async function signInWithMagicLink(
     options: {
       emailRedirectTo: redirectTo(nextPath),
       shouldCreateUser: createUser,
+      captchaToken: captchaToken || undefined,
     },
   });
   if (error) {
@@ -144,9 +150,50 @@ export async function signInWithMagicLink(
   };
 }
 
+/** Verify the numeric code from the magic-link / OTP email. */
+export async function verifyEmailOtp(
+  email: string,
+  token: string,
+): Promise<AuthResult> {
+  const supabase = ensureSupabase();
+  if (!supabase) {
+    return { error: "Supabase is not configured." };
+  }
+  const code = token.replace(/\s+/g, "").trim();
+  if (!code || code.length < 6) {
+    return { error: "Enter the full code from your email." };
+  }
+  const { data, error } = await supabase.auth.verifyOtp({
+    email: email.trim().toLowerCase(),
+    token: code,
+    type: "email",
+  });
+  if (error) {
+    // Magic-link mails sometimes verify as type magiclink.
+    const retry = await supabase.auth.verifyOtp({
+      email: email.trim().toLowerCase(),
+      token: code,
+      type: "magiclink",
+    });
+    if (retry.error) {
+      return {
+        error:
+          error.message ||
+          retry.error.message ||
+          "Invalid or expired code. Request a new link.",
+      };
+    }
+    if (retry.data.user?.email) saveEmail(retry.data.user.email);
+    return {};
+  }
+  if (data.user?.email) saveEmail(data.user.email);
+  return {};
+}
+
 export async function sendPasswordReset(
   email: string,
   nextPath = "/login",
+  captchaToken?: string | null,
 ): Promise<AuthResult> {
   const supabase = ensureSupabase();
   if (!supabase) {
@@ -154,7 +201,10 @@ export async function sendPasswordReset(
   }
   const { error } = await supabase.auth.resetPasswordForEmail(
     email.trim().toLowerCase(),
-    { redirectTo: redirectTo(nextPath) },
+    {
+      redirectTo: redirectTo(nextPath),
+      captchaToken: captchaToken || undefined,
+    },
   );
   if (error) return { error: error.message };
   return { info: "Password reset email sent — check your inbox." };

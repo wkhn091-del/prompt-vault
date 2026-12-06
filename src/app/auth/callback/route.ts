@@ -1,7 +1,14 @@
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
 import { NextResponse, type NextRequest } from "next/server";
-import { safeNextPath, isExternalNext } from "@/lib/safe-next";
+import { auditLog } from "@/lib/audit-log";
+import {
+  safeNextPath,
+  isExternalNext,
+  postAuthDestination,
+} from "@/lib/safe-next";
+import { longLivedAuthCookieOptions } from "@/lib/supabase";
+import { clientIp } from "@/lib/rate-limit";
 
 /**
  * Server-side OAuth / magic-link callback.
@@ -18,13 +25,21 @@ export async function GET(request: NextRequest) {
 
   const origin = url.origin;
 
+  const ip = clientIp(request);
+
   if (oauthError) {
+    auditLog("auth.login_fail", {
+      reason: "oauth_error",
+      ip,
+      detail: String(oauthError).slice(0, 80),
+    });
     return NextResponse.redirect(
       new URL(`/login?error=${encodeURIComponent(oauthError)}`, origin),
     );
   }
 
   if (!code) {
+    auditLog("auth.login_fail", { reason: "missing_code", ip });
     return NextResponse.redirect(
       new URL("/login?error=Missing%20auth%20code.%20Try%20again.", origin),
     );
@@ -46,22 +61,38 @@ export async function GET(request: NextRequest) {
       },
       setAll(cookiesToSet) {
         cookiesToSet.forEach(({ name, value, options }) => {
-          cookieStore.set(name, value, options);
+          // Keep students signed in for months (not session-only cookies).
+          cookieStore.set(
+            name,
+            value,
+            longLivedAuthCookieOptions(options as Record<string, unknown>),
+          );
         });
       },
     },
   });
 
-  const { error } = await supabase.auth.exchangeCodeForSession(code);
+  const { data: sessionData, error } =
+    await supabase.auth.exchangeCodeForSession(code);
 
   if (error) {
+    auditLog("auth.login_fail", {
+      reason: "exchange",
+      ip,
+      detail: error.message.slice(0, 80),
+    });
     const msg = /code verifier/i.test(error.message)
       ? "Sign-in expired. Close other tabs, then try Continue with Google again from this same site."
-      : error.message;
+      : "Sign-in failed. Try again.";
     return NextResponse.redirect(
       new URL(`/login?error=${encodeURIComponent(msg)}`, origin),
     );
   }
+
+  auditLog("auth.login_ok", {
+    ip,
+    email: sessionData.user?.email ?? null,
+  });
 
   const fullNameRaw = cookieStore.get("pv_full_name")?.value;
   const phoneRaw = cookieStore.get("pv_phone")?.value;
@@ -79,9 +110,13 @@ export async function GET(request: NextRequest) {
     return NextResponse.redirect(new URL("/login?type=recovery", origin));
   }
 
-  if (isExternalNext(next)) {
-    return NextResponse.redirect(next);
+  // Academy absolute URLs → /go/academy SSO bridge (never bare cross-origin).
+  const dest = postAuthDestination(next);
+  if (isExternalNext(dest)) {
+    return NextResponse.redirect(dest);
   }
 
-  return NextResponse.redirect(new URL(next.startsWith("/") ? next : "/", origin));
+  return NextResponse.redirect(
+    new URL(dest.startsWith("/") ? dest : "/", origin),
+  );
 }

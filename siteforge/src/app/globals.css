@@ -705,3 +705,38 @@ body {
     transition: none !important;
   }
 }
+
+/* Premium SSO handoff — Vault ↔ Academy */
+@keyframes premium-handoff-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes premium-handoff-bar {
+  0% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+.premium-handoff-float {
+  animation: premium-handoff-float 2.4s ease-in-out infinite;
+}
+
+.premium-handoff-bar {
+  animation: premium-handoff-bar 1.35s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .premium-handoff-float,
+  .premium-handoff-bar {
+    animation: none !important;
+  }
+}

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { AuthBar } from "../auth/AuthBar";
+import { VaultBackButton } from "../VaultBackButton";
 import {
   FACADE_S,
   LEDGE_LUT,
@@ -139,8 +140,8 @@ export function NocheVivaHero({ courses }: { courses: CourseCard[] }) {
       if (title) {
         const fs = Math.min(0.1 * H, 0.12 * W);
         title.style.fontSize = `${fs}px`;
-        // High on the street — room for cards beneath once night lands
-        title.style.top = "18%";
+        // Higher — three course cards need room once night lands
+        title.style.top = "12%";
         title.style.left = "50%";
       }
 
@@ -197,13 +198,13 @@ export function NocheVivaHero({ courses }: { courses: CourseCard[] }) {
         title.style.filter = `blur(${(1 - reveal) * 6}px)`;
       }
 
-      // Cards only once the street is dark — match night palette, no page below
+      // Cards after deeper night — keep scrolling the street, then the courses rise in
       const courses = coursesRef.current;
       if (courses) {
-        const cardRaw = Math.min(1, Math.max(0, (night - 0.42) / 0.48));
+        const cardRaw = Math.min(1, Math.max(0, (night - 0.58) / 0.36));
         const cardReveal = cardRaw * cardRaw * (3 - 2 * cardRaw);
         courses.style.opacity = String(cardReveal);
-        courses.style.transform = `translate(-50%, ${((1 - cardReveal) * 36).toFixed(1)}px)`;
+        courses.style.transform = `translate(-50%, ${((1 - cardReveal) * 48).toFixed(1)}px)`;
         courses.style.pointerEvents = cardReveal > 0.55 ? "auto" : "none";
         courses.setAttribute("aria-hidden", cardReveal < 0.2 ? "true" : "false");
       }
@@ -473,7 +474,14 @@ export function NocheVivaHero({ courses }: { courses: CourseCard[] }) {
 
   return (
     <>
-      <AuthBar floating />
+      <div className="pointer-events-none fixed top-[max(14px,env(safe-area-inset-top))] right-[max(14px,env(safe-area-inset-right))] z-[60] flex items-center gap-2">
+        <div className="pointer-events-auto">
+          <VaultBackButton />
+        </div>
+        <div className="pointer-events-auto relative">
+          <AuthBar />
+        </div>
+      </div>
       <div className="nv-track" ref={trackRef}>
         <main className="nv-hero" ref={heroRef}>
           <div className="nv-world" aria-hidden>
@@ -500,7 +508,7 @@ export function NocheVivaHero({ courses }: { courses: CourseCard[] }) {
           >
             <header className="nv-courses-intro">
               <p className="nv-courses-kicker">CHOOSE YOUR COURSE</p>
-              <h2 className="nv-courses-head">שני מסלולים · הכל באתר</h2>
+              <h2 className="nv-courses-head">שלושה מסלולים · הכל באתר</h2>
             </header>
             <div className="nv-course-grid">
               {courses.map((c) => (

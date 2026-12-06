@@ -3,6 +3,9 @@
 import { useEffect, useState } from "react";
 import {
   Check,
+  Code2,
+  Copy,
+  Download,
   ExternalLink,
   Film,
   Heart,
@@ -22,6 +25,11 @@ import type { PromptDTO } from "@/lib/types";
 import { CopyPromptMenu } from "./CopyPromptMenu";
 import { GoldCoin } from "./GoldCoin";
 import { MediaPreview } from "./MediaPreview";
+
+function kitZipUrl(slug: string | null | undefined): string | null {
+  if (!slug) return null;
+  return `/kits/${slug.toLowerCase()}/kit.zip`;
+}
 
 type PreviewModalProps = {
   prompt: PromptDTO | null;
@@ -58,6 +66,8 @@ export function PreviewModal({
   const [videoOk, setVideoOk] = useState(false);
   const [view, setView] = useState<"video" | "html">("video");
   const [kitHtml, setKitHtml] = useState<string | null>(null);
+  const [zipOk, setZipOk] = useState(false);
+  const [mdCopied, setMdCopied] = useState(false);
   const { isAdmin } = useIsAdmin();
 
   useEffect(() => {
@@ -68,8 +78,33 @@ export function PreviewModal({
     setVideoBusy(false);
     setVideoOk(false);
     setKitHtml(null);
+    setZipOk(false);
+    setMdCopied(false);
     setView(preferHtml ? "html" : "video");
   }, [prompt?.id, preferHtml]);
+
+  useEffect(() => {
+    if (!prompt?.slug) {
+      setZipOk(false);
+      return;
+    }
+    const zip = kitZipUrl(prompt.slug);
+    if (!zip) {
+      setZipOk(false);
+      return;
+    }
+    let cancelled = false;
+    void fetch(zip, { method: "HEAD", cache: "no-store" })
+      .then((res) => {
+        if (!cancelled) setZipOk(res.ok);
+      })
+      .catch(() => {
+        if (!cancelled) setZipOk(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [prompt?.slug]);
 
   useEffect(() => {
     if (!prompt) return;
@@ -117,14 +152,7 @@ export function PreviewModal({
     Boolean(resolvedHtml && resolvedHtml.trim().length > 20) || hasKitSrc;
   const editingHtml = showHtmlEditor && !hasHtml;
 
-  const hasVideo =
-    !locked &&
-    Boolean(
-      prompt.mediaUrl &&
-        (prompt.mediaType === "video" ||
-          /\/media(\?|$)/i.test(prompt.mediaUrl) ||
-          /\.(mp4|webm|mov)(\?|#|$)/i.test(prompt.mediaUrl)),
-    );
+  const hasVideo = !locked && prompt.mediaType === "video";
   const showHtmlView = hasHtml && (view === "html" || !hasVideo);
 
   async function browseHtml() {
@@ -245,12 +273,12 @@ export function PreviewModal({
                     : "text-white/60 hover:text-white"
                 }`}
               >
-                HTML
+                HTML loop
               </button>
             </div>
           )}
           <MediaPreview
-            mediaUrl={locked ? null : prompt.mediaUrl}
+            mediaUrl={prompt.mediaUrl}
             mediaType={prompt.mediaType}
             previewHtml={locked ? null : resolvedHtml}
             backdropColor={prompt.backdropColor}
@@ -258,7 +286,9 @@ export function PreviewModal({
             slug={prompt.slug}
             liveMode="modal"
             preferHtml={showHtmlView && !locked}
+            demoLoop={showHtmlView && !locked}
             locked={locked}
+            className="absolute inset-0 h-full w-full"
           />
         </div>
 
@@ -310,6 +340,53 @@ export function PreviewModal({
                 </>
               ) : (
                 <>
+                  {hasHtml && (
+                    <div className="flex flex-wrap gap-2">
+                      <button
+                        type="button"
+                        onClick={() => setView("html")}
+                        className={`inline-flex flex-1 items-center justify-center gap-1.5 rounded-full px-3.5 py-2.5 text-[12px] font-semibold transition ${
+                          showHtmlView
+                            ? "bg-white text-black"
+                            : "border border-white/[0.12] bg-white/[0.04] text-white/85 hover:border-white/25 hover:bg-white/[0.08]"
+                        }`}
+                      >
+                        <Code2 className="size-3.5" />
+                        HTML
+                      </button>
+                      {zipOk && (
+                        <a
+                          href={kitZipUrl(prompt.slug) || "#"}
+                          download
+                          className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full border border-white/[0.12] bg-white/[0.04] px-3.5 py-2.5 text-[12px] font-semibold text-white/85 transition hover:border-white/25 hover:bg-white/[0.08]"
+                        >
+                          <Download className="size-3.5" />
+                          ZIP
+                        </a>
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => {
+                          void navigator.clipboard
+                            .writeText(prompt.promptText)
+                            .then(() => {
+                              setMdCopied(true);
+                              onCopied();
+                              window.setTimeout(() => setMdCopied(false), 1600);
+                            });
+                        }}
+                        className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full border border-white/[0.12] bg-white/[0.04] px-3.5 py-2.5 text-[12px] font-semibold text-white/85 transition hover:border-white/25 hover:bg-white/[0.08]"
+                      >
+                        {mdCopied ? (
+                          <Check className="size-3.5 text-emerald-400" />
+                        ) : (
+                          <Copy className="size-3.5" />
+                        )}
+                        {mdCopied ? "Copied" : "MD"}
+                      </button>
+                    </div>
+                  )}
+
                   {hasHtml && (
                     <button
                       type="button"
@@ -406,8 +483,8 @@ export function PreviewModal({
 
             {hasHtml && (
               <p className="mt-5 text-[12px] leading-relaxed text-white/30">
-                Switch to HTML to scroll inside the live site, or Browse / Copy
-                the full file.
+                HTML · ZIP · MD on the side. HTML loop plays the Motionsites
+                demo reel — Browse opens the live site full-tab.
               </p>
             )}
           </div>

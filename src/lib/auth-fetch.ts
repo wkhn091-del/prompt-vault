@@ -1,5 +1,6 @@
 "use client";
 
+import { ensureFreshSession } from "@/lib/auth-keepalive";
 import { createBrowserClient, hasSupabaseEnv } from "@/lib/supabase";
 
 /** Attach Bearer access token from the browser Supabase session. */
@@ -19,12 +20,8 @@ export async function authHeaders(
   if (!hasSupabaseEnv()) return base;
   try {
     const supabase = createBrowserClient();
-    let { data } = await supabase.auth.getSession();
-    if (!data.session?.access_token) {
-      const refreshed = await supabase.auth.refreshSession();
-      data = refreshed.data;
-    }
-    const token = data.session?.access_token;
+    const session = await ensureFreshSession(supabase);
+    const token = session?.access_token;
     if (token) base.Authorization = `Bearer ${token}`;
   } catch {
     /* ignore */
