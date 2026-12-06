@@ -40,12 +40,9 @@ async function MedalsInner({
   searchParams: Promise<{ course?: string }>;
 }) {
   const sp = await searchParams;
-  const initial: CourseId =
-    sp.course === "agents" ||
-    sp.course === "sites" ||
-    sp.course === "claude"
-      ? sp.course
-      : "sites";
+  const initial: CourseId = listCourseIds().includes(sp.course as CourseId)
+    ? (sp.course as CourseId)
+    : "sites";
   return <MedalsClient courses={buildCourses()} initialCourse={initial} />;
 }
 

@@ -1,6 +1,12 @@
 /** Raw course JSON from content/courses/*.json (ZIP source of truth). */
 
-export type CourseId = "sites" | "agents" | "claude";
+export type CourseId =
+  | "sites"
+  | "agents"
+  | "claude"
+  | "chatgpt"
+  | "claude-code"
+  | "gemini";
 
 export type ScriptCard = {
   id: string;

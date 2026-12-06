@@ -17,5 +17,5 @@ export function loadExam(id: CourseId): RawExam {
 }
 
 export function listCourseIds(): CourseId[] {
-  return ["sites", "agents", "claude"];
+  return ["sites", "agents", "claude", "chatgpt", "claude-code", "gemini"];
 }

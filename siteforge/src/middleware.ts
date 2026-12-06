@@ -35,9 +35,11 @@ function isPublicAsset(pathname: string): boolean {
   ) {
     return true;
   }
-  // Claude deck CSS/JS must not bounce through SSO (auth still gates HTML lessons).
+  // HTML-deck CSS/JS must not bounce through SSO (auth still gates HTML lessons).
   if (
-    pathname.startsWith("/academy/claude/course/assets/") &&
+    /^\/academy\/(claude|chatgpt|claude-code|gemini)\/course\/assets\//.test(
+      pathname,
+    ) &&
     /\.(css|js|json)$/i.test(pathname)
   ) {
     return true;

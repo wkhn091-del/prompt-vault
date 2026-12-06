@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מפת הדרך — קורס Claude Code</title>
+<style>
+  html,body{margin:0;min-height:100%;background:#070605;color:#f5ede6;font-family:Heebo,Assistant,system-ui,sans-serif}
+  .boot{display:grid;place-items:center;min-height:100vh;padding:24px;text-align:center}
+  .boot p{margin:0;opacity:.7;font-size:14px}
+  a{color:#ffb35c}
+</style>
+<script>
+  // No iframes — SiteForge sends X-Frame-Options: DENY.
+  (function () {
+    var mobile = window.matchMedia("(max-width: 767px)").matches;
+    var target = mobile ? "map/map-claude-code-mobile.html" : "map/map-claude-code.html";
+    location.replace(target);
+  })();
+</script>
+</head>
+<body>
+  <div class="boot">
+    <p>פותחים את מפת הקורס… <a href="map/map-claude-code.html">דסקטופ</a> · <a href="map/map-claude-code-mobile.html">מובייל</a></p>
+  </div>
+</body>
+</html>

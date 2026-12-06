@@ -14,6 +14,7 @@ import {
   loadStageQuizzes,
 } from "../../../../lib/courses/stage-quiz-load";
 import type { CourseId } from "../../../../lib/courses/types";
+import { isHtmlDeckCourse } from "../../../../lib/courses/html-deck";
 
 export const metadata = {
   robots: { index: false, follow: false },
@@ -44,9 +45,9 @@ async function LessonInner({
   const stage = getStage(course, slug);
   if (!stage) notFound();
 
-  // Claude lessons are the built HTML decks (screens + slides).
-  if (courseId === "claude") {
-    redirect(`/academy/claude/course/lessons/${stage.id}.html`);
+  // HTML-deck lessons are the built slide packs (screens + slides).
+  if (isHtmlDeckCourse(courseId)) {
+    redirect(`/academy/${courseId}/course/lessons/${stage.id}.html`);
   }
 
   const lesson = stageLessonPayload(course, stage);

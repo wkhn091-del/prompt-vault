@@ -1,0 +1,111 @@
+<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=1600">
+<title>Gemini — מפת דרך</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300..900&family=JetBrains+Mono:wght@400..800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070605;--card:#16120f;--card2:#1c1512;--line:#2a211b;--coral:#ff7a45;--cta:#ffb35c;--soft:#ffb08a;--gold:#ffe0a8;--ink:#f5ede6;--sec:#b9a89b;--ter:#6f6259}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg)}
+body{width:1600px;margin:0 auto;font-family:Heebo,Assistant,Rubik,sans-serif;color:var(--ink);
+ background:radial-gradient(900px 520px at 100% -2%,rgba(255,122,69,.16),transparent 62%),radial-gradient(800px 600px at 0% 100%,rgba(255,179,92,.08),transparent 58%),var(--bg)}
+.wrap{padding:70px 80px 46px}
+.kicker{font-family:"JetBrains Mono",monospace;font-size:13px;letter-spacing:.3em;color:var(--coral);font-weight:700}
+h1{font-size:64px;font-weight:900;line-height:1.1;margin-top:14px;letter-spacing:-.02em}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--gold),var(--cta) 42%,var(--coral));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{font-size:21px;color:var(--sec);margin-top:12px}
+.stats{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:9px 20px;font-size:16px;color:var(--sec)}
+.stat b{color:var(--ink);font-weight:800;margin-inline-end:6px}
+.legend{display:flex;gap:28px;margin-top:24px;font-size:15px;color:var(--sec);align-items:center}
+.legend i{display:inline-block;width:18px;height:18px;border-radius:50%;vertical-align:-4px;margin-inline-end:8px}
+.l-done{background:linear-gradient(135deg,var(--gold),var(--coral))}.l-cur{background:var(--cta);box-shadow:0 0 0 4px rgba(255,179,92,.28)}
+.l-lock{background:var(--card);border:1.5px solid #3a2e26}
+.l-medal{background:conic-gradient(var(--gold),var(--cta),var(--coral),var(--gold));clip-path:polygon(25% 5%,75% 5%,100% 50%,75% 95%,25% 95%,0 50%);border-radius:0!important}
+svg#map{display:block;margin-top:26px;overflow:visible}
+.mod-code{font-size:17px;font-weight:700;fill:#ff7a45;letter-spacing:.02em}
+.mod-title{font-size:30px;font-weight:800;fill:#f5ede6}
+.idt{font-family:"JetBrains Mono",monospace;font-size:11px;fill:#6f6259;letter-spacing:.06em}
+.foot{margin-top:30px;display:flex;justify-content:space-between;font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--ter);letter-spacing:.14em}
+a{cursor:pointer}
+</style></head><body><div class="wrap">
+<div class="kicker" id="kicker"></div><h1 id="title"></h1><div class="sub" id="sub"></div><div class="stats" id="stats"></div>
+<div class="legend"><span><i class="l-done"></i>הושלם</span><span><i class="l-cur"></i>אתה כאן</span><span><i class="l-lock"></i>נעול</span><span><i class="l-medal"></i>מדליית מודול</span></div>
+<svg id="map" xmlns="http://www.w3.org/2000/svg"></svg>
+<div class="foot"><span>STUDIO OMEK · GEMINI</span><span id="footL"></span></div></div>
+<script>window.MAP={"kicker": "GEMINI · COURSE · ROADMAP", "title": "מפת הדרך —", "titleEm": "קורס Gemini", "sub": "מאפס ועד הכי עמוק: Gems, יצירה, מחקר, משימות ו-⁠Google AI Studio — לפי התיעוד הרשמי.", "current": "GEM-001", "foot": "STAGES GEM-001–GEM-076 · DEMO STATE", "modules": [{"id": "M1", "title": "צעדים ראשונים ב-Gemini", "stages": [{"id": "GEM-001", "n": 1, "label": "מה זה Gemini ומה זה AI יוצר"}, {"id": "GEM-002", "n": 2, "label": "פותחים את Gemini בדפדפן ונכנס…"}, {"id": "GEM-003", "n": 3, "label": "המסך הראשון והשאלה הראשונה"}, {"id": "GEM-004", "n": 4, "label": "צ'אט חדש, חיפוש, הצמדה, שינוי…"}, {"id": "GEM-005", "n": 5, "label": "צ'אט זמני"}, {"id": "GEM-006", "n": 6, "label": "לבדוק תשובה"}, {"id": "GEM-007", "n": 7, "label": "שיתוף וייצוא"}, {"id": "GEM-008", "n": 8, "label": "תוכניות ומגבלות"}], "medal": {"name": "צעד ראשון", "icon": "sprout", "tier": 0, "step": "GEM-009"}}, {"id": "M2", "title": "מודלים, קבצים והתאמה אישית", "stages": [{"id": "GEM-010", "n": 10, "label": "מודלים ורמות חשיבה"}, {"id": "GEM-011", "n": 11, "label": "מצרפים קבצים ומנתחים"}, {"id": "GEM-012", "n": 12, "label": "Drive, Connected Apps ו-Works…"}, {"id": "GEM-013", "n": 13, "label": "תיקיית קוד ו-GitHub בצ'אט"}, {"id": "GEM-014", "n": 14, "label": "Notebooks"}, {"id": "GEM-015", "n": 15, "label": "התאמה אישית וזיכרון"}, {"id": "GEM-016", "n": 16, "label": "היסטוריה, פרטיות ומיקום"}, {"id": "GEM-017", "n": 17, "label": "שפה, ערכת נושא וקול"}], "medal": {"name": "סדר", "icon": "page", "tier": 0, "step": "GEM-018"}}, {"id": "M3", "title": "מ-Gems ל-Skills", "stages": [{"id": "GEM-019", "n": 19, "label": "מה קורה ל-Gems"}, {"id": "GEM-020", "n": 20, "label": "מה זה Skill ואיך מפעילים אותו"}, {"id": "GEM-021", "n": 21, "label": "יוצרים Skill ראשון"}, {"id": "GEM-022", "n": 22, "label": "כותבים Skill טוב"}, {"id": "GEM-023", "n": 23, "label": "ממירים Gem ל-Skill וייבוא SKI…"}, {"id": "GEM-024", "n": 24, "label": "ניהול סקילים"}, {"id": "GEM-025", "n": 25, "label": "ייבוא מפלטפורמות AI אחרות"}], "medal": {"name": "סקיל", "icon": "target", "tier": 0, "step": "GEM-026"}}, {"id": "M4", "title": "יוצרים: Canvas, תמונה, וידאו, מוזיקה", "stages": [{"id": "GEM-027", "n": 27, "label": "Canvas למסמכים"}, {"id": "GEM-028", "n": 28, "label": "Canvas לאפליקציות וקוד + בטיח…"}, {"id": "GEM-029", "n": 29, "label": "יצירה ועריכה של תמונות"}, {"id": "GEM-030", "n": 30, "label": "יצירת וידאו"}, {"id": "GEM-031", "n": 31, "label": "יצירת מוזיקה"}, {"id": "GEM-032", "n": 32, "label": "Audio Overviews"}, {"id": "GEM-033", "n": 33, "label": "Storybook"}, {"id": "GEM-034", "n": 34, "label": "אווטאר"}, {"id": "GEM-035", "n": 35, "label": "זיהוי תוכן AI וסימני מים"}], "medal": {"name": "יוצר", "icon": "rocket", "tier": 1, "step": "GEM-036"}}, {"id": "M5", "title": "מחקר, למידה ו-Live", "stages": [{"id": "GEM-037", "n": 37, "label": "Deep Research"}, {"id": "GEM-038", "n": 38, "label": "כלי למידה"}, {"id": "GEM-039", "n": 39, "label": "Gemini Live"}, {"id": "GEM-040", "n": 40, "label": "Gemini ב-Chrome"}, {"id": "GEM-041", "n": 41, "label": "Daily brief"}, {"id": "GEM-042", "n": 42, "label": "Gmail, Calendar, Keep/Tasks…"}, {"id": "GEM-043", "n": 43, "label": "YouTube, מפות, טיסות, Photos"}], "medal": {"name": "חוקר", "icon": "shield", "tier": 1, "step": "GEM-044"}}, {"id": "M6", "title": "משימות ותזמונים (Tasks)", "stages": [{"id": "GEM-045", "n": 45, "label": "מה זה Tasks ומי מקבל אותו"}, {"id": "GEM-046", "n": 46, "label": "ניהול שרשורי משימות"}, {"id": "GEM-047", "n": 47, "label": "תזמונים"}, {"id": "GEM-048", "n": 48, "label": "הרשאות דפדפן ומחשב מרוחק"}, {"id": "GEM-049", "n": 49, "label": "משימות דרך מייל ו-SMS"}, {"id": "GEM-050", "n": 50, "label": "רכישות ותשלומים — לזהות ולעצור"}, {"id": "GEM-051", "n": 51, "label": "אפליקציות מחוברות נוספות"}], "medal": {"name": "סוכן", "icon": "toolbox", "tier": 1, "step": "GEM-052"}}, {"id": "M7", "title": "Gemini בכל מקום ובטיחות", "stages": [{"id": "GEM-053", "n": 53, "label": "אפליקציית Gemini ל-Windows"}, {"id": "GEM-054", "n": 54, "label": "אפליקציה בטלפון"}, {"id": "GEM-055", "n": 55, "label": "Gemini ב-Mac ו-Antigravity"}, {"id": "GEM-056", "n": 56, "label": "Messages, אוזניות, שעון, רכב…"}, {"id": "GEM-057", "n": 57, "label": "חשבון עבודה/בית ספר ובקרת הור…"}, {"id": "GEM-058", "n": 58, "label": "בטיחות"}, {"id": "GEM-059", "n": 59, "label": "שגיאות, משוב והורדת נתונים"}], "medal": {"name": "שליטה", "icon": "star", "tier": 2, "step": "GEM-060"}}, {"id": "M8", "title": "Google AI Studio: הבסיס", "stages": [{"id": "GEM-061", "n": 61, "label": "מה זה Google AI Studio"}, {"id": "GEM-062", "n": 62, "label": "כניסה, אזורים וחשבון Workspace"}, {"id": "GEM-063", "n": 63, "label": "Playground"}, {"id": "GEM-064", "n": 64, "label": "כלים ב-Run settings"}, {"id": "GEM-065", "n": 65, "label": "Get code ומפתחות API"}, {"id": "GEM-066", "n": 66, "label": "מגבלות ותוכניות ב-AI Studio"}, {"id": "GEM-067", "n": 67, "label": "בטיחות ולוגים"}], "medal": {"name": "סטודיו", "icon": "search", "tier": 2, "step": "GEM-068"}}, {"id": "M9", "title": "Google AI Studio: בונים ומפרסמים", "stages": [{"id": "GEM-069", "n": 69, "label": "Agents ב-Playground"}, {"id": "GEM-070", "n": 70, "label": "Build mode"}, {"id": "GEM-071", "n": 71, "label": "Build"}, {"id": "GEM-072", "n": 72, "label": "Build לאנדרואיד"}, {"id": "GEM-073", "n": 73, "label": "Publish ל-Cloud Run"}, {"id": "GEM-074", "n": 74, "label": "Interactions API ו-managed ag…"}, {"id": "GEM-075", "n": 75, "label": "Gemini CLI ו-Code Assist"}], "medal": {"name": "בנאי", "icon": "briefcase", "tier": 2, "step": "GEM-076"}}], "stats": [["9", "מודולים"], ["76", "שיעורים"], ["9", "מדליות"], ["—", "מבחן ותעודה: טרם הוגדר"]]};</script>
+<script>
+const MAP=window.MAP, NS='http://www.w3.org/2000/svg', svg=document.getElementById('map');
+const ICON={"sprout": "<path d=\"M0 34 V-2\" stroke-width=\"7\" stroke-linecap=\"round\" fill=\"none\"/><path d=\"M0 4 C-4 -18 -22 -26 -36 -22 C-34 -6 -20 6 0 4Z\" stroke-width=\"0\"/><path d=\"M0 -6 C4 -28 22 -36 36 -32 C34 -14 20 -4 0 -6Z\" stroke-width=\"0\"/>", "toolbox": "<rect x=\"-34\" y=\"-12\" width=\"68\" height=\"40\" rx=\"7\" stroke-width=\"0\"/><path d=\"M-14 -12 V-24 H14 V-12\" fill=\"none\" stroke-width=\"6\" stroke-linejoin=\"round\"/><rect x=\"-34\" y=\"2\" width=\"68\" height=\"5\" fill=\"#0c0a09\" stroke-width=\"0\"/><rect x=\"-6\" y=\"-2\" width=\"12\" height=\"13\" rx=\"3\" fill=\"#0c0a09\" stroke-width=\"0\"/>", "page": "<path d=\"M-24 -34 H10 L26 -18 V34 H-24Z\" fill=\"none\" stroke-width=\"6\" stroke-linejoin=\"round\"/><path d=\"M10 -34 V-18 H26\" fill=\"none\" stroke-width=\"5\"/><path d=\"M-14 -6 H16 M-14 6 H16 M-14 18 H6\" stroke-width=\"5\" stroke-linecap=\"round\"/>", "target": "<circle r=\"32\" fill=\"none\" stroke-width=\"6\"/><circle r=\"18\" fill=\"none\" stroke-width=\"6\"/><circle r=\"6\" stroke-width=\"0\"/>", "rocket": "<path d=\"M0 -36 C16 -22 18 -4 12 12 H-12 C-18 -4 -16 -22 0 -36Z\" stroke-width=\"0\"/><circle cx=\"0\" cy=\"-12\" r=\"6\" fill=\"#0c0a09\"/><path d=\"M-12 4 L-24 18 L-10 16 M12 4 L24 18 L10 16\" stroke-width=\"5\" fill=\"none\" stroke-linejoin=\"round\"/><path d=\"M-5 20 L0 32 L5 20\" stroke-width=\"5\" fill=\"none\"/>", "search": "<circle cx=\"-6\" cy=\"-6\" r=\"22\" fill=\"none\" stroke-width=\"7\"/><path d=\"M10 10 L30 30\" stroke-width=\"9\" stroke-linecap=\"round\"/>", "shield": "<path d=\"M0 -36 L30 -24 V2 C30 20 16 30 0 36 C-16 30 -30 20 -30 2 V-24Z\" fill=\"none\" stroke-width=\"6\" stroke-linejoin=\"round\"/><path d=\"M-13 0 L-3 10 L15 -10\" fill=\"none\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>", "briefcase": "<rect x=\"-34\" y=\"-16\" width=\"68\" height=\"46\" rx=\"7\" stroke-width=\"0\"/><path d=\"M-12 -16 V-28 H12 V-16\" fill=\"none\" stroke-width=\"6\"/><rect x=\"-34\" y=\"0\" width=\"68\" height=\"4\" fill=\"#0c0a09\" stroke-width=\"0\"/>", "star": "<path d=\"M0 -34 L9 -11 L34 -10 L14 5 L21 30 L0 16 L-21 30 L-14 5 L-34 -10 L-9 -11Z\" stroke-width=\"0\"/>", "trophy": "<path d=\"M-20 -30 H20 V-6 C20 8 10 16 0 16 C-10 16 -20 8 -20 -6Z\" stroke-width=\"0\"/><path d=\"M-20 -24 H-32 C-32 -8 -24 -4 -18 -4 M20 -24 H32 C32 -8 24 -4 18 -4\" fill=\"none\" stroke-width=\"5\"/><path d=\"M0 16 V26 M-16 32 H16\" stroke-width=\"7\" stroke-linecap=\"round\"/>"};
+const TIER=[['#6e2f17','#b8532a','#ff9a6c'],['#a84a24','#e07a45','#ffb08a'],['#ff7a45','#ff9a6c','#ffe0a8'],['#ffb35c','#ffd08a','#fff4dc'],['#ffe0a8','#fff4dc','#ffffff']];
+const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in (a||{}))e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e};
+const txt=(s,a,p)=>{const t=el('text',a,p);t.textContent=(a&&a.direction==='rtl')?'\u202B'+s+'\u202C':s;return t};
+const hexPts=r=>[...Array(6)].map((_,k)=>{const a=Math.PI/180*(60*k+30);return (r*Math.cos(a)).toFixed(1)+','+(r*Math.sin(a)).toFixed(1)}).join(' ');
+document.getElementById('kicker').textContent=MAP.kicker;
+document.getElementById('title').innerHTML=MAP.title+' <em>'+MAP.titleEm+'</em>';
+document.getElementById('sub').textContent=MAP.sub;
+document.getElementById('stats').innerHTML=MAP.stats.map(s=>`<span class="stat"><b>${s[0]}</b>${s[1]}</span>`).join('');
+document.getElementById('footL').textContent=MAP.foot;
+const order=MAP.modules.flatMap(m=>m.stages.map(s=>s.id)), curIdx=order.indexOf(MAP.current);
+const stateOf=id=>{const i=order.indexOf(id);return i<curIdx?'done':i===curIdx?'cur':'lock'};
+const modDone=m=>order.indexOf(m.stages[m.stages.length-1].id)<curIdx;
+const W=1440,X0=70,X1=W-70,BAND=300,TOP=40,R=30,RC=38;
+const NB=MAP.modules.length+1, H=TOP+NB*BAND+40;
+svg.setAttribute('width',W);svg.setAttribute('height',H);svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+el('defs').innerHTML=`<linearGradient id="gDone" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe0a8"/><stop offset=".45" stop-color="#ff9a6c"/><stop offset="1" stop-color="#ff7a45"/></linearGradient>
+<radialGradient id="gCur" cx=".5" cy=".35" r=".7"><stop offset="0" stop-color="#ffd08a"/><stop offset="1" stop-color="#ffb35c"/></radialGradient>
+<radialGradient id="gLock" cx=".5" cy=".3" r=".8"><stop offset="0" stop-color="#211a15"/><stop offset="1" stop-color="#110e0c"/></radialGradient>
+<filter id="glow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="10"/></filter>
+<linearGradient id="gCert" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff4dc"/><stop offset=".5" stop-color="#ffd08a"/><stop offset="1" stop-color="#ff7a45"/></linearGradient>`;
+const pts=[];
+MAP.modules.forEach((m,bi)=>{const rtl=bi%2===0,yB=TOP+bi*BAND+165;
+ const items=[...m.stages.map(s=>({kind:'stage',s,m})),{kind:'medal',m}];
+ const n=items.length, span=Math.min(X1-X0-80, Math.max(2,n-1)*190), step=n>1?span/(n-1):0;
+ items.forEach((it,k)=>{
+  let x; if(it.kind==='medal'){x=rtl?X0+40:X1-40}else{x=rtl?X1-40-k*step:X0+40+k*step}
+  if(it.kind==='medal'&&n<=2){x=rtl?X0+40:X1-40}
+  it.x=x;it.y=yB+(k%2?26:-10);it.band=bi;pts.push(it)});
+ m._rtl=rtl;});
+const fb=MAP.modules.length, frtl=fb%2===0, cert={kind:'cert',x:W/2,y:TOP+fb*BAND+150,band:fb}; pts.push(cert);
+function pathD(L){let d=`M${L[0].x},${L[0].y}`;for(let i=1;i<L.length;i++){const a=L[i-1],b=L[i];
+ if(a.band!==b.band){const side=a.x>W/2?W+10:-10;d+=` C${side},${a.y} ${side},${b.y} ${b.x},${b.y}`}
+ else{const mx=(a.x+b.x)/2;d+=` C${mx},${a.y} ${mx},${b.y} ${b.x},${b.y}`}}return d}
+const gp=el('g');
+el('path',{d:pathD(pts),fill:'none',stroke:'#2a211b','stroke-width':14,'stroke-linecap':'round'},gp);
+el('path',{d:pathD(pts),fill:'none',stroke:'#3a2e26','stroke-width':3,'stroke-dasharray':'2 12','stroke-linecap':'round'},gp);
+const upTo=pts.findIndex(p=>p.kind==='stage'&&p.s.id===MAP.current);
+if(upTo>0)el('path',{d:pathD(pts.slice(0,upTo+1)),fill:'none',stroke:'url(#gDone)','stroke-width':8,'stroke-linecap':'round'},gp);
+MAP.modules.forEach((m,bi)=>{const y=TOP+bi*BAND+14,x=m._rtl?X1:X0,an=m._rtl?'start':'end';
+ txt(`${m.id}\u200F · ${m.stages.length} שלבים · מדליה: ${m.medal.name}`,{x,y,class:'mod-code',direction:'rtl','text-anchor':an});
+ txt(m.title,{x,y:y+38,class:'mod-title',direction:'rtl','text-anchor':an});});
+{const y=TOP+fb*BAND+14,x=frtl?X1:X0,an=frtl?'start':'end';
+ txt('FINAL\u200F · לא מוגדר ב-01-map.md',{x,y,class:'mod-code',direction:'rtl','text-anchor':an});
+ txt('מבחן ותעודה: טרם הוגדר',{x,y:y+38,class:'mod-title',direction:'rtl','text-anchor':an});}
+function label(g,s,yy,st){const words=String(s).split(' ');let L=[''];
+ words.forEach(w=>{if((L[L.length-1]+' '+w).trim().length>18&&L.length<2)L.push(w);else L[L.length-1]=(L[L.length-1]+' '+w).trim()});
+ L.forEach((l,i)=>txt(l,{x:0,y:yy+i*19,'font-size':15,'font-weight':st==='cur'?700:500,fill:st==='cur'?'#ffb35c':st==='done'?'#f5ede6':'#8a7b70','text-anchor':'middle',direction:'rtl'},g));}
+pts.forEach(it=>{
+ if(it.kind==='cert'){const g=el('g',{transform:`translate(${it.x},${it.y})`,opacity:.6});
+  el('circle',{r:84,fill:'#ffb35c',opacity:.14,filter:'url(#glow)'},g);
+  g.insertAdjacentHTML('beforeend',`<polygon points="${hexPts(66)}" fill="url(#gCert)"/><circle r="50" fill="#0c0a09" stroke="#fff4dc" stroke-opacity=".6"/><g transform="translate(0 -4) scale(.82)" fill="url(#gCert)" stroke="url(#gCert)">${ICON.trophy}</g>`);
+  txt('מבחן ותעודה',{y:100,'font-size':20,'font-weight':800,fill:'#ffe0a8','text-anchor':'middle',direction:'rtl'},g);
+  txt('טרם הוגדר',{y:124,'font-size':15,fill:'#8a7b70','text-anchor':'middle',direction:'rtl'},g);return}
+ if(it.kind==='medal'){const m=it.m,earned=modDone(m),[a,b,c]=TIER[m.medal.tier],id='md'+m.id;
+  const A=el('a',{href:'../lessons/'+m.medal.step+'.html',target:'_top'}),g=el('g',{transform:`translate(${it.x},${it.y})`},A);
+  const gg=el('g',{opacity:earned?1:.4},g);
+  gg.innerHTML=`<defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c}"/><stop offset=".5" stop-color="${b}"/><stop offset="1" stop-color="${a}"/></linearGradient></defs><polygon points="${hexPts(46)}" fill="url(#${id})"/><circle r="33" fill="#0c0a09" stroke="${c}" stroke-opacity=".5"/><g transform="translate(0 -2) scale(.58)" fill="url(#${id})" stroke="url(#${id})">${ICON[m.medal.icon]||ICON.star}</g>`;
+  txt(m.medal.name,{y:66,'font-size':14,'font-weight':700,fill:earned?'#ffe0a8':'#6f6259','text-anchor':'middle',direction:'rtl'},g);
+  txt(earned?'✓ MEDAL':'MEDAL',{y:84,'font-family':'"JetBrains Mono",monospace','font-size':10,'font-weight':700,fill:earned?'#ff7a45':'#4a3d34','text-anchor':'middle','letter-spacing':'.18em'},g);
+  txt(m.medal.step,{y:100,class:'idt','text-anchor':'middle'},g);return}
+ const s=it.s,st=stateOf(s.id),r=st==='cur'?RC:R;
+ const A=el('a',{href:'../lessons/'+s.id+'.html',target:'_top'}),g=el('g',{transform:`translate(${it.x},${it.y})`},A);
+ if(st==='cur'){el('circle',{r:r+20,fill:'#ffb35c',opacity:.32,filter:'url(#glow)'},g);el('circle',{r:r+12,fill:'none',stroke:'#ffb35c','stroke-opacity':.5,'stroke-width':1.8,'stroke-dasharray':'3 6'},g);}
+ el('circle',{r,fill:st==='done'?'url(#gDone)':st==='cur'?'url(#gCur)':'url(#gLock)',stroke:st==='lock'?'#3a2e26':'none','stroke-width':2},g);
+ if(st==='done')el('circle',{r:r-6,fill:'none',stroke:'#070605','stroke-opacity':.25,'stroke-width':2},g);
+ txt(String(s.n),{y:1,'font-weight':900,'font-size':st==='cur'?24:20,fill:st==='lock'?'#6f6259':'#1a0f08','text-anchor':'middle','dominant-baseline':'central'},g);
+ const bx=r*.72,by=-r*.72;
+ if(st==='done'){el('circle',{cx:bx,cy:by,r:10,fill:'#070605',stroke:'#ff7a45','stroke-width':1.8},g);el('path',{d:`M${bx-4.5} ${by} L${bx-.5} ${by+4} L${bx+5} ${by-4}`,fill:'none',stroke:'#ffe0a8','stroke-width':2.2,'stroke-linecap':'round'},g);}
+ if(st==='lock'){el('circle',{cx:bx,cy:by,r:10,fill:'#16120f',stroke:'#3a2e26'},g);el('rect',{x:bx-4.5,y:by-1,width:9,height:7,rx:1.6,fill:'#6f6259'},g);el('path',{d:`M${bx-2.6} ${by-1} V${by-3.6} A2.6 2.6 0 0 1 ${bx+2.6} ${by-3.6} V${by-1}`,fill:'none',stroke:'#6f6259','stroke-width':1.7},g);}
+ if(st==='cur'){const tw=78,th=24,ty=-r-34;el('rect',{x:-tw/2,y:ty-th/2,width:tw,height:th,rx:12,fill:'#ffb35c'},g);
+  txt('אתה כאן',{y:ty+1,'font-size':13,'font-weight':800,fill:'#1a0f08','text-anchor':'middle','dominant-baseline':'central',direction:'rtl'},g);
+  el('path',{d:`M-6 ${ty+th/2} L0 ${ty+th/2+7} L6 ${ty+th/2}Z`,fill:'#ffb35c'},g);}
+ label(g,s.label,r+26,st); txt(s.id,{y:r+68,class:'idt','text-anchor':'middle'},g);
+});
+</script></body></html>

@@ -8,7 +8,7 @@ import "../components/home/noche-viva.css";
 export const metadata: Metadata = {
   title: "SiteForge Havana after dark",
   description:
-    "A colonial street that splits open, slides out building by building and falls into neon night. SiteForge Academy: sites, agents & Claude.",
+    "A colonial street that splits open, slides out building by building and falls into neon night. SiteForge Academy: sites, agents, Claude, ChatGPT, Claude Code & Gemini.",
 };
 
 const EN: Record<string, { en: string; he: string; blurb: string }> = {
@@ -29,6 +29,24 @@ const EN: Record<string, { en: string; he: string; blurb: string }> = {
     he: "קורס 3: Claude",
     blurb:
       "מפת דרך + מצגות שיעור: מצ'אט ראשון ועד עצמאות, עם צילומי מסך ותרגילים.",
+  },
+  chatgpt: {
+    en: "CHATGPT",
+    he: "קורס 4: ChatGPT",
+    blurb:
+      "מפת דרך + מצגות: מכניסה ראשונה ועד עבודה יומיומית, עם צילומי מסך ותרגילים.",
+  },
+  "claude-code": {
+    en: "CLAUDE CODE",
+    he: "קורס 5: Claude Code",
+    blurb:
+      "מפת דרך + מצגות: מהטרמינל ועד סוכן קוד, עם צילומי מסך ותרגילים.",
+  },
+  gemini: {
+    en: "GEMINI",
+    he: "קורס 6: Gemini",
+    blurb:
+      "מפת דרך + מצגות: מצ'אט ראשון ועד כלים של Google, עם צילומי מסך ותרגילים.",
   },
 };
 

@@ -151,7 +151,14 @@ export function MedalsClient({
                 : "border border-[#c4a574]/30 text-[#9a8b7e] hover:border-[#c4a574]/55"
             }`}
           >
-            {c.courseId === "sites" ? "SITES" : "AGENTS"}
+            {{
+              sites: "SITES",
+              agents: "AGENTS",
+              claude: "CLAUDE",
+              chatgpt: "CHATGPT",
+              "claude-code": "CLAUDE CODE",
+              gemini: "GEMINI",
+            }[c.courseId] ?? c.courseId.toUpperCase()}
           </button>
         ))}
         <Link

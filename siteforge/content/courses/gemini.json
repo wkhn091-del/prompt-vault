@@ -1,0 +1,1000 @@
+{
+ "id": "gemini",
+ "title": "SiteForge — קורס Gemini",
+ "version": "v1.0",
+ "lang": "he",
+ "dir": "rtl",
+ "source": {
+  "deck": "/academy/gemini/course/index.html"
+ },
+ "final_exam": {
+  "id": "gemini-final-exam",
+  "file": "gemini-exam.json",
+  "after": "GEM-075",
+  "questions": 5,
+  "pass_percent": 80,
+  "certificate": false,
+  "title": "מבחן סיום (בקרוב)"
+ },
+ "modules": [
+  {
+   "id": "M1",
+   "title": "צעדים ראשונים ב-Gemini",
+   "intro_md": "צעדים ראשונים ב-Gemini",
+   "stages": [
+    "GEM-001",
+    "GEM-002",
+    "GEM-003",
+    "GEM-004",
+    "GEM-005",
+    "GEM-006",
+    "GEM-007",
+    "GEM-008"
+   ],
+   "lead": "צעדים ראשונים ב-Gemini",
+   "medal": "medal-M1",
+   "medal_stage": "GEM-008"
+  },
+  {
+   "id": "M2",
+   "title": "מודלים, קבצים והתאמה אישית",
+   "intro_md": "מודלים, קבצים והתאמה אישית",
+   "stages": [
+    "GEM-010",
+    "GEM-011",
+    "GEM-012",
+    "GEM-013",
+    "GEM-014",
+    "GEM-015",
+    "GEM-016",
+    "GEM-017"
+   ],
+   "lead": "מודלים, קבצים והתאמה אישית",
+   "medal": "medal-M2",
+   "medal_stage": "GEM-017"
+  },
+  {
+   "id": "M3",
+   "title": "מ-Gems ל-Skills",
+   "intro_md": "מ-Gems ל-Skills",
+   "stages": [
+    "GEM-019",
+    "GEM-020",
+    "GEM-021",
+    "GEM-022",
+    "GEM-023",
+    "GEM-024",
+    "GEM-025"
+   ],
+   "lead": "מ-Gems ל-Skills",
+   "medal": "medal-M3",
+   "medal_stage": "GEM-025"
+  },
+  {
+   "id": "M4",
+   "title": "יוצרים: Canvas, תמונה, וידאו, מוזיקה",
+   "intro_md": "יוצרים: Canvas, תמונה, וידאו, מוזיקה",
+   "stages": [
+    "GEM-027",
+    "GEM-028",
+    "GEM-029",
+    "GEM-030",
+    "GEM-031",
+    "GEM-032",
+    "GEM-033",
+    "GEM-034",
+    "GEM-035"
+   ],
+   "lead": "יוצרים: Canvas, תמונה, וידאו, מוזיקה",
+   "medal": "medal-M4",
+   "medal_stage": "GEM-035"
+  },
+  {
+   "id": "M5",
+   "title": "מחקר, למידה ו-Live",
+   "intro_md": "מחקר, למידה ו-Live",
+   "stages": [
+    "GEM-037",
+    "GEM-038",
+    "GEM-039",
+    "GEM-040",
+    "GEM-041",
+    "GEM-042",
+    "GEM-043"
+   ],
+   "lead": "מחקר, למידה ו-Live",
+   "medal": "medal-M5",
+   "medal_stage": "GEM-043"
+  },
+  {
+   "id": "M6",
+   "title": "משימות ותזמונים (Tasks)",
+   "intro_md": "משימות ותזמונים (Tasks)",
+   "stages": [
+    "GEM-045",
+    "GEM-046",
+    "GEM-047",
+    "GEM-048",
+    "GEM-049",
+    "GEM-050",
+    "GEM-051"
+   ],
+   "lead": "משימות ותזמונים (Tasks)",
+   "medal": "medal-M6",
+   "medal_stage": "GEM-051"
+  },
+  {
+   "id": "M7",
+   "title": "Gemini בכל מקום ובטיחות",
+   "intro_md": "Gemini בכל מקום ובטיחות",
+   "stages": [
+    "GEM-053",
+    "GEM-054",
+    "GEM-055",
+    "GEM-056",
+    "GEM-057",
+    "GEM-058",
+    "GEM-059"
+   ],
+   "lead": "Gemini בכל מקום ובטיחות",
+   "medal": "medal-M7",
+   "medal_stage": "GEM-059"
+  },
+  {
+   "id": "M8",
+   "title": "Google AI Studio: הבסיס",
+   "intro_md": "Google AI Studio: הבסיס",
+   "stages": [
+    "GEM-061",
+    "GEM-062",
+    "GEM-063",
+    "GEM-064",
+    "GEM-065",
+    "GEM-066",
+    "GEM-067"
+   ],
+   "lead": "Google AI Studio: הבסיס",
+   "medal": "medal-M8",
+   "medal_stage": "GEM-067"
+  },
+  {
+   "id": "M9",
+   "title": "Google AI Studio: בונים ומפרסמים",
+   "intro_md": "Google AI Studio: בונים ומפרסמים",
+   "stages": [
+    "GEM-069",
+    "GEM-070",
+    "GEM-071",
+    "GEM-072",
+    "GEM-073",
+    "GEM-074",
+    "GEM-075"
+   ],
+   "lead": "Google AI Studio: בונים ומפרסמים",
+   "medal": "medal-M9",
+   "medal_stage": "GEM-075"
+  }
+ ],
+ "medals": [
+  {
+   "id": "medal-M1",
+   "module": "M1",
+   "emoji": "🏅",
+   "name": "צעדים ראשונים ב-Gemini",
+   "icon": "star",
+   "tier": 1,
+   "earned_at": ""
+  },
+  {
+   "id": "medal-M2",
+   "module": "M2",
+   "emoji": "🏅",
+   "name": "מודלים, קבצים והתאמה אישית",
+   "icon": "star",
+   "tier": 2,
+   "earned_at": ""
+  },
+  {
+   "id": "medal-M3",
+   "module": "M3",
+   "emoji": "🏅",
+   "name": "מ-Gems ל-Skills",
+   "icon": "star",
+   "tier": 3,
+   "earned_at": ""
+  },
+  {
+   "id": "medal-M4",
+   "module": "M4",
+   "emoji": "🏅",
+   "name": "יוצרים: Canvas, תמונה, וידאו, מוזיקה",
+   "icon": "star",
+   "tier": 4,
+   "earned_at": ""
+  },
+  {
+   "id": "medal-M5",
+   "module": "M5",
+   "emoji": "🏅",
+   "name": "מחקר, למידה ו-Live",
+   "icon": "star",
+   "tier": 5,
+   "earned_at": ""
+  },
+  {
+   "id": "medal-M6",
+   "module": "M6",
+   "emoji": "🏅",
+   "name": "משימות ותזמונים (Tasks)",
+   "icon": "star",
+   "tier": 6,
+   "earned_at": ""
+  },
+  {
+   "id": "medal-M7",
+   "module": "M7",
+   "emoji": "🏅",
+   "name": "Gemini בכל מקום ובטיחות",
+   "icon": "star",
+   "tier": 7,
+   "earned_at": ""
+  },
+  {
+   "id": "medal-M8",
+   "module": "M8",
+   "emoji": "🏅",
+   "name": "Google AI Studio: הבסיס",
+   "icon": "star",
+   "tier": 8,
+   "earned_at": ""
+  },
+  {
+   "id": "medal-M9",
+   "module": "M9",
+   "emoji": "🏅",
+   "name": "Google AI Studio: בונים ומפרסמים",
+   "icon": "star",
+   "tier": 9,
+   "earned_at": ""
+  }
+ ],
+ "stages": [
+  {
+   "id": "GEM-001",
+   "slug": "gem-001",
+   "n": 1,
+   "title": "מה זה Gemini ומה זה AI יוצר",
+   "module": "M1",
+   "bonus": false,
+   "goal": "מה זה Gemini ומה זה AI יוצר",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/gemini/course/lessons/GEM-001.html)",
+   "scripts": []
+  },
+  {
+   "id": "GEM-002",
+   "slug": "gem-002",
+   "n": 2,
+   "title": "פותחים את Gemini בדפדפן ונכנס…",
+   "module": "M1",
+   "bonus": false,
+   "goal": "פותחים את Gemini בדפדפן ונכנס…",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/gemini/course/lessons/GEM-002.html)",
+   "scripts": []
+  },
+  {
+   "id": "GEM-003",
+   "slug": "gem-003",
+   "n": 3,
+   "title": "המסך הראשון והשאלה הראשונה",
+   "module": "M1",
+   "bonus": false,
+   "goal": "המסך הראשון והשאלה הראשונה",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/gemini/course/lessons/GEM-003.html)",
+   "scripts": []
+  },
+  {
+   "id": "GEM-004",
+   "slug": "gem-004",
+   "n": 4,
+   "title": "צ'אט חדש, חיפוש, הצמדה, שינוי…",
+   "module": "M1",
+   "bonus": false,
+   "goal": "צ'אט חדש, חיפוש, הצמדה, שינוי…",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/gemini/course/lessons/GEM-004.html)",
+   "scripts": []
+  },
+  {
+   "id": "GEM-005",
+   "slug": "gem-005",
+   "n": 5,
+   "title": "צ'אט זמני",
+   "module": "M1",
+   "bonus": false,
+   "goal": "צ'אט זמני",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/gemini/course/lessons/GEM-005.html)",
+   "scripts": []
+  },
+  {
+   "id": "GEM-006",
+   "slug": "gem-006",
+   "n": 6,
+   "title": "לבדוק תשובה",
+   "module": "M1",
+   "bonus": false,
+   "goal": "לבדוק תשובה",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/gemini/course/lessons/GEM-006.html)",
+   "scripts": []
+  },
+  {
+   "id": "GEM-007",
+   "slug": "gem-007",
+   "n": 7,
+   "title": "שיתוף וייצוא",
+   "module": "M1",
+   "bonus": false,
+   "goal": "שיתוף וייצוא",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/gemini/course/lessons/GEM-007.html)",
+   "scripts": []
+  },
+  {
+   "id": "GEM-008",
+   "slug": "gem-008",
+   "n": 8,
+   "title": "תוכניות ומגבלות",
+   "module": "M1",
+   "bonus": false,
+   "goal": "תוכניות ומגבלות",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/gemini/course/lessons/GEM-008.html)",
+   "scripts": []
+  },
+  {
+   "id": "GEM-010",
+   "slug": "gem-010",
+   "n": 10,
+   "title": "מודלים ורמות חשיבה",
+   "module": "M2",
+   "bonus": false,
+   "goal": "מודלים ורמות חשיבה",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/gemini/course/lessons/GEM-010.html)",
+   "scripts": []
+  },
+  {
+   "id": "GEM-011",
+   "slug": "gem-011",
+   "n": 11,
+   "title": "מצרפים קבצים ומנתחים",
+   "module": "M2",
+   "bonus": false,
+   "goal": "מצרפים קבצים ומנתחים",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/gemini/course/lessons/GEM-011.html)",
+   "scripts": []
+  },
+  {
+   "id": "GEM-012",
+   "slug": "gem-012",
+   "n": 12,
+   "title": "Drive, Connected Apps ו-Works…",
+   "module": "M2",
+   "bonus": false,
+   "goal": "Drive, Connected Apps ו-Works…",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/gemini/course/lessons/GEM-012.html)",
+   "scripts": []
+  },
+  {
+   "id": "GEM-013",
+   "slug": "gem-013",
+   "n": 13,
+   "title": "תיקיית קוד ו-GitHub בצ'אט",
+   "module": "M2",
+   "bonus": false,
+   "goal": "תיקיית קוד ו-GitHub בצ'אט",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/gemini/course/lessons/GEM-013.html)",
+   "scripts": []
+  },
+  {
+   "id": "GEM-014",
+   "slug": "gem-014",
+   "n": 14,
+   "title": "Notebooks",
+   "module": "M2",
+   "bonus": false,
+   "goal": "Notebooks",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/gemini/course/lessons/GEM-014.html)",
+   "scripts": []
+  },
+  {
+   "id": "GEM-015",
+   "slug": "gem-015",
+   "n": 15,
+   "title": "התאמה אישית וזיכרון",
+   "module": "M2",
+   "bonus": false,
+   "goal": "התאמה אישית וזיכרון",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/gemini/course/lessons/GEM-015.html)",
+   "scripts": []
+  },
+  {
+   "id": "GEM-016",
+   "slug": "gem-016",
+   "n": 16,
+   "title": "היסטוריה, פרטיות ומיקום",
+   "module": "M2",
+   "bonus": false,
+   "goal": "היסטוריה, פרטיות ומיקום",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/gemini/course/lessons/GEM-016.html)",
+   "scripts": []
+  },
+  {
+   "id": "GEM-017",
+   "slug": "gem-017",
+   "n": 17,
+   "title": "שפה, ערכת נושא וקול",
+   "module": "M2",
+   "bonus": false,
+   "goal": "שפה, ערכת נושא וקול",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/gemini/course/lessons/GEM-017.html)",
+   "scripts": []
+  },
+  {
+   "id": "GEM-019",
+   "slug": "gem-019",
+   "n": 19,
+   "title": "מה קורה ל-Gems",
+   "module": "M3",
+   "bonus": false,
+   "goal": "מה קורה ל-Gems",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/gemini/course/lessons/GEM-019.html)",
+   "scripts": []
+  },
+  {
+   "id": "GEM-020",
+   "slug": "gem-020",
+   "n": 20,
+   "title": "מה זה Skill ואיך מפעילים אותו",
+   "module": "M3",
+   "bonus": false,
+   "goal": "מה זה Skill ואיך מפעילים אותו",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/gemini/course/lessons/GEM-020.html)",
+   "scripts": []
+  },
+  {
+   "id": "GEM-021",
+   "slug": "gem-021",
+   "n": 21,
+   "title": "יוצרים Skill ראשון",
+   "module": "M3",
+   "bonus": false,
+   "goal": "יוצרים Skill ראשון",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/gemini/course/lessons/GEM-021.html)",
+   "scripts": []
+  },
+  {
+   "id": "GEM-022",
+   "slug": "gem-022",
+   "n": 22,
+   "title": "כותבים Skill טוב",
+   "module": "M3",
+   "bonus": false,
+   "goal": "כותבים Skill טוב",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/gemini/course/lessons/GEM-022.html)",
+   "scripts": []
+  },
+  {
+   "id": "GEM-023",
+   "slug": "gem-023",
+   "n": 23,
+   "title": "ממירים Gem ל-Skill וייבוא SKI…",
+   "module": "M3",
+   "bonus": false,
+   "goal": "ממירים Gem ל-Skill וייבוא SKI…",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/gemini/course/lessons/GEM-023.html)",
+   "scripts": []
+  },
+  {
+   "id": "GEM-024",
+   "slug": "gem-024",
+   "n": 24,
+   "title": "ניהול סקילים",
+   "module": "M3",
+   "bonus": false,
+   "goal": "ניהול סקילים",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/gemini/course/lessons/GEM-024.html)",
+   "scripts": []
+  },
+  {
+   "id": "GEM-025",
+   "slug": "gem-025",
+   "n": 25,
+   "title": "ייבוא מפלטפורמות AI אחרות",
+   "module": "M3",
+   "bonus": false,
+   "goal": "ייבוא מפלטפורמות AI אחרות",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/gemini/course/lessons/GEM-025.html)",
+   "scripts": []
+  },
+  {
+   "id": "GEM-027",
+   "slug": "gem-027",
+   "n": 27,
+   "title": "Canvas למסמכים",
+   "module": "M4",
+   "bonus": false,
+   "goal": "Canvas למסמכים",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/gemini/course/lessons/GEM-027.html)",
+   "scripts": []
+  },
+  {
+   "id": "GEM-028",
+   "slug": "gem-028",
+   "n": 28,
+   "title": "Canvas לאפליקציות וקוד + בטיח…",
+   "module": "M4",
+   "bonus": false,
+   "goal": "Canvas לאפליקציות וקוד + בטיח…",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/gemini/course/lessons/GEM-028.html)",
+   "scripts": []
+  },
+  {
+   "id": "GEM-029",
+   "slug": "gem-029",
+   "n": 29,
+   "title": "יצירה ועריכה של תמונות",
+   "module": "M4",
+   "bonus": false,
+   "goal": "יצירה ועריכה של תמונות",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/gemini/course/lessons/GEM-029.html)",
+   "scripts": []
+  },
+  {
+   "id": "GEM-030",
+   "slug": "gem-030",
+   "n": 30,
+   "title": "יצירת וידאו",
+   "module": "M4",
+   "bonus": false,
+   "goal": "יצירת וידאו",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/gemini/course/lessons/GEM-030.html)",
+   "scripts": []
+  },
+  {
+   "id": "GEM-031",
+   "slug": "gem-031",
+   "n": 31,
+   "title": "יצירת מוזיקה",
+   "module": "M4",
+   "bonus": false,
+   "goal": "יצירת מוזיקה",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/gemini/course/lessons/GEM-031.html)",
+   "scripts": []
+  },
+  {
+   "id": "GEM-032",
+   "slug": "gem-032",
+   "n": 32,
+   "title": "Audio Overviews",
+   "module": "M4",
+   "bonus": false,
+   "goal": "Audio Overviews",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/gemini/course/lessons/GEM-032.html)",
+   "scripts": []
+  },
+  {
+   "id": "GEM-033",
+   "slug": "gem-033",
+   "n": 33,
+   "title": "Storybook",
+   "module": "M4",
+   "bonus": false,
+   "goal": "Storybook",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/gemini/course/lessons/GEM-033.html)",
+   "scripts": []
+  },
+  {
+   "id": "GEM-034",
+   "slug": "gem-034",
+   "n": 34,
+   "title": "אווטאר",
+   "module": "M4",
+   "bonus": false,
+   "goal": "אווטאר",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/gemini/course/lessons/GEM-034.html)",
+   "scripts": []
+  },
+  {
+   "id": "GEM-035",
+   "slug": "gem-035",
+   "n": 35,
+   "title": "זיהוי תוכן AI וסימני מים",
+   "module": "M4",
+   "bonus": false,
+   "goal": "זיהוי תוכן AI וסימני מים",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/gemini/course/lessons/GEM-035.html)",
+   "scripts": []
+  },
+  {
+   "id": "GEM-037",
+   "slug": "gem-037",
+   "n": 37,
+   "title": "Deep Research",
+   "module": "M5",
+   "bonus": false,
+   "goal": "Deep Research",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/gemini/course/lessons/GEM-037.html)",
+   "scripts": []
+  },
+  {
+   "id": "GEM-038",
+   "slug": "gem-038",
+   "n": 38,
+   "title": "כלי למידה",
+   "module": "M5",
+   "bonus": false,
+   "goal": "כלי למידה",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/gemini/course/lessons/GEM-038.html)",
+   "scripts": []
+  },
+  {
+   "id": "GEM-039",
+   "slug": "gem-039",
+   "n": 39,
+   "title": "Gemini Live",
+   "module": "M5",
+   "bonus": false,
+   "goal": "Gemini Live",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/gemini/course/lessons/GEM-039.html)",
+   "scripts": []
+  },
+  {
+   "id": "GEM-040",
+   "slug": "gem-040",
+   "n": 40,
+   "title": "Gemini ב-Chrome",
+   "module": "M5",
+   "bonus": false,
+   "goal": "Gemini ב-Chrome",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/gemini/course/lessons/GEM-040.html)",
+   "scripts": []
+  },
+  {
+   "id": "GEM-041",
+   "slug": "gem-041",
+   "n": 41,
+   "title": "Daily brief",
+   "module": "M5",
+   "bonus": false,
+   "goal": "Daily brief",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/gemini/course/lessons/GEM-041.html)",
+   "scripts": []
+  },
+  {
+   "id": "GEM-042",
+   "slug": "gem-042",
+   "n": 42,
+   "title": "Gmail, Calendar, Keep/Tasks…",
+   "module": "M5",
+   "bonus": false,
+   "goal": "Gmail, Calendar, Keep/Tasks…",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/gemini/course/lessons/GEM-042.html)",
+   "scripts": []
+  },
+  {
+   "id": "GEM-043",
+   "slug": "gem-043",
+   "n": 43,
+   "title": "YouTube, מפות, טיסות, Photos",
+   "module": "M5",
+   "bonus": false,
+   "goal": "YouTube, מפות, טיסות, Photos",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/gemini/course/lessons/GEM-043.html)",
+   "scripts": []
+  },
+  {
+   "id": "GEM-045",
+   "slug": "gem-045",
+   "n": 45,
+   "title": "מה זה Tasks ומי מקבל אותו",
+   "module": "M6",
+   "bonus": false,
+   "goal": "מה זה Tasks ומי מקבל אותו",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/gemini/course/lessons/GEM-045.html)",
+   "scripts": []
+  },
+  {
+   "id": "GEM-046",
+   "slug": "gem-046",
+   "n": 46,
+   "title": "ניהול שרשורי משימות",
+   "module": "M6",
+   "bonus": false,
+   "goal": "ניהול שרשורי משימות",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/gemini/course/lessons/GEM-046.html)",
+   "scripts": []
+  },
+  {
+   "id": "GEM-047",
+   "slug": "gem-047",
+   "n": 47,
+   "title": "תזמונים",
+   "module": "M6",
+   "bonus": false,
+   "goal": "תזמונים",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/gemini/course/lessons/GEM-047.html)",
+   "scripts": []
+  },
+  {
+   "id": "GEM-048",
+   "slug": "gem-048",
+   "n": 48,
+   "title": "הרשאות דפדפן ומחשב מרוחק",
+   "module": "M6",
+   "bonus": false,
+   "goal": "הרשאות דפדפן ומחשב מרוחק",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/gemini/course/lessons/GEM-048.html)",
+   "scripts": []
+  },
+  {
+   "id": "GEM-049",
+   "slug": "gem-049",
+   "n": 49,
+   "title": "משימות דרך מייל ו-SMS",
+   "module": "M6",
+   "bonus": false,
+   "goal": "משימות דרך מייל ו-SMS",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/gemini/course/lessons/GEM-049.html)",
+   "scripts": []
+  },
+  {
+   "id": "GEM-050",
+   "slug": "gem-050",
+   "n": 50,
+   "title": "רכישות ותשלומים — לזהות ולעצור",
+   "module": "M6",
+   "bonus": false,
+   "goal": "רכישות ותשלומים — לזהות ולעצור",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/gemini/course/lessons/GEM-050.html)",
+   "scripts": []
+  },
+  {
+   "id": "GEM-051",
+   "slug": "gem-051",
+   "n": 51,
+   "title": "אפליקציות מחוברות נוספות",
+   "module": "M6",
+   "bonus": false,
+   "goal": "אפליקציות מחוברות נוספות",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/gemini/course/lessons/GEM-051.html)",
+   "scripts": []
+  },
+  {
+   "id": "GEM-053",
+   "slug": "gem-053",
+   "n": 53,
+   "title": "אפליקציית Gemini ל-Windows",
+   "module": "M7",
+   "bonus": false,
+   "goal": "אפליקציית Gemini ל-Windows",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/gemini/course/lessons/GEM-053.html)",
+   "scripts": []
+  },
+  {
+   "id": "GEM-054",
+   "slug": "gem-054",
+   "n": 54,
+   "title": "אפליקציה בטלפון",
+   "module": "M7",
+   "bonus": false,
+   "goal": "אפליקציה בטלפון",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/gemini/course/lessons/GEM-054.html)",
+   "scripts": []
+  },
+  {
+   "id": "GEM-055",
+   "slug": "gem-055",
+   "n": 55,
+   "title": "Gemini ב-Mac ו-Antigravity",
+   "module": "M7",
+   "bonus": false,
+   "goal": "Gemini ב-Mac ו-Antigravity",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/gemini/course/lessons/GEM-055.html)",
+   "scripts": []
+  },
+  {
+   "id": "GEM-056",
+   "slug": "gem-056",
+   "n": 56,
+   "title": "Messages, אוזניות, שעון, רכב…",
+   "module": "M7",
+   "bonus": false,
+   "goal": "Messages, אוזניות, שעון, רכב…",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/gemini/course/lessons/GEM-056.html)",
+   "scripts": []
+  },
+  {
+   "id": "GEM-057",
+   "slug": "gem-057",
+   "n": 57,
+   "title": "חשבון עבודה/בית ספר ובקרת הור…",
+   "module": "M7",
+   "bonus": false,
+   "goal": "חשבון עבודה/בית ספר ובקרת הור…",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/gemini/course/lessons/GEM-057.html)",
+   "scripts": []
+  },
+  {
+   "id": "GEM-058",
+   "slug": "gem-058",
+   "n": 58,
+   "title": "בטיחות",
+   "module": "M7",
+   "bonus": false,
+   "goal": "בטיחות",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/gemini/course/lessons/GEM-058.html)",
+   "scripts": []
+  },
+  {
+   "id": "GEM-059",
+   "slug": "gem-059",
+   "n": 59,
+   "title": "שגיאות, משוב והורדת נתונים",
+   "module": "M7",
+   "bonus": false,
+   "goal": "שגיאות, משוב והורדת נתונים",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/gemini/course/lessons/GEM-059.html)",
+   "scripts": []
+  },
+  {
+   "id": "GEM-061",
+   "slug": "gem-061",
+   "n": 61,
+   "title": "מה זה Google AI Studio",
+   "module": "M8",
+   "bonus": false,
+   "goal": "מה זה Google AI Studio",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/gemini/course/lessons/GEM-061.html)",
+   "scripts": []
+  },
+  {
+   "id": "GEM-062",
+   "slug": "gem-062",
+   "n": 62,
+   "title": "כניסה, אזורים וחשבון Workspace",
+   "module": "M8",
+   "bonus": false,
+   "goal": "כניסה, אזורים וחשבון Workspace",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/gemini/course/lessons/GEM-062.html)",
+   "scripts": []
+  },
+  {
+   "id": "GEM-063",
+   "slug": "gem-063",
+   "n": 63,
+   "title": "Playground",
+   "module": "M8",
+   "bonus": false,
+   "goal": "Playground",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/gemini/course/lessons/GEM-063.html)",
+   "scripts": []
+  },
+  {
+   "id": "GEM-064",
+   "slug": "gem-064",
+   "n": 64,
+   "title": "כלים ב-Run settings",
+   "module": "M8",
+   "bonus": false,
+   "goal": "כלים ב-Run settings",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/gemini/course/lessons/GEM-064.html)",
+   "scripts": []
+  },
+  {
+   "id": "GEM-065",
+   "slug": "gem-065",
+   "n": 65,
+   "title": "Get code ומפתחות API",
+   "module": "M8",
+   "bonus": false,
+   "goal": "Get code ומפתחות API",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/gemini/course/lessons/GEM-065.html)",
+   "scripts": []
+  },
+  {
+   "id": "GEM-066",
+   "slug": "gem-066",
+   "n": 66,
+   "title": "מגבלות ותוכניות ב-AI Studio",
+   "module": "M8",
+   "bonus": false,
+   "goal": "מגבלות ותוכניות ב-AI Studio",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/gemini/course/lessons/GEM-066.html)",
+   "scripts": []
+  },
+  {
+   "id": "GEM-067",
+   "slug": "gem-067",
+   "n": 67,
+   "title": "בטיחות ולוגים",
+   "module": "M8",
+   "bonus": false,
+   "goal": "בטיחות ולוגים",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/gemini/course/lessons/GEM-067.html)",
+   "scripts": []
+  },
+  {
+   "id": "GEM-069",
+   "slug": "gem-069",
+   "n": 69,
+   "title": "Agents ב-Playground",
+   "module": "M9",
+   "bonus": false,
+   "goal": "Agents ב-Playground",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/gemini/course/lessons/GEM-069.html)",
+   "scripts": []
+  },
+  {
+   "id": "GEM-070",
+   "slug": "gem-070",
+   "n": 70,
+   "title": "Build mode",
+   "module": "M9",
+   "bonus": false,
+   "goal": "Build mode",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/gemini/course/lessons/GEM-070.html)",
+   "scripts": []
+  },
+  {
+   "id": "GEM-071",
+   "slug": "gem-071",
+   "n": 71,
+   "title": "Build",
+   "module": "M9",
+   "bonus": false,
+   "goal": "Build",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/gemini/course/lessons/GEM-071.html)",
+   "scripts": []
+  },
+  {
+   "id": "GEM-072",
+   "slug": "gem-072",
+   "n": 72,
+   "title": "Build לאנדרואיד",
+   "module": "M9",
+   "bonus": false,
+   "goal": "Build לאנדרואיד",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/gemini/course/lessons/GEM-072.html)",
+   "scripts": []
+  },
+  {
+   "id": "GEM-073",
+   "slug": "gem-073",
+   "n": 73,
+   "title": "Publish ל-Cloud Run",
+   "module": "M9",
+   "bonus": false,
+   "goal": "Publish ל-Cloud Run",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/gemini/course/lessons/GEM-073.html)",
+   "scripts": []
+  },
+  {
+   "id": "GEM-074",
+   "slug": "gem-074",
+   "n": 74,
+   "title": "Interactions API ו-managed ag…",
+   "module": "M9",
+   "bonus": false,
+   "goal": "Interactions API ו-managed ag…",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/gemini/course/lessons/GEM-074.html)",
+   "scripts": []
+  },
+  {
+   "id": "GEM-075",
+   "slug": "gem-075",
+   "n": 75,
+   "title": "Gemini CLI ו-Code Assist",
+   "module": "M9",
+   "bonus": false,
+   "goal": "Gemini CLI ו-Code Assist",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/gemini/course/lessons/GEM-075.html)",
+   "scripts": []
+  }
+ ]
+}

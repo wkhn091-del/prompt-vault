@@ -60,9 +60,27 @@ export function Shell({
               </Link>
               <Link
                 href="/academy/claude"
-                className="hidden rounded-xl px-2.5 py-2 text-[13px] font-semibold text-white/55 transition hover:bg-white/[0.05] hover:text-white sm:inline-flex sm:px-3"
+                className="hidden rounded-xl px-2.5 py-2 text-[13px] font-semibold text-white/55 transition hover:bg-white/[0.05] hover:text-white lg:inline-flex lg:px-3"
               >
                 Claude
+              </Link>
+              <Link
+                href="/academy/chatgpt"
+                className="hidden rounded-xl px-2.5 py-2 text-[13px] font-semibold text-white/55 transition hover:bg-white/[0.05] hover:text-white lg:inline-flex lg:px-3"
+              >
+                ChatGPT
+              </Link>
+              <Link
+                href="/academy/claude-code"
+                className="hidden rounded-xl px-2.5 py-2 text-[13px] font-semibold text-white/55 transition hover:bg-white/[0.05] hover:text-white xl:inline-flex xl:px-3"
+              >
+                Claude Code
+              </Link>
+              <Link
+                href="/academy/gemini"
+                className="hidden rounded-xl px-2.5 py-2 text-[13px] font-semibold text-white/55 transition hover:bg-white/[0.05] hover:text-white lg:inline-flex lg:px-3"
+              >
+                Gemini
               </Link>
               <Link
                 href="/academy/medals"

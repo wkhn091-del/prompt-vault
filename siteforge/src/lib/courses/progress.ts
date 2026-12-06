@@ -1,6 +1,7 @@
 "use client";
 
 import type { CourseId, CourseProgress } from "./types";
+import { HTML_DECK_FIRST_STAGE, isHtmlDeckCourse } from "./html-deck";
 
 const KEY = "siteforge-academy-progress-v1";
 
@@ -10,7 +11,9 @@ function defaults(courseId: CourseId): CourseProgress {
   return {
     courseId,
     completed: [],
-    current: courseId === "claude" ? "CLA-001" : "st-1",
+    current: isHtmlDeckCourse(courseId)
+      ? HTML_DECK_FIRST_STAGE[courseId]
+      : "st-1",
   };
 }
 

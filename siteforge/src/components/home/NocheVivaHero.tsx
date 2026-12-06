@@ -508,7 +508,7 @@ export function NocheVivaHero({ courses }: { courses: CourseCard[] }) {
           >
             <header className="nv-courses-intro">
               <p className="nv-courses-kicker">CHOOSE YOUR COURSE</p>
-              <h2 className="nv-courses-head">שלושה מסלולים · הכל באתר</h2>
+              <h2 className="nv-courses-head">מסלולי האקדמיה · הכל באתר</h2>
             </header>
             <div className="nv-course-grid">
               {courses.map((c) => (

@@ -1,0 +1,1261 @@
+{
+ "id": "chatgpt",
+ "title": "SiteForge — קורס ChatGPT",
+ "version": "v1.0",
+ "lang": "he",
+ "dir": "rtl",
+ "source": {
+  "deck": "/academy/chatgpt/course/index.html"
+ },
+ "final_exam": {
+  "id": "chatgpt-final-exam",
+  "file": "chatgpt-exam.json",
+  "after": "GPT-095",
+  "questions": 5,
+  "pass_percent": 80,
+  "certificate": false,
+  "title": "מבחן סיום (בקרוב)"
+ },
+ "modules": [
+  {
+   "id": "M1",
+   "title": "מאפס: מה זה ChatGPT, כניסה ומסך ראשון",
+   "intro_md": "מאפס: מה זה ChatGPT, כניסה ומסך ראשון",
+   "stages": [
+    "GPT-001",
+    "GPT-002",
+    "GPT-003",
+    "GPT-004",
+    "GPT-005",
+    "GPT-006",
+    "GPT-007",
+    "GPT-008",
+    "GPT-009"
+   ],
+   "lead": "מאפס: מה זה ChatGPT, כניסה ומסך ראשון",
+   "medal": "medal-M1",
+   "medal_stage": "GPT-009"
+  },
+  {
+   "id": "M2",
+   "title": "שיחות: לנהל, למצוא, לשתף, למחוק",
+   "intro_md": "שיחות: לנהל, למצוא, לשתף, למחוק",
+   "stages": [
+    "GPT-011",
+    "GPT-012",
+    "GPT-013",
+    "GPT-014",
+    "GPT-015",
+    "GPT-016",
+    "GPT-017",
+    "GPT-018",
+    "GPT-019"
+   ],
+   "lead": "שיחות: לנהל, למצוא, לשתף, למחוק",
+   "medal": "medal-M2",
+   "medal_stage": "GPT-019"
+  },
+  {
+   "id": "M3",
+   "title": "מודלים, חשיבה ומגבלות לפי תוכנית",
+   "intro_md": "מודלים, חשיבה ומגבלות לפי תוכנית",
+   "stages": [
+    "GPT-021",
+    "GPT-022",
+    "GPT-023",
+    "GPT-024",
+    "GPT-025",
+    "GPT-026",
+    "GPT-027"
+   ],
+   "lead": "מודלים, חשיבה ומגבלות לפי תוכנית",
+   "medal": "medal-M3",
+   "medal_stage": "GPT-027"
+  },
+  {
+   "id": "M4",
+   "title": "התאמה אישית: הנחיות, אישיות, זיכרון, Skills",
+   "intro_md": "התאמה אישית: הנחיות, אישיות, זיכרון, Skills",
+   "stages": [
+    "GPT-029",
+    "GPT-030",
+    "GPT-031",
+    "GPT-032",
+    "GPT-033"
+   ],
+   "lead": "התאמה אישית: הנחיות, אישיות, זיכרון, Skills",
+   "medal": "medal-M4",
+   "medal_stage": "GPT-033"
+  },
+  {
+   "id": "M5",
+   "title": "כלים בתוך הצ'אט: חיפוש, קבצים, תמונות, ניתוח נתונים, בלוקים",
+   "intro_md": "כלים בתוך הצ'אט: חיפוש, קבצים, תמונות, ניתוח נתונים, בלוקים",
+   "stages": [
+    "GPT-035",
+    "GPT-036",
+    "GPT-037",
+    "GPT-038",
+    "GPT-039",
+    "GPT-040",
+    "GPT-041",
+    "GPT-042",
+    "GPT-043"
+   ],
+   "lead": "כלים בתוך הצ'אט: חיפוש, קבצים, תמונות, ניתוח נתונים, בלוקים",
+   "medal": "medal-M5",
+   "medal_stage": "GPT-043"
+  },
+  {
+   "id": "M6",
+   "title": "Projects, Library, Space ומשימות מתוזמנות",
+   "intro_md": "Projects, Library, Space ומשימות מתוזמנות",
+   "stages": [
+    "GPT-045",
+    "GPT-046",
+    "GPT-047",
+    "GPT-048",
+    "GPT-049",
+    "GPT-050",
+    "GPT-051"
+   ],
+   "lead": "Projects, Library, Space ומשימות מתוזמנות",
+   "medal": "medal-M6",
+   "medal_stage": "GPT-051"
+  },
+  {
+   "id": "M7",
+   "title": "GPTs (בפרישה), Plugins ואפליקציות מחוברות",
+   "intro_md": "GPTs (בפרישה), Plugins ואפליקציות מחוברות",
+   "stages": [
+    "GPT-053",
+    "GPT-054",
+    "GPT-055",
+    "GPT-056",
+    "GPT-057",
+    "GPT-058",
+    "GPT-059",
+    "GPT-060"
+   ],
+   "lead": "GPTs (בפרישה), Plugins ואפליקציות מחוברות",
+   "medal": "medal-M7",
+   "medal_stage": "GPT-060"
+  },
+  {
+   "id": "M8",
+   "title": "Agent, Deep Research, ChatGPT Work ודפדפן",
+   "intro_md": "Agent, Deep Research, ChatGPT Work ודפדפן",
+   "stages": [
+    "GPT-062",
+    "GPT-063",
+    "GPT-064",
+    "GPT-065",
+    "GPT-066",
+    "GPT-067",
+    "GPT-068"
+   ],
+   "lead": "Agent, Deep Research, ChatGPT Work ודפדפן",
+   "medal": "medal-M8",
+   "medal_stage": "GPT-068"
+  },
+  {
+   "id": "M9",
+   "title": "קול, הקלטה ואפליקציות (Windows, מובייל, Mac)",
+   "intro_md": "קול, הקלטה ואפליקציות (Windows, מובייל, Mac)",
+   "stages": [
+    "GPT-070",
+    "GPT-071",
+    "GPT-072",
+    "GPT-073",
+    "GPT-074",
+    "GPT-075",
+    "GPT-076"
+   ],
+   "lead": "קול, הקלטה ואפליקציות (Windows, מובייל, Mac)",
+   "medal": "medal-M9",
+   "medal_stage": "GPT-076"
+  },
+  {
+   "id": "M10",
+   "title": "Codex בתוך ChatGPT",
+   "intro_md": "Codex בתוך ChatGPT",
+   "stages": [
+    "GPT-078",
+    "GPT-079",
+    "GPT-080",
+    "GPT-081",
+    "GPT-082"
+   ],
+   "lead": "Codex בתוך ChatGPT",
+   "medal": "medal-M10",
+   "medal_stage": "GPT-082"
+  },
+  {
+   "id": "M11",
+   "title": "אבטחה, פרטיות ובטיחות",
+   "intro_md": "אבטחה, פרטיות ובטיחות",
+   "stages": [
+    "GPT-084",
+    "GPT-085",
+    "GPT-086",
+    "GPT-087",
+    "GPT-088",
+    "GPT-089",
+    "GPT-090"
+   ],
+   "lead": "אבטחה, פרטיות ובטיחות",
+   "medal": "medal-M11",
+   "medal_stage": "GPT-090"
+  },
+  {
+   "id": "M12",
+   "title": "חשבון, חיוב ותקלות",
+   "intro_md": "חשבון, חיוב ותקלות",
+   "stages": [
+    "GPT-092",
+    "GPT-093",
+    "GPT-094",
+    "GPT-095"
+   ],
+   "lead": "חשבון, חיוב ותקלות",
+   "medal": "medal-M12",
+   "medal_stage": "GPT-095"
+  }
+ ],
+ "medals": [
+  {
+   "id": "medal-M1",
+   "module": "M1",
+   "emoji": "🏅",
+   "name": "מאפס: מה זה ChatGPT, כניסה ומסך ראשון",
+   "icon": "star",
+   "tier": 1,
+   "earned_at": ""
+  },
+  {
+   "id": "medal-M2",
+   "module": "M2",
+   "emoji": "🏅",
+   "name": "שיחות: לנהל, למצוא, לשתף, למחוק",
+   "icon": "star",
+   "tier": 2,
+   "earned_at": ""
+  },
+  {
+   "id": "medal-M3",
+   "module": "M3",
+   "emoji": "🏅",
+   "name": "מודלים, חשיבה ומגבלות לפי תוכנית",
+   "icon": "star",
+   "tier": 3,
+   "earned_at": ""
+  },
+  {
+   "id": "medal-M4",
+   "module": "M4",
+   "emoji": "🏅",
+   "name": "התאמה אישית: הנחיות, אישיות, זיכרון, Skills",
+   "icon": "star",
+   "tier": 4,
+   "earned_at": ""
+  },
+  {
+   "id": "medal-M5",
+   "module": "M5",
+   "emoji": "🏅",
+   "name": "כלים בתוך הצ'אט: חיפוש, קבצים, תמונות, ניתוח נתונים, בלוקים",
+   "icon": "star",
+   "tier": 5,
+   "earned_at": ""
+  },
+  {
+   "id": "medal-M6",
+   "module": "M6",
+   "emoji": "🏅",
+   "name": "Projects, Library, Space ומשימות מתוזמנות",
+   "icon": "star",
+   "tier": 6,
+   "earned_at": ""
+  },
+  {
+   "id": "medal-M7",
+   "module": "M7",
+   "emoji": "🏅",
+   "name": "GPTs (בפרישה), Plugins ואפליקציות מחוברות",
+   "icon": "star",
+   "tier": 7,
+   "earned_at": ""
+  },
+  {
+   "id": "medal-M8",
+   "module": "M8",
+   "emoji": "🏅",
+   "name": "Agent, Deep Research, ChatGPT Work ודפדפן",
+   "icon": "star",
+   "tier": 8,
+   "earned_at": ""
+  },
+  {
+   "id": "medal-M9",
+   "module": "M9",
+   "emoji": "🏅",
+   "name": "קול, הקלטה ואפליקציות (Windows, מובייל, Mac)",
+   "icon": "star",
+   "tier": 9,
+   "earned_at": ""
+  },
+  {
+   "id": "medal-M10",
+   "module": "M10",
+   "emoji": "🏅",
+   "name": "Codex בתוך ChatGPT",
+   "icon": "star",
+   "tier": 10,
+   "earned_at": ""
+  },
+  {
+   "id": "medal-M11",
+   "module": "M11",
+   "emoji": "🏅",
+   "name": "אבטחה, פרטיות ובטיחות",
+   "icon": "star",
+   "tier": 11,
+   "earned_at": ""
+  },
+  {
+   "id": "medal-M12",
+   "module": "M12",
+   "emoji": "🏅",
+   "name": "חשבון, חיוב ותקלות",
+   "icon": "star",
+   "tier": 12,
+   "earned_at": ""
+  }
+ ],
+ "stages": [
+  {
+   "id": "GPT-001",
+   "slug": "gpt-001",
+   "n": 1,
+   "title": "מה זה ChatGPT, בשתי דקות",
+   "module": "M1",
+   "bonus": false,
+   "goal": "מה זה ChatGPT, בשתי דקות",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/chatgpt/course/lessons/GPT-001.html)",
+   "scripts": []
+  },
+  {
+   "id": "GPT-002",
+   "slug": "gpt-002",
+   "n": 2,
+   "title": "פותחים את chatgpt.com",
+   "module": "M1",
+   "bonus": false,
+   "goal": "פותחים את chatgpt.com",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/chatgpt/course/lessons/GPT-002.html)",
+   "scripts": []
+  },
+  {
+   "id": "GPT-003",
+   "slug": "gpt-003",
+   "n": 3,
+   "title": "חשבון",
+   "module": "M1",
+   "bonus": false,
+   "goal": "חשבון",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/chatgpt/course/lessons/GPT-003.html)",
+   "scripts": []
+  },
+  {
+   "id": "GPT-004",
+   "slug": "gpt-004",
+   "n": 4,
+   "title": "המסך הראשון והסרגל הצדדי",
+   "module": "M1",
+   "bonus": false,
+   "goal": "המסך הראשון והסרגל הצדדי",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/chatgpt/course/lessons/GPT-004.html)",
+   "scripts": []
+  },
+  {
+   "id": "GPT-005",
+   "slug": "gpt-005",
+   "n": 5,
+   "title": "השיחה הראשונה שלך",
+   "module": "M1",
+   "bonus": false,
+   "goal": "השיחה הראשונה שלך",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/chatgpt/course/lessons/GPT-005.html)",
+   "scripts": []
+  },
+  {
+   "id": "GPT-006",
+   "slug": "gpt-006",
+   "n": 6,
+   "title": "איך כותבים בקשה טובה",
+   "module": "M1",
+   "bonus": false,
+   "goal": "איך כותבים בקשה טובה",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/chatgpt/course/lessons/GPT-006.html)",
+   "scripts": []
+  },
+  {
+   "id": "GPT-007",
+   "slug": "gpt-007",
+   "n": 7,
+   "title": "לא להאמין לכל מילה",
+   "module": "M1",
+   "bonus": false,
+   "goal": "לא להאמין לכל מילה",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/chatgpt/course/lessons/GPT-007.html)",
+   "scripts": []
+  },
+  {
+   "id": "GPT-008",
+   "slug": "gpt-008",
+   "n": 8,
+   "title": "שפת התפריטים בעברית",
+   "module": "M1",
+   "bonus": false,
+   "goal": "שפת התפריטים בעברית",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/chatgpt/course/lessons/GPT-008.html)",
+   "scripts": []
+  },
+  {
+   "id": "GPT-009",
+   "slug": "gpt-009",
+   "n": 9,
+   "title": "Free מול Go, Plus, Pro, לפי ה…",
+   "module": "M1",
+   "bonus": false,
+   "goal": "Free מול Go, Plus, Pro, לפי ה…",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/chatgpt/course/lessons/GPT-009.html)",
+   "scripts": []
+  },
+  {
+   "id": "GPT-011",
+   "slug": "gpt-011",
+   "n": 11,
+   "title": "שיחה חדשה מול המשך שיחה",
+   "module": "M2",
+   "bonus": false,
+   "goal": "שיחה חדשה מול המשך שיחה",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/chatgpt/course/lessons/GPT-011.html)",
+   "scripts": []
+  },
+  {
+   "id": "GPT-012",
+   "slug": "gpt-012",
+   "n": 12,
+   "title": "למצוא שיחות, פרויקטים וקבצים",
+   "module": "M2",
+   "bonus": false,
+   "goal": "למצוא שיחות, פרויקטים וקבצים",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/chatgpt/course/lessons/GPT-012.html)",
+   "scripts": []
+  },
+  {
+   "id": "GPT-013",
+   "slug": "gpt-013",
+   "n": 13,
+   "title": "לארכב ולמחוק שיחה",
+   "module": "M2",
+   "bonus": false,
+   "goal": "לארכב ולמחוק שיחה",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/chatgpt/course/lessons/GPT-013.html)",
+   "scripts": []
+  },
+  {
+   "id": "GPT-014",
+   "slug": "gpt-014",
+   "n": 14,
+   "title": "לשתף שיחה בקישור",
+   "module": "M2",
+   "bonus": false,
+   "goal": "לשתף שיחה בקישור",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/chatgpt/course/lessons/GPT-014.html)",
+   "scripts": []
+  },
+  {
+   "id": "GPT-015",
+   "slug": "gpt-015",
+   "n": 15,
+   "title": "שיחה זמנית",
+   "module": "M2",
+   "bonus": false,
+   "goal": "שיחה זמנית",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/chatgpt/course/lessons/GPT-015.html)",
+   "scripts": []
+  },
+  {
+   "id": "GPT-016",
+   "slug": "gpt-016",
+   "n": 16,
+   "title": "שיחות נעולות",
+   "module": "M2",
+   "bonus": false,
+   "goal": "שיחות נעולות",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/chatgpt/course/lessons/GPT-016.html)",
+   "scripts": []
+  },
+  {
+   "id": "GPT-017",
+   "slug": "gpt-017",
+   "n": 17,
+   "title": "\"Context window full\"",
+   "module": "M2",
+   "bonus": false,
+   "goal": "\"Context window full\"",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/chatgpt/course/lessons/GPT-017.html)",
+   "scripts": []
+  },
+  {
+   "id": "GPT-018",
+   "slug": "gpt-018",
+   "n": 18,
+   "title": "ייצוא הנתונים שלך",
+   "module": "M2",
+   "bonus": false,
+   "goal": "ייצוא הנתונים שלך",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/chatgpt/course/lessons/GPT-018.html)",
+   "scripts": []
+  },
+  {
+   "id": "GPT-019",
+   "slug": "gpt-019",
+   "n": 19,
+   "title": "מה פרש",
+   "module": "M2",
+   "bonus": false,
+   "goal": "מה פרש",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/chatgpt/course/lessons/GPT-019.html)",
+   "scripts": []
+  },
+  {
+   "id": "GPT-021",
+   "slug": "gpt-021",
+   "n": 21,
+   "title": "בוחר המודלים ורמות החשיבה",
+   "module": "M3",
+   "bonus": false,
+   "goal": "בוחר המודלים ורמות החשיבה",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/chatgpt/course/lessons/GPT-021.html)",
+   "scripts": []
+  },
+  {
+   "id": "GPT-022",
+   "slug": "gpt-022",
+   "n": 22,
+   "title": "Intelligent UI ו-Layout and v…",
+   "module": "M3",
+   "bonus": false,
+   "goal": "Intelligent UI ו-Layout and v…",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/chatgpt/course/lessons/GPT-022.html)",
+   "scripts": []
+  },
+  {
+   "id": "GPT-023",
+   "slug": "gpt-023",
+   "n": 23,
+   "title": "כשמודל פורש או משתנה",
+   "module": "M3",
+   "bonus": false,
+   "goal": "כשמודל פורש או משתנה",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/chatgpt/course/lessons/GPT-023.html)",
+   "scripts": []
+  },
+  {
+   "id": "GPT-024",
+   "slug": "gpt-024",
+   "n": 24,
+   "title": "מגבלות שימוש",
+   "module": "M3",
+   "bonus": false,
+   "goal": "מגבלות שימוש",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/chatgpt/course/lessons/GPT-024.html)",
+   "scripts": []
+  },
+  {
+   "id": "GPT-025",
+   "slug": "gpt-025",
+   "n": 25,
+   "title": "Go, Plus ו-Pro",
+   "module": "M3",
+   "bonus": false,
+   "goal": "Go, Plus ו-Pro",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/chatgpt/course/lessons/GPT-025.html)",
+   "scripts": []
+  },
+  {
+   "id": "GPT-026",
+   "slug": "gpt-026",
+   "n": 26,
+   "title": "Credits לשימוש גמיש",
+   "module": "M3",
+   "bonus": false,
+   "goal": "Credits לשימוש גמיש",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/chatgpt/course/lessons/GPT-026.html)",
+   "scripts": []
+  },
+  {
+   "id": "GPT-027",
+   "slug": "gpt-027",
+   "n": 27,
+   "title": "למה אני לא רואה פיצ'ר",
+   "module": "M3",
+   "bonus": false,
+   "goal": "למה אני לא רואה פיצ'ר",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/chatgpt/course/lessons/GPT-027.html)",
+   "scripts": []
+  },
+  {
+   "id": "GPT-029",
+   "slug": "gpt-029",
+   "n": 29,
+   "title": "Custom Instructions",
+   "module": "M4",
+   "bonus": false,
+   "goal": "Custom Instructions",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/chatgpt/course/lessons/GPT-029.html)",
+   "scripts": []
+  },
+  {
+   "id": "GPT-030",
+   "slug": "gpt-030",
+   "n": 30,
+   "title": "אישיות ומאפיינים",
+   "module": "M4",
+   "bonus": false,
+   "goal": "אישיות ומאפיינים",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/chatgpt/course/lessons/GPT-030.html)",
+   "scripts": []
+  },
+  {
+   "id": "GPT-031",
+   "slug": "gpt-031",
+   "n": 31,
+   "title": "זיכרון",
+   "module": "M4",
+   "bonus": false,
+   "goal": "זיכרון",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/chatgpt/course/lessons/GPT-031.html)",
+   "scripts": []
+  },
+  {
+   "id": "GPT-032",
+   "slug": "gpt-032",
+   "n": 32,
+   "title": "Skills ב-ChatGPT",
+   "module": "M4",
+   "bonus": false,
+   "goal": "Skills ב-ChatGPT",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/chatgpt/course/lessons/GPT-032.html)",
+   "scripts": []
+  },
+  {
+   "id": "GPT-033",
+   "slug": "gpt-033",
+   "n": 33,
+   "title": "לשאול את ChatGPT על עצמו",
+   "module": "M4",
+   "bonus": false,
+   "goal": "לשאול את ChatGPT על עצמו",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/chatgpt/course/lessons/GPT-033.html)",
+   "scripts": []
+  },
+  {
+   "id": "GPT-035",
+   "slug": "gpt-035",
+   "n": 35,
+   "title": "חיפוש ברשת",
+   "module": "M5",
+   "bonus": false,
+   "goal": "חיפוש ברשת",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/chatgpt/course/lessons/GPT-035.html)",
+   "scripts": []
+  },
+  {
+   "id": "GPT-036",
+   "slug": "gpt-036",
+   "n": 36,
+   "title": "העלאת קבצים ואודיו",
+   "module": "M5",
+   "bonus": false,
+   "goal": "העלאת קבצים ואודיו",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/chatgpt/course/lessons/GPT-036.html)",
+   "scripts": []
+  },
+  {
+   "id": "GPT-037",
+   "slug": "gpt-037",
+   "n": 37,
+   "title": "תמונות כקלט",
+   "module": "M5",
+   "bonus": false,
+   "goal": "תמונות כקלט",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/chatgpt/course/lessons/GPT-037.html)",
+   "scripts": []
+  },
+  {
+   "id": "GPT-038",
+   "slug": "gpt-038",
+   "n": 38,
+   "title": "יצירת תמונות",
+   "module": "M5",
+   "bonus": false,
+   "goal": "יצירת תמונות",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/chatgpt/course/lessons/GPT-038.html)",
+   "scripts": []
+  },
+  {
+   "id": "GPT-039",
+   "slug": "gpt-039",
+   "n": 39,
+   "title": "ניתוח נתונים",
+   "module": "M5",
+   "bonus": false,
+   "goal": "ניתוח נתונים",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/chatgpt/course/lessons/GPT-039.html)",
+   "scripts": []
+  },
+  {
+   "id": "GPT-040",
+   "slug": "gpt-040",
+   "n": 40,
+   "title": "Writing blocks ו-Code blocks",
+   "module": "M5",
+   "bonus": false,
+   "goal": "Writing blocks ו-Code blocks",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/chatgpt/course/lessons/GPT-040.html)",
+   "scripts": []
+  },
+  {
+   "id": "GPT-041",
+   "slug": "gpt-041",
+   "n": 41,
+   "title": "Study mode ו-Flashcards",
+   "module": "M5",
+   "bonus": false,
+   "goal": "Study mode ו-Flashcards",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/chatgpt/course/lessons/GPT-041.html)",
+   "scripts": []
+  },
+  {
+   "id": "GPT-042",
+   "slug": "gpt-042",
+   "n": 42,
+   "title": "מצגות, מסמכים וגיליונות",
+   "module": "M5",
+   "bonus": false,
+   "goal": "מצגות, מסמכים וגיליונות",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/chatgpt/course/lessons/GPT-042.html)",
+   "scripts": []
+  },
+  {
+   "id": "GPT-043",
+   "slug": "gpt-043",
+   "n": 43,
+   "title": "Health, Finances וקניות",
+   "module": "M5",
+   "bonus": false,
+   "goal": "Health, Finances וקניות",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/chatgpt/course/lessons/GPT-043.html)",
+   "scripts": []
+  },
+  {
+   "id": "GPT-045",
+   "slug": "gpt-045",
+   "n": 45,
+   "title": "Projects",
+   "module": "M6",
+   "bonus": false,
+   "goal": "Projects",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/chatgpt/course/lessons/GPT-045.html)",
+   "scripts": []
+  },
+  {
+   "id": "GPT-046",
+   "slug": "gpt-046",
+   "n": 46,
+   "title": "Projects",
+   "module": "M6",
+   "bonus": false,
+   "goal": "Projects",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/chatgpt/course/lessons/GPT-046.html)",
+   "scripts": []
+  },
+  {
+   "id": "GPT-047",
+   "slug": "gpt-047",
+   "n": 47,
+   "title": "Projects",
+   "module": "M6",
+   "bonus": false,
+   "goal": "Projects",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/chatgpt/course/lessons/GPT-047.html)",
+   "scripts": []
+  },
+  {
+   "id": "GPT-048",
+   "slug": "gpt-048",
+   "n": 48,
+   "title": "Library",
+   "module": "M6",
+   "bonus": false,
+   "goal": "Library",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/chatgpt/course/lessons/GPT-048.html)",
+   "scripts": []
+  },
+  {
+   "id": "GPT-049",
+   "slug": "gpt-049",
+   "n": 49,
+   "title": "Space",
+   "module": "M6",
+   "bonus": false,
+   "goal": "Space",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/chatgpt/course/lessons/GPT-049.html)",
+   "scripts": []
+  },
+  {
+   "id": "GPT-050",
+   "slug": "gpt-050",
+   "n": 50,
+   "title": "משימות מתוזמנות",
+   "module": "M6",
+   "bonus": false,
+   "goal": "משימות מתוזמנות",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/chatgpt/course/lessons/GPT-050.html)",
+   "scripts": []
+  },
+  {
+   "id": "GPT-051",
+   "slug": "gpt-051",
+   "n": 51,
+   "title": "Teams ומשימות צוות",
+   "module": "M6",
+   "bonus": false,
+   "goal": "Teams ומשימות צוות",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/chatgpt/course/lessons/GPT-051.html)",
+   "scripts": []
+  },
+  {
+   "id": "GPT-053",
+   "slug": "gpt-053",
+   "n": 53,
+   "title": "GPTs",
+   "module": "M7",
+   "bonus": false,
+   "goal": "GPTs",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/chatgpt/course/lessons/GPT-053.html)",
+   "scripts": []
+  },
+  {
+   "id": "GPT-054",
+   "slug": "gpt-054",
+   "n": 54,
+   "title": "להשתמש ב-GPT קיים",
+   "module": "M7",
+   "bonus": false,
+   "goal": "להשתמש ב-GPT קיים",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/chatgpt/course/lessons/GPT-054.html)",
+   "scripts": []
+  },
+  {
+   "id": "GPT-055",
+   "slug": "gpt-055",
+   "n": 55,
+   "title": "יצירה ועריכה של GPT",
+   "module": "M7",
+   "bonus": false,
+   "goal": "יצירה ועריכה של GPT",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/chatgpt/course/lessons/GPT-055.html)",
+   "scripts": []
+  },
+  {
+   "id": "GPT-056",
+   "slug": "gpt-056",
+   "n": 56,
+   "title": "Plugins ב-ChatGPT",
+   "module": "M7",
+   "bonus": false,
+   "goal": "Plugins ב-ChatGPT",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/chatgpt/course/lessons/GPT-056.html)",
+   "scripts": []
+  },
+  {
+   "id": "GPT-057",
+   "slug": "gpt-057",
+   "n": 57,
+   "title": "אפליקציות מחוברות",
+   "module": "M7",
+   "bonus": false,
+   "goal": "אפליקציות מחוברות",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/chatgpt/course/lessons/GPT-057.html)",
+   "scripts": []
+  },
+  {
+   "id": "GPT-058",
+   "slug": "gpt-058",
+   "n": 58,
+   "title": "Google Drive, GitHub, Outlook…",
+   "module": "M7",
+   "bonus": false,
+   "goal": "Google Drive, GitHub, Outlook…",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/chatgpt/course/lessons/GPT-058.html)",
+   "scripts": []
+  },
+  {
+   "id": "GPT-059",
+   "slug": "gpt-059",
+   "n": 59,
+   "title": "Developer mode ו-MCP מותאם",
+   "module": "M7",
+   "bonus": false,
+   "goal": "Developer mode ו-MCP מותאם",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/chatgpt/course/lessons/GPT-059.html)",
+   "scripts": []
+  },
+  {
+   "id": "GPT-060",
+   "slug": "gpt-060",
+   "n": 60,
+   "title": "ChatGPT בתוך Slack, Teams, Ex…",
+   "module": "M7",
+   "bonus": false,
+   "goal": "ChatGPT בתוך Slack, Teams, Ex…",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/chatgpt/course/lessons/GPT-060.html)",
+   "scripts": []
+  },
+  {
+   "id": "GPT-062",
+   "slug": "gpt-062",
+   "n": 62,
+   "title": "ChatGPT agent",
+   "module": "M8",
+   "bonus": false,
+   "goal": "ChatGPT agent",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/chatgpt/course/lessons/GPT-062.html)",
+   "scripts": []
+  },
+  {
+   "id": "GPT-063",
+   "slug": "gpt-063",
+   "n": 63,
+   "title": "Deep research",
+   "module": "M8",
+   "bonus": false,
+   "goal": "Deep research",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/chatgpt/course/lessons/GPT-063.html)",
+   "scripts": []
+  },
+  {
+   "id": "GPT-064",
+   "slug": "gpt-064",
+   "n": 64,
+   "title": "ChatGPT Work",
+   "module": "M8",
+   "bonus": false,
+   "goal": "ChatGPT Work",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/chatgpt/course/lessons/GPT-064.html)",
+   "scripts": []
+  },
+  {
+   "id": "GPT-065",
+   "slug": "gpt-065",
+   "n": 65,
+   "title": "דפדפן",
+   "module": "M8",
+   "bonus": false,
+   "goal": "דפדפן",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/chatgpt/course/lessons/GPT-065.html)",
+   "scripts": []
+  },
+  {
+   "id": "GPT-066",
+   "slug": "gpt-066",
+   "n": 66,
+   "title": "Dots",
+   "module": "M8",
+   "bonus": false,
+   "goal": "Dots",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/chatgpt/course/lessons/GPT-066.html)",
+   "scripts": []
+  },
+  {
+   "id": "GPT-067",
+   "slug": "gpt-067",
+   "n": 67,
+   "title": "ChatGPT Sites",
+   "module": "M8",
+   "bonus": false,
+   "goal": "ChatGPT Sites",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/chatgpt/course/lessons/GPT-067.html)",
+   "scripts": []
+  },
+  {
+   "id": "GPT-068",
+   "slug": "gpt-068",
+   "n": 68,
+   "title": "להשתמש בתוכנית שלך באתרים אחר…",
+   "module": "M8",
+   "bonus": false,
+   "goal": "להשתמש בתוכנית שלך באתרים אחר…",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/chatgpt/course/lessons/GPT-068.html)",
+   "scripts": []
+  },
+  {
+   "id": "GPT-070",
+   "slug": "gpt-070",
+   "n": 70,
+   "title": "ChatGPT Voice",
+   "module": "M9",
+   "bonus": false,
+   "goal": "ChatGPT Voice",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/chatgpt/course/lessons/GPT-070.html)",
+   "scripts": []
+  },
+  {
+   "id": "GPT-071",
+   "slug": "gpt-071",
+   "n": 71,
+   "title": "הכתבה קולית",
+   "module": "M9",
+   "bonus": false,
+   "goal": "הכתבה קולית",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/chatgpt/course/lessons/GPT-071.html)",
+   "scripts": []
+  },
+  {
+   "id": "GPT-072",
+   "slug": "gpt-072",
+   "n": 72,
+   "title": "Record",
+   "module": "M9",
+   "bonus": false,
+   "goal": "Record",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/chatgpt/course/lessons/GPT-072.html)",
+   "scripts": []
+  },
+  {
+   "id": "GPT-073",
+   "slug": "gpt-073",
+   "n": 73,
+   "title": "אפליקציית Windows והאפליקציה…",
+   "module": "M9",
+   "bonus": false,
+   "goal": "אפליקציית Windows והאפליקציה…",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/chatgpt/course/lessons/GPT-073.html)",
+   "scripts": []
+  },
+  {
+   "id": "GPT-074",
+   "slug": "gpt-074",
+   "n": 74,
+   "title": "אפליקציית המובייל",
+   "module": "M9",
+   "bonus": false,
+   "goal": "אפליקציית המובייל",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/chatgpt/course/lessons/GPT-074.html)",
+   "scripts": []
+  },
+  {
+   "id": "GPT-075",
+   "slug": "gpt-075",
+   "n": 75,
+   "title": "macOS, Chat Bar וצילומי מסך",
+   "module": "M9",
+   "bonus": false,
+   "goal": "macOS, Chat Bar וצילומי מסך",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/chatgpt/course/lessons/GPT-075.html)",
+   "scripts": []
+  },
+  {
+   "id": "GPT-076",
+   "slug": "gpt-076",
+   "n": 76,
+   "title": "כמה חשבונות, 1-800-ChatGPT, C…",
+   "module": "M9",
+   "bonus": false,
+   "goal": "כמה חשבונות, 1-800-ChatGPT, C…",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/chatgpt/course/lessons/GPT-076.html)",
+   "scripts": []
+  },
+  {
+   "id": "GPT-078",
+   "slug": "gpt-078",
+   "n": 78,
+   "title": "Codex",
+   "module": "M10",
+   "bonus": false,
+   "goal": "Codex",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/chatgpt/course/lessons/GPT-078.html)",
+   "scripts": []
+  },
+  {
+   "id": "GPT-079",
+   "slug": "gpt-079",
+   "n": 79,
+   "title": "Codex באפליקציית הדסקטופ",
+   "module": "M10",
+   "bonus": false,
+   "goal": "Codex באפליקציית הדסקטופ",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/chatgpt/course/lessons/GPT-079.html)",
+   "scripts": []
+  },
+  {
+   "id": "GPT-080",
+   "slug": "gpt-080",
+   "n": 80,
+   "title": "מגבלות Codex, איפוסים ושימוש",
+   "module": "M10",
+   "bonus": false,
+   "goal": "מגבלות Codex, איפוסים ושימוש",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/chatgpt/course/lessons/GPT-080.html)",
+   "scripts": []
+  },
+  {
+   "id": "GPT-081",
+   "slug": "gpt-081",
+   "n": 81,
+   "title": "Codex Cloud וסקירת PR",
+   "module": "M10",
+   "bonus": false,
+   "goal": "Codex Cloud וסקירת PR",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/chatgpt/course/lessons/GPT-081.html)",
+   "scripts": []
+  },
+  {
+   "id": "GPT-082",
+   "slug": "gpt-082",
+   "n": 82,
+   "title": "Codex Security ובטיחות",
+   "module": "M10",
+   "bonus": false,
+   "goal": "Codex Security ובטיחות",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/chatgpt/course/lessons/GPT-082.html)",
+   "scripts": []
+  },
+  {
+   "id": "GPT-084",
+   "slug": "gpt-084",
+   "n": 84,
+   "title": "Data controls ואימון המודל",
+   "module": "M11",
+   "bonus": false,
+   "goal": "Data controls ואימון המודל",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/chatgpt/course/lessons/GPT-084.html)",
+   "scripts": []
+  },
+  {
+   "id": "GPT-085",
+   "slug": "gpt-085",
+   "n": 85,
+   "title": "שמירת שיחות וקבצים",
+   "module": "M11",
+   "bonus": false,
+   "goal": "שמירת שיחות וקבצים",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/chatgpt/course/lessons/GPT-085.html)",
+   "scripts": []
+  },
+  {
+   "id": "GPT-086",
+   "slug": "gpt-086",
+   "n": 86,
+   "title": "MFA ו-Passkeys",
+   "module": "M11",
+   "bonus": false,
+   "goal": "MFA ו-Passkeys",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/chatgpt/course/lessons/GPT-086.html)",
+   "scripts": []
+  },
+  {
+   "id": "GPT-087",
+   "slug": "gpt-087",
+   "n": 87,
+   "title": "סשנים פעילים ויציאה מכל המכשי…",
+   "module": "M11",
+   "bonus": false,
+   "goal": "סשנים פעילים ויציאה מכל המכשי…",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/chatgpt/course/lessons/GPT-087.html)",
+   "scripts": []
+  },
+  {
+   "id": "GPT-088",
+   "slug": "gpt-088",
+   "n": 88,
+   "title": "Lockdown Mode ו-Privacy Center",
+   "module": "M11",
+   "bonus": false,
+   "goal": "Lockdown Mode ו-Privacy Center",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/chatgpt/course/lessons/GPT-088.html)",
+   "scripts": []
+  },
+  {
+   "id": "GPT-089",
+   "slug": "gpt-089",
+   "n": 89,
+   "title": "בטיחות",
+   "module": "M11",
+   "bonus": false,
+   "goal": "בטיחות",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/chatgpt/course/lessons/GPT-089.html)",
+   "scripts": []
+  },
+  {
+   "id": "GPT-090",
+   "slug": "gpt-090",
+   "n": 90,
+   "title": "מדיניות שימוש וחסימות",
+   "module": "M11",
+   "bonus": false,
+   "goal": "מדיניות שימוש וחסימות",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/chatgpt/course/lessons/GPT-090.html)",
+   "scripts": []
+  },
+  {
+   "id": "GPT-092",
+   "slug": "gpt-092",
+   "n": 92,
+   "title": "ניהול מנוי",
+   "module": "M12",
+   "bonus": false,
+   "goal": "ניהול מנוי",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/chatgpt/course/lessons/GPT-092.html)",
+   "scripts": []
+  },
+  {
+   "id": "GPT-093",
+   "slug": "gpt-093",
+   "n": 93,
+   "title": "שינוי אימייל, שם וסיסמה",
+   "module": "M12",
+   "bonus": false,
+   "goal": "שינוי אימייל, שם וסיסמה",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/chatgpt/course/lessons/GPT-093.html)",
+   "scripts": []
+  },
+  {
+   "id": "GPT-094",
+   "slug": "gpt-094",
+   "n": 94,
+   "title": "מחיקת חשבון",
+   "module": "M12",
+   "bonus": false,
+   "goal": "מחיקת חשבון",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/chatgpt/course/lessons/GPT-094.html)",
+   "scripts": []
+  },
+  {
+   "id": "GPT-095",
+   "slug": "gpt-095",
+   "n": 95,
+   "title": "תקלות נפוצות ופנייה לתמיכה",
+   "module": "M12",
+   "bonus": false,
+   "goal": "תקלות נפוצות ופנייה לתמיכה",
+   "body_md": "שיעור HTML: פותחים את המצגת המלאה מתוך מפת הקורס.\n\n[פתח שיעור](/academy/chatgpt/course/lessons/GPT-095.html)",
+   "scripts": []
+  }
+ ]
+}

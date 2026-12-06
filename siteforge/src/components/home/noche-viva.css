@@ -191,7 +191,7 @@
   top: clamp(10%, 12vh, 16%);
   z-index: 5;
   width: min(1040px, calc(100% - 28px));
-  max-height: min(78svh, 720px);
+  max-height: min(82svh, 820px);
   overflow-x: hidden;
   overflow-y: auto;
   overscroll-behavior: contain;
@@ -241,7 +241,7 @@
   }
 }
 
-/* Three courses: one row on wide screens so Claude isn't cut under the fold */
+/* Six courses: three columns × two rows on wide screens */
 @media (min-width: 980px) {
   .nv-course-grid {
     grid-template-columns: 1fr 1fr 1fr;

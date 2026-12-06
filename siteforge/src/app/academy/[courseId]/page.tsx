@@ -6,6 +6,7 @@ import { loadCourse, listCourseIds } from "../../../lib/courses/load";
 import { courseMapServerData } from "../../../lib/courses/summary";
 import { coreStages } from "../../../lib/courses/adapter";
 import type { CourseId } from "../../../lib/courses/types";
+import { isHtmlDeckCourse } from "../../../lib/courses/html-deck";
 
 export const metadata = {
   robots: { index: false, follow: false },
@@ -24,10 +25,10 @@ async function MapInner({
   if (!listCourseIds().includes(raw as CourseId)) notFound();
   const courseId = raw as CourseId;
 
-  // Claude is the built HTML map+lessons deck (same visual language as SiteForge).
-  // Full-page open — not iframe (X-Frame-Options: DENY on academy responses).
-  if (courseId === "claude") {
-    redirect("/academy/claude/course/index.html");
+  // HTML decks (Claude / ChatGPT / Claude Code / Gemini): full-page open — not iframe
+  // (X-Frame-Options: DENY on academy responses).
+  if (isHtmlDeckCourse(courseId)) {
+    redirect(`/academy/${courseId}/course/index.html`);
   }
 
   const course = loadCourse(courseId);

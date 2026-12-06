@@ -1,0 +1,22 @@
+{
+  "name": "Claude course — SiteForge dark",
+  "direction": "rtl",
+  "color": {
+    "bg": "#070605", "card": "#16120f", "card2": "#1c1512", "line": "#2a211b",
+    "coral": "#ff7a45", "cta": "#ffb35c", "soft": "#ffb08a", "gold": "#ffe0a8",
+    "ink": "#f5ede6", "sec": "#b9a89b", "ter": "#6f6259"
+  },
+  "gradient": {
+    "primary": "linear-gradient(90deg,#ffe0a8,#ffb35c 42%,#ff7a45)",
+    "done": "linear-gradient(135deg,#ffe0a8,#ff9a6c 45%,#ff7a45)",
+    "glow": "radial-gradient(600px 380px at 100% -5%,rgba(255,122,69,.18),transparent 62%)"
+  },
+  "typography": {
+    "font-body": "Heebo, Assistant, Rubik, sans-serif",
+    "font-heading": "Heebo, Assistant, Rubik, sans-serif",
+    "font-mono": "'JetBrains Mono', monospace",
+    "weight": { "body": 400, "strong": 700, "heading": 900 }
+  },
+  "radius": { "card": "18px", "pill": "999px" },
+  "space": { "slide-pad-desktop": "64px", "slide-pad-mobile": "20px" }
+}

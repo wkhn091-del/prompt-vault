@@ -78,9 +78,10 @@ const nextConfig: NextConfig = {
           },
         ],
       },
-      // Claude HTML map used to iframe these files — keep SAMEORIGIN if anything still embeds.
+      // HTML deck maps/assets/screens (Claude, ChatGPT, Claude Code, Gemini)
       {
-        source: "/academy/claude/course/map/:path*",
+        source:
+          "/academy/:course(claude|chatgpt|claude-code|gemini)/course/map/:path*",
         headers: [
           { key: "X-Frame-Options", value: "SAMEORIGIN" },
           {
@@ -97,7 +98,8 @@ const nextConfig: NextConfig = {
         ],
       },
       {
-        source: "/academy/claude/course/assets/:path*",
+        source:
+          "/academy/:course(claude|chatgpt|claude-code|gemini)/course/assets/:path*",
         headers: [
           {
             key: "Cache-Control",
@@ -106,7 +108,8 @@ const nextConfig: NextConfig = {
         ],
       },
       {
-        source: "/academy/claude/screens/:path*",
+        source:
+          "/academy/:course(claude|chatgpt|claude-code|gemini)/screens/:path*",
         headers: [
           {
             key: "Cache-Control",
