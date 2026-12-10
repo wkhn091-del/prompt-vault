@@ -728,11 +728,10 @@ export function AnimationsApp() {
       try {
         const supabase = createBrowserClient();
         const { ensureFreshSession } = await import("@/lib/auth-keepalive");
-        await ensureFreshSession(supabase);
-        const { data } = await supabase.auth.getUser();
-        if (cancelled || !data.user) return;
+        const session = await ensureFreshSession(supabase);
+        if (cancelled || !session?.user) return;
         hydrateShopFromMeta(
-          data.user.user_metadata as Record<string, unknown>,
+          session.user.user_metadata as Record<string, unknown>,
         );
         await syncShopFromServer();
         if (cancelled) return;

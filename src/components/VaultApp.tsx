@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Plus } from "lucide-react";
 import { useIsAdmin } from "@/hooks/useIsAdmin";
 import {
@@ -35,6 +35,8 @@ export function VaultApp() {
   );
   const [pasteOpen, setPasteOpen] = useState(false);
   const [selected, setSelected] = useState<PromptDTO | null>(null);
+  const [visibleCount, setVisibleCount] = useState(16);
+  const loadMoreRef = useRef<HTMLDivElement>(null);
   const [shopTick, setShopTick] = useState(0);
   const [coins, setCoins] = useState(0);
   const [toast, setToast] = useState<{
@@ -78,11 +80,10 @@ export function VaultApp() {
         // Single-flight refresh so admin-granted academy_coins land without
         // racing other tabs and wiping the session.
         const { ensureFreshSession } = await import("@/lib/auth-keepalive");
-        await ensureFreshSession(supabase);
-        const { data } = await supabase.auth.getUser();
-        if (cancelled || !data.user) return;
+        const session = await ensureFreshSession(supabase);
+        if (cancelled || !session?.user) return;
         hydrateShopFromMeta(
-          data.user.user_metadata as Record<string, unknown>,
+          session.user.user_metadata as Record<string, unknown>,
         );
         // Authoritative sync — fixes Locked UI when server already unlocked.
         await syncShopFromServer();
@@ -235,6 +236,37 @@ export function VaultApp() {
 
   // shopTick forces re-read after unlock / wallet sync
   void shopTick;
+  const displayPrompts = useMemo(
+    () =>
+      filtered.filter(
+        (p) =>
+          Boolean(p.mediaUrl?.trim()) ||
+          p.mediaType === "live_preview" ||
+          Boolean(p.previewHtml && p.previewHtml.length > 40) ||
+          Boolean(p.slug),
+      ),
+    [filtered],
+  );
+
+  useEffect(() => {
+    setVisibleCount(16);
+  }, [query, category, sort]);
+
+  useEffect(() => {
+    const el = loadMoreRef.current;
+    if (!el || visibleCount >= displayPrompts.length) return;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry?.isIntersecting) {
+          setVisibleCount((n) => Math.min(displayPrompts.length, n + 16));
+        }
+      },
+      { rootMargin: "400px 0px" },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [visibleCount, displayPrompts.length]);
+
   const selectedLocked =
     adminReady &&
     !isAdmin &&
@@ -329,21 +361,14 @@ export function VaultApp() {
             )}
           </div>
         ) : (
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4">
-            {filtered
-              .filter(
-                (p) =>
-                  Boolean(p.mediaUrl?.trim()) ||
-                  p.mediaType === "live_preview" ||
-                  Boolean(p.previewHtml && p.previewHtml.length > 40) ||
-                  Boolean(p.slug),
-              )
-              .map((p, i) => (
+          <>
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4">
+              {displayPrompts.slice(0, visibleCount).map((p, i) => (
                 <PromptCard
                   key={p.id}
                   prompt={p}
                   number={i + 1}
-                  priority={i < 8}
+                  priority={i < 4}
                   shopTick={shopTick}
                   onOpen={(card) => {
                     setSelected(card);
@@ -361,7 +386,19 @@ export function VaultApp() {
                   }
                 />
               ))}
-          </div>
+            </div>
+            {visibleCount < displayPrompts.length && (
+              <div ref={loadMoreRef} className="mt-8 flex justify-center">
+                <button
+                  type="button"
+                  onClick={() => setVisibleCount((n) => n + 16)}
+                  className="rounded-full border border-white/[0.12] bg-white/[0.04] px-5 py-2 text-[12px] font-semibold text-white/80 transition hover:bg-white/[0.08] hover:text-white"
+                >
+                  Load more ({displayPrompts.length - visibleCount} left)
+                </button>
+              </div>
+            )}
+          </>
         )}
       </main>
 

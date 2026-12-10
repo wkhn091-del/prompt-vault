@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -28,8 +29,15 @@ const MENU = [
 export function AccountMenu() {
   const router = useRouter();
   const rootRef = useRef<HTMLDivElement>(null);
+  const btnRef = useRef<HTMLButtonElement>(null);
   const [open, setOpen] = useState(false);
   const [email, setEmail] = useState<string | null>(null);
+  const [pos, setPos] = useState<{ top: number; right: number } | null>(null);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -40,18 +48,26 @@ export function AccountMenu() {
       if (hasSupabaseEnv()) {
         try {
           const supabase = createBrowserClient();
-          const { data } = await supabase.auth.getSession();
-          const sessionEmail = data.session?.user?.email ?? null;
+          const { ensureFreshSession } = await import("@/lib/auth-keepalive");
+          const session = await ensureFreshSession(supabase);
+          const sessionEmail = session?.user?.email ?? null;
           if (sessionEmail) {
             saveEmail(sessionEmail);
             next = sessionEmail;
           }
           const { data: sub } = supabase.auth.onAuthStateChange(
-            (_event, session) => {
+            (event, session) => {
               const e = session?.user?.email ?? null;
-              if (e) saveEmail(e);
-              else clearEmail();
-              setEmail(e ?? getSavedEmail());
+              if (e) {
+                saveEmail(e);
+                setEmail(e);
+                return;
+              }
+              // Only clear on real sign-out — never on mid-refresh nulls.
+              if (event === "SIGNED_OUT") {
+                clearEmail();
+                setEmail(null);
+              }
             },
           );
           unsub = () => sub.subscription.unsubscribe();
@@ -69,10 +85,37 @@ export function AccountMenu() {
     };
   }, []);
 
+  useLayoutEffect(() => {
+    if (!open) {
+      setPos(null);
+      return;
+    }
+    function place() {
+      const btn = btnRef.current;
+      if (!btn) return;
+      const r = btn.getBoundingClientRect();
+      setPos({
+        top: r.bottom + 10,
+        right: Math.max(8, window.innerWidth - r.right),
+      });
+    }
+    place();
+    window.addEventListener("resize", place);
+    window.addEventListener("scroll", place, true);
+    return () => {
+      window.removeEventListener("resize", place);
+      window.removeEventListener("scroll", place, true);
+    };
+  }, [open]);
+
   useEffect(() => {
     if (!open) return;
     function onDoc(e: MouseEvent) {
-      if (!rootRef.current?.contains(e.target as Node)) setOpen(false);
+      const t = e.target as Node;
+      if (rootRef.current?.contains(t)) return;
+      const menu = document.getElementById("pv-account-menu");
+      if (menu?.contains(t)) return;
+      setOpen(false);
     }
     function onKey(e: KeyboardEvent) {
       if (e.key === "Escape") setOpen(false);
@@ -110,9 +153,61 @@ export function AccountMenu() {
     setOpen((v) => !v);
   }
 
+  const menu =
+    open &&
+    signedIn &&
+    mounted &&
+    pos &&
+    createPortal(
+      <div
+        id="pv-account-menu"
+        role="menu"
+        style={{ top: pos.top, right: pos.right }}
+        className="fixed z-[300] w-[min(260px,calc(100vw-16px))] overflow-hidden rounded-2xl border border-white/[0.1] bg-[#121214] py-2 shadow-[0_24px_60px_-16px_rgba(0,0,0,0.95)]"
+      >
+        <div className="border-b border-white/[0.08] px-4 py-3">
+          <p className="truncate text-[14px] font-semibold text-white">
+            {email}
+          </p>
+        </div>
+
+        <div className="py-1.5">
+          {MENU.map((item) => {
+            const Icon = item.icon;
+            return (
+              <Link
+                key={item.label}
+                href={item.href}
+                role="menuitem"
+                onClick={() => setOpen(false)}
+                className="flex items-center gap-3 px-4 py-2.5 text-[14px] text-white/85 transition hover:bg-white/[0.06]"
+              >
+                <Icon className="size-4 text-white/45" strokeWidth={1.75} />
+                {item.label}
+              </Link>
+            );
+          })}
+        </div>
+
+        <div className="border-t border-white/[0.08] pt-1.5">
+          <button
+            type="button"
+            role="menuitem"
+            onClick={() => void signOut()}
+            className="flex w-full items-center gap-3 px-4 py-2.5 text-left text-[14px] text-white/85 transition hover:bg-white/[0.06]"
+          >
+            <LogOut className="size-4 text-white/45" strokeWidth={1.75} />
+            Log Out
+          </button>
+        </div>
+      </div>,
+      document.body,
+    );
+
   return (
     <div ref={rootRef} className="relative shrink-0">
       <button
+        ref={btnRef}
         type="button"
         onClick={onAvatarClick}
         aria-expanded={open}
@@ -123,49 +218,7 @@ export function AccountMenu() {
       >
         {initials}
       </button>
-
-      {open && signedIn && (
-        <div
-          role="menu"
-          className="absolute right-0 top-[calc(100%+10px)] z-[90] w-[260px] overflow-hidden rounded-2xl border border-white/[0.1] bg-[#121214]/95 py-2 shadow-[0_20px_50px_-20px_rgba(0,0,0,0.9)] backdrop-blur-xl"
-        >
-          <div className="border-b border-white/[0.08] px-4 py-3">
-            <p className="truncate text-[14px] font-semibold text-white">
-              {email}
-            </p>
-          </div>
-
-          <div className="py-1.5">
-            {MENU.map((item) => {
-              const Icon = item.icon;
-              return (
-                <Link
-                  key={item.label}
-                  href={item.href}
-                  role="menuitem"
-                  onClick={() => setOpen(false)}
-                  className="flex items-center gap-3 px-4 py-2.5 text-[14px] text-white/85 transition hover:bg-white/[0.06]"
-                >
-                  <Icon className="size-4 text-white/45" strokeWidth={1.75} />
-                  {item.label}
-                </Link>
-              );
-            })}
-          </div>
-
-          <div className="border-t border-white/[0.08] pt-1.5">
-            <button
-              type="button"
-              role="menuitem"
-              onClick={() => void signOut()}
-              className="flex w-full items-center gap-3 px-4 py-2.5 text-left text-[14px] text-white/85 transition hover:bg-white/[0.06]"
-            >
-              <LogOut className="size-4 text-white/45" strokeWidth={1.75} />
-              Log Out
-            </button>
-          </div>
-        </div>
-      )}
+      {menu}
     </div>
   );
 }
