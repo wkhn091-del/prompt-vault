@@ -14,14 +14,14 @@
   // No iframes — SiteForge sends X-Frame-Options: DENY, which blanked the old map embeds.
   (function () {
     var mobile = window.matchMedia("(max-width: 767px)").matches;
-    var target = mobile ? "map/map-claude-mobile.html" : "map/map-claude.html";
+    var target = mobile ? "map/map-claude-mobile.html?v=3" : "map/map-claude.html?v=3";
     location.replace(target);
   })();
 </script>
 </head>
 <body>
   <div class="boot">
-    <p>פותחים את מפת הקורס… <a href="map/map-claude.html">דסקטופ</a> · <a href="map/map-claude-mobile.html">מובייל</a></p>
+    <p>פותחים את מפת הקורס… <a href="map/map-claude.html?v=3">דסקטופ</a> · <a href="map/map-claude-mobile.html?v=3">מובייל</a></p>
   </div>
 </body>
 </html>

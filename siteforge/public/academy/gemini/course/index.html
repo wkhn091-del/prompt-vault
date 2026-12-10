@@ -14,14 +14,14 @@
   // No iframes — SiteForge sends X-Frame-Options: DENY.
   (function () {
     var mobile = window.matchMedia("(max-width: 767px)").matches;
-    var target = mobile ? "map/map-gemini-mobile.html" : "map/map-gemini.html";
+    var target = mobile ? "map/map-gemini-mobile.html?v=3" : "map/map-gemini.html?v=3";
     location.replace(target);
   })();
 </script>
 </head>
 <body>
   <div class="boot">
-    <p>פותחים את מפת הקורס… <a href="map/map-gemini.html">דסקטופ</a> · <a href="map/map-gemini-mobile.html">מובייל</a></p>
+    <p>פותחים את מפת הקורס… <a href="map/map-gemini.html?v=3">דסקטופ</a> · <a href="map/map-gemini-mobile.html?v=3">מובייל</a></p>
   </div>
 </body>
 </html>
