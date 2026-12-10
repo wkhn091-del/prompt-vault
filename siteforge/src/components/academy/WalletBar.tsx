@@ -5,6 +5,7 @@ import { listCourseIds } from "../../lib/courses/load-client";
 import { totalCoins, WALLET_EVENT } from "../../lib/courses/wallet";
 import { createBrowserClient, hasSupabaseEnv } from "../../lib/supabase";
 import { VAULT_URL } from "../../lib/vault-url";
+import { useAuth } from "../auth/AuthProvider";
 import { GoldCoin } from "./GoldCoin";
 
 const MAX_COINS = 50_000;
@@ -17,8 +18,10 @@ function clampCoins(n: unknown): number {
 /**
  * Shared academy wallet badge.
  * Prefer Vault `/api/shop/wallet` (user_wallet table) — never trust client-written metadata.
+ * Hidden completely for admins (and before auth is ready so it never flashes for admin).
  */
 export function WalletBar() {
+  const { ready, isAdmin } = useAuth();
   const [coins, setCoins] = useState(0);
 
   useEffect(() => {
@@ -65,6 +68,8 @@ export function WalletBar() {
       window.removeEventListener("focus", onRefresh);
     };
   }, []);
+
+  if (!ready || isAdmin) return null;
 
   return (
     <span

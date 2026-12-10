@@ -14,6 +14,7 @@ import { ANIMATION_KITS, type AnimationKit } from "@/lib/animation-kits";
 import {
   getShopCoins,
   hydrateShopFromMeta,
+  syncShopFromServer,
   isKitUnlocked,
   KIT_SHOP_EVENT,
   unlockKit,
@@ -32,6 +33,7 @@ import { PreviewModal } from "./PreviewModal";
 import { SiteHeader } from "./SiteHeader";
 import { ScaledLivePreview } from "./ScaledLivePreview";
 import { Toast } from "./Toast";
+import { UnlockCelebration } from "./UnlockCelebration";
 
 type AnimSource = "mine" | "vault" | "files";
 
@@ -446,10 +448,15 @@ function KitCard({
           <img
             src={kit.posterUrl}
             alt=""
-            className={`absolute inset-0 h-full w-full object-cover ${locked ? "brightness-[0.72]" : ""}`}
-            loading="lazy"
+            className="absolute inset-0 h-full w-full object-cover"
+            loading={eager ? "eager" : "lazy"}
             decoding="async"
             onError={() => setPosterFailed(true)}
+          />
+        ) : locked ? (
+          <div
+            className="absolute inset-0 bg-gradient-to-br from-[#1a1a1e] to-[#0a0a0c]"
+            aria-hidden
           />
         ) : (
           /* Never mount live iframes in the grid — freezes Vault ~10s on open */
@@ -478,13 +485,13 @@ function KitCard({
           </div>
         )}
         {locked && (
-          <div className="pointer-events-none absolute inset-0 z-[5] flex flex-col items-center justify-center gap-1.5 bg-gradient-to-t from-black/55 via-black/20 to-black/10">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#c4a574]/45 bg-black/70 px-3 py-1.5 text-[12px] font-extrabold text-[#ffe0a8] shadow-[inset_0_1px_0_rgba(255,224,168,0.12)] backdrop-blur-[2px]">
+          <div className="pointer-events-none absolute inset-0 z-[5] flex flex-col items-center justify-center gap-1.5 bg-gradient-to-t from-black/50 via-black/15 to-transparent">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#c4a574]/45 bg-black/65 px-3 py-1.5 text-[12px] font-extrabold text-[#ffe0a8] shadow-[0_8px_24px_rgba(0,0,0,0.35)] backdrop-blur-[2px]">
               <Lock className="size-3.5" />
               {price}
               <GoldCoin size={16} />
             </span>
-            <span className="text-[10px] font-medium uppercase tracking-[0.14em] text-white/55">
+            <span className="text-[10px] font-medium uppercase tracking-[0.14em] text-white/60">
               Locked
             </span>
           </div>
@@ -671,7 +678,7 @@ function PromptAnimationCard({
 }
 
 export function AnimationsApp() {
-  const { isAdmin } = useIsAdmin();
+  const { isAdmin, ready: adminReady } = useIsAdmin();
   const [prompts, setPrompts] = useState<PromptDTO[]>([]);
   const [loading, setLoading] = useState(true);
   const [source, setSource] = useState<AnimSource>("mine");
@@ -683,6 +690,10 @@ export function AnimationsApp() {
   const [toast, setToast] = useState<{
     message: string;
     variant: "success" | "error" | "info";
+  } | null>(null);
+  const [celeb, setCeleb] = useState<{
+    title: string;
+    coinsLeft?: number;
   } | null>(null);
 
   const showToast = useCallback(
@@ -712,11 +723,15 @@ export function AnimationsApp() {
       if (!hasSupabaseEnv()) return;
       try {
         const supabase = createBrowserClient();
-        const { data } = await supabase.auth.getSession();
-        if (cancelled || !data.session?.user) return;
+        const { ensureFreshSession } = await import("@/lib/auth-keepalive");
+        await ensureFreshSession(supabase);
+        const { data } = await supabase.auth.getUser();
+        if (cancelled || !data.user) return;
         hydrateShopFromMeta(
-          data.session.user.user_metadata as Record<string, unknown>,
+          data.user.user_metadata as Record<string, unknown>,
         );
+        await syncShopFromServer();
+        if (cancelled) return;
         setCoins(getShopCoins());
         setShopTick((t) => t + 1);
       } catch {
@@ -729,14 +744,7 @@ export function AnimationsApp() {
   }, []);
 
   async function tryUnlock(kit: AnimationKit) {
-    const price = kit.coinPrice ?? 100;
-    if (
-      !isAdmin &&
-      typeof window !== "undefined" &&
-      !window.confirm(`Unlock for ${price} coins?`)
-    ) {
-      return;
-    }
+    if (isKitUnlocked(kit.id, isAdmin)) return;
     const result = await unlockKit(kit.id);
     if (!result.ok) {
       showToast(result.error, "error");
@@ -744,9 +752,10 @@ export function AnimationsApp() {
     }
     setCoins(result.coinsLeft);
     setShopTick((t) => t + 1);
-    showToast(
-      isAdmin ? "Unlocked (admin)" : `Unlocked · ${result.coinsLeft} 🪙 left`,
-    );
+    setCeleb({
+      title: kit.title,
+      coinsLeft: isAdmin ? undefined : result.coinsLeft,
+    });
   }
 
   useEffect(() => {
@@ -810,7 +819,7 @@ export function AnimationsApp() {
       <SiteHeader active="animations" />
 
       <div className="relative z-50 border-b border-white/[0.06] bg-black/40 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-[1400px] items-center justify-end gap-3 px-4 py-2.5 sm:px-6 lg:px-8">
+        <div className="mx-auto flex max-w-[1400px] items-center justify-start gap-3 px-4 py-2.5 sm:px-6 lg:px-8">
           <ModeSwitcher active="animations" />
         </div>
       </div>
@@ -824,22 +833,25 @@ export function AnimationsApp() {
             <h1 className="mt-2 text-[clamp(2.4rem,7vw,4.5rem)] font-extrabold tracking-tight text-white">
               Animations
             </h1>
-            <p className="mt-3 text-[14px] leading-relaxed text-white/45">
-              Kits are locked until you spend academy coins (earned in Learn).
-              Admin unlocks free.
-            </p>
+            {adminReady && !isAdmin && (
+              <p className="mt-3 text-[14px] leading-relaxed text-white/45">
+                Kits are locked until you spend academy coins (earned in Learn).
+              </p>
+            )}
           </div>
 
           <div className="flex flex-col items-stretch gap-3 sm:items-end">
-            <div
-              className="inline-flex min-h-[36px] items-center gap-2 self-end rounded-full border border-[#c4a574]/45 bg-[linear-gradient(160deg,#1a1410_0%,#0a0806_55%,#120e0a_100%)] py-1 ps-3.5 pe-1.5 shadow-[inset_0_1px_0_rgba(255,224,168,0.14),0_6px_18px_rgba(0,0,0,0.4)]"
-              title={isAdmin ? "Admin · Free" : `${coins} academy coins`}
-            >
-              <span className="font-mono text-[13px] font-extrabold tabular-nums text-[#ffe0a8] [direction:ltr]">
-                {isAdmin ? "∞" : coins}
-              </span>
-              <GoldCoin size={26} />
-            </div>
+            {adminReady && !isAdmin && (
+              <div
+                className="inline-flex min-h-[36px] items-center gap-2 self-end rounded-full border border-[#c4a574]/45 bg-[linear-gradient(160deg,#1a1410_0%,#0a0806_55%,#120e0a_100%)] py-1 ps-3.5 pe-1.5 shadow-[inset_0_1px_0_rgba(255,224,168,0.14),0_6px_18px_rgba(0,0,0,0.4)]"
+                title={`${coins} academy coins`}
+              >
+                <span className="font-mono text-[13px] font-extrabold tabular-nums text-[#ffe0a8] [direction:ltr]">
+                  {coins}
+                </span>
+                <GoldCoin size={26} />
+              </div>
+            )}
             <SourceMenu
               source={source}
               mineCount={htmlKits.length}
@@ -957,6 +969,13 @@ export function AnimationsApp() {
           onClose={() => setToast(null)}
         />
       )}
+
+      <UnlockCelebration
+        visible={Boolean(celeb)}
+        title={celeb?.title ?? ""}
+        coinsLeft={celeb?.coinsLeft}
+        onDone={() => setCeleb(null)}
+      />
     </div>
   );
 }

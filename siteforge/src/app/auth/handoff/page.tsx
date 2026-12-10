@@ -9,17 +9,21 @@ import { safeNextPath } from "../../../lib/safe-next";
 const SSO_KEY = "sf-sso-pending-v1";
 const SSO_NEXT_KEY = "sf-sso-next-v1";
 
-type Pending = { access_token: string; refresh_token: string };
+type Pending =
+  | { kind: "otp"; token_hash: string }
+  | { kind: "session"; access_token: string; refresh_token: string };
 
 function readPendingFromHash(): Pending | null {
   const hash =
     typeof window !== "undefined" ? window.location.hash.slice(1) : "";
   if (!hash) return null;
   const params = new URLSearchParams(hash);
+  const token_hash = params.get("token_hash");
+  if (token_hash) return { kind: "otp", token_hash };
   const access_token = params.get("access_token");
   const refresh_token = params.get("refresh_token");
   if (!access_token || !refresh_token) return null;
-  return { access_token, refresh_token };
+  return { kind: "session", access_token, refresh_token };
 }
 
 function readPendingFromStorage(): Pending | null {
@@ -27,8 +31,15 @@ function readPendingFromStorage(): Pending | null {
     const raw = sessionStorage.getItem(SSO_KEY);
     if (!raw) return null;
     const parsed = JSON.parse(raw) as Pending;
-    if (!parsed?.access_token || !parsed?.refresh_token) return null;
-    return parsed;
+    if (parsed?.kind === "otp" && parsed.token_hash) return parsed;
+    if (
+      parsed?.kind === "session" &&
+      parsed.access_token &&
+      parsed.refresh_token
+    ) {
+      return parsed;
+    }
+    return null;
   } catch {
     return null;
   }
@@ -93,10 +104,16 @@ function AuthHandoffInner() {
 
       try {
         const supabase = createBrowserClient();
-        const { error } = await supabase.auth.setSession({
-          access_token: pending.access_token,
-          refresh_token: pending.refresh_token,
-        });
+        const { error } =
+          pending.kind === "otp"
+            ? await supabase.auth.verifyOtp({
+                token_hash: pending.token_hash,
+                type: "magiclink",
+              })
+            : await supabase.auth.setSession({
+                access_token: pending.access_token,
+                refresh_token: pending.refresh_token,
+              });
         if (cancelled) return;
         try {
           sessionStorage.removeItem(SSO_KEY);

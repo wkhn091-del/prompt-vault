@@ -8,27 +8,40 @@ import {
   Crown,
   Heart,
   Link2,
+  Lock,
+  Loader2,
 } from "lucide-react";
 import {
-  accessCounts,
-  BG_ACCESS,
   BG_CATEGORIES,
   BG_SORTS,
   displayVideoUrl,
   featuredBackgrounds,
   filterBackgrounds,
   type BackgroundItem,
-  type BgAccess,
   type BgCategory,
   type BgSort,
 } from "@/lib/backgrounds-catalog";
+import { useIsAdmin } from "@/hooks/useIsAdmin";
+import {
+  backgroundKitId,
+  BG_COIN_PRICE,
+  getShopCoins,
+  hydrateShopFromMeta,
+  isKitUnlocked,
+  KIT_SHOP_EVENT,
+  syncShopFromServer,
+  unlockKit,
+} from "@/lib/kit-shop";
+import { createBrowserClient, hasSupabaseEnv } from "@/lib/supabase";
 import {
   releaseVideo,
   requestVideoPlay,
   unloadVideo,
 } from "@/lib/video-play-budget";
+import { GoldCoin } from "./GoldCoin";
 import { ModeSwitcher } from "./ModeSwitcher";
 import { SiteHeader } from "./SiteHeader";
+import { UnlockCelebration } from "./UnlockCelebration";
 
 /**
  * Fast gallery video:
@@ -163,21 +176,36 @@ function BgCard({
   size,
   onCopied,
   onBroken,
+  shopTick,
+  onUnlockToast,
+  onUnlocked,
 }: {
   item: BackgroundItem;
   size: "hero" | "grid";
   onCopied: () => void;
   onBroken: (id: string) => void;
+  shopTick: number;
+  onUnlockToast: (ok: boolean, message: string) => void;
+  onUnlocked: (title: string, coinsLeft: number) => void;
 }) {
+  const { isAdmin, ready: adminReady } = useIsAdmin();
   const [copied, setCopied] = useState(false);
   const [hover, setHover] = useState(false);
+  const [busy, setBusy] = useState(false);
   const handleBroken = useCallback(
     () => onBroken(item.id),
     [item.id, onBroken],
   );
 
+  void shopTick;
+  const kitId = backgroundKitId(item.id);
+  const unlocked = !item.premium || isKitUnlocked(kitId, isAdmin);
+  const locked =
+    adminReady && !isAdmin && Boolean(item.premium) && !unlocked;
+
   async function copyUrl(e: React.MouseEvent) {
     e.stopPropagation();
+    if (locked) return;
     try {
       await navigator.clipboard.writeText(item.videoUrl);
       setCopied(true);
@@ -185,6 +213,22 @@ function BgCard({
       setTimeout(() => setCopied(false), 1600);
     } catch {
       /* ignore */
+    }
+  }
+
+  async function onUnlock(e: React.MouseEvent) {
+    e.stopPropagation();
+    if (busy || unlocked) return;
+    setBusy(true);
+    try {
+      const result = await unlockKit(kitId);
+      if (result.ok) {
+        onUnlocked(item.title, result.coinsLeft);
+      } else {
+        onUnlockToast(false, result.error);
+      }
+    } finally {
+      setBusy(false);
     }
   }
 
@@ -215,29 +259,66 @@ function BgCard({
         {item.premium ? (
           <>
             <Crown className="size-3 fill-amber-200/40" />
-            Paid
+            {locked ? "Paid" : isAdmin ? "Admin" : "Unlocked"}
           </>
         ) : (
           "Free"
         )}
       </span>
 
-      {(hover || copied) && (
-        <button
-          type="button"
-          onClick={copyUrl}
-          className="absolute bottom-3 right-3 z-10 inline-flex items-center gap-1.5 rounded-full bg-white/95 px-3 py-1.5 text-[12px] font-semibold text-black shadow-lg"
-        >
-          {copied ? (
-            <Check className="size-3.5 text-emerald-600" />
-          ) : (
-            <Link2 className="size-3.5" />
-          )}
-          {copied ? "Copied" : "Copy URL"}
-        </button>
+      {locked && (
+        <span className="absolute right-3 top-3 z-10 inline-flex items-center gap-1 rounded-full border border-[#c4a574]/45 bg-black/65 px-2 py-0.5 font-mono text-[11px] font-extrabold text-[#ffe0a8] backdrop-blur-md">
+          {BG_COIN_PRICE}
+          <GoldCoin size={14} />
+        </span>
       )}
 
-      {typeof item.likes === "number" && item.likes > 0 && hover && (
+      {locked && (
+        <div className="pointer-events-none absolute inset-0 z-[5] flex flex-col items-center justify-center gap-1.5 bg-gradient-to-t from-black/40 via-transparent to-transparent">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#c4a574]/45 bg-black/55 px-3 py-1.5 text-[12px] font-extrabold text-[#ffe0a8] shadow-[0_8px_24px_rgba(0,0,0,0.35)] backdrop-blur-[2px]">
+            <Lock className="size-3.5" />
+            {BG_COIN_PRICE}
+            <GoldCoin size={16} />
+          </span>
+          <span className="text-[10px] font-medium uppercase tracking-[0.14em] text-white/70">
+            Locked
+          </span>
+        </div>
+      )}
+
+      {locked ? (
+        <button
+          type="button"
+          onClick={onUnlock}
+          disabled={busy}
+          className="absolute bottom-3 right-3 z-10 inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-[12px] font-bold text-black shadow-lg transition hover:bg-zinc-200 disabled:opacity-60"
+        >
+          {busy ? (
+            <Loader2 className="size-3.5 animate-spin" />
+          ) : (
+            <Lock className="size-3.5" />
+          )}
+          Unlock · {BG_COIN_PRICE}
+          <GoldCoin size={14} />
+        </button>
+      ) : (
+        (hover || copied) && (
+          <button
+            type="button"
+            onClick={copyUrl}
+            className="absolute bottom-3 right-3 z-10 inline-flex items-center gap-1.5 rounded-full bg-white/95 px-3 py-1.5 text-[12px] font-semibold text-black shadow-lg"
+          >
+            {copied ? (
+              <Check className="size-3.5 text-emerald-600" />
+            ) : (
+              <Link2 className="size-3.5" />
+            )}
+            {copied ? "Copied" : "Copy URL"}
+          </button>
+        )
+      )}
+
+      {typeof item.likes === "number" && item.likes > 0 && hover && !locked && (
         <span className="absolute right-3 top-3 z-10 inline-flex items-center gap-1 rounded-full bg-black/55 px-2 py-1 text-[11px] font-medium text-white">
           <Heart className="size-3 fill-white/80" />
           {item.likes}
@@ -250,12 +331,20 @@ function BgCard({
 export function BackgroundsApp() {
   const [sort, setSort] = useState<BgSort>("Recent");
   const [category, setCategory] = useState<BgCategory>("All");
-  const [access, setAccess] = useState<BgAccess>("All");
-  const [toast, setToast] = useState(false);
+  const [toast, setToast] = useState<{
+    message: string;
+    variant: "ok" | "err";
+  } | null>(null);
+  const [celeb, setCeleb] = useState<{
+    title: string;
+    coinsLeft?: number;
+  } | null>(null);
   const [gridVisible, setGridVisible] = useState(12);
   const [brokenIds, setBrokenIds] = useState<Set<string>>(() => new Set());
+  const [shopTick, setShopTick] = useState(0);
+  const [coins, setCoins] = useState(0);
+  const { isAdmin, ready: adminReady } = useIsAdmin();
   const catRailRef = useRef<HTMLDivElement>(null);
-  const counts = useMemo(() => accessCounts(), []);
 
   const onBroken = useCallback((id: string) => {
     setBrokenIds((prev) => {
@@ -267,25 +356,69 @@ export function BackgroundsApp() {
   }, []);
 
   const hero = useMemo(
-    () => featuredBackgrounds(access).filter((b) => !brokenIds.has(b.id)),
-    [access, brokenIds],
+    () => featuredBackgrounds().filter((b) => !brokenIds.has(b.id)),
+    [brokenIds],
   );
+  // Duplicate strip for seamless CSS marquee (translate -50%).
+  const heroLoop = useMemo(() => [...hero, ...hero], [hero]);
   const grid = useMemo(
     () =>
-      filterBackgrounds(sort, category, access).filter(
-        (b) => !brokenIds.has(b.id),
-      ),
-    [sort, category, access, brokenIds],
+      filterBackgrounds(sort, category).filter((b) => !brokenIds.has(b.id)),
+    [sort, category, brokenIds],
   );
   const gridSlice = grid.slice(0, gridVisible);
 
   useEffect(() => {
     setGridVisible(12);
-  }, [sort, category, access]);
+  }, [sort, category]);
+
+  useEffect(() => {
+    const bump = () => {
+      setShopTick((t) => t + 1);
+      setCoins(getShopCoins());
+    };
+    bump();
+    window.addEventListener(KIT_SHOP_EVENT, bump);
+    window.addEventListener("storage", bump);
+    return () => {
+      window.removeEventListener(KIT_SHOP_EVENT, bump);
+      window.removeEventListener("storage", bump);
+    };
+  }, []);
+
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      if (!hasSupabaseEnv()) return;
+      try {
+        const supabase = createBrowserClient();
+        const { ensureFreshSession } = await import("@/lib/auth-keepalive");
+        await ensureFreshSession(supabase);
+        const { data } = await supabase.auth.getUser();
+        if (cancelled || !data.user) return;
+        hydrateShopFromMeta(
+          data.user.user_metadata as Record<string, unknown>,
+        );
+        await syncShopFromServer();
+        if (cancelled) return;
+        setCoins(getShopCoins());
+        setShopTick((t) => t + 1);
+      } catch {
+        /* ignore */
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  function showToast(message: string, variant: "ok" | "err" = "ok") {
+    setToast({ message, variant });
+    setTimeout(() => setToast(null), 1800);
+  }
 
   function onCopied() {
-    setToast(true);
-    setTimeout(() => setToast(false), 1600);
+    showToast("Clean URL copied", "ok");
   }
 
   function scrollCats() {
@@ -298,22 +431,35 @@ export function BackgroundsApp() {
       <SiteHeader active="backgrounds" />
 
       <div className="relative z-10 border-b border-white/[0.06] bg-black/40 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-[1400px] items-center justify-end gap-3 px-4 py-2.5 sm:px-6 lg:px-8">
+        <div className="mx-auto flex max-w-[1400px] items-center justify-start gap-3 px-4 py-2.5 sm:px-6 lg:px-8">
           <ModeSwitcher active="backgrounds" />
+          {adminReady && !isAdmin && (
+            <div className="ms-auto inline-flex items-center gap-1.5 rounded-full border border-[#c4a574]/35 bg-black/50 px-2.5 py-1 font-mono text-[12px] font-bold text-[#ffe0a8]">
+              {coins}
+              <GoldCoin size={16} />
+            </div>
+          )}
         </div>
       </div>
 
       <div className="relative z-10 mx-auto max-w-[1400px] px-4 pb-28 pt-6 sm:px-6 lg:px-8">
         {hero.length > 0 && (
-          <div className="-mx-4 mb-6 overflow-x-auto overscroll-x-contain scrollbar-none sm:-mx-6 lg:-mx-8">
-            <div className="flex w-max min-w-full justify-start gap-4 px-4 sm:gap-5 sm:px-6 lg:px-8">
-              {hero.map((item) => (
+          <div className="-mx-4 mb-6 overflow-hidden sm:-mx-6 lg:-mx-8">
+            <div className="bg-film-track gap-4 px-4 sm:gap-5 sm:px-6 lg:px-8">
+              {heroLoop.map((item, i) => (
                 <BgCard
-                  key={`hero-${item.id}`}
+                  key={`hero-${item.id}-${i}`}
                   item={item}
                   size="hero"
                   onCopied={onCopied}
                   onBroken={onBroken}
+                  shopTick={shopTick}
+                  onUnlockToast={(ok, message) =>
+                    showToast(message, ok ? "ok" : "err")
+                  }
+                  onUnlocked={(title, coinsLeft) =>
+                    setCeleb({ title, coinsLeft })
+                  }
                 />
               ))}
             </div>
@@ -336,41 +482,6 @@ export function BackgroundsApp() {
                 {s}
               </button>
             ))}
-          </div>
-
-          <div className="mx-1 hidden h-5 w-px bg-white/[0.1] sm:block" />
-
-          <div
-            className="flex items-center gap-1"
-            role="tablist"
-            aria-label="Access"
-          >
-            {BG_ACCESS.map((a) => {
-              const n =
-                a === "All" ? counts.all : a === "Free" ? counts.free : counts.paid;
-              const active = access === a;
-              return (
-                <button
-                  key={a}
-                  type="button"
-                  role="tab"
-                  aria-selected={active}
-                  onClick={() => setAccess(a)}
-                  className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[12px] font-semibold transition ${
-                    active
-                      ? a === "Paid"
-                        ? "bg-amber-400/20 text-amber-100 ring-1 ring-amber-300/35"
-                        : a === "Free"
-                          ? "bg-emerald-400/20 text-emerald-100 ring-1 ring-emerald-300/35"
-                          : "bg-white/[0.12] text-white ring-1 ring-white/25"
-                      : "text-white/45 hover:bg-white/[0.06] hover:text-white/80"
-                  }`}
-                >
-                  {a === "All" ? "הכל" : a}
-                  <span className="font-mono text-[10px] opacity-70">{n}</span>
-                </button>
-              );
-            })}
           </div>
 
           <div className="mx-1 hidden h-5 w-px bg-white/[0.1] sm:block" />
@@ -414,6 +525,13 @@ export function BackgroundsApp() {
               size="grid"
               onCopied={onCopied}
               onBroken={onBroken}
+              shopTick={shopTick}
+              onUnlockToast={(ok, message) =>
+                showToast(message, ok ? "ok" : "err")
+              }
+              onUnlocked={(title, coinsLeft) =>
+                setCeleb({ title, coinsLeft })
+              }
             />
           ))}
         </div>
@@ -430,18 +548,10 @@ export function BackgroundsApp() {
           </div>
         )}
 
-        {access === "Paid" && (
+        {adminReady && !isAdmin && (
           <p className="mt-6 text-center text-[12px] text-white/40">
-            Paid frames need a MotionSites plan.{" "}
-            <a
-              href="https://motionsites.ai/unlimited"
-              target="_blank"
-              rel="noreferrer"
-              className="text-amber-200/90 underline-offset-2 hover:underline"
-            >
-              Access ALL prompts for stunning animated websites in one click:
-              https://motionsites.ai/unlimited
-            </a>
+            Frames cost {BG_COIN_PRICE} academy coins each. Earn coins in
+            Studies, then Unlock to copy the clean URL.
           </p>
         )}
 
@@ -452,7 +562,6 @@ export function BackgroundsApp() {
               type="button"
               onClick={() => {
                 setCategory("All");
-                setAccess("All");
                 setSort("Recent");
               }}
               className="mt-4 rounded-full bg-white/[0.08] px-4 py-2 text-[13px] text-white/80"
@@ -464,13 +573,30 @@ export function BackgroundsApp() {
       </div>
 
       {toast && (
-        <div className="animate-toast-in fixed bottom-20 left-1/2 z-50 -translate-x-1/2 rounded-full bg-white px-4 py-2 text-[13px] font-semibold text-black shadow-lg">
+        <div
+          className={`animate-toast-in fixed bottom-20 left-1/2 z-50 -translate-x-1/2 rounded-full px-4 py-2 text-[13px] font-semibold shadow-lg ${
+            toast.variant === "ok"
+              ? "bg-white text-black"
+              : "bg-[#3a1515] text-[#ffb4b4] ring-1 ring-red-400/30"
+          }`}
+        >
           <span className="inline-flex items-center gap-1.5">
-            <Copy className="size-3.5" />
-            Clean URL copied
+            {toast.variant === "ok" ? (
+              <Copy className="size-3.5" />
+            ) : (
+              <Lock className="size-3.5" />
+            )}
+            {toast.message}
           </span>
         </div>
       )}
+
+      <UnlockCelebration
+        visible={Boolean(celeb)}
+        title={celeb?.title ?? ""}
+        coinsLeft={celeb?.coinsLeft}
+        onDone={() => setCeleb(null)}
+      />
     </div>
   );
 }

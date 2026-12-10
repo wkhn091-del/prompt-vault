@@ -34,7 +34,7 @@ export function PromptCard({
   priority = false,
   shopTick = 0,
 }: PromptCardProps) {
-  const { isAdmin } = useIsAdmin();
+  const { isAdmin, ready: adminReady } = useIsAdmin();
   const [copied, setCopied] = useState(false);
   const [videoBusy, setVideoBusy] = useState(false);
   const [videoOk, setVideoOk] = useState(false);
@@ -42,17 +42,12 @@ export function PromptCard({
   void shopTick;
   const kitId = liveSiteKitId(prompt.slug);
   const unlocked = isKitUnlocked(kitId, isAdmin);
-  const locked = Boolean(prompt.isPremium) && !unlocked;
+  const locked =
+    adminReady && !isAdmin && Boolean(prompt.isPremium) && !unlocked;
   const price = LIVE_SITE_COIN_PRICE;
 
   const hasVideo =
-    !locked &&
-    Boolean(
-      prompt.mediaUrl &&
-        (prompt.mediaType === "video" ||
-          /\/media(\?|$)/i.test(prompt.mediaUrl) ||
-          /\.(mp4|webm|mov)(\?|#|$)/i.test(prompt.mediaUrl)),
-    );
+    !locked && prompt.mediaType === "video";
 
   async function copyPrompt(e: React.MouseEvent) {
     e.stopPropagation();
@@ -124,7 +119,7 @@ export function PromptCard({
           </span>
         )}
         <MediaPreview
-          mediaUrl={locked ? null : prompt.mediaUrl}
+          mediaUrl={prompt.mediaUrl}
           mediaType={prompt.mediaType}
           previewHtml={null}
           backdropColor={prompt.backdropColor}
@@ -132,18 +127,16 @@ export function PromptCard({
           slug={prompt.slug}
           priority={priority}
           locked={locked}
-          className={`transition-transform duration-700 ease-[cubic-bezier(0.22,0.8,0.24,1)] group-hover:scale-[1.03] ${
-            locked ? "brightness-[0.72]" : ""
-          }`}
+          className="transition-transform duration-700 ease-[cubic-bezier(0.22,0.8,0.24,1)] group-hover:scale-[1.03]"
         />
         {locked && (
-          <div className="pointer-events-none absolute inset-0 z-[5] flex flex-col items-center justify-center gap-1.5 bg-gradient-to-t from-black/55 via-black/20 to-black/10">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#c4a574]/45 bg-black/70 px-3 py-1.5 text-[12px] font-extrabold text-[#ffe0a8] backdrop-blur-[2px]">
+          <div className="pointer-events-none absolute inset-0 z-[5] flex flex-col items-center justify-center gap-1.5 bg-gradient-to-t from-black/35 via-transparent to-transparent">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#c4a574]/45 bg-black/55 px-3 py-1.5 text-[12px] font-extrabold text-[#ffe0a8] shadow-[0_8px_24px_rgba(0,0,0,0.35)] backdrop-blur-[2px]">
               <Lock className="size-3.5" />
               {price}
               <GoldCoin size={16} />
             </span>
-            <span className="text-[10px] font-medium uppercase tracking-[0.14em] text-white/55">
+            <span className="text-[10px] font-medium uppercase tracking-[0.14em] text-white/70">
               Locked
             </span>
           </div>

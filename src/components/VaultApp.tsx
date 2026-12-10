@@ -9,6 +9,7 @@ import {
   isKitUnlocked,
   KIT_SHOP_EVENT,
   liveSiteKitId,
+  syncShopFromServer,
   unlockKit,
 } from "@/lib/kit-shop";
 import { LIVE_SITE_COIN_PRICE } from "@/lib/kit-shop-constants";
@@ -20,10 +21,11 @@ import { PreviewModal } from "./PreviewModal";
 import { PromptCard } from "./PromptCard";
 import { SiteHeader } from "./SiteHeader";
 import { Toast } from "./Toast";
+import { UnlockCelebration } from "./UnlockCelebration";
 import { VaultFilterBar } from "./VaultFilterBar";
 
 export function VaultApp() {
-  const { isAdmin } = useIsAdmin();
+  const { isAdmin, ready: adminReady } = useIsAdmin();
   const [prompts, setPrompts] = useState<PromptDTO[]>([]);
   const [loading, setLoading] = useState(true);
   const [query, setQuery] = useState("");
@@ -39,6 +41,11 @@ export function VaultApp() {
     message: string;
     variant: "success" | "error" | "info";
   } | null>(null);
+  const [celeb, setCeleb] = useState<{
+    title: string;
+    coinsLeft?: number;
+  } | null>(null);
+  const [unlockBusy, setUnlockBusy] = useState(false);
   const [configError, setConfigError] = useState<string | null>(null);
 
   const showToast = useCallback(
@@ -68,11 +75,18 @@ export function VaultApp() {
       if (!hasSupabaseEnv()) return;
       try {
         const supabase = createBrowserClient();
-        const { data } = await supabase.auth.getSession();
-        if (cancelled || !data.session?.user) return;
+        // Single-flight refresh so admin-granted academy_coins land without
+        // racing other tabs and wiping the session.
+        const { ensureFreshSession } = await import("@/lib/auth-keepalive");
+        await ensureFreshSession(supabase);
+        const { data } = await supabase.auth.getUser();
+        if (cancelled || !data.user) return;
         hydrateShopFromMeta(
-          data.session.user.user_metadata as Record<string, unknown>,
+          data.user.user_metadata as Record<string, unknown>,
         );
+        // Authoritative sync — fixes Locked UI when server already unlocked.
+        await syncShopFromServer();
+        if (cancelled) return;
         setCoins(getShopCoins());
         setShopTick((t) => t + 1);
       } catch {
@@ -174,34 +188,43 @@ export function VaultApp() {
   }
 
   async function handleUnlock(prompt: PromptDTO) {
+    if (unlockBusy) return;
     const kitId = liveSiteKitId(prompt.slug);
+
     if (isKitUnlocked(kitId, isAdmin)) {
       setSelected(prompt);
       openExisting(prompt.id);
       return;
     }
-    if (
-      !isAdmin &&
-      !window.confirm(
-        `Unlock “${prompt.title}” for ${LIVE_SITE_COIN_PRICE} coins?`,
-      )
-    ) {
-      return;
+
+    setUnlockBusy(true);
+    try {
+      const result = await unlockKit(kitId);
+      if (!result.ok) {
+        // One recovery sync if server already owns it / stale local wallet.
+        void syncShopFromServer().then(() => {
+          setCoins(getShopCoins());
+          setShopTick((t) => t + 1);
+          if (isKitUnlocked(kitId, isAdmin)) {
+            setCeleb({ title: prompt.title, coinsLeft: getShopCoins() });
+            setSelected(prompt);
+            openExisting(prompt.id);
+          }
+        });
+        showToast(result.error, "error");
+        return;
+      }
+      setCoins(result.coinsLeft);
+      setShopTick((t) => t + 1);
+      setCeleb({
+        title: prompt.title,
+        coinsLeft: isAdmin ? undefined : result.coinsLeft,
+      });
+      setSelected(prompt);
+      openExisting(prompt.id);
+    } finally {
+      setUnlockBusy(false);
     }
-    const result = await unlockKit(kitId);
-    if (!result.ok) {
-      showToast(result.error, "error");
-      return;
-    }
-    setCoins(result.coinsLeft);
-    setShopTick((t) => t + 1);
-    showToast(
-      isAdmin
-        ? "Unlocked (admin)"
-        : `Unlocked · ${result.coinsLeft} coins left`,
-    );
-    setSelected(prompt);
-    openExisting(prompt.id);
   }
 
   function clearFilters() {
@@ -210,7 +233,11 @@ export function VaultApp() {
     setQuery("");
   }
 
+  // shopTick forces re-read after unlock / wallet sync
+  void shopTick;
   const selectedLocked =
+    adminReady &&
+    !isAdmin &&
     Boolean(selected?.isPremium) &&
     !isKitUnlocked(liveSiteKitId(selected?.slug ?? ""), isAdmin);
 
@@ -228,13 +255,15 @@ export function VaultApp() {
         onSearchChange={setQuery}
         rightAction={
           <div className="flex items-center gap-2">
-            <span
-              className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[#c4a574]/30 bg-white/[0.04] px-3 text-[12px] font-semibold text-[#ffe0a8]"
-              title={isAdmin ? "Admin · Free" : `${coins} academy coins`}
-            >
-              <GoldCoin size={16} />
-              {isAdmin ? "∞" : coins}
-            </span>
+            {adminReady && !isAdmin && (
+              <span
+                className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[#c4a574]/30 bg-white/[0.04] px-3 text-[12px] font-semibold text-[#ffe0a8]"
+                title={`${coins} academy coins`}
+              >
+                <GoldCoin size={16} />
+                {coins}
+              </span>
+            )}
             <a
               href="/mcp"
               className="hidden h-9 shrink-0 items-center whitespace-nowrap rounded-full border border-white/[0.12] bg-white/[0.04] px-3 text-[12px] font-medium text-white/85 transition hover:bg-white/[0.08] hover:text-white lg:inline-flex"
@@ -260,10 +289,9 @@ export function VaultApp() {
           </div>
         )}
 
-        {!loading && prompts.length > 0 && (
+        {!loading && prompts.length > 0 && adminReady && !isAdmin && (
           <p className="mb-4 text-[12px] text-white/40">
             Sites are locked until you spend academy coins (earned in Studies).
-            Admin unlocks free.
           </p>
         )}
 
@@ -378,6 +406,13 @@ export function VaultApp() {
         message={toast?.message ?? ""}
         variant={toast?.variant}
         onClose={() => setToast(null)}
+      />
+
+      <UnlockCelebration
+        visible={Boolean(celeb)}
+        title={celeb?.title ?? ""}
+        coinsLeft={celeb?.coinsLeft}
+        onDone={() => setCeleb(null)}
       />
     </div>
   );

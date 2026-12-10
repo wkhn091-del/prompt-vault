@@ -107,10 +107,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       try {
         const supabase = createBrowserClient();
         stopKeepAlive = startAuthKeepAlive(() => createBrowserClient());
-        await ensureFreshSession(supabase);
-        const { data } = await supabase.auth.getUser();
+        const freshSession = await ensureFreshSession(supabase);
+        let initialUser = freshSession?.user ?? null;
+        if (!initialUser) {
+          const { data } = await supabase.auth.getUser();
+          initialUser = data.user ?? null;
+        }
         if (!cancelled) {
-          await applyUser(data.user ?? null);
+          await applyUser(initialUser);
           setReady(true);
         }
         const { data: sub } = supabase.auth.onAuthStateChange((event, session) => {

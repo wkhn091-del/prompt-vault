@@ -4,6 +4,7 @@ import { Suspense, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { PremiumHandoff } from "@/components/PremiumHandoff";
 import { ACADEMY_URL, academyResumePath } from "@/lib/academy-url";
+import { authFetch } from "@/lib/auth-fetch";
 import { createBrowserClient, hasSupabaseEnv } from "@/lib/supabase";
 
 /**
@@ -51,11 +52,33 @@ function GoAcademyInner() {
           return;
         }
 
-        const hash = new URLSearchParams({
-          access_token: session.access_token,
-          refresh_token: session.refresh_token,
-          type: "sso",
-        }).toString();
+        // Mint an independent session token for SiteForge so Vault & SiteForge
+        // never share the same refresh_token (which caused rotation disconnects).
+        let hash = "";
+        try {
+          const ssoRes = await authFetch("/api/auth/academy-sso", {
+            method: "POST",
+          });
+          if (ssoRes.ok) {
+            const body = (await ssoRes.json()) as { token_hash?: string };
+            if (body.token_hash) {
+              hash = new URLSearchParams({
+                token_hash: body.token_hash,
+                type: "magiclink",
+              }).toString();
+            }
+          }
+        } catch {
+          /* fallback below */
+        }
+
+        if (!hash) {
+          hash = new URLSearchParams({
+            access_token: session.access_token,
+            refresh_token: session.refresh_token,
+            type: "sso",
+          }).toString();
+        }
         const target = `${handoffPath}#${hash}`;
 
         if (!cancelled) {
