@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ארבעה פלאגינים מתקדמים וחיסכון בטוקנים ב-MCP (Cloudflare Code Mode) · ספר סוכנים</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0E0A08;--s1:#15100D;--card:#1C1511;--line:#33261D;--cop:#EE8A4E;--peach:#F6C38E;--ink:#F3ECE4;--soft:#B9A999;--mute:#7A6A5D;--ok:#9DD39A;--no:#E79A82}
+@media (prefers-color-scheme: light){:root:not([data-theme="light"]){}}
+:root[data-theme="dark"]{}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Heebo,Arial,sans-serif;display:grid;grid-template-columns:300px minmax(0,1fr)}
+a{color:var(--peach)}code{font-family:"JetBrains Mono",monospace;font-size:.88em;background:#241B15;border:1px solid var(--line);border-radius:6px;padding:1px 6px;direction:ltr;unicode-bidi:isolate}
+.rail{position:sticky;top:0;height:100vh;overflow:auto;background:var(--s1);border-left:1px solid var(--line);padding:22px 16px;font-size:14px}
+.rail-t{margin:0 0 14px;font-weight:800;color:var(--cop);letter-spacing:.02em}
+.rail details{margin-bottom:10px}.rail summary{cursor:pointer;font-weight:700;line-height:1.4}.rail summary a{color:var(--ink);text-decoration:none}
+.rail ol{list-style:none;margin:6px 0 0;padding:0}.rail li a{display:flex;gap:8px;padding:5px 8px;border-radius:8px;color:var(--soft);text-decoration:none;line-height:1.4}
+.rail li a span{color:var(--mute);min-width:22px;font-family:"JetBrains Mono",monospace}.rail li a:hover,.rail li a.on{background:#241B15;color:var(--ink)}
+main{max-width:900px;width:100%;margin:0 auto;padding:0 32px 80px}
+.cover{position:relative;padding:90px 0 60px;border-bottom:1px solid var(--line);margin-bottom:40px}
+.cover::before{content:"";position:absolute;inset:-40px -200px auto auto;width:520px;height:420px;background:radial-gradient(closest-side,rgba(238,138,78,.22),transparent);pointer-events:none;z-index:-1}
+.eyebrow{margin:0;color:var(--cop);font-weight:700;font-size:14px;letter-spacing:.03em}
+.cover h1{font-size:clamp(40px,7vw,72px);line-height:1.05;margin:10px 0 18px;font-weight:800;background:linear-gradient(135deg,#FFE2C2,var(--cop));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:20px;color:var(--soft);max-width:620px;margin:0 0 28px}
+.cta{display:inline-flex;align-items:center;min-height:50px;padding:0 26px;border-radius:999px;background:linear-gradient(135deg,#FFD8A8,var(--cop));color:#1A0F08;font-weight:800;text-decoration:none;box-shadow:0 10px 30px rgba(238,138,78,.25)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:36px 0 28px}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}.stats b{display:block;font-size:30px;color:var(--peach);line-height:1.1}.stats span{color:var(--soft);font-size:14px}
+.road ol{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}.road a{display:flex;gap:8px;align-items:center;padding:8px 14px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--soft);font-size:14px;background:var(--s1)}
+.road b{color:var(--cop)}.road a:hover{border-color:var(--cop);color:var(--ink)}
+.gate{margin-top:22px;padding:14px 18px;border-radius:12px;border:1px solid var(--cop);background:rgba(238,138,78,.08);font-weight:700}
+.module{padding:50px 0 10px}.module h1{font-size:36px;line-height:1.2;margin:6px 0 16px}
+.intro table,.body table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:right;vertical-align:top}th{background:var(--card);color:var(--peach)}
+.medal{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-top:16px}.medal span{font-size:30px}.medal p{margin:0;color:var(--soft);font-size:14px}
+.stage{background:var(--s1);border:1px solid var(--line);border-radius:20px;padding:30px 32px;margin:28px 0}
+.stage-head{display:flex;gap:18px;align-items:center;margin-bottom:10px}
+.num{flex:none;width:60px;height:60px;border-radius:16px;display:grid;place-items:center;font-size:24px;font-weight:800;color:#1A0F08;background:linear-gradient(135deg,#FFD8A8,var(--cop))}
+.stage h2{margin:4px 0 0;font-size:27px;line-height:1.3}
+.pill{display:inline-block;margin-inline-start:8px;padding:1px 10px;border-radius:999px;font-size:12px;vertical-align:middle}.pill.must{background:rgba(238,138,78,.15);color:var(--cop)}.pill.bonus{background:rgba(246,195,142,.12);color:var(--peach)}
+.body h3.sec,.quiz h3.sec{font-size:21px;margin:34px 0 10px;padding-top:18px;border-top:1px solid var(--line);color:var(--peach)}
+.body h4{font-size:17px;margin:22px 0 6px;color:var(--ink)}
+.body p,.body li{color:#E6DCD1}.body strong{color:var(--ink)}
+.body ul,.body ol{padding-inline-start:22px}
+.body p>code:only-child{display:inline-block;color:var(--cop);background:none;border:none;padding:0;font-size:12px;letter-spacing:.06em}
+.script{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:16px 0;background:#110C09}
+.script-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;background:var(--card);border-bottom:1px solid var(--line)}
+.script .name{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--peach);direction:ltr;overflow-wrap:anywhere}
+.copy{flex:none;min-height:38px;padding:0 16px;border-radius:999px;border:1px solid var(--cop);background:transparent;color:var(--cop);font:inherit;font-weight:700;cursor:pointer}.copy:hover{background:var(--cop);color:#1A0F08}
+.script .note{margin:10px 14px 0;color:var(--soft);font-size:14px}
+.script pre{margin:0;padding:16px;max-height:520px;overflow:auto;white-space:pre-wrap;word-break:break-word;font:14px/1.7 Heebo,Arial,sans-serif;color:#EDE3D8}
+.quiz{margin-top:10px}.q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:12px 0}
+.qt{margin:0 0 10px;font-weight:700}.opt{display:block;width:100%;text-align:right;margin:6px 0;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--s1);color:var(--ink);font:inherit;cursor:pointer}
+.opt:hover{border-color:var(--cop)}.opt.right{border-color:var(--ok);background:rgba(157,211,154,.12)}.opt.wrong{border-color:var(--no);background:rgba(231,154,130,.12)}
+.fb{margin:6px 0 0;font-size:15px;min-height:1em}.score{font-weight:800;color:var(--peach)}
+footer{margin-top:60px;padding-top:20px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+.tocbtn{display:none}
+@media (max-width:900px){
+ body{display:block;font-size:16px}
+ .rail{position:fixed;inset:0 0 0 auto;width:min(86vw,340px);z-index:60;transform:translateX(105%);transition:transform .25s;box-shadow:-20px 0 40px rgba(0,0,0,.5)}
+ body.toc .rail{transform:none}
+ .tocbtn{display:flex;align-items:center;gap:8px;position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:70;min-height:48px;padding:0 18px;border-radius:999px;border:1px solid var(--cop);background:#1F1A17;color:var(--peach);font:inherit;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+ main{padding:0 16px 90px}.cover{padding:56px 0 40px}.stats{grid-template-columns:repeat(2,1fr)}
+ .stage{padding:20px 16px;border-radius:16px}.num{width:48px;height:48px;font-size:20px}.stage h2{font-size:22px}
+}
+html,body{overflow-x:clip}
+.body,.intro{overflow-wrap:anywhere}
+.body pre:not(.script pre){white-space:pre-wrap;word-break:break-word;background:#110C09;border:1px solid var(--line);border-radius:10px;padding:12px}
+code{white-space:normal;overflow-wrap:anywhere}
+@media (max-width:900px){
+ .rail{transform:none;visibility:hidden;opacity:0;transition:opacity .2s,visibility .2s}
+ body.toc .rail{visibility:visible;opacity:1}
+ body.toc::after{content:"";position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:55}
+ .cover::before{inset:-40px -40px auto auto;width:300px}
+ .module h1{font-size:28px}.lead{font-size:17px}
+ .script pre{max-height:420px;font-size:14px}
+ .stats b{font-size:24px}
+}
+@media (max-width:380px){.stage-head{gap:12px}.stats{gap:8px}}
+.road a{white-space:normal;line-height:1.35}
+.box{border-radius:14px;padding:14px 18px;margin:18px 0;border:1px solid var(--line);background:var(--card)}
+.box .label{margin:0 0 6px;font-weight:800;font-size:15px}
+.box ul{margin:0;padding-inline-start:20px}.box li{margin:4px 0;color:#E6DCD1}.box b{color:var(--ink)}
+.b-plain{border-inline-start:4px solid var(--peach)}.b-plain .label{color:var(--peach)}
+.b-pro{border-inline-start:4px solid var(--cop)}.b-pro .label{color:var(--cop)}
+.b-check{border-inline-start:4px solid var(--ok)}.b-check .label{color:var(--ok)}
+
+/* Desktop solo page — same main width as ספר-קורס-בוטים.html */
+body{margin:0;padding:0 0 80px;background:var(--bg,#0E0A08);color:var(--ink,#F3ECE4)}
+.rail{display:none!important}
+main.stage-solo{max-width:900px;width:100%;margin:0 auto;padding:24px 32px 80px}
+.stage{margin:0}
+.sf-back{display:inline-flex;margin:24px 32px 0;padding:10px 18px;border-radius:999px;border:1px solid #3A2F28;background:#1E1916;color:#F8C98C;text-decoration:none;font-weight:700;font-size:14px}
+.sf-back:hover{border-color:#E58456;color:#FFE1B3}
+@media (max-width:900px){
+ main.stage-solo{padding:16px 16px 90px}
+ .sf-back{margin:16px 16px 0}
+}
+</style>
+</head>
+<body>
+<a class="sf-back" href="/academy/agents/st-23">← חזרה לשיעור</a>
+<main class="stage-solo">
+<article class="stage" id="st23"><div class="stage-head"><div class="num">23</div><div><p class="eyebrow">M5 · שלב 23 מתוך 28 <span class="pill must">חובה</span></p><h2>ארבעה פלאגינים מתקדמים וחיסכון בטוקנים ב-MCP (Cloudflare Code Mode)</h2></div></div><div class="body"><p><strong>מטרה:</strong> למנוע מצב ששרתי MCP יקרים מנפחים את חלון השיחה של הסוכן, ולהכיר פלאגינים משלימים (כולל עוזר פגישות וכלי מערכת).</p>
+<p><strong>במילים פשוטות לקריאה:</strong> קוראים את כל סעיפי «מה לומדים» ו«בקצרה» למטה לפני המשימה. כל מונח באנגלית מוסבר בגוף הטקסט — לא מדלגים.</p>
+<h3 class="sec">◆ מה לומדים</h3>
+<h4>מילון למתחילים (חובה לקרוא לפני המשימה)</h4>
+<p><strong>Cursor</strong> — תוכנת העבודה שבה בונים את האתר ומדביקים סקריפטים לבינה המלאכותית.</p>
+<h4>לפני החידון — מה חייבים לדעת מהספר</h4>
+<p>החידון בודק רק את מה שנכתב כאן למעלה. לפני שעונים — ודאו שהבנתם:</p>
+<ul>
+<li>
+<p><strong>למה חיבור שרת MCP גדול עם עשרות כלים מייקר ומאט את הסוכן</strong> — כלל הקורס: כי המודל קורא את התיאורים והסכמות של כל הכלים בכל תור שיחה</p>
+</li>
+<li>
+<p><strong>איך פותרים את ניפוח הטוקנים</strong> — כלל הקורס: מגלים/טוענים רק את סכמת הכלי שצריך באותו רגע (<code>Code Mode</code> / גילוי דינמי) ומשאירים רק כלים נחוצים</p>
+</li>
+<li>
+<p><strong>מה היתרון של כלי פגישות מקומי (<code>Yogurt</code>)</strong> — כלל הקורס: שהוא עובד מקומית בלי להכניס בוט אוטומטי לחדר הזום בלי רשות</p>
+</li>
+</ul>
+<p><strong>למה השלב הזה קיים:</strong> למנוע מצב ששרתי MCP יקרים מנפחים את חלון השיחה של הסוכן, ולהכיר פלאגינים משלימים (כולל עוזר פגישות וכלי מערכת).</p>
+<p><strong>במילים פשוטות:</strong> קוראים את «מה לומדים» ו«בקצרה» עד הסוף לפני המשימה. החידון בודק את מה שכתוב כאן.</p>
+<p><strong>מה רוצים מכם כאן (במילים פשוטות):</strong>
+למנוע מצב ששרתי MCP יקרים מנפחים את חלון השיחה של הסוכן, ולהכיר פלאגינים משלימים (כולל עוזר פגישות וכלי מערכת).</p>
+<h3 class="sec">איך עושים עכשיו</h3>
+<ol>
+<li>להריץ מדידת טוקנים של ה-MCP הקיימים לפי <code>kfir-yahav-01-cloudflare-code-mode-mcp</code>.</li>
+<li>לבדוק כמה טוקנים צורך הפרויקט לפני ואחרי מעבר למבנה טעינה מדודה / הסרת כלים מיותרים.</li>
+<li>לתעד את החיסכון בקובץ <code>MCP-AUDIT.md</code>.</li>
+</ol>
+<h3 class="sec">בקצרה — מה לומדים</h3>
+<ul>
+<li>הבעיה הסמויה של MCP: כשמחברים שרת עם 80 כלים, הסוכן משלם אלפי טוקנים בכל פנייה רק על קריאת ההגדרות (<code>Code Mode</code> של Cloudflare פותר את זה ע"י טעינת סכמה לפי דרישה, בדיוק כמו <code>GetDynamicTools</code> -&gt; <code>CallDynamicTool</code>!).</li>
+<li>פלאגינים וכלים נוספים לבדיקה מדודה: <code>Agent Reach</code>, <code>SkillSpector</code> (<code>niv-zarfati-11-four-plugins-nov4</code>), תמלול ושאילתות פגישות מקומיות (<code>yogurt-windows-install-hebrew</code> + <code>yogurt-mcp-claude-meetings</code> — עובד מקומית בלי להכניס בוט פולשני לזום!), ועבודה עם Google Drive דרך MCP (<code>ארסנל Cursor</code>).</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>✓ עושים</th>
+<th>✕ לא עושים</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>מדידה לפני ואחרי</td>
+<td>לא מוסיפים MCP "כי זה מגניב"</td>
+</tr>
+<tr>
+<td>רק כלים שהמשימה צריכה</td>
+<td>לא מכניסים בוט לשיחה בלי רשות</td>
+</tr>
+<tr>
+<td>כלי פגישות מקומי במקום בוט בזום</td>
+<td>לא מנחשים — מודדים</td>
+</tr>
+</tbody>
+</table>
+<h3 class="sec">⧉ הסקריפט המלא של השלב</h3>
+<p><code>SCRIPT · kfir-yahav-01-cloudflare-code-mode-mcp</code></p>
+<p><strong>לחסוך טוקנים ב-Claude Code: מודדים כמה ה-MCP שורף ומחברים את Cloudflare ב-Code Mode</strong></p>
+<p>📍 <strong>איפה מדביקים:</strong> Cursor → תיקיית הפרויקט → צ׳אט Agent חדש, או בטרמינל PowerShell: claude → מדביקים הכל. פקודות PowerShell בתוך הסקריפט — רק אחרי שאישרתם.</p>
+<p>⧉ SCRIPT · <code>kfir-yahav-01-cloudflare-code-mode-mcp</code> — <strong>העתק הכל ↗</strong></p>
+<div class="script"><div class="script-head"><span class="name">⧉ kfir-yahav-01-cloudflare-code-mode-mcp</span><button class="copy" type="button">העתק</button></div><p class="note">מעתיקים הכל · ממלאים את ה-[סוגריים] · מדביקים לפי 📍 · בלי מפתחות בצ׳אט</p><pre>אתה מומחה Claude Code שעוזר לי לחסוך טוקנים. בסרטון שמעתי שכלי ה-MCP המחוברים יכולים לשרוף עשרות אלפי טוקנים עוד לפני שאני כותב משהו, ושה-Code Mode של Cloudflare פותר את זה. המטרה: למדוד את המצב אצלי, לחבר את שרת ה-MCP הרשמי של Cloudflare (ב-Code Mode), ולבדוק מה עוד אפשר לצמצם. אל תמחק ואל תשנה שום חיבור בלי «מאשר».
+
+מקורות:
+- Cloudflare: https://blog.cloudflare.com/code-mode-mcp/
+- המאגר: https://github.com/cloudflare/mcp
+- התיעוד: https://developers.cloudflare.com/agents/model-context-protocol/cloudflare/servers-for-cloudflare/
+- Anthropic: https://www.anthropic.com/engineering/advanced-tool-use
+תיקיית הפרויקט: [למשל C:\Projects\my-site]
+חשבון Cloudflare: [כן / לא]
+
+שלב 1, מדידה (קריאה בלבד), ב-PowerShell:
+Set-Location &quot;[תיקיית הפרויקט]&quot;
+claude mcp list
+גבה את ההגדרות לפני כל שינוי:
+Copy-Item &quot;$env:USERPROFILE\.claude.json&quot; &quot;$env:USERPROFILE\.claude.json.bak-$(Get-Date -Format yyyyMMdd-HHmm)&quot; -ErrorAction SilentlyContinue
+if (Test-Path .mcp.json) { Copy-Item .mcp.json &quot;.mcp.json.bak-$(Get-Date -Format yyyyMMdd-HHmm)&quot; }
+אחר כך, בתוך Claude Code, הרץ /context ורשום כמה טוקנים תופסים כלי ה-MCP (MCP tools) ומי הכבדים. תן לי טבלה: שרת | מספר כלים | טוקנים | משתמש בו השבוע? (תשאל אותי).
+
+שלב 2, חיבור Cloudflare ב-Code Mode (רק אם יש לי חשבון, ורק אחרי «מאשר חיבור»):
+claude mcp add --transport http cloudflare-api https://mcp.cloudflare.com/mcp
+אם Source של claude מסתיים ב-.ps1, הרץ claude.cmd במקום claude. אחר כך, בתוך Claude Code, הרץ /mcp, בחר cloudflare-api ועשה Authenticate. בדפדפן אסמן רק הרשאות קריאה (Read) בשלב הזה.
+בדיקה: «הפעל את whoami של cloudflare-api ותגיד לי באיזה חשבון אני מחובר», ואז שאלה לקריאה בלבד, למשל: «בעזרת search ו-execute, תן לי רשימה של הדומיינים (zones) שלי ואת הסטטוס שלהם, בטבלה אחת».
+הרץ שוב /context והשווה לטבלה משלב 1: כמה טוקנים הוסיף השרת?
+אל תפעיל codemode=false. זה מחזיר כ-3,000 כלים נפרדים ובולע את כל הטוקנים.
+
+שלב 3, כלל עבודה ב-Code Mode: כשמשימה דורשת כמה פעולות, כתוב קוד אחד שעושה את כולן, מסנן ומחזיר לי רק סיכום קצר. לא שולפים רשימות שלמות לצ&#x27;אט. כל פעולה שמשנה משהו (DNS, Workers, R2, כללי אבטחה): קודם תראה לי בדיוק מה ישתנה, ורק אחרי «מאשר» תבצע.
+
+שלב 4, שאר השרתים: לכל שרת כבד מהטבלה, בדוק במקור הרשמי שלו (README או תיעוד) אם יש לו מצב Code Mode או מצב search/execute, או ערכת כלים מצומצמת. אל תנחש. אם אין מקור, כתוב «לא נמצא». הצע לי אחת מאלה לכל שרת: להשאיר, להחליף לגרסת Code Mode רשמית, לעבור ל-CLI או API שהסוכן מריץ בקוד, או להסיר מהפרויקט הזה. כל הסרה רק אחרי «מאשר», והגיבוי משלב 1 מאפשר להחזיר:
+claude mcp remove [שם השרת]
+
+פלט צפוי: טבלת לפני ואחרי של טוקנים לפי /context, מה חובר, אילו הרשאות ניתנו, ההצעות לכל שרת עם קישור למקור, ומה נשאר לבדוק.</pre></div>
+<p>מעתיקים הכל · ממלאים את ה-[סוגריים] · מדביקים לפי 📍 · בלי מפתחות בצ׳אט</p>
+<h3 class="sec">⧉ סקריפט משלים (מוזכר בשלב)</h3>
+<p><code>SCRIPT · niv-zarfati-11-four-plugins-nov4</code></p>
+<p><strong>התקנת ארבעה פלאגינים: Lemo Opuscar, Ponytail, Agent Reach ו-NVIDIA SkillSpector</strong></p>
+<p>⧉ SCRIPT · <code>niv-zarfati-11-four-plugins-nov4</code> — <strong>העתק הכל ↗</strong></p>
+<div class="script"><div class="script-head"><span class="name">⧉ niv-zarfati-11-four-plugins-nov4</span><button class="copy" type="button">העתק</button></div><p class="note">סקריפט משלים · אופציונלי · מעתיקים הכל וממלאים את ה-[סוגריים]</p><pre>אתה מתקין ב-Claude Code ארבעה כלים לפי המקורות הרשמיים שלהם. המטרה: להתקין אחד-אחד, לאמת כל התקנה, ולא לחבר חשבונות רשתות בלי אישור.
+
+לפני הכל:
+- זו רשימה אחרת מהפלאגינים שבחבילת Dev10x (Supabase/Vercel וכו&#x27;). אל תתקין את אלה במקומם.
+- Agent Reach קורא תוכן דרך חיבור דפדפן/חשבון. אל תחבר אינסטגרם, פייסבוק או לינקדאין בלי אישור, ועדיף חשבון משני אם יש סיכון לחסימה.
+- SkillSpector נועד לסרוק סקילים לפני התקנה. אם הסריקה מחזירה אזהרה, אל תתקין את הסקיל החשוד.
+- Ponytail בריפו הרשמי מתואר כסקיל שמצמצם קוד מיותר; ניב דיבר גם על חיסכון בטוקנים. התקן לפי הריפו, ואל תבטיח «חצי טוקנים» אם זה לא כתוב שם.
+- אם פקודת התקנה נכשלת, עבור ל-README הרשמי. אל תמציא marketplace.
+
+המשתמש ימלא:
+- [אילו מארבעת אלה להתקין עכשיו, ברירת מחדל: ארבעתם]
+- [האם לסרוק קודם סקילים שכבר מותקנים אצלי: כן/לא]
+
+התקנה, רק לכלים שסימנתי, כל אחד בנפרד ואז שיחה חדשה או בדיקת /mcp או רשימת פלאגינים:
+
+1. Lemo Opuscar (סרטוני אנימציה):
+claude plugin marketplace add lemomo-ai/lemo-opuscar
+claude plugin install lemo-opuscar@lemolab
+ריפו: https://github.com/lemomo-ai/lemo-opuscar
+
+2. Ponytail (פחות קוד מיותר):
+/plugin marketplace add DietrichGebert/ponytail
+/plugin install ponytail@ponytail
+ריפו: https://github.com/DietrichGebert/ponytail
+(שתי הפקודות כשתי הודעות נפרדות, לפי הריפו.)
+
+3. Agent Reach (קריאת רשתות, לא פרסום אוטומטי):
+מצא והתקן לפי ה-README הרשמי של Agent Reach (חפש את הריפו הרשמי «Agent Reach»). אל תחבר ערוץ אינסטגרם/פייסבוק/לינקדאין עד שאישרתי.
+
+4. NVIDIA SkillSpector (סריקת סקילים לפני התקנה):
+התקן לפי https://github.com/NVIDIA/SkillSpector
+דוגמה שמופיעה במדריכים, ויש לאמת ב-README:
+uv tool install --python 3.13 &quot;skillspector[mcp] @ git+https://github.com/NVIDIA/skillspector.git&quot;
+claude mcp add skillspector -- skillspector mcp
+אם [האם לסרוק קודם סקילים שכבר מותקנים אצלי] = כן, סרוק אותם לפני כל התקנה חדשה.
+
+פלט צפוי:
+- טבלה: כלי | הותקן כן/לא | איך מוודאים | אזהרות
+- בלי חיבור לרשתות ובלי סריקה שמוחקת קבצים</pre></div>
+<p>סקריפט משלים · אופציונלי · מעתיקים הכל וממלאים את ה-[סוגריים]</p>
+<h3 class="sec">⧉ סקריפט משלים (מוזכר בשלב)</h3>
+<p><code>SCRIPT · yogurt-windows-install-hebrew</code></p>
+<p><strong>התקנת Yogurt ב-Windows ותמלול פגישות בעברית — מקומי, בלי בוט בשיחה</strong></p>
+<p>⧉ SCRIPT · <code>yogurt-windows-install-hebrew</code> — <strong>העתק הכל ↗</strong></p>
+<div class="script"><div class="script-head"><span class="name">⧉ yogurt-windows-install-hebrew</span><button class="copy" type="button">העתק</button></div><p class="note">סקריפט משלים · אופציונלי · מעתיקים הכל וממלאים את ה-[סוגריים]</p><pre>אתה מלווה התקנה ב-Windows. המטרה: להתקין את Yogurt (מקליט, מתמלל ומסכם פגישות על המחשב, בלי בוט בשיחה), להגדיר תמלול בעברית ולבדוק אותו בפגישה קצרה. עבוד צעד-צעד ועצור לאישור שלי לפני כל הורדה, התקנה או שינוי הגדרות.
+
+מקורות רשמיים בלבד:
+- מאגר: https://github.com/FrigadeHQ/yogurt
+- הורדות: https://github.com/FrigadeHQ/yogurt/releases/latest
+שפת הסיכום שאני רוצה: [עברית / שפת הפגישה]
+פגישת הבדיקה: [למשל: שיחת זום של 3 דקות עם חבר]
+
+שלב 1 — בדיקת דרישות (קריאה בלבד). הרץ ב-PowerShell והצג טבלה: נדרש | יש לי | עומד?
+Get-ItemProperty &#x27;HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion&#x27; | Select-Object ProductName, DisplayVersion, CurrentBuild
+[Environment]::Is64BitOperatingSystem
+[math]::Round((Get-CimInstance Win32_ComputerSystem).TotalPhysicalMemory / 1GB, 1)
+Get-PSDrive C | Select-Object @{n=&#x27;FreeGB&#x27;;e={[math]::Round($_.Free/1GB,1)}}
+דרישות לפי התיעוד: Windows 10 גרסה 2004 ומעלה (build 19041+), 64 ביט, לפחות 8GB זיכרון. מקום פנוי: המודלים יורדים בהפעלה הראשונה וגודלם תלוי במחשב — אם יש פחות מ-[20]GB פנויים, עצור והתייעץ איתי. אם משהו לא עומד — עצור.
+
+שלב 2 — הורדה (רק אחרי שכתבתי «מאשר הורדה»):
+$dest = &quot;$env:USERPROFILE\Downloads\Yogurt-windows-x64.exe&quot;
+Invoke-WebRequest -Uri &quot;https://github.com/FrigadeHQ/yogurt/releases/latest/download/Yogurt-windows-x64.exe&quot; -OutFile $dest
+
+שלב 3 — אימות לפני הרצה:
+Get-AuthenticodeSignature $dest | Format-List Status, SignerCertificate
+Get-FileHash $dest -Algorithm SHA256
+- Status צריך להיות Valid, והחותם Frigade (לפי התיעוד: «signed by Frigade Inc.»).
+- בקש ממני לפתוח את עמוד ה-Release, ולהשוות את ה-SHA256 לערך שמופיע שם ליד Yogurt-windows-x64.exe.
+- אם החתימה לא Valid או שה-hash שונה — אל תריץ. עצור ודווח.
+
+שלב 4 — התקנה (רק אחרי «מאשר התקנה»): Start-Process $dest — אני עובר על אשף ההתקנה. ב-Windows הכלי בודק בהתקנה את מהירות התמלול, ועוצר אם המחשב איטי מדי — אם זה קורה, הסבר לי ועצור.
+
+שלב 5 — הרשאות בהפעלה הראשונה: חובה מיקרופון ושמע המחשב (בלי זה נשמע רק צד אחד). אם המיקרופון חסום, פתח לי את ההגדרות: Start-Process ms-settings:privacy-microphone — ושם אני מאפשר לאפליקציות שולחן עבודה גישה למיקרופון. יומן — רשות; ב-Windows מחברים אותו דרך קישור יומן פרטי, אל תבקש ממני את הקישור בצ&#x27;אט.
+
+שלב 6 — עברית (הכי חשוב): ב-Yogurt פותחים Settings → Language → Spoken language → בוחרים Multi-language. ברירת המחדל היא English only, ובה עברית לא תתומלל נכון. באותו מסך: Summary language → [השפה שבחרתי]. אפשר להחליף שפה גם מתפריט English בתחתית ההערה, לפני ההקלטה או בזמנה.
+
+שלב 7 — פגישת בדיקה: לפני ההקלטה אני מודיע למשתתפים שאני מקליט. לוחצים להקליט (ההקלטה מתחילה רק בלחיצה), מדברים 2–3 דקות בעברית, כותבים הערה אחת בצד, ומסיימים. בדוק איתי: האם שני הצדדים תומללו? האם העברית קריאה? האם הסיכום כולל את ההערה שלי ומשימות לפי משתתף?
+
+שלב 8 — פרטיות ותחזוקה: הסבר לי שהשמע נשמר כברירת מחדל ואיך לכבות זאת ב-Settings לפגישות הבאות; שהנתונים נשמרים ב-%APPDATA%\Yogurt; ושגיבוי עושים ב-Settings → Backup. אל תפעיל את Settings → AI apps בסקריפט הזה.
+
+אילוצים:
+- רק PowerShell. לא מריצים קבצים שלא אומתו, ולא מורידים מאתרים אחרים.
+- לא משנים הגדרות מערכת בלי אישור שלי.
+- אם משהו במסכים שונה ממה שכתוב כאן — תאר מה אני רואה ושאל, אל תנחש.
+
+פלט מצופה:
+1) טבלת דרישות. 2) תוצאת חתימה ו-hash. 3) צ&#x27;קליסט: הותקן / הרשאות / Multi-language / שפת סיכום / פגישת בדיקה — עם ✅ או ❌ ומה נשאר לעשות.</pre></div>
+<p>סקריפט משלים · אופציונלי · מעתיקים הכל וממלאים את ה-[סוגריים]</p>
+<h3 class="sec">⧉ סקריפט משלים (מוזכר בשלב)</h3>
+<p><code>SCRIPT · yogurt-mcp-claude-meetings</code></p>
+<p><strong>חיבור Yogurt ל-Claude Code ול-Claude Desktop — שאלות על פגישות קודמות</strong></p>
+<p>⧉ SCRIPT · <code>yogurt-mcp-claude-meetings</code> — <strong>העתק הכל ↗</strong></p>
+<div class="script"><div class="script-head"><span class="name">⧉ yogurt-mcp-claude-meetings</span><button class="copy" type="button">העתק</button></div><p class="note">סקריפט משלים · אופציונלי · מעתיקים הכל וממלאים את ה-[סוגריים]</p><pre>אתה מחבר כלים ל-Claude ב-Windows. המטרה: לחבר את Yogurt (מקליט פגישות מקומי) כשרת MCP מקומי ל-[Claude Code / Claude Desktop / שניהם], לבדוק שהוא עובד, ולשאול שאלות על פגישות קודמות. עצור לאישור שלי לפני כל שינוי הגדרות או קובץ.
+
+מקור: https://github.com/FrigadeHQ/yogurt
+הפקודה שהעתקתי מ-Yogurt: [הדבק כאן — נתיב שמסתיים ב-yogurt-mcp.exe]
+שאלה ראשונה שאני רוצה לשאול: [למשל: מה סיכמנו בפגישה עם הספק ביום שלישי?]
+
+שלב 1 — לפני שמפעילים: הסבר לי בשלוש שורות מה נחשף: כל אפליקציה במחשב שרצה תחת המשתמש שלי יכולה לקרוא פגישות, הערות, תמלולים והקלטות, כולל פרטי היומן ושמות ומיילים של משתתפים; Claude עלול לשלוח את מה שהוא קורא למודל בענן. שאל אם יש פגישות רגישות שצריך לחשוב עליהן קודם. המשך רק אחרי «מאשר חיבור».
+
+שלב 2 — ב-Yogurt: Settings → AI apps → מפעילים «Let AI apps read your meetings». את «Let AI apps make changes» משאירים כבוי. מעתיקים את הפקודה שמוצגת (כפתור Copy) ומדביקים לך. בדוק שהקובץ קיים:
+Test-Path &quot;[הנתיב שהעתקתי]&quot;
+אם התוצאה False — עצור.
+
+שלב 3 — Claude Code. קודם בדוק איך claude מותקן:
+Get-Command claude | Format-List Source, CommandType
+ואז (אחרי אישור):
+claude mcp add yogurt -- &quot;[הנתיב שהעתקתי]&quot;
+- שני מקפים רגילים (--), לא קו מפריד ארוך. כל מה שאחרי -- עובר לשרת כמו שהוא.
+- כדי שיעבוד בכל הפרויקטים: claude mcp add --scope user yogurt -- &quot;[הנתיב שהעתקתי]&quot;
+- אם Source מסתיים ב-.ps1, PowerShell עלול לבלוע את שני המקפים — הרץ במקום זה claude.cmd mcp add yogurt -- &quot;[הנתיב שהעתקתי]&quot; (זהירות כללית של PowerShell, לא מהתיעוד של Yogurt).
+בדיקה:
+claude mcp get yogurt
+claude mcp list
+צריך לראות ✔ Connected ליד yogurt. אם יש ✘ Failed to connect — הצג את השגיאה, ובדוק ש-Yogurt פתוח ושהמתג ב-AI apps דלוק.
+
+שלב 4 — Claude Desktop (אם בחרתי בו): ב-Claude Desktop: Settings → Developer → Edit Config. גבה קודם:
+Copy-Item &quot;$env:APPDATA\Claude\claude_desktop_config.json&quot; &quot;$env:APPDATA\Claude\claude_desktop_config.backup.json&quot;
+הצג לי diff לפני שמירה. מוסיפים תחת mcpServers (בלי למחוק שרתים קיימים; ב-JSON כל \ נכתב \\):
+&quot;yogurt&quot;: { &quot;command&quot;: &quot;[הנתיב שהעתקתי, עם \\ במקום \]&quot; }
+אחרי שמירה — סוגרים ופותחים את Claude Desktop, ובודקים ש-yogurt מופיע ברשימת הכלים. אם מיקום הקובץ או התפריט אצלי שונים — עצור ושאל.
+
+שלב 5 — שאלות לבדיקה (ב-Claude):
+- «אילו פגישות הקלטתי השבוע? כותרת, תאריך ומשתתפים.»
+- «[השאלה הראשונה שלי] — ענה עם קישור לקטע המקורי.»
+- «תן רשימת משימות לפי משתתף מהפגישה [שם הפגישה].»
+אם Claude עונה בלי לקרוא מ-yogurt — אמור לי, ואל תמציא תוכן של פגישות.
+
+שלב 6 — ניתוק: הראה לי איך מכבים את AI apps ב-Yogurt (מפסיק קריאות חדשות), ואיך מסירים מ-Claude Code: claude mcp remove yogurt (רק באישור).
+
+אילוצים:
+- רק PowerShell. לא עורכים קבצי הגדרות בלי גיבוי, diff ואישור.
+- לא מעתיקים תוכן של פגישות לשום מקום אחר, ולא מדביקים תמלולים מלאים בתשובה בלי שביקשתי.
+- לא מפעילים את «Let AI apps make changes».
+
+פלט מצופה:
+1) מה נחשף (3 שורות). 2) הפקודה המדויקת שהורצה ותוצאת claude mcp list. 3) תשובות לשלוש שאלות הבדיקה. 4) איך מנתקים.</pre></div>
+<p>סקריפט משלים · אופציונלי · מעתיקים הכל וממלאים את ה-[סוגריים]</p>
+<p><code>UNLOCKS · TRY IT</code></p>
+<p><strong>נפתחים לניסיון:</strong> <code>niv-zarfati-11-four-plugins-nov4</code>, <code>yogurt-mcp-claude-meetings</code>, <code>yogurt-windows-install-hebrew</code>, ארסנל Cursor (<code>עבודה עם Google Drive דרך MCP</code>) · כלי מערכת <code>GetDynamicTools</code>, <code>CallDynamicTool</code></p>
+<div class="box b-plain"><p class="label">במילים פשוטות</p><ul><li><b>MCP</b> = הדרך לחבר לסוכן כלים חיצוניים. כל כלי מוסיף טקסט להקשר.</li><li><b>מדידת טוקנים</b> = בדיקה כמה טקסט הכלים מכניסים לשיחה עוד לפני שהתחלתם.</li><li><b>Code Mode</b> = מבנה שבו הכלים נטענים רק כשצריך אותם, ולא כולם מראש.</li></ul></div><div class="box b-pro"><p class="label">ידע של מקצוענים</p><ul><li>לא מנחשים, מודדים: לפני השינוי ואחריו.</li><li>כל MCP מיותר מנפח את ההקשר ומייקר כל הודעה. משאירים רק את מה שהמשימה צריכה.</li><li>לסיכום פגישות עדיף כלי מקומי על פני בוט שנכנס לזום. לא מכניסים בוט לשיחה בלי רשות של המשתתפים.</li></ul></div><div class="box b-check"><p class="label">איך בודקים שזה עבד</p><ul><li>יש מדידת טוקנים מלפני השינוי ומאחריו.</li><li>הוסרו כלים מיותרים, או שעברתם לטעינה מדודה.</li><li>החיסכון מתועד ב-<code>MCP-AUDIT.md</code>.</li></ul></div><h3 class="sec">▲ משימה — מה לעשות עכשיו</h3>
+<p>יש כאן <strong>3 צעדים</strong>. סמנו וי אחרי כל צעד שסיימתם.</p>
+<p><strong>צעד 1 — הריצו מדידת טוקנים של ה-MCP הקיימים לפי הקובץ</strong>
+הריצו מדידת טוקנים של ה-MCP הקיימים לפי <code>kfir-yahav-01-cloudflare-code-mode-mcp</code>.</p>
+<p><strong>צעד 2 — בדקו כמה טוקנים צורך הפרויקט לפני ואחרי מעבר</strong>
+בדקו כמה טוקנים צורך הפרויקט לפני ואחרי מעבר למבנה טעינה מדודה / הסרת כלים מיותרים.</p>
+<p><strong>צעד 3 — לתעד את החיסכון בקובץ MCP-AUDIT.md</strong>
+לתעד את החיסכון בקובץ <code>MCP-AUDIT.md</code>.</p>
+<h4>מתי זה נחשב גמור?</h4>
+<p>בוצעה מדידת טוקנים ותועד חיסכון ברור בהגדרת ה-MCP של הפרויקט.</p>
+<p><code>RESOURCES</code></p>
+<ul>
+<li>https://developers.cloudflare.com/agents/</li>
+</ul></div><div class="quiz"><h3 class="sec">◎ חידון השלב</h3><div class="q" data-a="0"><p class="qt">שאלה 1 · למה חיבור שרת MCP גדול עם עשרות כלים מייקר ומאט את הסוכן?</p><button type="button" class="opt" data-i="0">א. כי המודל קורא את התיאורים והסכמות של כל הכלים בכל תור שיחה</button><button type="button" class="opt" data-i="1">ב. כי הכבל ארוך</button><button type="button" class="opt" data-i="2">ג. רק ב-Mac</button><p class="fb" aria-live="polite"></p></div><div class="q" data-a="0"><p class="qt">שאלה 2 · איך פותרים את ניפוח הטוקנים?</p><button type="button" class="opt" data-i="0">א. מגלים/טוענים רק את סכמת הכלי שצריך באותו רגע (`Code Mode` / גילוי דינמי) ומשאירים רק כלים נחוצים</button><button type="button" class="opt" data-i="1">ב. מתקינים עוד 5 שרתי MCP</button><button type="button" class="opt" data-i="2">ג. מוחקים את הקוד</button><p class="fb" aria-live="polite"></p></div><div class="q" data-a="1"><p class="qt">שאלה 3 · מה היתרון של כלי פגישות מקומי (Yogurt)?</p><button type="button" class="opt" data-i="0">א. שהוא נכנס כבוט שמציק ללקוחות בשיחה</button><button type="button" class="opt" data-i="1">ב. שהוא עובד מקומית בלי להכניס בוט אוטומטי לחדר הזום בלי רשות</button><button type="button" class="opt" data-i="2">ג. הוא מוחק הקלטות</button><p class="fb" aria-live="polite"></p></div><p class="score"></p></div></article>
+</main>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
+ var pre=b.closest('.script').querySelector('pre');function ok(t){b.textContent=t;setTimeout(function(){b.textContent='העתק'},1600)}
+ function fb(){var r=document.createRange();r.selectNodeContents(pre);var s=getSelection();s.removeAllRanges();s.addRange(r);ok('מסומן · Ctrl+C')}
+ try{navigator.clipboard.writeText(pre.innerText).then(function(){ok('הועתק')},fb)}catch(e){fb()}})});
+document.querySelectorAll('.quiz').forEach(function(z){var qs=z.querySelectorAll('.q');
+ qs.forEach(function(q){var a=+q.dataset.a;q.querySelectorAll('.opt').forEach(function(o){o.addEventListener('click',function(){
+  if(q.dataset.done)return;q.dataset.done=1;var i=+o.dataset.i;var r=q.querySelectorAll('.opt')[a];
+  if(r)r.classList.add('right');if(i!==a)o.classList.add('wrong');
+  q.querySelector('.fb').textContent=i===a?'✓ נכון':'✕ לא נכון. התשובה הנכונה מסומנת בירוק. חזרו לחלק «מה לומדים» של השלב.';
+  var d=z.querySelectorAll('.q[data-done]').length;if(d===qs.length){var c=z.querySelectorAll('.opt.right:not(.wrong)').length-z.querySelectorAll('.opt.wrong').length;
+   var good=qs.length-z.querySelectorAll('.opt.wrong').length;z.querySelector('.score').textContent=good===qs.length?'כל התשובות נכונות. השלב ירוק, ממשיכים.':'ציון: '+good+' מתוך '+qs.length+'. קוראים שוב ומנסים מחדש (רענון הדף).'}})})})});
+(function(){var b=document.createElement('button');b.className='tocbtn';b.type='button';b.textContent='☰ תוכן';b.onclick=function(){var o=document.body.classList.toggle('toc');b.textContent=o?'✕ סגור':'☰ תוכן'};document.body.appendChild(b);
+ document.querySelectorAll('.rail a').forEach(function(a){a.addEventListener('click',function(){document.body.classList.remove('toc');b.textContent='☰ תוכן'})});
+ var links={};document.querySelectorAll('.rail li a').forEach(function(a){links[a.getAttribute('href').slice(1)]=a});
+ if('IntersectionObserver'in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){Object.values(links).forEach(function(x){x.classList.remove('on')});var l=links[e.target.id];if(l)l.classList.add('on')}})},{rootMargin:'0px 0px -70% 0px'});
+ document.querySelectorAll('.stage').forEach(function(s){io.observe(s)})}})();
+</script>
+</body>
+</html>

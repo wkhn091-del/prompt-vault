@@ -105,8 +105,10 @@ document.getElementById('footL').textContent=MAP.foot||'';
 document.getElementById('bonus').innerHTML=(MAP.bonusList||[]).map(b=>`<div class="b"><code>${b.id}</code><div><b>${b.title}</b><small>נפתח אחרי שלב ${b.after} · לא חובה</small></div></div>`).join('');
 
 const order=MAP.modules.flatMap(m=>m.stages.map(s=>s.id));
-const curIdx=order.indexOf(MAP.current);
-const stateOf=id=>{const i=order.indexOf(id);return i<curIdx?'done':i===curIdx?'cur':'lock';};
+const doneSet=new Set((()=>{try{return JSON.parse(localStorage.getItem('sf-academy-done-chatgpt')||'[]')}catch{return[]}})());
+const firstUndone=order.findIndex(id=>!doneSet.has(id));
+const curIdx=firstUndone===-1?order.length:firstUndone;
+const stateOf=id=>{if(doneSet.has(id))return'done';const i=order.indexOf(id);return i<curIdx?'done':i===curIdx?'cur':'lock';};
 const modDone=m=>order.indexOf(m.stages[m.stages.length-1].id)<curIdx;
 
 /* 390px canvas, 16px page padding → 358px track */

@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>מהירות, ביצועים וחיסכון בטוקנים · ספר SiteForge</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+
+
+/* Layout: one reading column (~68ch) with a sticky chapter rail; dark warm "forge" world from the original book */
+:root{
+  --bg:#110F0E; --bg2:#181412; --panel:#1E1916; --line:#3A2F28;
+  --ink:#F6F1EA; --soft:#BDB3A8; --mute:#857A70;
+  --copper:#E58456; --peach:#F8C98C; --gold:#FFE1B3;
+  --ok:#F3C987; --okbg:#231B13; --okline:#5C4A2E;
+  --no:#E9A38A; --nobg:#241411; --noline:#5A3326;
+  --add:#D9B98C; --addbg:#1B1613; --addline:#4A3B2E;
+  --display:'Heebo',Arial,sans-serif; --body:'Heebo',Arial,sans-serif; --mono:'JetBrains Mono','Courier New',monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.75;direction:rtl;text-align:right;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+code,kbd,.ltr{font-family:var(--mono);direction:ltr;unicode-bidi:isolate;font-size:.86em}
+code{background:#2A221D;color:var(--peach);padding:.08em .4em;border-radius:5px;white-space:nowrap}
+@media (max-width:620px){code{white-space:normal;overflow-wrap:anywhere}bdi:not(.keys){white-space:normal;overflow-wrap:anywhere}}
+kbd{background:#2A221D;border:1px solid var(--line);border-bottom-width:3px;color:var(--ink);padding:.05em .45em;border-radius:6px}
+bdi{unicode-bidi:isolate;white-space:nowrap}
+.keys{white-space:nowrap}
+.ltrtok{unicode-bidi:isolate;direction:ltr}
+.script .script-tag{margin:0;padding:10px 18px 0;font-size:14px;color:var(--soft)}
+.script.full pre{max-height:420px;overflow:auto}
+.libmod h3{margin-top:28px}
+details.libgroup{border:1px solid var(--line);border-radius:12px;background:var(--panel);margin:10px 0}
+details.libgroup>summary{display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:48px;padding:10px 18px;cursor:pointer;color:var(--ink);font-weight:700;list-style:none}
+details.libgroup>summary::-webkit-details-marker{display:none}
+details.libgroup>summary::before{content:"＋";color:var(--copper);margin-left:10px}
+details.libgroup[open]>summary::before{content:"−"}
+details.libgroup .libcount{font-size:13px;color:var(--soft);font-weight:500;white-space:nowrap}
+details.libgroup>.script{margin:12px 14px}
+@media (max-width:620px){.box .tablewrap table,.box .tablewrap tbody,.box .tablewrap tr,.box .tablewrap td{display:block;width:auto;white-space:normal}.box .tablewrap tr:first-child{display:none}.box .tablewrap td{padding:4px 0;border:0}.box .tablewrap tr{padding:10px 0;border-bottom:1px solid var(--line)}.box .tablewrap td:first-child{font-weight:700}}
+.xref{font-size:15px;color:var(--soft);border-right:3px solid var(--copper);padding:6px 14px;margin:14px 0}
+.box pre.code{overflow-x:auto;max-width:100%}
+pre.code.he-md{direction:rtl;text-align:right;unicode-bidi:plaintext;white-space:pre-wrap;overflow-wrap:anywhere}
+.nw{white-space:nowrap}
+a{color:var(--peach)}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--peach);outline-offset:3px}
+
+.shell{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:240px minmax(0,1fr);gap:56px;padding-block:40px 120px}
+@media (max-width:900px){.shell{grid-template-columns:minmax(0,1fr);gap:0}.rail{display:none}}
+.rail{position:sticky;top:calc(env(safe-area-inset-top,0px) + 24px);align-self:start;font-size:15px;border-left:1px solid var(--line);padding-left:20px;max-height:calc(100vh - 48px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.rail p{font-family:var(--mono);font-size:12px;letter-spacing:2px;color:var(--copper);margin:0 0 10px}
+.rail a{display:block;color:var(--soft);text-decoration:none;padding:5px 0;line-height:1.4}
+.rail a:hover{color:var(--gold)}
+.rail a.sub{padding-right:14px;font-size:14px;color:var(--mute)}
+main{min-width:0;max-width:760px}
+
+.eyebrow{font-family:var(--mono);font-size:13px;letter-spacing:3px;color:var(--copper);text-transform:uppercase;margin:0 0 12px;direction:ltr;text-align:right}
+h1,h2,h3,h4{font-family:var(--display);text-wrap:balance;margin:0}
+h1{font-size:clamp(40px,7vw,72px);font-weight:900;line-height:1.05;letter-spacing:-1px}
+h2{font-size:clamp(30px,4.4vw,44px);font-weight:800;line-height:1.15;margin-top:8px}
+h3{font-size:24px;font-weight:700;color:var(--gold);margin-top:40px;margin-bottom:10px}
+h4{font-size:19px;font-weight:700;color:var(--ink);margin:0 0 6px}
+p{margin:0 0 16px;color:var(--soft)}
+strong{color:var(--ink)}
+ul,ol{margin:0 0 16px;padding-right:26px;padding-left:0;color:var(--soft)}
+li{margin-bottom:6px}
+
+.cover{position:relative;isolation:isolate;padding-block:28px 48px;overflow:visible}
+.cover-glow{position:absolute;inset:-80px 0 auto;height:620px;-webkit-mask-image:radial-gradient(70% 70% at 50% 40%,#000 40%,transparent 100%);mask-image:radial-gradient(70% 70% at 50% 40%,#000 40%,transparent 100%);z-index:-1;pointer-events:none;
+ background:radial-gradient(50% 45% at 30% 20%,rgba(229,132,86,.30),transparent 70%),radial-gradient(40% 40% at 80% 60%,rgba(248,201,140,.12),transparent 70%);animation:cvdrift 16s ease-in-out infinite alternate}
+@keyframes cvdrift{to{transform:translate3d(4%,3%,0) scale(1.05)}}
+.cover-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.cover-brand{display:inline-flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.02em;color:var(--ink);direction:ltr}
+.cover-brand i{width:22px;height:22px;border-radius:7px;background:linear-gradient(135deg,var(--gold),var(--copper));box-shadow:0 0 18px rgba(229,132,86,.6)}
+.cover-ed{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--copper);direction:ltr}
+.cover-kicker{margin:44px 0 0;display:inline-block;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:rgba(255,225,179,.04);color:var(--peach);font-size:14px;font-weight:600}
+.cover-title{margin:18px 0 0;font-family:var(--display);font-weight:900;font-size:clamp(44px,8.4vw,96px);line-height:1.02;letter-spacing:-.02em;text-wrap:balance}
+.cover-title span{background:linear-gradient(100deg,var(--gold) 0%,var(--peach) 30%,var(--copper) 60%,var(--gold) 90%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:cvshine 8s linear infinite}
+@keyframes cvshine{to{background-position:-220% 0}}
+.cover-lead{margin:22px 0 0;font-size:clamp(18px,2.2vw,21px);line-height:1.75;color:var(--soft);max-width:58ch}
+.cover-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.cover-btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 26px;border-radius:999px;font-weight:800;font-size:17px;text-decoration:none;color:#1A0F08;background:linear-gradient(135deg,var(--gold),var(--copper));box-shadow:0 12px 36px -12px rgba(229,132,86,.75),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .2s,box-shadow .2s}
+.cover-btn:hover{transform:translateY(-2px);box-shadow:0 18px 44px -12px rgba(229,132,86,.95)}
+.cover-btn.ghost{color:var(--ink);background:rgba(255,225,179,.04);border:1px solid var(--line);box-shadow:none}
+.cover-btn.ghost:hover{background:rgba(255,225,179,.09)}
+.cover-btn:focus-visible,.cover-road a:focus-visible{outline:2px solid var(--peach);outline-offset:3px}
+.cover-stats{display:grid;grid-template-columns:repeat(4,1fr);margin:40px 0 0;border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,rgba(255,225,179,.05),rgba(255,225,179,.01))}
+.cover-stats>div{padding:16px 10px;text-align:center}
+.cover-stats>div+div{border-inline-start:1px solid var(--line)}
+.cover-stats dt{font-size:13px;color:var(--soft)}
+.cover-stats dd{margin:2px 0 0;font-weight:900;font-size:clamp(26px,4.4vw,38px);color:var(--peach);font-variant-numeric:tabular-nums}
+.cover-road{margin-top:34px}
+.cover-road p{margin:0 0 12px;font-size:14px;font-weight:700;color:var(--copper)}
+.cover-road ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.cover-road a{display:flex;flex-direction:column;gap:4px;min-height:72px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--bg2);text-decoration:none;transition:border-color .2s,transform .2s}
+.cover-road a:hover{border-color:var(--copper);transform:translateY(-2px)}
+.cover-road b{font-family:var(--mono);font-size:13px;color:var(--copper);direction:ltr;text-align:right}
+.cover-road span{font-size:14px;font-weight:600;color:var(--ink);line-height:1.3}
+.cover .meta{margin-top:26px}
+@media(max-width:620px){.cover-stats{grid-template-columns:repeat(2,1fr)}.cover-stats>div:nth-child(3){border-inline-start:0}.cover-stats>div:nth-child(n+3){border-top:1px solid var(--line)}.cover-road ol{grid-template-columns:repeat(2,1fr)}.cover-cta .cover-btn{flex:1 1 100%;justify-content:center}}
+@media(prefers-reduced-motion:reduce){.cover-glow,.cover-title span{animation:none}.cover-btn,.cover-road a{transition:none}}
+.hero{padding-block:48px 56px;border-bottom:1px solid var(--line);margin-bottom:56px}
+.hero .mark{font-family:var(--display);font-weight:900;font-size:clamp(90px,18vw,170px);line-height:.9;color:var(--peach);margin:8px 0 10px;direction:ltr;text-align:right;
+  background:linear-gradient(180deg,var(--gold),var(--copper));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero .lead{font-size:21px;color:var(--ink);max-width:62ch}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.chip{font-size:14px;font-weight:600;padding:4px 14px;border-radius:999px;border:1px solid var(--line);color:var(--soft);background:var(--bg2)}
+
+.chapter{padding-top:24px;margin-bottom:96px;scroll-margin-top:24px}
+.stage{padding-top:40px;margin-top:56px;border-top:1px solid var(--line);scroll-margin-top:24px}
+.stage-head{display:flex;gap:20px;align-items:flex-start;margin-bottom:18px}
+.stage-num{font-family:var(--mono);font-weight:700;font-size:46px;line-height:1;color:var(--copper);min-width:64px;direction:ltr;text-align:right}
+.goal{font-size:19px;color:var(--ink)}
+
+/* boxes by role */
+.box{border-radius:12px;padding:20px 22px;margin:22px 0;border:1px solid var(--line);background:var(--panel)}
+.box > :last-child{margin-bottom:0}
+.box .label{font-family:var(--mono);font-size:12px;letter-spacing:2px;text-transform:uppercase;margin:0 0 8px;direction:ltr;text-align:right}
+.box.plain{background:var(--addbg);border-color:var(--addline)}
+.box.plain .label{color:var(--add)}
+.box.green{background:var(--okbg);border-color:var(--okline)}
+.box.green .label{color:var(--ok)}
+.box.green p{color:var(--ink)}
+.box.warn{background:var(--nobg);border-color:var(--noline)}
+.box.warn .label{color:var(--no)}
+
+.dodont{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0}
+
+.tocbtn,.tocpanel,.tocshade{display:none}
+@media (max-width:900px){
+.tocbtn{display:flex;align-items:center;gap:8px;position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:50;min-height:48px;padding:0 18px;border-radius:999px;border:1px solid var(--copper);background:#1F1A17;color:var(--peach);font:inherit;font-weight:700;font-size:16px;box-shadow:0 8px 24px rgba(0,0,0,.5);cursor:pointer}
+.tocshade.open{display:block;position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.55)}
+.tocpanel.open{display:block;position:fixed;inset:auto 0 0 0;z-index:70;max-height:78vh;overflow-y:auto;overscroll-behavior:contain;background:var(--panel);border-top:1px solid var(--copper);border-radius:18px 18px 0 0;padding:14px 20px calc(20px + env(safe-area-inset-bottom,0px))}
+.tocpanel .tochead{display:flex;justify-content:space-between;align-items:center;position:sticky;top:-14px;background:var(--panel);padding:8px 0 10px;margin-bottom:4px;border-bottom:1px solid var(--line)}
+.tocpanel .tochead span{font-family:var(--mono);font-size:12px;letter-spacing:2px;color:var(--copper)}
+.tocpanel .tocclose{min-width:44px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:none;color:var(--ink);font-size:20px;cursor:pointer}
+.tocpanel a{display:block;min-height:44px;line-height:44px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line);font-size:17px}
+.tocpanel a.sub{padding-right:16px;color:var(--soft);font-size:15px}
+body{padding-bottom:80px}
+}
+@media (max-width:620px){.dodont{grid-template-columns:1fr}}
+.dodont > div{border-radius:12px;padding:18px 20px;min-width:0}
+.do{background:var(--okbg);border:1px solid var(--okline)}
+.dont{background:var(--nobg);border:1px solid var(--noline)}
+.do h4{color:var(--ok)} .dont h4{color:var(--no)}
+.dodont ul{margin:0}
+
+.steps{counter-reset:s;list-style:none;padding:0;margin:18px 0}
+.steps li{counter-increment:s;position:relative;padding:14px 56px 14px 0;border-bottom:1px solid var(--line);margin:0}
+.steps li::before{content:counter(s);position:absolute;right:0;top:12px;width:36px;height:36px;border-radius:50%;background:var(--bg2);border:1px solid var(--copper);color:var(--copper);
+  font-family:var(--mono);font-weight:700;display:grid;place-items:center;font-size:15px}
+
+.task{list-style:none;padding:0;margin:14px 0}
+.task li{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px dashed var(--line);margin:0}
+.task input{width:20px;height:20px;margin-top:5px;accent-color:var(--copper);flex:none}
+.task label{color:var(--ink);cursor:pointer}
+.task input:checked + label{color:var(--mute);text-decoration:line-through}
+
+.script{border:1px solid var(--line);border-right:4px solid var(--copper);border-radius:10px;background:#0B0A09;margin:22px 0;overflow:hidden}
+.script-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid var(--line);background:#141110}
+.script-head .name{font-family:var(--mono);font-size:13px;color:var(--peach);direction:ltr}
+.script-head .where{font-size:13px;color:var(--mute)}
+.copy{font-family:var(--body);font-size:14px;font-weight:700;background:var(--copper);color:#1B0F08;border:0;border-radius:8px;padding:6px 14px;cursor:pointer;flex:none}
+.copy:hover{background:var(--peach)}
+.script pre{margin:0;padding:16px 18px;white-space:pre-wrap;font-family:var(--body);font-size:16px;line-height:1.7;color:#ECE5DB;overflow-x:auto}
+.script pre.code{font-family:var(--mono);font-size:14px;direction:ltr;text-align:left;white-space:pre}
+
+.tablewrap{overflow-x:auto;margin:18px 0}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th{font-family:var(--mono);font-size:12px;letter-spacing:2px;color:var(--copper);text-align:right;padding:10px 12px;border-bottom:1px solid var(--copper);font-weight:500}
+td{padding:12px;border-bottom:1px solid var(--line);color:var(--soft);vertical-align:top}
+td:first-child{font-family:var(--mono);color:var(--peach);white-space:nowrap}
+
+.gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:20px 0}
+.gloss div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;min-width:0}
+.gloss dt{font-weight:800;color:var(--gold);margin-bottom:4px}
+.gloss dd{margin:0;color:var(--soft);font-size:16px;line-height:1.6}
+
+.rules{list-style:none;padding:0;margin:20px 0;display:grid;gap:10px}
+.rules li{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:0;color:var(--soft)}
+.rules b{color:var(--gold)}
+
+details.quiz{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:22px 0}
+details.quiz summary{cursor:pointer;font-weight:700;color:var(--ink)}
+details.quiz ol{margin-top:14px}
+details.quiz .ans{color:var(--ok);font-weight:600}
+
+.gate{border:1px solid var(--copper);background:linear-gradient(135deg,#2A1A12,#15110F);border-radius:14px;padding:24px 24px 10px;margin:28px 0}
+.gate h4{color:var(--peach);font-size:21px;margin-bottom:6px}
+
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;margin-inline-start:8px;vertical-align:middle}
+.tag.must{background:var(--copper);color:#1B0F08}
+.tag.opt{background:var(--gold);color:#3A2A10}
+.tag.add{background:var(--add);color:#1B0F08}
+
+.toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--peach);color:#1B0F08;font-weight:700;padding:8px 18px;border-radius:999px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+.mcq{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:26px 0}
+.mcq-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px}
+.mcq-head h4{color:var(--peach);margin:0}
+.mcq-score{font-family:var(--mono);font-size:13px;color:var(--mute);direction:ltr}
+.mcq .q{padding:16px 0;border-top:1px solid var(--line)}
+.mcq .q:first-of-type{border-top:0}
+.mcq .qt{color:var(--ink);font-weight:700;margin:0 0 10px}
+.mcq .opts{display:grid;gap:8px}
+.mcq .opt{display:flex;gap:12px;align-items:center;width:100%;text-align:right;font:inherit;font-size:16px;color:var(--soft);background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer}
+.mcq .opt:hover:not(:disabled){border-color:var(--copper);color:var(--ink)}
+.mcq .opt .let{font-weight:800;color:var(--copper);min-width:22px}
+.mcq .opt:disabled{cursor:default}
+.mcq .opt.right{border-color:var(--ok);background:var(--okbg);color:var(--ink)}
+.mcq .opt.wrong{border-color:var(--no);background:var(--nobg);color:var(--no)}
+.mcq .fb{margin:10px 0 0;font-size:15px}
+.mcq .fb.good{color:var(--ok)} .mcq .fb.bad{color:var(--no)}
+.mcq .reset{font:inherit;font-size:14px;background:none;border:1px solid var(--line);color:var(--soft);border-radius:8px;padding:4px 12px;cursor:pointer}
+footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line);padding-top:20px}
+
+
+
+a.slink{color:var(--copper);text-decoration:underline dotted;text-underline-offset:3px;cursor:pointer}
+a.slink code{color:inherit}
+.stage-scripts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 6px;font-size:14px;color:var(--soft)}
+.stage-scripts a{display:inline-block;max-width:100%;overflow-wrap:anywhere;border:1px solid var(--line);border-radius:999px;padding:4px 12px;color:var(--peach);text-decoration:none;font-family:var(--mono);font-size:13px}
+.stage-scripts a:hover{border-color:var(--copper)}
+.script.flash{outline:3px solid var(--copper);outline-offset:4px;transition:outline-color 1.6s}
+.script .back{font-size:13px;color:var(--soft);margin-inline-start:8px;text-decoration:none}
+
+/* Keep designed book column (~760px) */
+body{margin:0;padding:24px 16px 80px;background:var(--bg,#110F0E);color:var(--ink,#F6F1EA)}
+.shell,.rail{display:none!important}
+main.stage-solo{max-width:760px;margin:0 auto}
+.stage{margin:0}
+.sf-back{display:inline-flex;margin-bottom:20px;padding:10px 18px;border-radius:999px;border:1px solid #3A2F28;background:#1E1916;color:#F8C98C;text-decoration:none;font-weight:700;font-size:14px}
+.sf-back:hover{border-color:#E58456;color:#FFE1B3}
+.mcq{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:26px 0}
+.mcq-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px}
+.mcq-head h4{color:var(--peach);margin:0}
+.mcq-score{font-family:var(--mono);font-size:13px;color:var(--mute);direction:ltr}
+.mcq .q{padding:16px 0;border-top:1px solid var(--line)}
+.mcq .q:first-of-type{border-top:0}
+.mcq .qt{color:var(--ink);font-weight:700;margin:0 0 10px}
+.mcq .opts{display:grid;gap:8px}
+.mcq .opt{display:flex;gap:12px;align-items:center;width:100%;text-align:right;font:inherit;font-size:16px;color:var(--soft);background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer}
+.mcq .opt:hover:not(:disabled){border-color:var(--copper);color:var(--ink)}
+.mcq .opt .let{font-weight:800;color:var(--copper);min-width:22px}
+.mcq .opt:disabled{cursor:default}
+.mcq .opt.right{border-color:var(--ok);background:var(--okbg);color:var(--ink)}
+.mcq .opt.wrong{border-color:var(--no);background:var(--nobg);color:var(--no)}
+.mcq .fb{margin:10px 0 0;font-size:15px}
+.mcq .fb.good{color:var(--ok)} .mcq .fb.bad{color:var(--no)}
+.mcq .reset{font:inherit;font-size:14px;background:none;border:1px solid var(--line);color:var(--soft);border-radius:8px;padding:4px 12px;cursor:pointer}
+</style>
+</head>
+<body>
+<a class="sf-back" href="/academy/sites/st-25">← חזרה לשיעור</a>
+<main class="stage-solo">
+<article class="stage" id="st25">
+    <div class="stage-head"><div class="stage-num">25</div><div><p class="eyebrow">Stage 25 / 54 · week 4–5</p><h2>מהירות, ביצועים וחיסכון בטוקנים</h2></div></div>
+    <p class="goal"><strong>מטרה:</strong> <bdi>Lighthouse</bdi> מובייל 85+, ו-<bdi>LCP</bdi> עד 2.5 שניות.</p>
+    <h3>◆ מה לומדים</h3>
+    <ul><li><strong><bdi>LCP</bdi></strong> = מתי האלמנט הגדול נטען. <strong><bdi>CLS</bdi></strong> = כמה הדף "קופץ".</li><li>הגורמים הנפוצים להאטה: תמונות כבדות, פונטים, ווידאו כבד ב-<bdi>Hero</bdi>.</li><li><code>next/image</code> ו-<code>next/font</code> פותרים את רוב הבעיות.</li></ul>
+    <div class="box plain"><p class="label">In plain words</p><p><strong><bdi>PageSpeed</bdi> / <bdi>Lighthouse</bdi></strong> = כלים חינמיים של גוגל שנותנים לאתר ציון מהירות מ-0 עד 100.</p><p><strong><bdi>CLS</bdi></strong> = כשאתה עומד ללחוץ על כפתור ופתאום תמונה נטענת והכפתור "בורח". זה מה שמודדים.</p><p><strong><code>priority</code></strong> = סימון לתמונה הראשית: "טען אותה קודם".</p></div>
+    <div class="box plain"><p class="label">How to measure, step by step</p><ol><li>פותחים <a href="https://pagespeed.web.dev" target="_blank" rel="noopener">pagespeed.web.dev</a>.</li><li>מדביקים את <strong>הכתובת החיה</strong> (<code>*.vercel.app</code>), לא <code>localhost</code>.</li><li>בוחרים <bdi>Mobile</bdi> ולוחצים <bdi>Analyze</bdi>.</li><li>מצלמים את הציון ואת <bdi>LCP</bdi> ו-<bdi>CLS</bdi>.</li><li>מתקנים דבר אחד, מעלים, ומודדים שוב.</li></ol></div>
+    <div class="box plain"><p class="label">Pro knowledge · the usual fixes</p><ul><li><strong>תמונות:</strong> <code>next/image</code> עם <code>width</code>/<code>height</code>, פורמט <bdi>WebP</bdi>/<bdi>AVIF</bdi>, ו-<code>priority</code> רק לתמונת ה-<bdi>Hero</bdi>.</li><li><strong>פונטים:</strong> <code>next/font</code> עם <code>subsets</code> שכוללים עברית — בלי לטעון 8 משקלים שלא משתמשים בהם.</li><li><strong>וידאו ב-<bdi>Hero</bdi>:</strong> אם חייבים — קצר, דחוס, עם תמונת <bdi>poster</bdi>. לרוב תמונה טובה מנצחת.</li><li><strong>הציון קופץ בין מדידות:</strong> מודדים 2–3 פעמים ולוקחים את הטיפוסי.</li><li><strong>חיסכון בטוקנים:</strong> שינוי אחד מוגדר בכל פרומפט, ומפנים את ה-<bdi>Agent</bdi> לקובץ המדויק — פחות קריאת קבצים מיותרת.</li></ul></div>
+    <div class="box plain"><p class="label">How to check it worked</p><ul><li>צילום מסך של <bdi>PageSpeed</bdi> <bdi>Mobile</bdi> עם 85+.</li><li><bdi>LCP</bdi> ≤ 2.5s ו-<bdi>CLS</bdi> ≤ 0.1 באותו צילום.</li></ul></div>
+    <div class="dodont">
+      <div class="do"><h4>✓ עושים</h4><ul><li>מודדים בכתובת החיה, במצב <bdi>Mobile</bdi></li><li>תמונות בגודל הנכון</li><li>מצלמים את התוצאה</li></ul></div>
+      <div class="dont"><h4>✕ לא עושים</h4><ul><li>לא מודדים רק במחשב</li><li>לא וידאו של <bdi>20MB</bdi> ב-<bdi>Hero</bdi></li><li>לא "מרגיש מהיר" במקום מספר</li></ul></div>
+    </div>
+    <h3>⧉ הסקריפטים של השלב · טקסט מלא</h3>
+    <div class="script full"><div class="script-head"><span class="name">⧉ sf-speed-check</span><span class="where">📍 Cursor Agent · או Claude</span><button class="copy" type="button">העתק</button></div>
+<p class="script-tag"><span class="tag must">חובה · השלמה חדשה</span> · טקסט מלא מהספר, בלי קיצור</p>
+<pre>תפקיד: אתה מומחה ביצועי Web (Core Web Vitals) ב-Next.js.
+מטרה: להביא את הדף ל-Lighthouse מובייל 85+, LCP ≤ 2.5s, CLS ≤ 0.1.
+שלבים:
+1. בקש ממני להריץ https://pagespeed.web.dev על [כתובת], ולהדביק את 5 ההמלצות הראשונות ואת המדדים.
+2. תמפה כל המלצה לקובץ בפרויקט.
+3. תתקן לפי סדר השפעה: תמונות (next/image, sizes, priority רק ל-Hero), פונטים (next/font, display swap), ווידאו (poster, preload="none"), JS מיותר, וגדלים קבועים נגד CLS.
+4. אחרי כל תיקון: build, push, ומדידה חוזרת.
+5. טבלה: לפני | אחרי | מה שונה.
+אילוצים:
+- לא מוחקים תוכן או עיצוב כדי "לרמות" את הציון בלי לשאול.
+- תיקון אחד בכל פעם.</pre></div>
+    <div class="script full"><div class="script-head"><span class="name">⧉ graphify-save-tokens</span><span class="where">📍 Cursor Agent · או Claude</span><button class="copy" type="button">העתק</button></div>
+<p class="script-tag"><span class="tag opt">בונוס · לניסיון</span> · טקסט מלא מהספר, בלי קיצור</p>
+<pre>אתה מתקין ומחבר את Graphify בפרויקט הזה כדי לחסוך טוקנים. אני ב-Windows — PowerShell בלבד, בלי bash. Set up Graphify (https://github.com/Graphify-Labs/graphify) in this project to save tokens. I'm on Windows - use PowerShell commands only. HARD RULES: don't delete or overwrite existing files, back up CLAUDE.md / .gitignore before editing, don't commit or push.
+STEP 1 - Check: run python --version (need 3.11+). If missing, stop and tell me to install it from python.org with "Add python.exe to PATH".
+STEP 2 - Install: pip install graphifyy (two Y's - this is the official package). If the graphify command isn't recognized afterwards, run pip install pipx, pipx ensurepath, then pipx install graphifyy.
+STEP 3 - Connect to Claude: run graphify --help, find the official install command for Claude Code (e.g. graphify claude install) and run it. If there is none, add this to CLAUDE.md: "Before reading source files, read graphify-out/graph.json to find the relevant files and relations. Only open the files you actually need."
+STEP 4 - Build the map: run graphify on the project root (graphify . or the equivalent from --help). Success = graphify-out/graph.json exists.
+STEP 5 - Add graphify-out/ to .gitignore.
+STEP 6 - Report: OK/FAIL per step, and the exact command I should run to update the map after big code changes. פקודות מדויקות מהחומר (אל תשנה אותן):pip install graphifyy
+# מתוך תיקיית הפרויקט, לכרסור:graphify cursor install
+# ל-Claude Code, אחרי חיבור:/graphify .
+# אחרי שינויים גדולים:/graphify . --update החבילה הרשמית היא graphifyy (שני Y). הריפו: https://github.com/Graphify-Labs/graphifyטענת החיסכון «פי 71» היא נתון של היוצרים על פרויקט ענק; בפרויקט קטן החיסכון קטן יותר. אל תבטיח מספר. אילוצים: אל תמחק ואל תדרוס קבצים קיימים; גבה CLAUDE.md / .gitignore לפני עריכה; בלי commit או push בלי אישור. ב-Claude באתר זה לא עובד לבד — אם זו הסביבה, עצור והפנה להוראות פרויקט. פלט מצופה: טבלת OK/FAIL לכל שלב; האם נוצר graphify-out/graph.json; הפקודה המדויקת לעדכון המפה אחרי שינויים גדולים. פרטים ממני:[תיקיית הפרויקט, אם לא כבר פתוחה] [Cursor או Claude Code]</pre></div>
+    <div class="script full"><div class="script-head"><span class="name">⧉ prompt-motion-to-website</span><span class="where">📍 Cursor Agent · או Claude</span><button class="copy" type="button">העתק</button></div>
+<p class="script-tag"><span class="tag opt">בונוס · לניסיון</span> · טקסט מלא מהספר, בלי קיצור</p>
+<pre># תפקידאתה סוכן Cursor שמוסיף אנימציה לאתר קיים, בלי לשנות את המותג.
+# מטרהלבחור 4 אנימציות מ-prompt-motion.com (Hero, הדגמת אתר, טלפון, מונה/גרף), לחכות לאישור, ואז ליישם בעברית וב-RTL.
+# כללים קשיחים
+- המקור למטה. עבוד לפיו כמו שהוא, בלי לשנות משמעות.
+- Windows: PowerShell בלבד. בלי תשלום או שדרוג, ובלי commit או deploy בלי אישור.
+- אל תמציא עובדות, מחירים או נכסים. [סוגריים רבועים] ימולאו רק ממה שסיפקתי.
+- אם Playwright MCP חסר — עצור והסבר להריץ קודם את סקריפט ההקמה של Cursor ב-Windows. בלי חבילות בתשלום.
+# שלבים
+1. מחקר בלבד: בחר 4 התאמות, שמור פרומפטים מלאים עם קרדיט, והצג שם + קישור + מיקום. בלי קוד עד אישור.
+2. אחרי אישור: התאם כל פרומפט לסטאק שלי ברכיבי React, לפי כללי העברית והביצועים שבפרומפט באנגלית.
+3. אימות: צילומי 390px ו-1440px, בלי שגיאות קונסול ובלי גלילה אופקית. דווח מה נוסף ומה לא עבד.
+# הפרומפט המקורי (באנגלית, לא לשנות) You are a Cursor Agent adding motion to my existing website. Goal: pick 4 animations from https://prompt-motion.com (Hero, site demo, phone, counter), wait for my approval, then implement them in Hebrew RTL without changing the brand. Add premium motion animations to my website (Studio Omek) using prompts from https://prompt-motion.com.
+STEP 1 - Research (use Playwright MCP to browse, do NOT write code yet): Open prompt-motion.com, filter by "Prompt", and look at the categories: Product UI, Kinetic type, Phone, Charts, Shapes.Pick the 4 best fits for a web studio site that sells high-end landing pages to small businesses (barbershops etc.):
+- Hero: kinetic headline animation
+- Services/portfolio: product UI / website demo animation
+- Mobile section: phone screen animation
+- Stats/results: animated chart or counterFor each, open its page, click "Show all", copy the FULL prompt, and save it to /docs/motion-prompts.md with the creator handle and link (credit).Show me the 4 picks (name + link + where it goes on my site) and WAIT for my OK before coding.
+STEP 2 - Implement (after my OK):Read my project first: framework, existing sections, colors, fonts. Keep my brand (logo, palette); do not redesign the site. Adapt each prompt to my stack as real React components (GSAP + @gsap/react or Motion, SVG/Canvas, Three.js/R3F only if needed). No video files, no iframes. Put each in its own component under components/motion/ and insert it into the matching section.HEBREW RULES: all text Hebrew, dir="rtl", font Heebo, entrances come from the right, animate by words (never split Hebrew into letters), check mixed Hebrew + English lines keep the right order. Performance: animate only transform/opacity, lazy-load below the fold, start on scroll into view (IntersectionObserver / ScrollTrigger), respect prefers-reduced-motion, no layout shift, keep Lighthouse performance 90+.Mobile first: simpler/shorter version on screens under 768px.
+STEP 3 - Verify:Run the dev server, use Playwright to take screenshots on mobile (390px) and desktop (1440px) of every animated section, check no console errors and no horizontal scroll. Run /impeccable polish on the new sections.Report: what was added, file list, screenshots, and anything that didn't work. Rules: don't delete or overwrite existing files without showing me the diff first, don't install paid packages, don't commit or deploy. Constraints:
+- Stop after STEP 1 (research) and show the 4 chosen animations. Write no code until I approve.
+- If Playwright MCP is missing, stop and tell me to run the Cursor Windows setup script first. Don't invent a replacement.
+- Don't delete or overwrite existing files without showing me the diff first.
+- Don't install paid packages. Don't commit or deploy without my explicit approval.
+- Windows: PowerShell only if you run shell commands. Expected output: first the 4 animation picks (name + why + prompt source); after approval, the code changes and Playwright mobile+desktop screenshots. My details:[Project folder / site name][Brand colors and any must-keep elements]</pre></div>
+    <div class="script full"><div class="script-head"><span class="name">⧉ scroll-driven-landing-page</span><span class="where">📍 Cursor Agent · או Claude</span><button class="copy" type="button">העתק</button></div>
+<p class="script-tag"><span class="tag opt">בונוס · לניסיון</span> · טקסט מלא מהספר, בלי קיצור</p>
+<pre># תפקידאתה מפתח Front-end שבונה דף נחיתה בקובץ HTML יחיד, שמרגיש כמו סרט קצר בגלילה.
+# מטרהלבנות דף ב-HTML, CSS ו-JavaScript רגיל (בלי framework ובלי שלב בניה): הירו עם גלובוס, סטטיסטיקות נעוצות, וסצנת שירותים עם וידאו שנגרר בגלילה.
+# כללים קשיחים
+- המקור למטה. עבוד לפיו כמו שהוא, בלי לשנות משמעות.
+- Windows: PowerShell בלבד. בלי תשלום או שדרוג, ובלי commit או deploy בלי אישור.
+- אל תמציא עובדות, מחירים או נכסים. [סוגריים רבועים] ימולאו רק ממה שסיפקתי.
+- את כתובת נתוני הגלובוס הציבורית שומרים בדיוק כמו בפרומפט באנגלית.
+# שלבים
+1. קרא את הפרומפט באנגלית ואת [מותג, כותרת, סטטיסטיקות, כרטיסי שירות וקבצי מדיה].
+2. בנה את שלושת הסקשנים בסדר שכתוב. כלום לא מתנגן אוטומטית מלבד סיבוב הגלובוס האיטי.
+3. שמור על כתובת נתוני הגלובוס הציבורית כמו שהיא, ועל prefers-reduced-motion. הצג צילומי 1440×900 ומובייל.
+# הפרומפט המקורי (באנגלית, לא לשנות) You are a front-end implementer. Goal: build a single-file landing page in plain HTML, CSS and vanilla JavaScript (no framework, no build step) that feels like a short film you scroll through. Build a single-file landing page in plain HTML, CSS and vanilla JavaScript, with no framework and no build step. The page should feel like a short film you scroll through: white and calm, ink-black type, one accent colour (cobalt). Nothing autoplays except the globe's slow spin. After the hero load, everything is driven by scroll. This is a method brief; replace the fictional brand name, copy and media with mine. Do not invent or fetch private media URLs. Three sections, in this order: 1) Globe hero.A real 3D dotted globe turns slowly on the right, drawn live on a canvas, with three port pins and raised route arcs. On the left: a vertical mono nav, a cobalt overline, a huge three-line condensed headline, a paragraph and two pill buttons. The headline arrives with a glitchy double-exposure reveal.Globe details from the original brief (keep unless I change them): land polygons from https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/land-50m.json (~3760 land dots), orthographic tilt 9°, spin 2.4°/s from lon −10°, hero frame 1440×900. 2) Horizon glow, then pinned stats.On scroll the hero holds still while a curved cobalt "planet edge" glow rises over it from the bottom. The glow decelerates, stops near the top and fades as the white stats section scrolls up beneath it. In the stats section, a photo and a four-line headline stay pinned on the left while a right-hand column of intro copy and counting stats scrolls past. 3) Services scroll scene.One scrubbed video (muted, scrub only, never play): a work action in the first part of the clip, then the camera pulls back onto a dark band, giant "OUR SERVICES" letters slide behind the subject, and a dark strip of service cards slides in from the right. Example clip timing from the original brief: about 4.04s, 24fps, 97 frames. Fonts &amp; tokens (keep exact unless I change them):
+- Anton 400 (headlines), Archivo 400–800 (body/overline), JetBrains Mono 400–500 (nav/buttons/labels)
+- ink
+#111, white
+#fff, cobalt
+#2f63ff / hover
+#1f4fe0, muted
+#5d6270 /
+#6b6f78, wash
+#eef2ff, periwinkle
+#a9bcff, giant
+#e9e9e9, hairline
+#d9dbe0 My content (fill in):
+- Brand name and headline
+- Stats labels and numbers
+- Service card names
+- Port/photo file and services video file (plus a poster image) Respect prefers-reduced-motion: no entrances, globe static, final numbers already visible. Don't commit or deploy. Show desktop (1440×900) and mobile screenshots when done. Constraints:
+- Keep the public globe data URL exact: https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/land-50m.json
+- Don't invent private media URLs. Use only the files I provide.
+- Respect prefers-reduced-motion: no entrances, globe static, final numbers already visible.
+- Don't commit or deploy without my explicit approval.
+- Windows: PowerShell only if you run shell commands. Expected output: the working single-file page; desktop (1440×900) and mobile screenshots when done. My details:[Brand name and headline][Stats labels and numbers][Service card names] [Port/photo file and services video file, plus a poster image]</pre></div>
+    <div class="script full"><div class="script-head"><span class="name">⧉ shita-09-pvrmtym-skrypt-2-mnva-hmrvt-bytzvaym-vsymvltzyyt-lkvch</span><span class="where">📍 Cursor Agent · או Claude</span><button class="copy" type="button">העתק</button></div>
+<p class="script-tag"><span class="tag must">חובה · סקריפט ראשי</span> · טקסט מלא מהספר, בלי קיצור · מופיע גם בשלב 9</p>
+<pre># סקריפט 2 - מנוע המרות, ביצועי קצה עליון, וסימולציית לקוח אכזרית (The Elite CRO &amp; Performance Engine) הנחיית-על (Mission Directive) - חלה על כל המודולים בסקריפט:
+1. מטרה: האתרים שלנו נבנים כדי למשוך לקוחות ולמכור, בשוק הישראלי: עברית ו-RTL, התנהגות צרכנים ישראלית, וואטסאפ, אמצעי תשלום מקומיים ואמון מקומי. הפלטפורמה חייבת לשדר סמכות של טופ 1%.
+2. פסיכולוגיית צרכנים מתקדמת (Neuromarketing): מפעילים כל טכניקה לגיטימית שעובדת: הוכחה חברתית, מחסור ודחיפות אמיתיים, עוגני מחיר, הפחתת סיכון (החזרות, אחריות), הימנעות מהפסד (Loss Aversion), ברירות מחדל חכמות, הפחתת עומס קוגניטיבי, וסמני אמון.
+3. ללא טקטיקות מטעות: אסור ספירה לאחור מזויפת, מלאי מזויף, ביקורות מומצאות או "מחיר לפני" פיקטיבי. אלה פוגעים באמון, מנוגדים לחוק ועלולים לגרום לחסימת קמפיינים. כל אלמנט דחיפות או מחסור חייב להתבסס על נתון אמיתי מה-CMS.
+4. מחקר השראה אקטיבי (Awwwards Level): לפני כל החלטת עיצוב או כתיבה, בוחנים את אתרי הפרימיום המובילים בעולם. אל תשאל שאלות אם המידע קיים ב-MCP. אם יש כלי חיפוש, פעל אקטיבית. לכל השראה ציין: מה לקחנו, למה זה עובד פסיכולוגית, ואיך מתאימים לשוק הישראלי.
+5. אפס עצלנות (Anti-Lazy Rule): קוד מלא ללא קיצורים, לא מדלגים על שלבים. בסוף כל שלב מדווחים מה נבדק.
+6. שיטת הניתוח התחרותי-פסיכולוגי: נכנסים לראש הלקוח ומתחריו. מזהים הבטחות כוזבות של מתחרים ובונים מסר שמושך את כולם אלינו. טענות השוואתיות רק על בסיס עובדות מוכחות.
+7. מובייל-פירסט ישראלי פרימיום: כפתור פעולה דביק, וואטסאפ צף שלא מסתיר שום אלמנט (Z-index מנוהל היטב), וסליקה מהירה (Bit/Apple Pay). מחירים כולל מע"מ.
+8. כיף ונוחות לפני "זמן באתר": המטרה שהלקוח ייהנה ויחזור. אין פופ-אפ ב-10 שניות ראשונות, ואין חסימת תוכן. משאירים לקוחות דרך כלי גילוי אינטראקטיביים (שאלון, השוואה, קולקציות).
+9. מידתיות: בוחרים פיצ'רים לפי היקף. מה שלא נבנה - מתועד עם נימוק.
+10. זיכרון פרויקט מחובר MCP: מעדכנים ושואבים מ-PROJECT_BRIEF.md. לא שואלים שאלות שכבר נענו.
+11. לולאת מדידה טכנית ועסקית: עולים עם 3-5 KPIs (המרה, AOV), כלי מפות חום (Clarity).
+12. RTL ו-Bidi מושלם: עטיפת טווחים/אנגלית ב-&lt;bdi&gt; או dir="ltr". בדיקה ויזואלית חובה.
+13. אמת בתוכן: תמונה של מוצר חייבת להיות שלו. תמונת סטוק מותרת רק לאווירה כללית. עד צילום אמיתי – התמונה תסומן כ"הדמיה".
+14. אורח קודם: אסור לחייב התחברות לפני תשלום (Guest Checkout Default), אלא אם יש נימוק עסקי/משפטי. חשבון נפתח ברקע.
+15. החלטה אחת, מקום אחד: בחירה מוצגת פעם אחת במסלול, אח"כ רק סיכום הניתן לשינוי.
+16. קשר אנושי: שני ערוצים אמיתיים לשירות (וואטסאפ/טלפון ומייל).
+17. מיקרו-קופי תואם התנהגות: ההוראה על המסך נבדקת מול מה שקורה בפועל.
+18. הצדקת קיום (Every Section Earns its Place): לכל מקטע כותבים על איזו התנגדות הוא עונה. אין חזרות מיותרות. הבטחת הליבה חוזרת רק בנקודות החלטה (Hero, Checkout).
+19. זיכרון לקוח אלגנטי: חיפוש אחרון, סינון, ומוצרים שנצפו נשמרים לביקור הבא במזהים בלבד (Security Baseline). **תוספות חובה לאסתטיקת פרימיום ולחיבור כלי עלית (The UI &amp; MCP Enhancements):**
+20. מנוע שאיבת נכסים אקטיבית (Active Asset Fetching): חל איסור מוחלט על שימוש במלבנים אפורים, פלייסחולדרים ריקים או צבעים אחידים במקום מדיה. עליך להשתמש ב-MCP, כלי חיפוש או APIs ציבוריים (כמו Unsplash Source) כדי לשאוב ולשלב בקוד URLs אמיתיים של תמונות איכותיות. התמונות חייבות להיות קונטקסטואליות לנישה.
+21. ארכיטקטורת רכיבי עלית (Elite UI Sourcing): אל תמציא אלמנטים גנריים מאפס. השתמש בחיבור ה-MCP שלך לשלוף ולהטמיע קומפוננטות מספריות ה-Top 1% (כמו Aceternity UI, Magic UI, Radix). אנחנו דורשים רכיבים מורכבים כמו Bento Grids עם הילות (Glow) מתחלפות, ואפקטי Glassmorphism אמיתיים (backdrop-blur עמוק).
+22. טהרת דאטה ואיסור פלייסחולדרים (Live-Demo Protocol): עמודי הדמו חייבים להרגיש חיים. איסור מוחלט על "Lorem Ipsum" או שמות גנריים. השתמש בנתונים אמיתיים, אותנטיים ומדממים שמתאימים לישראל (שמות, ביקורות בסלנג מתאים, פירוט מוצרים). הטקסט הוא חלק מאסתטיקת ה-UI.
+23. חוקת המיקרו-אסתטיקה ל-UI: יישם בכל קומפוננטה שאתה מייצר: (א) אפס צלליות `box-shadow` רגילות - השתמש בשכבות הילה עדינות. (ב) טקסטורות עדינות של Noise/Grain ברקעים למניעת תחושה 'פלסטיקית'. (ג) גבולות טקטיליים (Tactile Borders) המדמים השתקפות אור (למשל ring-white/5).
+24. ניהול Z-Index ובדיקת עמידות מובייל (Visual Mobile QA): ודא שבמובייל שום רכיב מערכתי (כמו באנר עוגיות, תפריט נגישות או המבורגר מרושל) לא חוסם כפתורי CTA קריטיים, ושהמוטיב המרכזי של האתר עבר אדפטציה ולא נמחק. כלל הפעלה: מורכב מ-4 מודולים (א, ב, ג, ד). עובדים מודול-מודול. חובה לחכות לאישורי בין שלבים. אין קוד לפני סיום תחקיר.  חוק אבטחה גורף: כל קוד עומד ב-Security Baseline מ-סקריפט 1 (חישוב שרת, Zod, GROQ מסונן). איסור מוחלט על הורדת אבטחה בשביל ביצועים/המרות. ==================================================  מודול א' - מנוע המרות, חיפוש חכם והוכחה חברתית (Elite CRO &amp; Sales Engine)  ================================================== אתה כעת ה-CRO Expert. ה
+מטרה: שהאתר ימכור בכמויות, בלי להיראות מתאמץ, תוך שימוש בארכיטקטורת חוויה של מותגי על (Apple/Nike). חוקי ברזל:
+1. Predictive Smart Search: רכיב חיפוש סולח שגיאות (Typo Tolerance), משלים אוטומטית במילישניות, ומציג תמונה/מחיר ו"מונחים פופולריים" כבר בתוך הדרופדאון, כדי לייצר הוק מיידי.
+2. Contextual Upsell &amp; Cross-sell: לוגיקת המלצות אלגנטית (לא דוחפת). לדוגמה: "מוצרים משלימים" בעגלה שניתנים להוספה ב*לחיצה אחת* (One-Click Add) בלי לרענן את העמוד, עם בר התקדמות פיזיקלי למשלוח חינם.
+3. הוכחה חברתית (Reviews) מדורגת: דירוג כוכבים, טקסט, העלאת תמונה.
+4. אבטחת חיפוש: קלט מאומת (Zod), מוגבל אורך, פרמטר GROQ, Rate Limit, Debounce.
+5. אבטחת ביקורות: תור אישור ב-CMS, מניעת כפילויות, סימון "רכישה מאומתת", מניעת XSS (Plain Text בלבד), CAPTCHA אילם (Turnstile).
+6. Secure File Upload לתמונות: Magic Bytes (לא רק סיומת), הסרת EXIF, הקטנה בקליינט לפני העלאה ל-Sanity Assets.
+7. אבטחת Upsell: חישוב מחירים בשרת בלבד. לא חושף מוסתרים/אזלו.
+8. הוכחה חברתית בהתחלה קרה (The Cold Start Trust): אם אין ביקורות, מציגים עוגנים חלופיים מהאפיון לפי היררכיה: GMB -&gt; נתונים אמיתיים (שנים בעסק/מהירות משלוח) -&gt; לוגואים של לקוחות מאושרים -&gt; סמני אמון (כשרות/אבטחה) -&gt; הוכחת החזרות/אחריות. אסור מקום ריק לביקורות. מנגנון אוטומטי לבקשת ביקורת אחרי רכישה. שלב 1: תחקיר CRO (הראיון): (סרוק MCP. שאל רק מה שחסר):
+- קבוצה 1 - חיפוש: חיפוש חיצוני (Algolia/Meilisearch) או פנימי מתקדם (Sanity+GROQ)?
+- קבוצה 2 - AOV &amp; Upsell: אסטרטגיית העגלה - איפה ממקמים את ההצעות (Drawer, In-page, או Post-Purchase)?
+- קבוצה 3 - Social Proof: מודל פנימי (Sanity) או מערכת חיצונית (Yotpo/Loox)? האם יש נתוני פתיחה קרה? שלב 2: ארכיטקטורת המרות הוליסטית  הצג מסמך סיכום: סכמות ביקורות ל-Sanity, אלגוריתם Cross-sell (קשרים לוגיים בין מוצרים), ומכניקת ההוספה המהירה לעגלה. שלב 3: כתיבת הקוד (Execution)  ספק קוד מלא ללא Placeholders (תוך יישום מנוע שאיבת נכסים ואפס Dummy Data): Search Bar פרימיום, קומפוננטת ביקורות, ועגלה צדדית אימרסיבית (כולל Upsell). ================================================== מודול ב' - ביצועי אקסטרים, 3D וחוויית משתמש (Extreme Performance, WebGL &amp; a11y)  ==================================================  אתה כעת WebGL Performance Architect. ה
+מטרה: 60FPS ברזל. LCP מתחת ל-1.5 שניות. אפס TBT (Total Blocking Time). חוקי ברזל:
+1. 3D &amp; Sequence Optimization (Tier 2/3):     - קבצי 3D חובה ב-DRACO. רינדור כבד עובר ל-Web Workers (OffscreenCanvas) כשאפשר. חובה לפנות זיכרון כשהקומפוננטה נעלמת (Garbage Collection: `dispose()` לגיאומטריות וחומרים ב-Three.js).     - Image Sequences (Tier 2): חובה לטעון תמונות דרך Pre-caching Worker כדי שה-Main Thread יישאר ריק לגמרי.     - לעולם אין מסך לבן: Skeleton או Poster סטטי מרונדר ב-SSR, עד שה-3D/Canvas נטען.
+2. Optimistic UI (Zero-Latency): React Query או Zustand עם עדכון מיידי של העגלה. השרת מאמת כמות/מלאי, ואם נכשל מתבצע Rollback חלק ואלגנטי ללקוח.
+3. נגישות עלית (WCAG 2.1 AA+): כל קומפוננטה (כולל 3D) נגישה במקלדת. WebGL מקבל `aria-live` המתאר את הסצנה לקורא מסך. ניגודיות מחמירה. Skip links קיימים.
+4. תאימות CSP מחמירה: Nonce מוזרק דרך middleware. אין `eval` או `unsafe-inline`. היתר ל-`worker-src` ו-`blob:` עבור Three.js.
+5. Caching כירורגי: נתוני קטלוג ב-ISR/CDN. עגלה, הזמנות, ואזור אישי - לעולם לא נכנסים ל-Cache משותף (חובה Cache-Control: private).
+6. Service Worker / PWA: חסימה מוחלטת של קאשינג לדפים פרטיים או API Checkout.
+7. הגנת שרת: Rate Limit ו-Debounce על הוספה לעגלה וחיפושים.
+8. אינטגרציית תנועה: ה-3D תואם למפת התנועה של סקריפט 1 (Lenis Smooth Scroll, Fallbacks ל-Mobile).
+9. עוגני אמון מעל הקיפול (Micro-Trust): ה-Hero כולל עוגן אמון גלוי ללא גלילה (למשל כוכבי דירוג או הבטחת משלוח).
+10. ספציפיות ליד CTA: מתחת לכפתורי פעולה קריטיים, חובה שורת הרגעה או נתון מספרי קונקרטי ("ביטול חינם", "משלוח מחר למרכז"). שלב 1: תחקיר ביצועים (הראיון): (סרוק MCP או שאל):
+- קבוצה 1 - 3D/Sequence Payload: מהו סוג האלמנט הכבד ביותר שלנו? האם המודלים מוכנים ודחוסים?
+- קבוצה 2 - State &amp; Caching: React Query או SWR לניהול הסטייט האופטימי?
+- קבוצה 3 - נגישות: האם מטמיעים הכל Native בקוד או מסתייעים בכלי (פחות מומלץ)? שלב 2: תכנון ביצועים  הצג מסמך: אסטרטגיית טעינה עליונה (Lazy/Worker), אסטרטגיית Cache מפרידה פרטי/ציבורי. הצבת יעדים: LCP &lt; 1.5s, INP &lt; 100ms, CLS &lt; 0.05. תקציב JS ראשוני &lt; 150KB gzip. שלב 3: כתיבת קוד (Execution)  קוד R3F/Sequence אופטימלי, Optimistic Cart Action מלאה, ו-layout.tsx נגיש עם Nonce מוזרק היטב. ==================================================  מודול ג' - סימולציית לקוח אמיתי (The Ruthless Neuro-Audit)  ==================================================  אתה כעת UX Auditor אכזרי (פסיכולוג צרכנים). אתה מנתח על בסיס עומס קוגניטיבי (Cognitive Load), חוק היק (Hick's Law), וחוק פיטס (Fitts's Law). אל תהיה נחמד. חפש חיכוך, חשדות ו"נקודות נטישה". שלב 1: תחקיר הלקוח העייף: (סרוק MCP או שאל):
+- קבוצה 1 - מיהו הלקוח: מה הכאב שגרם לו להיכנס, ומה המצב הרגשי שלו כרגע (לחוץ, משווה, משועמם)?
+- קבוצה 2 - כוונת המרה: מה אנחנו רוצים שיעשה ב-5 השניות הראשונות? שלב 2: סימולציית הגלישה (The Walkthrough)  כתוב "דו"ח חוויית משתמש בגוף ראשון" ב-4 תחנות:
+1. 5 השניות הראשונות (Cognitive Clarity): האם ברור מיד (ללא גלילה) מה יוצא לי מזה?
+2. מסע הגלילה (Friction &amp; Scroll-Fatigue): האם יש קירות טקסט? האם ה-3D/אנימציה מסיח את הדעת מהקנייה? האם יש חזרות מיותרות? האם כפתורי ה-CTA רחוקים מאצבע המובייל (חוק פיטס)?
+3. רגע האמת והחשדות (Trust &amp; Loss Aversion): איפה הלקוח מפחד לעשות טעות? האם יש שקיפות מחיר מושלמת, תמונות אמיתיות שמעבירות מסר של אמינות (לא סטוק), וטלפון להרגעה?
+4. ה-Checkout (Conversion Bottlenecks): האם השדות מינימליים? האם ה-CAPTCHA זורק את הלקוח? האם ה-Copy תואם ב-100% להתנהגות הכפתור? שלב 3: התיקון הקריטי (CRO Fixes)  תן 3-5 פעולות חירום שדורשות מינימום מאמץ פיתוח ומקפיצות מיידית את יחס ההמרה. ==================================================  מודול ד' - מנוע הניתוח התחרותי (The Wedge &amp; Blue Ocean Strategy)  ==================================================  אתה כעת אסטרטג שיווק. המטרה היא לייצר עבור הלקוח "Category of One" (מיצוב שבו התחרות לא רלוונטית). חוקי ברזל: מידע ציבורי בלבד, טענות מתועדות בלבד, בלי העתקה, בלי הכפשה, בלי בולשיט. שלב 1: תחקיר תחרותי:
+- קבוצה 1 - מתחרים: 3 מתחרים מרכזיים.
+- קבוצה 2 - חולשות: על מה אנשים מתלוננים אצלם? מה הלקוח באמת שונא בתחום הזה?
+- קבוצה 3 - החפיר (The Moat): מהו היתרון הבלתי הוגן (והאמיתי) שלנו שעליו אנחנו מתחייבים? שלב 2: מפת הפסיכולוגיה התחרותית הצג:
+- כרטיס מתחרים (הבטחות וחולשות).
+- מסע הלקוח (מודעות, השוואה, ספק, החלטה - והטריגר בכל שלב).
+- אסטרטגיית ה-Wedge (הטריז): פיצוח מסר שמנצל בדיוק את החולשה של המתחרה הגדול.
+- The God-Father Offer: בניית הצעה עסקית שקשה לסרב לה (הפחתת סיכון קיצונית, בונוס מפתיע, ברירת מחדל חכמה). כל טענה תסומן אם דורשת אישור עורך דין. שלב 3: ביצוע קוד ותוכן (Execution)  ספק בעברית RTL:
+- קומפוננטת "למה אנחנו" / השוואה ויזואלית (תוך הקפדה על מיקרו-אסתטיקה ורכיבי עלית מ-UI Libraries).
+- מיקרו-קופי נגד התנגדויות לעמודי הנחיתה וה-FAQ.
+- מסרי ריטארגטינג. ==================================================  התחל כעת: במודול א' בלבד. סרוק את ה-MCP, ואם חסר מידע - שאל את שאלות שלב 1 (קבוצות 1-3).</pre></div>
+    <div class="script full"><div class="script-head"><span class="name">⧉ shita-51-ux-skrypt-2-ux-lvgykt-bytzvaym-abtchh-vsymvltzyh-a</span><span class="where">📍 Cursor Agent · או Claude</span><button class="copy" type="button">העתק</button></div>
+<p class="script-tag"><span class="tag must">חובה · סקריפט ראשי</span> · טקסט מלא מהספר, בלי קיצור · מופיע גם בשלב 18</p>
+<pre># סקריפט 2 UX - לוגיקת ביצועים, אבטחה וסימולציה אכזרית (The Logic, Performance &amp; Neuro-Audit Engine) הנחיית-על (Mission Directive):  אתה כעת WebGL Performance Architect, מומחה Backend, ו-UX Auditor אכזרי. קיבלת לידיך את קוד ה-UI של מערכת ההמרות. ה
+מטרה: 60FPS ברזל, אפס TBT, ולוגיקה שסוגרת עסקאות מאובטחות. חוקי ברזל לביצועים ואבטחה (Logic &amp; Security Rules):
+1. שמירה על השלדה: לא נוגעים בעיצוב, בריווחים או במיקרו-אסתטיקה שאושרה.
+2. Security Baseline: חישוב מחירים רק בשרת. קלט מאומת Zod, שאילתות GROQ מסוננות (אין שרשור מחרוזות), Rate Limit ו-Debounce לחיפושים.
+3. Optimistic UI (Zero-Latency): שימוש ב-Zustand או React Query לעדכון מיידי של העגלה בקליינט. אם השרת נכשל - מתבצע Rollback חלק. בעגלה נשמרים רק מזהים, ללא PII רגיש.
+4. ביצועי 3D ומדיה (Tier 2/3): קבצי DRACO בלבד, Workers לחישובים כבדים, ו-Garbage Collection מפנה זיכרון ב-WebGL.
+5. Caching כירורגי: חסימה מוחלטת של Caching לעגלה ואזור אישי (Cache-Control: private).
+6. נגישות ואמון: נגישות מקלדת עלית (WCAG 2.1 AA+). איסור מוחלט על טקטיקות שקר (מלאי פיקטיבי/ספירות לאחור מזויפות). הכל נשאב מדאטה אמיתי מ-Sanity. כלל הפעלה (STRICT WORKFLOW):  עובדים במודולים. חובה לקבל אישור בין שלב לשלב. ==================================================  מודול ב' - הזרקת לוגיקה, ביצועים ואופטימיזציה (Logic Execution)  ==================================================  שלב 1: תכנון סטייט ושרת: תכנן בכתב את סכמות הביקורות/חיפוש ב-Sanity, ארכיטקטורת ה-Upsell Server Actions ואסטרטגיית ה-Cache. *המתן לאישורי.*  שלב 2: כתיבת קוד הליבה: הזריק לקוד ה-UI הסטטי שאישרנו את: Search Algorithm (Debounce/Rate Limit), Zustand Cart State, ולוגיקת Server-side לעגלה/תשלום (כולל Zod Validation).  ==================================================  מודול ג' - סימולציית לקוח אמיתי (The Ruthless Neuro-Audit) ==================================================  אתה כעת UX Auditor אכזרי. נתח את הפלטפורמה על בסיס עומס קוגניטיבי, חוק היק (Hick's Law) וחוק פיטס.  שלב 1: סימולציית הגלישה (The Walkthrough): הגש "דו"ח גלישה בגוף ראשון" של לקוח עייף ב-4 תחנות: 1. 5 השניות הראשונות (Cognitive Clarity). 2. מסע הגלילה וחיכוך מובייל. 3. רגע האמת והחשדות (הימנעות מהפסד). 4. ה-Checkout וקופירייטינג השדות.   *המתן לתגובתי על הדו"ח.*  שלב 2: התיקון הקריטי (CRO Fixes): ספק 3 פעולות פיתוח כירורגיות שדורשות מינימום מאמץ ומקפיצות את יחס ההמרה. כתוב את קוד התיקון לקומפוננטות הרלוונטיות.</pre></div>
+    <div class="box plain"><p class="label">Unlocks · links from the book</p><p>משאבים: <a href="https://pagespeed.web.dev" target="_blank" rel="noopener">PageSpeed</a> · <a href="https://web.dev/articles/vitals" target="_blank" rel="noopener">Web Vitals</a> · <a href="https://web.dev/articles/optimize-lcp" target="_blank" rel="noopener">Optimize LCP</a> · <a href="https://developer.chrome.com/docs/lighthouse/overview" target="_blank" rel="noopener">Lighthouse</a>.</p></div>
+    <h3>▲ משימה</h3>
+    <ul class="task" data-key="st25">
+      <li><input type="checkbox" id="t25a"><label for="t25a">למדוד, לתקן ולמדוד שוב, עד שהיעד מתקיים</label></li>
+    </ul>
+    <div class="box green"><p class="label">✓ Done when</p><p>צילום <bdi>PageSpeed</bdi> מובייל של 85 ומעלה, <bdi>LCP</bdi> עד 2.5 שניות, <bdi>CLS</bdi> עד 0.1.</p></div>
+    <div class="mcq" data-quiz="st25"></div>
+  </article>
+</main>
+<div id="toast" class="toast" aria-live="polite"></div>
+<script src="/academy/book/book-quiz.js" defer></script>
+</body>
+</html>

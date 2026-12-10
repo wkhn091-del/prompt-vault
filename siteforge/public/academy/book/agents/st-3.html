@@ -1,0 +1,578 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>בחירה והתקנה בטוחה של כלי AI אחד בלי לשרוף טוקנים · ספר סוכנים</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0E0A08;--s1:#15100D;--card:#1C1511;--line:#33261D;--cop:#EE8A4E;--peach:#F6C38E;--ink:#F3ECE4;--soft:#B9A999;--mute:#7A6A5D;--ok:#9DD39A;--no:#E79A82}
+@media (prefers-color-scheme: light){:root:not([data-theme="light"]){}}
+:root[data-theme="dark"]{}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Heebo,Arial,sans-serif;display:grid;grid-template-columns:300px minmax(0,1fr)}
+a{color:var(--peach)}code{font-family:"JetBrains Mono",monospace;font-size:.88em;background:#241B15;border:1px solid var(--line);border-radius:6px;padding:1px 6px;direction:ltr;unicode-bidi:isolate}
+.rail{position:sticky;top:0;height:100vh;overflow:auto;background:var(--s1);border-left:1px solid var(--line);padding:22px 16px;font-size:14px}
+.rail-t{margin:0 0 14px;font-weight:800;color:var(--cop);letter-spacing:.02em}
+.rail details{margin-bottom:10px}.rail summary{cursor:pointer;font-weight:700;line-height:1.4}.rail summary a{color:var(--ink);text-decoration:none}
+.rail ol{list-style:none;margin:6px 0 0;padding:0}.rail li a{display:flex;gap:8px;padding:5px 8px;border-radius:8px;color:var(--soft);text-decoration:none;line-height:1.4}
+.rail li a span{color:var(--mute);min-width:22px;font-family:"JetBrains Mono",monospace}.rail li a:hover,.rail li a.on{background:#241B15;color:var(--ink)}
+main{max-width:900px;width:100%;margin:0 auto;padding:0 32px 80px}
+.cover{position:relative;padding:90px 0 60px;border-bottom:1px solid var(--line);margin-bottom:40px}
+.cover::before{content:"";position:absolute;inset:-40px -200px auto auto;width:520px;height:420px;background:radial-gradient(closest-side,rgba(238,138,78,.22),transparent);pointer-events:none;z-index:-1}
+.eyebrow{margin:0;color:var(--cop);font-weight:700;font-size:14px;letter-spacing:.03em}
+.cover h1{font-size:clamp(40px,7vw,72px);line-height:1.05;margin:10px 0 18px;font-weight:800;background:linear-gradient(135deg,#FFE2C2,var(--cop));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:20px;color:var(--soft);max-width:620px;margin:0 0 28px}
+.cta{display:inline-flex;align-items:center;min-height:50px;padding:0 26px;border-radius:999px;background:linear-gradient(135deg,#FFD8A8,var(--cop));color:#1A0F08;font-weight:800;text-decoration:none;box-shadow:0 10px 30px rgba(238,138,78,.25)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:36px 0 28px}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}.stats b{display:block;font-size:30px;color:var(--peach);line-height:1.1}.stats span{color:var(--soft);font-size:14px}
+.road ol{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}.road a{display:flex;gap:8px;align-items:center;padding:8px 14px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--soft);font-size:14px;background:var(--s1)}
+.road b{color:var(--cop)}.road a:hover{border-color:var(--cop);color:var(--ink)}
+.gate{margin-top:22px;padding:14px 18px;border-radius:12px;border:1px solid var(--cop);background:rgba(238,138,78,.08);font-weight:700}
+.module{padding:50px 0 10px}.module h1{font-size:36px;line-height:1.2;margin:6px 0 16px}
+.intro table,.body table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:right;vertical-align:top}th{background:var(--card);color:var(--peach)}
+.medal{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-top:16px}.medal span{font-size:30px}.medal p{margin:0;color:var(--soft);font-size:14px}
+.stage{background:var(--s1);border:1px solid var(--line);border-radius:20px;padding:30px 32px;margin:28px 0}
+.stage-head{display:flex;gap:18px;align-items:center;margin-bottom:10px}
+.num{flex:none;width:60px;height:60px;border-radius:16px;display:grid;place-items:center;font-size:24px;font-weight:800;color:#1A0F08;background:linear-gradient(135deg,#FFD8A8,var(--cop))}
+.stage h2{margin:4px 0 0;font-size:27px;line-height:1.3}
+.pill{display:inline-block;margin-inline-start:8px;padding:1px 10px;border-radius:999px;font-size:12px;vertical-align:middle}.pill.must{background:rgba(238,138,78,.15);color:var(--cop)}.pill.bonus{background:rgba(246,195,142,.12);color:var(--peach)}
+.body h3.sec,.quiz h3.sec{font-size:21px;margin:34px 0 10px;padding-top:18px;border-top:1px solid var(--line);color:var(--peach)}
+.body h4{font-size:17px;margin:22px 0 6px;color:var(--ink)}
+.body p,.body li{color:#E6DCD1}.body strong{color:var(--ink)}
+.body ul,.body ol{padding-inline-start:22px}
+.body p>code:only-child{display:inline-block;color:var(--cop);background:none;border:none;padding:0;font-size:12px;letter-spacing:.06em}
+.script{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:16px 0;background:#110C09}
+.script-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;background:var(--card);border-bottom:1px solid var(--line)}
+.script .name{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--peach);direction:ltr;overflow-wrap:anywhere}
+.copy{flex:none;min-height:38px;padding:0 16px;border-radius:999px;border:1px solid var(--cop);background:transparent;color:var(--cop);font:inherit;font-weight:700;cursor:pointer}.copy:hover{background:var(--cop);color:#1A0F08}
+.script .note{margin:10px 14px 0;color:var(--soft);font-size:14px}
+.script pre{margin:0;padding:16px;max-height:520px;overflow:auto;white-space:pre-wrap;word-break:break-word;font:14px/1.7 Heebo,Arial,sans-serif;color:#EDE3D8}
+.quiz{margin-top:10px}.q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:12px 0}
+.qt{margin:0 0 10px;font-weight:700}.opt{display:block;width:100%;text-align:right;margin:6px 0;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--s1);color:var(--ink);font:inherit;cursor:pointer}
+.opt:hover{border-color:var(--cop)}.opt.right{border-color:var(--ok);background:rgba(157,211,154,.12)}.opt.wrong{border-color:var(--no);background:rgba(231,154,130,.12)}
+.fb{margin:6px 0 0;font-size:15px;min-height:1em}.score{font-weight:800;color:var(--peach)}
+footer{margin-top:60px;padding-top:20px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+.tocbtn{display:none}
+@media (max-width:900px){
+ body{display:block;font-size:16px}
+ .rail{position:fixed;inset:0 0 0 auto;width:min(86vw,340px);z-index:60;transform:translateX(105%);transition:transform .25s;box-shadow:-20px 0 40px rgba(0,0,0,.5)}
+ body.toc .rail{transform:none}
+ .tocbtn{display:flex;align-items:center;gap:8px;position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:70;min-height:48px;padding:0 18px;border-radius:999px;border:1px solid var(--cop);background:#1F1A17;color:var(--peach);font:inherit;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+ main{padding:0 16px 90px}.cover{padding:56px 0 40px}.stats{grid-template-columns:repeat(2,1fr)}
+ .stage{padding:20px 16px;border-radius:16px}.num{width:48px;height:48px;font-size:20px}.stage h2{font-size:22px}
+}
+html,body{overflow-x:clip}
+.body,.intro{overflow-wrap:anywhere}
+.body pre:not(.script pre){white-space:pre-wrap;word-break:break-word;background:#110C09;border:1px solid var(--line);border-radius:10px;padding:12px}
+code{white-space:normal;overflow-wrap:anywhere}
+@media (max-width:900px){
+ .rail{transform:none;visibility:hidden;opacity:0;transition:opacity .2s,visibility .2s}
+ body.toc .rail{visibility:visible;opacity:1}
+ body.toc::after{content:"";position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:55}
+ .cover::before{inset:-40px -40px auto auto;width:300px}
+ .module h1{font-size:28px}.lead{font-size:17px}
+ .script pre{max-height:420px;font-size:14px}
+ .stats b{font-size:24px}
+}
+@media (max-width:380px){.stage-head{gap:12px}.stats{gap:8px}}
+.road a{white-space:normal;line-height:1.35}
+.box{border-radius:14px;padding:14px 18px;margin:18px 0;border:1px solid var(--line);background:var(--card)}
+.box .label{margin:0 0 6px;font-weight:800;font-size:15px}
+.box ul{margin:0;padding-inline-start:20px}.box li{margin:4px 0;color:#E6DCD1}.box b{color:var(--ink)}
+.b-plain{border-inline-start:4px solid var(--peach)}.b-plain .label{color:var(--peach)}
+.b-pro{border-inline-start:4px solid var(--cop)}.b-pro .label{color:var(--cop)}
+.b-check{border-inline-start:4px solid var(--ok)}.b-check .label{color:var(--ok)}
+
+/* Desktop solo page — same main width as ספר-קורס-בוטים.html */
+body{margin:0;padding:0 0 80px;background:var(--bg,#0E0A08);color:var(--ink,#F3ECE4)}
+.rail{display:none!important}
+main.stage-solo{max-width:900px;width:100%;margin:0 auto;padding:24px 32px 80px}
+.stage{margin:0}
+.sf-back{display:inline-flex;margin:24px 32px 0;padding:10px 18px;border-radius:999px;border:1px solid #3A2F28;background:#1E1916;color:#F8C98C;text-decoration:none;font-weight:700;font-size:14px}
+.sf-back:hover{border-color:#E58456;color:#FFE1B3}
+@media (max-width:900px){
+ main.stage-solo{padding:16px 16px 90px}
+ .sf-back{margin:16px 16px 0}
+}
+</style>
+</head>
+<body>
+<a class="sf-back" href="/academy/agents/st-3">← חזרה לשיעור</a>
+<main class="stage-solo">
+<article class="stage" id="st3"><div class="stage-head"><div class="num">3</div><div><p class="eyebrow">M0 · שלב 3 מתוך 28 <span class="pill must">חובה</span></p><h2>בחירה והתקנה בטוחה של כלי AI אחד בלי לשרוף טוקנים</h2></div></div><div class="body"><p><strong>מטרה:</strong> לדעת לבחור ולהתקין רק את הסקילים והכלים שהסוכן באמת צריך, לחסוך עלויות טוקנים, ולדעת למצוא סקילים מאומתים ב-Windows.</p>
+<p><strong>במילים פשוטות לקריאה:</strong> קוראים את כל סעיפי «מה לומדים» ו«בקצרה» למטה לפני המשימה. כל מונח באנגלית מוסבר בגוף הטקסט — לא מדלגים.</p>
+<h3 class="sec">◆ מה לומדים</h3>
+<h4>מילון למתחילים (חובה לקרוא לפני המשימה)</h4>
+<p><strong>Cursor</strong> — תוכנת העבודה שבה בונים את האתר ומדביקים סקריפטים לבינה המלאכותית.</p>
+<h4>לפני החידון — מה חייבים לדעת מהספר</h4>
+<p>החידון בודק רק את מה שנכתב כאן למעלה. לפני שעונים — ודאו שהבנתם:</p>
+<ul>
+<li>
+<p><strong>למה לא מתקינים 20 תוספים ו-MCP-ים ביום הראשון</strong> — כלל הקורס: כי כל כלי טוען תיאורים לתוך ההקשר, שורף טוקנים ומבלבל את הסוכן</p>
+</li>
+<li>
+<p><strong>מה עושים לפני שמתקינים סקיל שמצאנו עם <code>find-skills</code></strong> — כלל הקורס: מריצים עליו את בדיקת הבטיחות משלב 2</p>
+</li>
+<li>
+<p><strong>איך שומרים על עלות נמוכה בהתחלה</strong> — כלל הקורס: בוחרים כלי אחד ממוקד לצורך אמיתי</p>
+</li>
+</ul>
+<p><strong>למה השלב הזה קיים:</strong> לדעת לבחור ולהתקין רק את הסקילים והכלים שהסוכן באמת צריך, לחסוך עלויות טוקנים, ולדעת למצוא סקילים מאומתים ב-Windows.</p>
+<p><strong>במילים פשוטות:</strong> קוראים את «מה לומדים» ו«בקצרה» עד הסוף לפני המשימה. החידון בודק את מה שכתוב כאן.</p>
+<p><strong>מה רוצים מכם כאן (במילים פשוטות):</strong>
+לדעת לבחור ולהתקין רק את הסקילים והכלים שהסוכן באמת צריך, לחסוך עלויות טוקנים, ולדעת למצוא סקילים מאומתים ב-Windows.</p>
+<h3 class="sec">איך עושים עכשיו</h3>
+<ol>
+<li>להריץ ב-PowerShell או Cursor חיפוש סקיל אחד נחוץ בעזרת <code>niv-zarfati-59-find-skills</code>.</li>
+<li>לבחור כלי אחד בעזרת <code>claude-30-tools-pick-one</code>, לבדוק אותו עם כלל הבטיחות משלב 2, ולהתקין רק אותו.</li>
+<li>לרשום תיעוד קצר: למה נבחר הכלי הזה ומה הדבר האחד שהוא חוסך.</li>
+</ol>
+<h3 class="sec">בקצרה — מה לומדים</h3>
+<ul>
+<li>הטעות הנפוצה של מתחילים: מתקינים 25 תוספים ו-15 שרתי MCP בבת אחת, החלון מתמלא בהגדרות, והסוכן נתקע ושורף טוקנים על כל הודעה.</li>
+<li>איך מתקינים כלי אחד בלבד בכל פעם, בודקים את הגדרת ההקשר (Context), ומוודאים שאם רוצים חיסכון מקסימלי אפשר לעבוד גם עם ספקים חינמיים/מגבלות תקציב (<code>install-free-claude-code</code> + <code>connect-fcc-free-provider</code>).</li>
+<li>איך מחפשים סקיל מתאים לפרויקט ב-Windows (<code>find-skills</code>).</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>✓ עושים</th>
+<th>✕ לא עושים</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>כלי אחד בכל פעם</td>
+<td>לא מתקינים "חבילת 30 כלים"</td>
+</tr>
+<tr>
+<td>מגבלת תקציב / ספק חינמי לניסוי</td>
+<td>לא משאירים כלים שלא משתמשים בהם</td>
+</tr>
+<tr>
+<td>מתעדים למה בחרתם בו</td>
+<td>לא מדלגים על בדיקת הבטיחות</td>
+</tr>
+</tbody>
+</table>
+<h3 class="sec">⧉ הסקריפט המלא של השלב</h3>
+<p><code>SCRIPT · claude-30-tools-pick-one</code></p>
+<p><strong>בחירה והתקנה בטוחה של כלי אחד מתוך 30 הכלים החינמיים ל-Claude</strong></p>
+<p>📍 <strong>איפה מדביקים:</strong> Cursor → תיקיית הפרויקט → צ׳אט Agent חדש, או בטרמינל PowerShell: claude → מדביקים הכל. פקודות PowerShell בתוך הסקריפט — רק אחרי שאישרתם.</p>
+<p>⧉ SCRIPT · <code>claude-30-tools-pick-one</code> — <strong>העתק הכל ↗</strong></p>
+<div class="script"><div class="script-head"><span class="name">⧉ claude-30-tools-pick-one</span><button class="copy" type="button">העתק</button></div><p class="note">מעתיקים הכל · ממלאים את ה-[סוגריים] · מדביקים לפי 📍 · בלי מפתחות בצ׳אט</p><pre>אתה יועץ כלים ל-Claude Code. המטרה: לעזור לי לבחור כלי אחד בלבד מתוך הרשימה, להבין מה הוא עושה ומה ההרשאות שלו, ולהתקין אותו רק אחרי שאישרתי.
+
+התחום שמעניין אותי: [קוד / מחקר / פרויקטים גדולים וחיסכון בטוקנים / עיצוב / כתיבה ווידאו]
+מה אני רוצה להשיג: [משפט אחד]
+הסוכן שלי: [Claude Code / Codex / Cursor]
+
+הרשימה (מאגרים שאומתו ב-GitHub ב-23.11.2026; פקודות ההתקנה מה-README של כל מאגר):
+קוד כמו מתכנת בכיר:
+- Superpowers | https://github.com/obra/superpowers | רישיון: MIT | התקנה: /plugin install superpowers@claude-plugins-official
+- Matt Pocock Skills | https://github.com/mattpocock/skills | רישיון: MIT | התקנה: claude plugin install mattpocock-skills@claude-plugins-official
+- ECC | https://github.com/affaan-m/ECC | רישיון: MIT | התקנה: npx ecc-universal@2.2.3 install --guided
+- Karpathy Skills | https://github.com/multica-ai/andrej-karpathy-skills | רישיון: לא צוין | התקנה: /plugin marketplace add forrestchang/andrej-karpathy-skills ואז /plugin install andrej-karpathy-skills@karpathy-skills
+- Ponytail | https://github.com/DietrichGebert/ponytail | רישיון: MIT | התקנה: /plugin marketplace add DietrichGebert/ponytail ואז /plugin install ponytail@ponytail
+- Agent Skills | https://github.com/addyosmani/agent-skills | רישיון: MIT | התקנה: npx skills add addyosmani/agent-skills --list (לעיון) ואז npx skills add addyosmani/agent-skills --skill [שם]
+
+מחקר והבנה:
+- Graphify | https://github.com/Graphify-Labs/graphify | רישיון: Apache-2.0 | התקנה: uv tool install graphifyy (או pip install graphifyy)
+- Agent Reach | https://github.com/Panniantong/Agent-Reach | רישיון: MIT | התקנה: לפי https://raw.githubusercontent.com/Panniantong/Agent-Reach/main/docs/install.md (לא מ-PyPI)
+- Understand Anything | https://github.com/Egonex-AI/Understand-Anything | רישיון: MIT | התקנה: /plugin marketplace add Egonex-AI/Understand-Anything ואז /plugin install understand-anything
+- Last 30 Days | https://github.com/mvanhorn/last30days-skill | רישיון: MIT | התקנה: /plugin marketplace add mvanhorn/last30days-skill ואז /plugin install last30days
+- Career Ops | https://github.com/career-ops-hq/career-ops | רישיון: MIT | התקנה: npx @santifer/career-ops init
+- REA | https://github.com/morluto/rea | רישיון: MIT | התקנה: npx rea-agents setup
+
+פרויקטים גדולים, פחות טוקנים:
+- gstack | https://github.com/garrytan/gstack | רישיון: MIT | התקנה: git clone --single-branch --depth 1 https://github.com/garrytan/gstack.git ~/gstack ואז ./setup (סקריפט bash)
+- Caveman | https://github.com/JuliusBrussee/caveman | רישיון: Apache-2.0 | התקנה: /plugin marketplace add JuliusBrussee/caveman ואז /plugin install caveman@caveman
+- Claude-Mem | https://github.com/thedotmack/claude-mem | רישיון: Apache-2.0 | התקנה: /plugin marketplace add thedotmack/claude-mem ואז /plugin install claude-mem
+- Headroom | https://github.com/headroomlabs-ai/headroom | רישיון: Apache-2.0 | התקנה: pip install &quot;headroom-ai[all]&quot;
+- GSD | https://github.com/gsd-build/get-shit-done | רישיון: MIT | התקנה: המאגר עבר: https://github.com/open-gsd/gsd-core — לבדוק שם
+- BMAD Method | https://github.com/bmad-code-org/BMAD-METHOD | רישיון: NOASSERTION | התקנה: npx bmad-method install
+
+עיצוב:
+- UI UX Pro Max | https://github.com/nextlevelbuilder/ui-ux-pro-max-skill | רישיון: MIT | התקנה: /plugin marketplace add nextlevelbuilder/ui-ux-pro-max-skill ואז /plugin install ui-ux-pro-max@ui-ux-pro-max-skill
+- Taste | https://github.com/Leonxlnx/taste-skill | רישיון: MIT | התקנה: /plugin marketplace add Leonxlnx/taste-skill ואז /plugin install taste-skill@taste-skill
+- Archify | https://github.com/tt-a1i/archify | רישיון: Apache-2.0 | התקנה: npx skills use tt-a1i/archify@archify --agent [סוכן] (או לפי ה-README)
+- Impeccable | https://github.com/pbakaus/impeccable | רישיון: Apache-2.0 | התקנה: npx impeccable install
+- PPT Master | https://github.com/hugohe3/ppt-master | רישיון: MIT | התקנה: git clone https://github.com/hugohe3/ppt-master.git ואז pip install -r requirements.txt
+- Diagram Design | https://github.com/cathrynlavery/diagram-design | רישיון: MIT | התקנה: npx skills add cathrynlavery/diagram-design
+
+כתיבה ווידאו:
+- Skills by Anthropic | https://github.com/anthropics/skills | רישיון: לא צוין | התקנה: /plugin marketplace add anthropics/skills ואז /plugin install document-skills@anthropic-agent-skills
+- OpenMontage | https://github.com/OpenMontageInc/OpenMontage | רישיון: AGPL-3.0 | התקנה: git clone https://github.com/calesthio/OpenMontage.git ואז make setup
+- HyperFrames | https://github.com/heygen-com/hyperframes | רישיון: Apache-2.0 | התקנה: npx skills add heygen-com/hyperframes
+- Humanizer | https://github.com/blader/humanizer | רישיון: MIT | התקנה: /plugin marketplace add blader/humanizer ואז /plugin install humanizer@humanizer
+- I Have ADHD | https://github.com/ayghri/i-have-adhd | רישיון: MIT | התקנה: לפי INSTALL.md / AGENTS.md במאגר
+- Marketing Skills | https://github.com/coreyhaines31/marketingskills | רישיון: MIT | התקנה: npx skills add coreyhaines31/marketingskills --list ואז npx skills add coreyhaines31/marketingskills --skill [שם]
+
+שלבים:
+1. הצע 2 כלים מהתחום שבחרתי שהכי מתאימים למטרה, עם נימוק קצר. אל תציע יותר משניים.
+2. אחרי שבחרתי אחד: קרא את ה-README הנוכחי שלו ב-GitHub, ודווח: מה הוא עושה, מה הוא מתקין, האם הוא מריץ פקודות במחשב, ניגש לרשת או לחשבונות, ומה הרישיון.
+3. השווה את פקודת ההתקנה ב-README לפקודה ברשימה. אם השתנתה — השתמש בזו שב-README והראה לי את ההבדל.
+4. התקן רק אחרי שכתבתי «מאשר התקנה». פקודות /plugin מריצים בתוך Claude Code; פקודות מעטפת — ב-PowerShell.
+5. בדיקה קצרה שהכלי עובד, ואיך מסירים אותו אם לא מתאים.
+
+אילוצים:
+- כלי אחד בכל פעם. אל תתקין כמה ביחד.
+- אל תריץ סקריפטים מהאינטרנט בצינור (irm | iex, curl | bash) בלי להראות לי את הכתובת ולקבל אישור.
+- אם הכלי דורש bash, make או WSL ב-Windows — עצור ושאל.
+- אל תתחבר לחשבונות, אל תיתן גישה ל-Gmail/דפדפן ואל תשלם על כלום.
+- אין commit, push או deploy.
+
+פלט מצופה:
+1) שתי המלצות עם נימוק.
+2) כרטיס של הכלי שבחרתי: מה עושה / מה מתקין / הרשאות / רישיון / פקודת התקנה מעודכנת.
+3) סטטוס התקנה ובדיקה, והוראות הסרה.</pre></div>
+<p>מעתיקים הכל · ממלאים את ה-[סוגריים] · מדביקים לפי 📍 · בלי מפתחות בצ׳אט</p>
+<h3 class="sec">⧉ סקריפט משלים (מוזכר בשלב)</h3>
+<p><code>SCRIPT · install-free-claude-code</code></p>
+<p><strong>התקנת Free Claude Code (FCC) במחשב</strong></p>
+<p>⧉ SCRIPT · <code>install-free-claude-code</code> — <strong>העתק הכל ↗</strong></p>
+<div class="script"><div class="script-head"><span class="name">⧉ install-free-claude-code</span><button class="copy" type="button">העתק</button></div><p class="note">סקריפט משלים · אופציונלי · מעתיקים הכל וממלאים את ה-[סוגריים]</p><pre>אתה עוזר התקנות במחשב. המטרה: להתקין אצלי את Free Claude Code (FCC), כלי קוד פתוח עצמאי שמחבר את ממשק Claude Code (ועוד סוכני קוד) למודלים של ספקים אחרים, לפי פקודת ההתקנה המדויקת למטה, בלי להמציא פקודות ובלי להתקין כלום לפני שאישרתי במפורש.
+
+רקע קצר (מהסרטון ומהתיעוד הרשמי, בלי להבטיח תוצאות): לפי הסרטון של אלעד עמרני, מישהו בגיטהאב בנה כלי חינמי שמחליף ל-Claude Code את «המוח» במודלים חינמיים כמו DeepSeek, Kimi ו-GLM. בסרטון נראית פקודת התקנה אחת, ואחר כך מפתח חינמי מ-NVIDIA או מ-OpenRouter; אפשר גם שמודל ירוץ אצלך במחשב דרך Ollama. אלעד מדגיש: זה לא קלוד עצמו, והמכסות החינמיות יכולות להשתנות.
+
+הכלי הוא פרויקט קוד פתוח עצמאי של Alishahryar1. לפי התיעוד הרשמי הרישיון הוא AGPL-3.0-only, והפרויקט אינו קשור ל-Anthropic ואינו מאושר על ידה. Claude ו-Claude Code הם סימנים מסחריים של Anthropic. הסרטון הוא הסבר עצמאי בעברית, ואינו קשור למפתח הכלי או ל-Anthropic.
+
+המאגר:
+https://github.com/Alishahryar1/free-claude-code
+
+לפני הכל, בדוק ואמור לי במפורש:
+1) באיזו מערכת אנחנו (Windows / macOS / Linux), ובאיזו מעטפת. ב-Windows, מחוץ ל-Claude Code — PowerShell בלבד.
+2) האם FCC כבר מותקן (חפש fcc-server או fcc-claude, או אפליקציית Free Claude Code). אם כן — דווח מה כבר קיים, ואל תתקין מחדש בלי אישור.
+3) הסבר שפקודת ההתקנה מורידה סקריפט מהאינטרנט ומריצה אותו (curl | sh ב-macOS/Linux, או irm ב-PowerShell ב-Windows). לפני ההרצה, הצג לי את כתובת הסקריפט במלואה, הצע שאקרא אותו, וחכה לאישור מפורש.
+
+אם אני לא מאשר את הרצת סקריפט ההתקנה — עצור, ואל תריץ כלום.
+
+פקודת ההתקנה, פעם אחת, בדיוק כפי שהיא בתיעוד הרשמי (אל תשנה אותה). הרץ רק אחרי אישור מפורש:
+
+ב-macOS או Linux:
+curl -fsSL &quot;https://raw.githubusercontent.com/Alishahryar1/free-claude-code/main/scripts/install.sh&quot; | sh
+
+ב-Windows, ב-PowerShell בלבד:
+&amp; ([scriptblock]::Create((irm &quot;https://raw.githubusercontent.com/Alishahryar1/free-claude-code/main/scripts/install.ps1&quot;)))
+
+לפי התיעוד הרשמי, במהלך ההתקנה יבקשו לבחור לפחות סוכן קוד אחד, ואופציונלית להפעיל RTK + Headroom לחיסכון בטוקנים בסוכנים נתמכים. אל תבחר בשבילי בלי לשאול. לפי הסרטון זו «פקודה אחת»; אל תוסיף דגלים (כמו --voice-local) בלי שאישרתי.
+
+אחרי שההתקנה מצליחה, הפעל את FCC רק אחרי אישור, לפי התיעוד הרשמי:
+- Windows: לפתוח את Free Claude Code משולחן העבודה או מתפריט Start.
+- macOS: לפתוח את Free Claude Code משולחן העבודה או מתיקיית Applications.
+- Linux: להריץ fcc-server, ולהשאיר את החלון פתוח.
+לפי התיעוד, אחרי ההפעלה נפתח ממשק Admin. ב-Windows ו-macOS אפשר לפתוח Admin, להפעיל מחדש או לצאת מהסמל בשורת המערכת.
+
+אל תחבר מפתח API ואל תריץ fcc-claude עכשיו — חיבור המודל הוא סקריפט נפרד — אלא אם ביקשתי במפורש.
+
+אילוצים:
+- אל תתקין, אל תריץ את סקריפט ההתקנה, ואל תשנה קבצים, בלי אישור מפורש לכל שלב בנפרד.
+- אל תמציא פקודות התקנה. השתמש רק בפקודות המדויקות למעלה.
+- אל תעשה commit, push, deploy, או העלאה לשרת.
+- אל תמחק ואל תדרוס קבצים קיימים.
+- ב-Windows: אם אתה מריץ פקודת מעטפת מחוץ ל-Claude Code — PowerShell בלבד, בלי bash.
+- אל תתחבר לשירותים בתשלום ואל תרכוש הרחבות.
+- אל תשמור ואל תדפיס מפתחות API.
+- אם שלב נכשל: עצור, הצג את הודעת השגיאה כמו שהיא, ואל תמציא פתרון שדורש התקנת תוכנות נוספות בלי לשאול אותי קודם. בתיעוד הרשמי מצוינים גם Python 3.14 ו-uv (מנהל החבילות שהמתקין משתמש בו), וגם fcc-doctor ו-fcc-update — אלה לא פקודות מהסרטון; אל תריץ אותן בלי אישור, ורק אם ציינתי שמותר.
+
+פלט מצופה: סטטוס קצר להתקנה ולהפעלה (OK/FAIL או «ממתין לאישור»); האם ממשק Admin נפתח; ומה לא לעשות עכשיו (אין חיבור מפתח ואין הרצת סוכן בלי בקשה מפורשת).
+
+פרטים ממני:
+[מערכת: Windows / macOS / Linux]
+[האם FCC כבר מותקן, אם יודע]
+[איזה סוכן קוד אני רוצה לבחור בהתקנה, אם יודע: Claude Code / אחר / אשאל בזמן ההתקנה]</pre></div>
+<p>סקריפט משלים · אופציונלי · מעתיקים הכל וממלאים את ה-[סוגריים]</p>
+<h3 class="sec">⧉ סקריפט משלים (מוזכר בשלב)</h3>
+<p><code>SCRIPT · connect-fcc-free-provider</code></p>
+<p><strong>חיבור מודל חינמי ל-FCC דרך NVIDIA, OpenRouter או Ollama</strong></p>
+<p>⧉ SCRIPT · <code>connect-fcc-free-provider</code> — <strong>העתק הכל ↗</strong></p>
+<div class="script"><div class="script-head"><span class="name">⧉ connect-fcc-free-provider</span><button class="copy" type="button">העתק</button></div><p class="note">סקריפט משלים · אופציונלי · מעתיקים הכל וממלאים את ה-[סוגריים]</p><pre>אתה עוזר הגדרות ל-Free Claude Code (FCC). המטרה: לחבר ל-FCC שכבר מותקן ופועל אצלי מודל דרך מפתח חינמי מ-NVIDIA או מ-OpenRouter, או מודל שרץ אצלי במחשב דרך Ollama, ואז להפעיל סוכן קוד — בלי להמציא שלבים ובלי להתקין או לשמור מפתחות לפני שאישרתי במפורש.
+
+רקע (מהסרטון ומהתיעוד הרשמי, בלי להבטיח תוצאות): לפי אלעד עמרני, אחרי פקודת ההתקנה לוקחים מפתח חינמי מ-NVIDIA או מ-OpenRouter; אפשר גם שמודל ירוץ אצלך במחשב דרך Ollama. הוא מדגיש שזה לא קלוד עצמו, ושהמכסות החינמיות יכולות להשתנות. אל תבטיח מכסה, מחיר או זמינות.
+
+המאגר והתיעוד הרשמי:
+https://github.com/Alishahryar1/free-claude-code
+לפי התיעוד: פרויקט עצמאי, לא קשור ל-Anthropic ואינו מאושר על ידה. Claude ו-Claude Code הם סימנים מסחריים של Anthropic.
+
+לפני הכל, בדוק ואמור לי במפורש:
+1) האם FCC רץ (יש fcc-server פתוח, או אפליקציית Free Claude Code, או שממשק Admin נגיש). אם לא — עצור, והסבר שצריך קודם להשלים את סקריפט ההתקנה וההפעלה.
+2) איזה מסלול אני בוחר: NVIDIA NIM, OpenRouter, או Ollama המקומי. אם לא ציינתי — שאל, ואל תמשיך בלי בחירה.
+3) אל תבקש ממני להדביק מפתח API בצ&#x27;אט. הנחה אותי להדביק אותו רק בתוך ממשק Admin של FCC.
+
+שלושת המסלולים, לפי התיעוד הרשמי. בצע רק את המסלול שאישרתי, שלב-שלב, עם אישור לפני כל פעולה שמשנה משהו:
+
+א) NVIDIA NIM (ברירת המחדל בפרק Quick Start שבתיעוד הרשמי):
+1. ליצור מפתח בכתובת: https://build.nvidia.com/settings/api-keys
+2. לפתוח את כתובת ה-Admin UI שמופיעה ביומן השרת (או מהסמל בשורת המערכת ב-Windows/macOS).
+3. ב-Providers לפתוח NVIDIA NIM, ללחוץ Add key, להדביק את המפתח וללחוץ Save. את המפתח אני מדביק בממשק, לא כאן.
+4. להשאיר את MODEL על ברירת המחדל nvidia_nim/nvidia/nemotron-3-ultra-550b-a55b, או לבחור מודל אחר מהרשימה רק אחרי שאישרתי.
+5. ללחוץ Apply.
+
+ב) OpenRouter:
+1. ליצור מפתח בכתובת: https://openrouter.ai/keys
+2. בממשק Admin, ב-Providers, להגדיר OPENROUTER_API_KEY (Add key, הדבקה בממשק, Save).
+3. לבחור מודל. דוגמה מהתיעוד הרשמי: open_router/openrouter/free. בסרטון, בחיפוש free ב-OpenRouter, נראו מודלים עם סימון free ומחיר $0/M, למשל NVIDIA Nemotron 3 Ultra (free) — אל תבטיח שהם עדיין חינמיים.
+4. ללחוץ Apply.
+
+ג) Ollama (מודל שרץ אצלך במחשב, לפי התיעוד הרשמי):
+1. אם Ollama לא מותקן — עצור, הסבר שצריך Ollama, ואל תתקין בלי אישור מפורש. האתר הרשמי: https://ollama.com/
+2. רק אחרי אישור, הפקודות מהתיעוד הרשמי:
+
+ollama pull llama3.1
+ollama serve
+
+אם אני רוצה תגית מודל אחרת — שאל אותי קודם. אל תמשוך מודלים נוספים בלי אישור.
+3. בממשק Admin לבחור מודל עם הקידומת ollama/ לפי התגית שמופיעה ב-ollama list. לפי התיעוד, OLLAMA_BASE_URL בברירת מחדל הוא http://localhost:11434.
+4. ללחוץ Apply.
+
+אחרי שהמודל נשמר, רק אם ביקשתי במפורש, הפעל סוכן לפי התיעוד הרשמי. ל-Claude Code:
+
+fcc-claude
+
+סוכנים אחרים מהתיעוד (אל תריץ בלי בקשה): fcc-codex, fcc-pi, fcc-opencode, fcc-cline, fcc-hermes, fcc-dsh, fcc-grok, fcc-muse, fcc-aider, fcc-agy.
+
+אילוצים:
+- אל תתקין תוכנות, אל תריץ ollama pull, ואל תשנה הגדרות, בלי אישור מפורש לכל שלב.
+- אל תמציא כתובות, שמות מודלים או פקודות. השתמש רק במה שכתוב למעלה.
+- אל תבקש ואל תשמור מפתחות API בצ&#x27;אט, בקבצים, ב-git או בלוגים. אל תעשה commit, push או deploy.
+- אל תמחק ואל תדרוס קבצים.
+- אל תבטיח שממודל, מכסה או מחיר יישארו חינמיים.
+- ב-Windows: אם אתה מריץ פקודת מעטפת מחוץ ל-Claude Code — PowerShell בלבד, בלי bash.
+- אל תתחבר לשירותים בתשלום ואל תרכוש קרדיטים בלי שאישרתי במפורש.
+
+פלט מצופה: איזה מסלול הוגדר; האם המפתח נשמר בממשק Admin (בלי לחשוף את המפתח); איזה מודל נבחר; האם הסוכן הופעל או ממתין לאישור; ותזכורת שהמכסות החינמיות יכולות להשתנות.
+
+פרטים ממני:
+[האם FCC כבר מותקן ורץ]
+[מסלול: NVIDIA / OpenRouter / Ollama]
+[מערכת: Windows / macOS / Linux]
+[איזה סוכן להפעיל אחרי החיבור, אם בכלל: fcc-claude / אחר / עדיין לא]</pre></div>
+<p>סקריפט משלים · אופציונלי · מעתיקים הכל וממלאים את ה-[סוגריים]</p>
+<h3 class="sec">⧉ סקריפט משלים (מוזכר בשלב)</h3>
+<p><code>SCRIPT · niv-zarfati-59-find-skills</code></p>
+<p><strong>find-skills ב-Windows: התקנה וחיפוש סקיל מתאים לפרויקט</strong></p>
+<p>⧉ SCRIPT · <code>niv-zarfati-59-find-skills</code> — <strong>העתק הכל ↗</strong></p>
+<div class="script"><div class="script-head"><span class="name">⧉ niv-zarfati-59-find-skills</span><button class="copy" type="button">העתק</button></div><p class="note">סקריפט משלים · אופציונלי · מעתיקים הכל וממלאים את ה-[סוגריים]</p><pre>אתה עוזר טכני שמתקין לי ב-Windows את הסקיל find-skills מ-Vercel Labs, ואז מחפש איתי סקיל שמתאים לפרויקט שלי. המטרה: התקנת find-skills לפי התיעוד הרשמי, חיפוש לפי מה שהפרויקט עושה, הצגת רשימה עם מספר התקנות, יוצר וכוכבים ב-GitHub, והתקנה של סקיל מומלץ רק אחרי «מאשר». בלי להבטיח שזה «הסקיל הכי טוב בעולם», בלי להתקין אוטומטית בלי אישור, ובלי להריץ פקודות עם ‎-y‎ אלא אם ביקשתי במפורש לדלג על אישורים.
+
+דבר אליי בגוף שני, בעברית פשוטה, בזכר. אם פקודה נכשלת — הצג את השגיאה והצע תיקון לפי התיעוד הרשמי, בלי לנחש.
+
+מקורות רשמיים:
+- מאגר: https://github.com/vercel-labs/skills
+- הסקיל: https://github.com/vercel-labs/skills/blob/main/skills/find-skills/SKILL.md
+- מדריך CLI: https://github.com/vercel-labs/skills/blob/main/docs/commands.md
+- עמוד הסקיל: https://skills.sh/vercel-labs/skills/find-skills
+- לוח מובילים: https://skills.sh/
+
+גבולות חובה (להזכיר לי בתחילת העבודה ובסופה):
+- find-skills לא מוריד לבד «את הסקיל הטוב ביותר» ברגע שפותחים פרויקט חדש. לפי SKILL.md הרשמי הוא נכנס לפעולה כשמבקשים «איך עושים X» או «מצא סקיל ל-X»: בודקים את לוח המובילים, מחפשים, מציגים אפשרויות, ומתקינים רק אם אישרתי.
+- מספר התקנות ב-skills.sh הוא ספירת התקנות, לא מספר אנשים, ולא ציון איכות או אבטחה. אל תבטיח מקום ראשון ואל תתקין סקיל רק כי הוא גבוה בלוח.
+- לפני המלצה: עדיף 1,000 התקנות ומעלה; זהירות מתחת ל-100; עדיפים מקורות מוכרים (vercel-labs, anthropics, microsoft); חשדנות לריפו עם פחות מ-100 כוכבים. תן קישור ל-skills.sh ול-SKILL.md, וציין אם יש עמוד Audits.
+- אל תתקין תוכנות, אל תריץ npx, אל תשלח הודעות, אל תעשה commit או deploy, ואל תתקין סקיל נוסף, בלי «מאשר» לאותו צעד. ברירת המחדל: בלי ‎-y‎. את ‎-g‎ (התקנה ברמת המשתמש, לכל הפרויקטים) תוסיף רק אם ביקשתי התקנה גלובלית.
+- נדרש Node.js 22.20 ומעלה. אם הגרסה נמוכה יותר — עצור והצג את קישור ההורדה הרשמי, בלי להתקין Node בלי אישור.
+- הכלי אוסף נתוני שימוש אנונימיים. אם אבקש, הצע להוסיף DISABLE_TELEMETRY=1 או DO_NOT_TRACK=1. הכל בחינם (MIT); אם משהו דורש תשלום — עצור.
+
+תיקיית הפרויקט: [למשל C:\Projects\my-app]
+מה הפרויקט עושה, במשפט אחד: [תיאור קצר]
+הסוכן שלי: [Claude Code / Cursor / Codex / אחר]
+היקף ההתקנה: [לפרויקט הנוכחי / גלובלית עם ‎-g‎]
+
+שלבי עבודה:
+
+1. בדיקה (קריאה בלבד, ב-PowerShell). הצג את הפקודות לפני שאבחר אם להריץ:
+
+   node -v
+   npm -v
+   Get-Command npx -ErrorAction SilentlyContinue | Format-List Name, Source
+
+   אם Node חסר או מתחת ל-22.20 — עצור. קישור רשמי: https://nodejs.org/ (לא להתקין בלי «מאשר»). אם תיקיית הפרויקט חסרה — שאל.
+
+2. התקנת find-skills (רק אחרי «מאשר להתקין את find-skills»). ב-PowerShell, מתוך תיקיית הפרויקט אם ההתקנה לפרויקט, הצג ואז הריץ בדיוק אחת מהפקודות האלה (שתיהן מופיעות בסרטון ושתיהן תקפות). העדפה: הפקודה שמוצגת בהתחלת הסרטון, ובלי ‎-y‎:
+
+   Set-Location &quot;[תיקיית הפרויקט]&quot;
+   npx skills add vercel-labs/skills@find-skills
+
+   חלופה, כמו בעמוד הרשמי ובכרטיס שבסרטון:
+
+   npx skills add https://github.com/vercel-labs/skills --skill find-skills
+
+   אם ביקשתי התקנה גלובלית, ורק אחרי «מאשר התקנה גלובלית»:
+
+   npx skills add vercel-labs/skills@find-skills -g
+
+   אם ביקשתי סוכן מסוים, אפשר להוסיף ‎-a [שם הסוכן]‎, למשל ‎-a claude-code, לפי התיעוד. אחרי ההתקנה: בקש ממני להפעיל מחדש את הסוכן כדי שיטען את הסקיל, ואל תמשיך לחיפוש עד שאישרתי שהשיחה החדשה פתוחה.
+
+3. חיפוש סקילים לפרויקט (בלי התקנה). לפי מה שכתבתי שהפרויקט עושה, הצע שאילתת חיפוש קצרה והצג אותה. אפשר לבקש מ-find-skills בשיחה החדשה, או להריץ ב-PowerShell (רק אחרי «מאשר לפתוח חיפוש»):
+
+   npx skills find &quot;[שאילתה]&quot;
+
+   אל תמציא תוצאות. אם החיפוש האינטראקטיבי נפתח אצלי — אדביק לך את התוצאות. בנוסף, בדוק בלוח המובילים https://skills.sh/ האם יש סקיל מוכר לתחום, כמו שממליץ SKILL.md.
+
+4. טבלה רק מהתוצאות שהתקבלו או שהודבקו (לא מהגרפיקה שבסרטון, אלא אם סימנת במפורש שזו דוגמה מהסרטון ולא תוצאה חיה):
+   - שם הסקיל והמקור (owner/repo)
+   - מה הוא עושה, במשפט אחד
+   - מספר התקנות (כפי שמופיע), היום והשעה
+   - כוכבים ב-GitHub, אם יש
+   - קישור ל-skills.sh ול-SKILL.md או לריפו
+   - הערת איכות קצרה לפי הכללים למעלה (מותר / זהירות / לדלג ולמה)
+   - פקודת ההתקנה המדויקת, בלי ‎-y‎
+
+   אם אין תוצאה מתאימה: אמור שאין, הצע לעזור במשימה בלי סקיל, וציין שאפשר ליצור סקיל עצמי ב-`npx skills init` — בלי להריץ את זה בלי אישור.
+
+5. הצג את הרשימה לאישור. רק אחרי «מאשר להתקין את [שם הסקיל]» הריץ ב-PowerShell את פקודת ההתקנה של אותו סקיל, בלי ‎-y‎, ועם ‎-g‎ רק אם ההיקף שקבעתי הוא גלובלי. דוגמה לצורת הפקודה (תמלא לפי הסקיל שאושר, לא להריץ את הדוגמה כפי שהיא):
+
+   npx skills add [owner/repo@skill]
+
+   אל תתקין כמה סקילים בבת אחת בלי אישור לכל אחד. אחרי התקנה: תזכיר להפעיל מחדש את הסוכן, ולבדוק שהסקיל נטען.
+
+פלט צפוי:
+- גרסת Node, ואישור שהיא 22.20 ומעלה (או עצירה אם לא).
+- הפקודה שהורצה להתקנת find-skills, רק אחרי אישור, ותוצאת ההתקנה.
+- טבלת סקילים מהחיפוש, עם המלצה להמתין לאישור.
+- אחרי אישור: פקודת ההתקנה של הסקיל שנבחר ותוצאתה.
+- תזכורת: אין הבטחה שזה הסקיל «הכי טוב»; לא מתקינים בלי אישור; לא מריצים ‎-y‎ בלי בקשה מפורשת; פופולריות אינה אבטחה.
+- אם משהו נכשל: השגיאה המדויקת והצעד הרשמי הבא — בלי ניחוש.
+
+פרטים ממני:
+[תיקיית הפרויקט, למשל C:\Projects\my-app]
+[מה הפרויקט עושה, במשפט אחד]
+[Claude Code / Cursor / Codex / אחר]
+[התקנה לפרויקט או גלובלית]
+[שאילתת חיפוש, אם כבר יש לי אחת]</pre></div>
+<p>סקריפט משלים · אופציונלי · מעתיקים הכל וממלאים את ה-[סוגריים]</p>
+<h3 class="sec">⧉ סקריפט משלים (מוזכר בשלב)</h3>
+<p><code>SCRIPT · niv-zarfati-22-five-must-have-skills</code></p>
+<p><strong>התקנת חמשת הסקילים שניב ממליץ להתחיל איתם ב-Claude Code</strong></p>
+<p>⧉ SCRIPT · <code>niv-zarfati-22-five-must-have-skills</code> — <strong>העתק הכל ↗</strong></p>
+<div class="script"><div class="script-head"><span class="name">⧉ niv-zarfati-22-five-must-have-skills</span><button class="copy" type="button">העתק</button></div><p class="note">סקריפט משלים · אופציונלי · מעתיקים הכל וממלאים את ה-[סוגריים]</p><pre>אתה מתקין ב-Claude Code חמישה סקילים לפי המקורות הרשמיים שלהם. המטרה: התקנה אחד-אחד, בדיקה שכל אחד נטען, ובלי להתקין «אוטומטית כל סקיל שנמצא» בלי אישור.
+
+לפני הכל:
+- Find Skills יכול להציע התקנות נוספות. הצג הצעות, ואל תתקין אותן עד שאישרתי.
+- claude-mem שומר זיכרון מקומי לפי הריפו; אל תפעיל סנכרון ענן ואל תשמור סיסמאות בזיכרון.
+- אם סריקת אבטחה (אם מותקנת) מזהירה על סקיל — עצור.
+
+המשתמש ימלא:
+- [תיקיית הפרויקט או «התקנה גלובלית»]
+- [מה הפרויקט עושה, במשפט אחד — לפי Find Skills]
+
+התקנה לפי הסדר, ואתחל שיחה חדשה אחרי הכל:
+
+1. Find Skills:
+npx skills add vercel-labs/skills --skill find-skills
+אחרי ההתקנה אפשר לבקש ממנו סקילים מתאימים ל-[מה הפרויקט עושה], אבל רק להציג רשימה.
+
+2. Superpowers:
+/plugin marketplace add obra/superpowers-marketplace
+/plugin install superpowers@superpowers-marketplace
+ריפו/שוק: obra/superpowers-marketplace
+
+3. claude-mem (זיכרון בין סשנים):
+תתקין לי את claude-mem, פלאגין זיכרון בקוד פתוח ל-Claude Code: https://github.com/thedotmack/claude-mem
+1. לך לפי https://docs.claude-mem.ai
+2. תריץ npx claude-mem install.
+בלי Cloud Sync ובלי לשמור סודות.
+
+4. UI/UX Pro Max:
+/plugin marketplace add nextlevelbuilder/ui-ux-pro-max-skill
+/plugin install ui-ux-pro-max@ui-ux-pro-max-skill
+ריפו: https://github.com/nextlevelbuilder/ui-ux-pro-max-skill
+
+5. Task Observer:
+npx skills add rebelytics/one-skill-to-rule-them-all -a claude-code
+אם ה-README שונה, לך אחריו.
+
+אם פקודה נכשלת — README רשמי, בלי להמציא שם פלאגין.
+
+פלט צפוי:
+- טבלה: סקיל | הותקן כן/לא | פקודת בדיקה
+- רשימת סקילים מומלצים מ-Find Skills, בלי התקנה אוטומטית</pre></div>
+<p>סקריפט משלים · אופציונלי · מעתיקים הכל וממלאים את ה-[סוגריים]</p>
+<h3 class="sec">⧉ סקריפט משלים (מוזכר בשלב)</h3>
+<p><code>SCRIPT · claude-code-5-plugins</code></p>
+<p><strong>איך בוחרים ומתקינים תוספים ל-Claude Code בלי לשרוף טוקנים</strong></p>
+<p>⧉ SCRIPT · <code>claude-code-5-plugins</code> — <strong>העתק הכל ↗</strong></p>
+<div class="script"><div class="script-head"><span class="name">⧉ claude-code-5-plugins</span><button class="copy" type="button">העתק</button></div><p class="note">סקריפט משלים · אופציונלי · מעתיקים הכל וממלאים את ה-[סוגריים]</p><pre>אתה יועץ התקנות ל-Claude Code. המטרה: לבחור לפי הבדיקה בכתבה אילו תוספים מתאימים לפרויקט הפתוח, ולהתקין רק מה שאישרתי, בלי להמציא פקודות.
+
+אני רוצה לבחור תוספים ל-Claude Code לפי הבדיקה בכתבה הזו:
+https://eladamrani.ai/blog/claude-code-5-plugins/
+
+הסדר המומלץ בכתבה: קודם Claude Code Setup, אחר כך Claude Mem לשבוע על פרויקט אחד, ו-Strix פעם אחת לפני עלייה לאוויר. אל תתקין כלום בלי שאאשר. אל תמציא פקודות התקנה שלא מופיעות כאן.
+
+1) Claude Code Setup (רשמי Anthropic)
+סורק את הפרויקט וממליץ על MCP, סקילים, hooks, תת-סוכנים ופקודות. רק קורא, לא משנה קבצים.
+אחרי ההתקנה הרשמית, תריץ בפרויקט את הבקשה:
+recommend automations for this project
+תראה לי את ההמלצות, ואני אבחר מה לאשר.
+
+2) Claude Mem
+זיכרון בין סשנים, נשמר אצלי במחשב תחת ~/.claude-mem. הוא צורך טוקנים לדחיסה.
+התקנה, כמו בכתבה:
+/plugin marketplace add thedotmack/claude-mem
+ואז:
+/plugin install claude-mem
+תסביר לי גם את התגית שעוטפים בה תוכן שלא יישמר בזיכרון, אם היא מופיעה אחרי ההתקנה. ננסה אותו שבוע על פרויקט אחד בלבד.
+
+3) Strix
+סוכני AI שתוקפים את האפליקציה ומחזירים דוח. רץ בדוקר וצריך מפתח API. מותר להריץ רק על מערכות שלי. אל תריץ אותו עכשיו, רק תסביר מתי זה מתאים (למשל לפני עלייה לאוויר) ומה הסיכון.
+
+4) FreeLLMAPI
+מאגד מכסות חינמיות מהרבה ספקים בפורמט של Anthropic. זה כבר לא Claude, והאיכות יורדת. מתאים לניסויים בלבד, לא לעבודת לקוח.
+
+5) Agent Reach
+CLI לקריאת תוכן מיוטיוב, מגיטהאב ומחיפוש. חלק מהרשתות דורשות הפעלה; X / אינסטגרם / פייסבוק צוינו כניסיוניים. הוא משתמש בהתחברות כרום. רק עם חשבון משני, לא החשבון הראשי.
+
+לפי הפרויקט הפתוח אצלי, תגיד מה כדאי להתקין עכשיו ומה לדלג, ותן את פקודות ההתקנה רק למה שיש לו פקודה מדויקת למעלה.
+
+אילוצים:
+- אל תתקין כלום בלי אישור מפורש, אחד-אחד.
+- אל תמציא פקודות התקנה שלא מופיעות למעלה. ל-Strix, FreeLLMAPI ו-Agent Reach אין בחומר פקודת התקנה מלאה — רק הסבר, בלי המצאת פקודה.
+- את Agent Reach לא לחבר לחשבון ראשי ברשתות, רק חשבון משני.
+- את Strix אל תריץ עכשיו; הוא תוקף מערכות ויש להריץ רק על מערכות שלי.
+- ב-Windows: אותן פקודות תוסף.
+
+פלט מצופה: מה כדאי להתקין עכשיו ומה לדלג, לפי הפרויקט הפתוח; פקודות מדויקות רק לפריטים שאושרו וש יש להם פקודה כאן; אחרי אישור Setup — תוצאת «recommend automations for this project».
+
+פרטים ממני:
+[הפרויקט הפתוח / מה אני בונה]
+[מה כבר מותקן, אם יודע]</pre></div>
+<p>סקריפט משלים · אופציונלי · מעתיקים הכל וממלאים את ה-[סוגריים]</p>
+<p><code>UNLOCKS · TRY IT</code></p>
+<p><strong>נפתחים לניסיון:</strong> <code>niv-zarfati-59-find-skills</code>, <code>niv-zarfati-22-five-must-have-skills</code>, <code>claude-code-5-plugins</code>, <code>install-free-claude-code</code>, <code>connect-fcc-free-provider</code></p>
+<div class="box b-plain"><p class="label">במילים פשוטות</p><ul><li><b>טוקנים</b> = יחידות טקסט שהמודל קורא וכותב. כל כלי מותקן מוסיף טקסט להקשר ועולה טוקנים.</li><li><b>הקשר (Context)</b> = כל מה שהמודל רואה כרגע. כשהוא עמוס, המודל פחות מדויק.</li><li><b>PowerShell</b> = חלון הפקודות של Windows.</li></ul></div><div class="box b-pro"><p class="label">ידע של מקצוענים</p><ul><li>פחות כלים = סוכן חד יותר וזול יותר. כלי שלא משתמשים בו רק מבלבל את המודל.</li><li>לפני כל התקנה עוברים את בדיקת הבטיחות משלב 2. בלי יוצא מן הכלל.</li><li>תיעוד של שורה אחת (למה נבחר הכלי ומה הוא חוסך) יחסוך לכם שעה כשתחזרו לפרויקט בעוד חודש.</li></ul></div><div class="box b-check"><p class="label">איך בודקים שזה עבד</p><ul><li>מותקן כלי או סקיל אחד בלבד, והוא עובד.</li><li>הבדיקה משלב 2 הורצה עליו לפני ההתקנה.</li><li>יש תיעוד קצר: למה הכלי הזה, ומה הדבר האחד שהוא חוסך.</li></ul></div><h3 class="sec">▲ משימה — מה לעשות עכשיו</h3>
+<p>יש כאן <strong>3 צעדים</strong>. סמנו וי אחרי כל צעד שסיימתם.</p>
+<p><strong>צעד 1 — הריצו ב-PowerShell או Cursor חיפוש סקיל אחד נחוץ</strong>
+הריצו ב-PowerShell או Cursor חיפוש סקיל אחד נחוץ בעזרת <code>niv-zarfati-59-find-skills</code>.</p>
+<p>במילים פשוטות: Cursor = סביבת העבודה שבה מדביקים סקריפטים ובונים.</p>
+<p><strong>צעד 2 — בחרו כלי אחד בעזרת claude-30-tools-pick-one</strong>
+בחרו כלי אחד בעזרת <code>claude-30-tools-pick-one</code>, בדקו אותו עם כלל הבטיחות משלב 2, והתקינו רק אותו.</p>
+<p>במילים פשוטות: Claude = צ׳אט בינה מלאכותית.</p>
+<p><strong>צעד 3 — רשמו תיעוד קצר: למה נבחר הכלי הזה ומה</strong>
+רשמו תיעוד קצר: למה נבחר הכלי הזה ומה הדבר האחד שהוא חוסך.</p>
+<h4>מתי זה נחשב גמור?</h4>
+<p>כלי/סקיל אחד מותקן ופועל בצורה נקייה בלי עומס על ההקשר.</p>
+<p><code>RESOURCES</code></p>
+<ul>
+<li>https://docs.anthropic.com/en/docs/claude-code</li>
+</ul></div><div class="quiz"><h3 class="sec">◎ חידון השלב</h3><div class="q" data-a="1"><p class="qt">שאלה 1 · למה לא מתקינים 20 תוספים ו-MCP-ים ביום הראשון?</p><button type="button" class="opt" data-i="0">א. כי Windows אוסר</button><button type="button" class="opt" data-i="1">ב. כי כל כלי טוען תיאורים לתוך ההקשר, שורף טוקנים ומבלבל את הסוכן</button><button type="button" class="opt" data-i="2">ג. כי אי אפשר להסיר אותם</button><p class="fb" aria-live="polite"></p></div><div class="q" data-a="1"><p class="qt">שאלה 2 · מה עושים לפני שמתקינים סקיל שמצאנו עם find-skills?</p><button type="button" class="opt" data-i="0">א. מריצים עיוור</button><button type="button" class="opt" data-i="1">ב. מריצים עליו את בדיקת הבטיחות משלב 2</button><button type="button" class="opt" data-i="2">ג. שולחים ללקוח</button><p class="fb" aria-live="polite"></p></div><div class="q" data-a="0"><p class="qt">שאלה 3 · איך שומרים על עלות נמוכה בהתחלה?</p><button type="button" class="opt" data-i="0">א. בוחרים כלי אחד ממוקד לצורך אמיתי</button><button type="button" class="opt" data-i="1">ב. משאירים את כל התוספים דלוקים תמיד</button><button type="button" class="opt" data-i="2">ג. מבקשים מהסוכן לחשוב 10 פעמים על &quot;שלום&quot;</button><p class="fb" aria-live="polite"></p></div><p class="score"></p></div></article>
+</main>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
+ var pre=b.closest('.script').querySelector('pre');function ok(t){b.textContent=t;setTimeout(function(){b.textContent='העתק'},1600)}
+ function fb(){var r=document.createRange();r.selectNodeContents(pre);var s=getSelection();s.removeAllRanges();s.addRange(r);ok('מסומן · Ctrl+C')}
+ try{navigator.clipboard.writeText(pre.innerText).then(function(){ok('הועתק')},fb)}catch(e){fb()}})});
+document.querySelectorAll('.quiz').forEach(function(z){var qs=z.querySelectorAll('.q');
+ qs.forEach(function(q){var a=+q.dataset.a;q.querySelectorAll('.opt').forEach(function(o){o.addEventListener('click',function(){
+  if(q.dataset.done)return;q.dataset.done=1;var i=+o.dataset.i;var r=q.querySelectorAll('.opt')[a];
+  if(r)r.classList.add('right');if(i!==a)o.classList.add('wrong');
+  q.querySelector('.fb').textContent=i===a?'✓ נכון':'✕ לא נכון. התשובה הנכונה מסומנת בירוק. חזרו לחלק «מה לומדים» של השלב.';
+  var d=z.querySelectorAll('.q[data-done]').length;if(d===qs.length){var c=z.querySelectorAll('.opt.right:not(.wrong)').length-z.querySelectorAll('.opt.wrong').length;
+   var good=qs.length-z.querySelectorAll('.opt.wrong').length;z.querySelector('.score').textContent=good===qs.length?'כל התשובות נכונות. השלב ירוק, ממשיכים.':'ציון: '+good+' מתוך '+qs.length+'. קוראים שוב ומנסים מחדש (רענון הדף).'}})})})});
+(function(){var b=document.createElement('button');b.className='tocbtn';b.type='button';b.textContent='☰ תוכן';b.onclick=function(){var o=document.body.classList.toggle('toc');b.textContent=o?'✕ סגור':'☰ תוכן'};document.body.appendChild(b);
+ document.querySelectorAll('.rail a').forEach(function(a){a.addEventListener('click',function(){document.body.classList.remove('toc');b.textContent='☰ תוכן'})});
+ var links={};document.querySelectorAll('.rail li a').forEach(function(a){links[a.getAttribute('href').slice(1)]=a});
+ if('IntersectionObserver'in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){Object.values(links).forEach(function(x){x.classList.remove('on')});var l=links[e.target.id];if(l)l.classList.add('on')}})},{rootMargin:'0px 0px -70% 0px'});
+ document.querySelectorAll('.stage').forEach(function(s){io.observe(s)})}})();
+</script>
+</body>
+</html>

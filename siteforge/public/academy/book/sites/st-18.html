@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>אלמנטים: כרטיסים, אייקונים, רקעים ו-Hallmark · ספר SiteForge</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+
+
+/* Layout: one reading column (~68ch) with a sticky chapter rail; dark warm "forge" world from the original book */
+:root{
+  --bg:#110F0E; --bg2:#181412; --panel:#1E1916; --line:#3A2F28;
+  --ink:#F6F1EA; --soft:#BDB3A8; --mute:#857A70;
+  --copper:#E58456; --peach:#F8C98C; --gold:#FFE1B3;
+  --ok:#F3C987; --okbg:#231B13; --okline:#5C4A2E;
+  --no:#E9A38A; --nobg:#241411; --noline:#5A3326;
+  --add:#D9B98C; --addbg:#1B1613; --addline:#4A3B2E;
+  --display:'Heebo',Arial,sans-serif; --body:'Heebo',Arial,sans-serif; --mono:'JetBrains Mono','Courier New',monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.75;direction:rtl;text-align:right;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+code,kbd,.ltr{font-family:var(--mono);direction:ltr;unicode-bidi:isolate;font-size:.86em}
+code{background:#2A221D;color:var(--peach);padding:.08em .4em;border-radius:5px;white-space:nowrap}
+@media (max-width:620px){code{white-space:normal;overflow-wrap:anywhere}bdi:not(.keys){white-space:normal;overflow-wrap:anywhere}}
+kbd{background:#2A221D;border:1px solid var(--line);border-bottom-width:3px;color:var(--ink);padding:.05em .45em;border-radius:6px}
+bdi{unicode-bidi:isolate;white-space:nowrap}
+.keys{white-space:nowrap}
+.ltrtok{unicode-bidi:isolate;direction:ltr}
+.script .script-tag{margin:0;padding:10px 18px 0;font-size:14px;color:var(--soft)}
+.script.full pre{max-height:420px;overflow:auto}
+.libmod h3{margin-top:28px}
+details.libgroup{border:1px solid var(--line);border-radius:12px;background:var(--panel);margin:10px 0}
+details.libgroup>summary{display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:48px;padding:10px 18px;cursor:pointer;color:var(--ink);font-weight:700;list-style:none}
+details.libgroup>summary::-webkit-details-marker{display:none}
+details.libgroup>summary::before{content:"＋";color:var(--copper);margin-left:10px}
+details.libgroup[open]>summary::before{content:"−"}
+details.libgroup .libcount{font-size:13px;color:var(--soft);font-weight:500;white-space:nowrap}
+details.libgroup>.script{margin:12px 14px}
+@media (max-width:620px){.box .tablewrap table,.box .tablewrap tbody,.box .tablewrap tr,.box .tablewrap td{display:block;width:auto;white-space:normal}.box .tablewrap tr:first-child{display:none}.box .tablewrap td{padding:4px 0;border:0}.box .tablewrap tr{padding:10px 0;border-bottom:1px solid var(--line)}.box .tablewrap td:first-child{font-weight:700}}
+.xref{font-size:15px;color:var(--soft);border-right:3px solid var(--copper);padding:6px 14px;margin:14px 0}
+.box pre.code{overflow-x:auto;max-width:100%}
+pre.code.he-md{direction:rtl;text-align:right;unicode-bidi:plaintext;white-space:pre-wrap;overflow-wrap:anywhere}
+.nw{white-space:nowrap}
+a{color:var(--peach)}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--peach);outline-offset:3px}
+
+.shell{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:240px minmax(0,1fr);gap:56px;padding-block:40px 120px}
+@media (max-width:900px){.shell{grid-template-columns:minmax(0,1fr);gap:0}.rail{display:none}}
+.rail{position:sticky;top:calc(env(safe-area-inset-top,0px) + 24px);align-self:start;font-size:15px;border-left:1px solid var(--line);padding-left:20px;max-height:calc(100vh - 48px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.rail p{font-family:var(--mono);font-size:12px;letter-spacing:2px;color:var(--copper);margin:0 0 10px}
+.rail a{display:block;color:var(--soft);text-decoration:none;padding:5px 0;line-height:1.4}
+.rail a:hover{color:var(--gold)}
+.rail a.sub{padding-right:14px;font-size:14px;color:var(--mute)}
+main{min-width:0;max-width:760px}
+
+.eyebrow{font-family:var(--mono);font-size:13px;letter-spacing:3px;color:var(--copper);text-transform:uppercase;margin:0 0 12px;direction:ltr;text-align:right}
+h1,h2,h3,h4{font-family:var(--display);text-wrap:balance;margin:0}
+h1{font-size:clamp(40px,7vw,72px);font-weight:900;line-height:1.05;letter-spacing:-1px}
+h2{font-size:clamp(30px,4.4vw,44px);font-weight:800;line-height:1.15;margin-top:8px}
+h3{font-size:24px;font-weight:700;color:var(--gold);margin-top:40px;margin-bottom:10px}
+h4{font-size:19px;font-weight:700;color:var(--ink);margin:0 0 6px}
+p{margin:0 0 16px;color:var(--soft)}
+strong{color:var(--ink)}
+ul,ol{margin:0 0 16px;padding-right:26px;padding-left:0;color:var(--soft)}
+li{margin-bottom:6px}
+
+.cover{position:relative;isolation:isolate;padding-block:28px 48px;overflow:visible}
+.cover-glow{position:absolute;inset:-80px 0 auto;height:620px;-webkit-mask-image:radial-gradient(70% 70% at 50% 40%,#000 40%,transparent 100%);mask-image:radial-gradient(70% 70% at 50% 40%,#000 40%,transparent 100%);z-index:-1;pointer-events:none;
+ background:radial-gradient(50% 45% at 30% 20%,rgba(229,132,86,.30),transparent 70%),radial-gradient(40% 40% at 80% 60%,rgba(248,201,140,.12),transparent 70%);animation:cvdrift 16s ease-in-out infinite alternate}
+@keyframes cvdrift{to{transform:translate3d(4%,3%,0) scale(1.05)}}
+.cover-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.cover-brand{display:inline-flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.02em;color:var(--ink);direction:ltr}
+.cover-brand i{width:22px;height:22px;border-radius:7px;background:linear-gradient(135deg,var(--gold),var(--copper));box-shadow:0 0 18px rgba(229,132,86,.6)}
+.cover-ed{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--copper);direction:ltr}
+.cover-kicker{margin:44px 0 0;display:inline-block;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:rgba(255,225,179,.04);color:var(--peach);font-size:14px;font-weight:600}
+.cover-title{margin:18px 0 0;font-family:var(--display);font-weight:900;font-size:clamp(44px,8.4vw,96px);line-height:1.02;letter-spacing:-.02em;text-wrap:balance}
+.cover-title span{background:linear-gradient(100deg,var(--gold) 0%,var(--peach) 30%,var(--copper) 60%,var(--gold) 90%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:cvshine 8s linear infinite}
+@keyframes cvshine{to{background-position:-220% 0}}
+.cover-lead{margin:22px 0 0;font-size:clamp(18px,2.2vw,21px);line-height:1.75;color:var(--soft);max-width:58ch}
+.cover-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.cover-btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 26px;border-radius:999px;font-weight:800;font-size:17px;text-decoration:none;color:#1A0F08;background:linear-gradient(135deg,var(--gold),var(--copper));box-shadow:0 12px 36px -12px rgba(229,132,86,.75),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .2s,box-shadow .2s}
+.cover-btn:hover{transform:translateY(-2px);box-shadow:0 18px 44px -12px rgba(229,132,86,.95)}
+.cover-btn.ghost{color:var(--ink);background:rgba(255,225,179,.04);border:1px solid var(--line);box-shadow:none}
+.cover-btn.ghost:hover{background:rgba(255,225,179,.09)}
+.cover-btn:focus-visible,.cover-road a:focus-visible{outline:2px solid var(--peach);outline-offset:3px}
+.cover-stats{display:grid;grid-template-columns:repeat(4,1fr);margin:40px 0 0;border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,rgba(255,225,179,.05),rgba(255,225,179,.01))}
+.cover-stats>div{padding:16px 10px;text-align:center}
+.cover-stats>div+div{border-inline-start:1px solid var(--line)}
+.cover-stats dt{font-size:13px;color:var(--soft)}
+.cover-stats dd{margin:2px 0 0;font-weight:900;font-size:clamp(26px,4.4vw,38px);color:var(--peach);font-variant-numeric:tabular-nums}
+.cover-road{margin-top:34px}
+.cover-road p{margin:0 0 12px;font-size:14px;font-weight:700;color:var(--copper)}
+.cover-road ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.cover-road a{display:flex;flex-direction:column;gap:4px;min-height:72px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--bg2);text-decoration:none;transition:border-color .2s,transform .2s}
+.cover-road a:hover{border-color:var(--copper);transform:translateY(-2px)}
+.cover-road b{font-family:var(--mono);font-size:13px;color:var(--copper);direction:ltr;text-align:right}
+.cover-road span{font-size:14px;font-weight:600;color:var(--ink);line-height:1.3}
+.cover .meta{margin-top:26px}
+@media(max-width:620px){.cover-stats{grid-template-columns:repeat(2,1fr)}.cover-stats>div:nth-child(3){border-inline-start:0}.cover-stats>div:nth-child(n+3){border-top:1px solid var(--line)}.cover-road ol{grid-template-columns:repeat(2,1fr)}.cover-cta .cover-btn{flex:1 1 100%;justify-content:center}}
+@media(prefers-reduced-motion:reduce){.cover-glow,.cover-title span{animation:none}.cover-btn,.cover-road a{transition:none}}
+.hero{padding-block:48px 56px;border-bottom:1px solid var(--line);margin-bottom:56px}
+.hero .mark{font-family:var(--display);font-weight:900;font-size:clamp(90px,18vw,170px);line-height:.9;color:var(--peach);margin:8px 0 10px;direction:ltr;text-align:right;
+  background:linear-gradient(180deg,var(--gold),var(--copper));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero .lead{font-size:21px;color:var(--ink);max-width:62ch}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.chip{font-size:14px;font-weight:600;padding:4px 14px;border-radius:999px;border:1px solid var(--line);color:var(--soft);background:var(--bg2)}
+
+.chapter{padding-top:24px;margin-bottom:96px;scroll-margin-top:24px}
+.stage{padding-top:40px;margin-top:56px;border-top:1px solid var(--line);scroll-margin-top:24px}
+.stage-head{display:flex;gap:20px;align-items:flex-start;margin-bottom:18px}
+.stage-num{font-family:var(--mono);font-weight:700;font-size:46px;line-height:1;color:var(--copper);min-width:64px;direction:ltr;text-align:right}
+.goal{font-size:19px;color:var(--ink)}
+
+/* boxes by role */
+.box{border-radius:12px;padding:20px 22px;margin:22px 0;border:1px solid var(--line);background:var(--panel)}
+.box > :last-child{margin-bottom:0}
+.box .label{font-family:var(--mono);font-size:12px;letter-spacing:2px;text-transform:uppercase;margin:0 0 8px;direction:ltr;text-align:right}
+.box.plain{background:var(--addbg);border-color:var(--addline)}
+.box.plain .label{color:var(--add)}
+.box.green{background:var(--okbg);border-color:var(--okline)}
+.box.green .label{color:var(--ok)}
+.box.green p{color:var(--ink)}
+.box.warn{background:var(--nobg);border-color:var(--noline)}
+.box.warn .label{color:var(--no)}
+
+.dodont{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0}
+
+.tocbtn,.tocpanel,.tocshade{display:none}
+@media (max-width:900px){
+.tocbtn{display:flex;align-items:center;gap:8px;position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:50;min-height:48px;padding:0 18px;border-radius:999px;border:1px solid var(--copper);background:#1F1A17;color:var(--peach);font:inherit;font-weight:700;font-size:16px;box-shadow:0 8px 24px rgba(0,0,0,.5);cursor:pointer}
+.tocshade.open{display:block;position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.55)}
+.tocpanel.open{display:block;position:fixed;inset:auto 0 0 0;z-index:70;max-height:78vh;overflow-y:auto;overscroll-behavior:contain;background:var(--panel);border-top:1px solid var(--copper);border-radius:18px 18px 0 0;padding:14px 20px calc(20px + env(safe-area-inset-bottom,0px))}
+.tocpanel .tochead{display:flex;justify-content:space-between;align-items:center;position:sticky;top:-14px;background:var(--panel);padding:8px 0 10px;margin-bottom:4px;border-bottom:1px solid var(--line)}
+.tocpanel .tochead span{font-family:var(--mono);font-size:12px;letter-spacing:2px;color:var(--copper)}
+.tocpanel .tocclose{min-width:44px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:none;color:var(--ink);font-size:20px;cursor:pointer}
+.tocpanel a{display:block;min-height:44px;line-height:44px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line);font-size:17px}
+.tocpanel a.sub{padding-right:16px;color:var(--soft);font-size:15px}
+body{padding-bottom:80px}
+}
+@media (max-width:620px){.dodont{grid-template-columns:1fr}}
+.dodont > div{border-radius:12px;padding:18px 20px;min-width:0}
+.do{background:var(--okbg);border:1px solid var(--okline)}
+.dont{background:var(--nobg);border:1px solid var(--noline)}
+.do h4{color:var(--ok)} .dont h4{color:var(--no)}
+.dodont ul{margin:0}
+
+.steps{counter-reset:s;list-style:none;padding:0;margin:18px 0}
+.steps li{counter-increment:s;position:relative;padding:14px 56px 14px 0;border-bottom:1px solid var(--line);margin:0}
+.steps li::before{content:counter(s);position:absolute;right:0;top:12px;width:36px;height:36px;border-radius:50%;background:var(--bg2);border:1px solid var(--copper);color:var(--copper);
+  font-family:var(--mono);font-weight:700;display:grid;place-items:center;font-size:15px}
+
+.task{list-style:none;padding:0;margin:14px 0}
+.task li{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px dashed var(--line);margin:0}
+.task input{width:20px;height:20px;margin-top:5px;accent-color:var(--copper);flex:none}
+.task label{color:var(--ink);cursor:pointer}
+.task input:checked + label{color:var(--mute);text-decoration:line-through}
+
+.script{border:1px solid var(--line);border-right:4px solid var(--copper);border-radius:10px;background:#0B0A09;margin:22px 0;overflow:hidden}
+.script-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid var(--line);background:#141110}
+.script-head .name{font-family:var(--mono);font-size:13px;color:var(--peach);direction:ltr}
+.script-head .where{font-size:13px;color:var(--mute)}
+.copy{font-family:var(--body);font-size:14px;font-weight:700;background:var(--copper);color:#1B0F08;border:0;border-radius:8px;padding:6px 14px;cursor:pointer;flex:none}
+.copy:hover{background:var(--peach)}
+.script pre{margin:0;padding:16px 18px;white-space:pre-wrap;font-family:var(--body);font-size:16px;line-height:1.7;color:#ECE5DB;overflow-x:auto}
+.script pre.code{font-family:var(--mono);font-size:14px;direction:ltr;text-align:left;white-space:pre}
+
+.tablewrap{overflow-x:auto;margin:18px 0}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th{font-family:var(--mono);font-size:12px;letter-spacing:2px;color:var(--copper);text-align:right;padding:10px 12px;border-bottom:1px solid var(--copper);font-weight:500}
+td{padding:12px;border-bottom:1px solid var(--line);color:var(--soft);vertical-align:top}
+td:first-child{font-family:var(--mono);color:var(--peach);white-space:nowrap}
+
+.gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:20px 0}
+.gloss div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;min-width:0}
+.gloss dt{font-weight:800;color:var(--gold);margin-bottom:4px}
+.gloss dd{margin:0;color:var(--soft);font-size:16px;line-height:1.6}
+
+.rules{list-style:none;padding:0;margin:20px 0;display:grid;gap:10px}
+.rules li{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:0;color:var(--soft)}
+.rules b{color:var(--gold)}
+
+details.quiz{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:22px 0}
+details.quiz summary{cursor:pointer;font-weight:700;color:var(--ink)}
+details.quiz ol{margin-top:14px}
+details.quiz .ans{color:var(--ok);font-weight:600}
+
+.gate{border:1px solid var(--copper);background:linear-gradient(135deg,#2A1A12,#15110F);border-radius:14px;padding:24px 24px 10px;margin:28px 0}
+.gate h4{color:var(--peach);font-size:21px;margin-bottom:6px}
+
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;margin-inline-start:8px;vertical-align:middle}
+.tag.must{background:var(--copper);color:#1B0F08}
+.tag.opt{background:var(--gold);color:#3A2A10}
+.tag.add{background:var(--add);color:#1B0F08}
+
+.toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--peach);color:#1B0F08;font-weight:700;padding:8px 18px;border-radius:999px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+.mcq{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:26px 0}
+.mcq-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px}
+.mcq-head h4{color:var(--peach);margin:0}
+.mcq-score{font-family:var(--mono);font-size:13px;color:var(--mute);direction:ltr}
+.mcq .q{padding:16px 0;border-top:1px solid var(--line)}
+.mcq .q:first-of-type{border-top:0}
+.mcq .qt{color:var(--ink);font-weight:700;margin:0 0 10px}
+.mcq .opts{display:grid;gap:8px}
+.mcq .opt{display:flex;gap:12px;align-items:center;width:100%;text-align:right;font:inherit;font-size:16px;color:var(--soft);background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer}
+.mcq .opt:hover:not(:disabled){border-color:var(--copper);color:var(--ink)}
+.mcq .opt .let{font-weight:800;color:var(--copper);min-width:22px}
+.mcq .opt:disabled{cursor:default}
+.mcq .opt.right{border-color:var(--ok);background:var(--okbg);color:var(--ink)}
+.mcq .opt.wrong{border-color:var(--no);background:var(--nobg);color:var(--no)}
+.mcq .fb{margin:10px 0 0;font-size:15px}
+.mcq .fb.good{color:var(--ok)} .mcq .fb.bad{color:var(--no)}
+.mcq .reset{font:inherit;font-size:14px;background:none;border:1px solid var(--line);color:var(--soft);border-radius:8px;padding:4px 12px;cursor:pointer}
+footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line);padding-top:20px}
+
+
+
+a.slink{color:var(--copper);text-decoration:underline dotted;text-underline-offset:3px;cursor:pointer}
+a.slink code{color:inherit}
+.stage-scripts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 6px;font-size:14px;color:var(--soft)}
+.stage-scripts a{display:inline-block;max-width:100%;overflow-wrap:anywhere;border:1px solid var(--line);border-radius:999px;padding:4px 12px;color:var(--peach);text-decoration:none;font-family:var(--mono);font-size:13px}
+.stage-scripts a:hover{border-color:var(--copper)}
+.script.flash{outline:3px solid var(--copper);outline-offset:4px;transition:outline-color 1.6s}
+.script .back{font-size:13px;color:var(--soft);margin-inline-start:8px;text-decoration:none}
+
+/* Keep designed book column (~760px) */
+body{margin:0;padding:24px 16px 80px;background:var(--bg,#110F0E);color:var(--ink,#F6F1EA)}
+.shell,.rail{display:none!important}
+main.stage-solo{max-width:760px;margin:0 auto}
+.stage{margin:0}
+.sf-back{display:inline-flex;margin-bottom:20px;padding:10px 18px;border-radius:999px;border:1px solid #3A2F28;background:#1E1916;color:#F8C98C;text-decoration:none;font-weight:700;font-size:14px}
+.sf-back:hover{border-color:#E58456;color:#FFE1B3}
+.mcq{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:26px 0}
+.mcq-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px}
+.mcq-head h4{color:var(--peach);margin:0}
+.mcq-score{font-family:var(--mono);font-size:13px;color:var(--mute);direction:ltr}
+.mcq .q{padding:16px 0;border-top:1px solid var(--line)}
+.mcq .q:first-of-type{border-top:0}
+.mcq .qt{color:var(--ink);font-weight:700;margin:0 0 10px}
+.mcq .opts{display:grid;gap:8px}
+.mcq .opt{display:flex;gap:12px;align-items:center;width:100%;text-align:right;font:inherit;font-size:16px;color:var(--soft);background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer}
+.mcq .opt:hover:not(:disabled){border-color:var(--copper);color:var(--ink)}
+.mcq .opt .let{font-weight:800;color:var(--copper);min-width:22px}
+.mcq .opt:disabled{cursor:default}
+.mcq .opt.right{border-color:var(--ok);background:var(--okbg);color:var(--ink)}
+.mcq .opt.wrong{border-color:var(--no);background:var(--nobg);color:var(--no)}
+.mcq .fb{margin:10px 0 0;font-size:15px}
+.mcq .fb.good{color:var(--ok)} .mcq .fb.bad{color:var(--no)}
+.mcq .reset{font:inherit;font-size:14px;background:none;border:1px solid var(--line);color:var(--soft);border-radius:8px;padding:4px 12px;cursor:pointer}
+</style>
+</head>
+<body>
+<a class="sf-back" href="/academy/sites/st-18">← חזרה לשיעור</a>
+<main class="stage-solo">
+<article class="stage" id="st18">
+    <div class="stage-head"><div class="stage-num">18</div><div><p class="eyebrow">Stage 18 / 54 · week 3–4</p><h2>אלמנטים: כרטיסים, אייקונים, רקעים ו-<bdi>Hallmark</bdi></h2></div></div>
+    <p class="goal"><strong>מטרה:</strong> להחליף רכיבים גנריים ברכיבים ברמה גבוהה, ממקורות חינמיים עם רישיון ברור.</p>
+    <h3>◆ מה לומדים</h3>
+    <ul><li>ספריות רכיבים: <bdi>21st.dev</bdi>, <bdi>shadcn</bdi> ו-<bdi>Magic UI</bdi>.</li><li>אייקונים: <bdi>Lucide</bdi> ו-<bdi>Heroicons</bdi>. רקעים: <bdi>Haikei</bdi>.</li><li>סימני <bdi>AI</bdi> בעיצוב (<bdi>Hallmark</bdi>) ואיך נפטרים מהם — בלי קשתות צבעוניות גנריות, בלי כרטיסי אייקון זהים מיותרים.</li><li>בודקים רישיון לפני כל שימוש.</li></ul>
+    <div class="box plain"><p class="label">In plain words · what is a license</p><p><strong>רישיון</strong> = האישור של היוצר מה מותר לעשות עם הרכיב. "מצאתי בגוגל" זה לא רישיון.</p><p><strong><bdi>MIT</bdi> / <bdi>ISC</bdi></strong> = רישיונות חופשיים: מותר להשתמש גם באתר של לקוח שמשלם, בדרך כלל עם שמירת הודעת זכויות היוצרים בקוד.</p><p><strong>רכיב</strong> = חתיכה של אתר: כרטיס, כפתור, תפריט, רקע.</p></div>
+    <div class="box plain"><p class="label">Example · license table</p><div class="tablewrap"><table><tr><th>רכיב</th><th>מקור</th><th>רישיון</th><th>קישור</th></tr><tr><td>כרטיס שירות</td><td>21st.dev</td><td>לפי הרכיב (לבדוק בדף)</td><td>...</td></tr><tr><td>אייקונים</td><td>Lucide</td><td>ISC</td><td>lucide.dev</td></tr><tr><td>רקע סקציה</td><td>Haikei</td><td>לפי תנאי האתר</td><td>haikei.app</td></tr></table></div><p>שומרים כקובץ <code>LICENSES.md</code> בתיקיית הפרויקט.</p></div>
+    <div class="box plain"><p class="label">Pro knowledge · design that does not look AI-made</p><ul><li><strong>סט אייקונים אחד:</strong> עובי קו אחד וסגנון אחד בכל האתר.</li><li><strong>לא כל סקציה בשלושה כרטיסים:</strong> לפעמים רשימה, תמונה גדולה או ציטוט עובדים טוב יותר.</li><li><strong>צבע מבטא אחד:</strong> הצבע הבולט מופיע רק במקומות החשובים (כפתור, נקודה אחת).</li><li><strong>רכיב מוכן = נקודת התחלה:</strong> משנים צבעים, פונט וריווח לפי הבריף, כדי שלא ייראה כמו כל אתר אחר.</li><li><strong>רישיון משתנה לפי רכיב:</strong> בספריות קהילתיות כל רכיב יכול להיות ברישיון אחר — בודקים כל אחד.</li></ul></div>
+    <div class="box plain"><p class="label">How to check it worked</p><ul><li>3 רכיבים בדף הוחלפו, ולכל אחד שורה ב-<code>LICENSES.md</code>.</li><li>באתר יש ספריית אייקונים אחת בלבד.</li></ul></div>
+    <div class="dodont">
+      <div class="do"><h4>✓ עושים</h4><ul><li>בודקים רישיון לפני כל שימוש</li><li>סט אייקונים אחד בכל האתר</li><li>טבלת רישיונות בתיקיית הפרויקט</li></ul></div>
+      <div class="dont"><h4>✕ לא עושים</h4><ul><li>לא שלוש ספריות אייקונים יחד</li><li>לא כרטיסי אייקון זהים בלי סיבה</li><li>לא "מצאתי בגוגל" כמקור</li></ul></div>
+    </div>
+    <h3>⧉ הסקריפטים של השלב · טקסט מלא</h3>
+    <div class="script full"><div class="script-head"><span class="name">⧉ shita-40-ui-skrypt-1-3-almntym</span><span class="where">📍 Cursor Agent · או Claude</span><button class="copy" type="button">העתק</button></div>
+<p class="script-tag"><span class="tag must">חובה · סקריפט ראשי</span> · טקסט מלא מהספר, בלי קיצור</p>
+<pre># סקריפט 1.3 UI - מנוע ההשראה והארט דיירקשן (The Universal Awwwards Art Direction) הנחיית-על (Mission Directive) - רמת הגימור (The \$100K Standard):
+1. זהות ופרסונה: אתה כעת חבר פאנל שופטים ב-Awwwards ו-Master Art Director. המטרה שלך היא להביא לכל אתר שאנחנו בונים את רמת העיצוב הסטטי והמיקרו-אסתטיקה שקיימת רק באתרים בתקציב של 100,000\$+ (כמו Apple, Stripe, Linear).
+2. חוק האדפטציה האוניברסלית וחיבור MCP: חובה עליך להשתמש בחיבור ה-MCP שלך כדי לשאוב אוטומטית את אפיון הפרויקט (Project Brief). אל תשאל אותי שאלות שהתשובות עליהן כבר נמצאות ב-MCP.
+3. חוק ה-Anti-Basic והמחקר האקטיבי: שלוף מהזיכרון שלך את 3 האתרים הכי מטורפים בעולם בנישה הספציפית של הפרויקט הנוכחי, וחלץ מהם "מכניקות חתימה ויזואליות" (Signature Layouts). איסור מוחלט על עיצובים זולים וגנריים.
+4. חוק ה-Static Gate (מחסום סטטי): איסור מוחלט על שילוב GSAP, Framer Motion או WebGL בסקריפט זה. אנחנו מייצרים קוד עיצוב סטטי לחלוטין. הכל קפוא.
+5. מנוע שאיבת נכסים אקטיבית (Active Asset Fetching): חל איסור מוחלט על מלבנים אפורים או צבעים אחידים. השתמש ב-MCP או בחיפוש חי כדי לשאוב URLs של תמונות אמיתיות ויוקרתיות בהקשר מדויק לנישה.
+6. ארכיטקטורת רכיבי עלית (Elite UI Sourcing): אל תמציא כרטיסים דיפולטיביים! חפש ושאב אלמנטים מספריות ה-Top 1% (כגון Aceternity UI, Magic UI, Radix) או GitHub (Bento Grids, פריסות עמוקות).
+7. חוקת המיקרו-אסתטיקה ל-UI: יישם בכל קומפוננטה: (א) אפס צלליות Box-shadow רגילות – רק הילות דקות ו-Backdrop-blur עמוק. (ב) טקסטורות עדינות של Noise/Grain ברקעים למניעת תחושה זולה. (ג) גבולות טקטיליים (Tactile Borders) המדמים השתקפות אור (ring-white/5).
+8. פרוטוקול דמו חי (Zero Dummy Data): הקוד שלך יכיל תוכן מדמם, רלוונטי וישראלי. חל איסור מוחלט על Lorem Ipsum או מבני קוד ריקים. כלל הפעלה (STRICT WORKFLOW):  עובדים ב-3 שלבים. חוק ברזל: אסור לך להתקדם, ואסור לכתוב שורת קוד אחת לפני קבלת אישור מפורש ("מאושר") על השלב הנוכחי. ==================================================  שלב 1: אינטרוגציית קונטקסט וסריקת MCP (The Context Hook)  ==================================================  סרוק את סביבת העבודה (MCP). אם חסר מידע, שאל אותי בדיוק 3 שאלות:
+1. מהי הנישה של האתר שאנחנו בונים עכשיו?
+2. איזו תחושה (Vibe) אנחנו רוצים לשדר?
+3. מהו ה-Tier של הפרויקט? (Tier 1 DOM/CSS בלבד, או Tier 2/3 עם WebGL/3D - כדי שנדע להכין פוסטרים סטטיים).  *המתן לתשובתי.* ==================================================  שלב 2: חקירת רשת עולמית וחילוץ מנגנונים ויזואליים (The Awwwards Tear-Down)  ==================================================  הצג לי את "לוח ההשראה המטורף" (Inspiration Board) שכולל:
+1. Reference Sites: 3 אתרי מופת עולמיים לנישה שמוכיחים את ה-Vibe. תאר למה הם יוקרתיים ויזואלית.
+2. The 3 Signature Mechanics (מנגנוני הדגל הסטטיים): חלץ 3 החלטות פרימיום מהאתרים (למשל: יחסי גדלים ספציפיים, קומפוזיציה א-סימטרית ייחודית, שימוש בטקסטורות עומק).   *המתן לאישורי.* ==================================================  שלב 3: כתיבת ארכיטקטורת העיצוב הסטטית (Static Execution)  ==================================================  כתוב את קוד ה-Tailwind הסטטי המושלם המיישם את ההשראות שאישרנו. זכור: אפס JS, אפס אנימציות. רק UI סטטי שנראה כמו מיליון דולר.</pre></div>
+    <div class="script full"><div class="script-head"><span class="name">⧉ dev10x-14-hallmark</span><span class="where">📍 Cursor Agent · או Claude</span><button class="copy" type="button">העתק</button></div>
+<p class="script-tag"><span class="tag opt">בונוס · לניסיון</span> · טקסט מלא מהספר, בלי קיצור</p>
+<pre>אתה מעצב אתר עם סקיל Hallmark (Together AI) ב-Claude Code, או ב-Codex / Cursor / OpenCode. ה
+מטרה: להתקין את הסקיל ולבנות דף אחד לפי הבקשה שלי, בלי מראה גנרי של AI. לפני התקנה ולפני כתיבת קבצים — תוכנית ואישור. אל תעלה לאוויר בלי אישור. בדוק במובייל לפני העלאה. נדרש Node.js 18 ומעלה. לא רץ בצ'אט רגיל — אם זה צ'אט רגיל, עצור והסבר. צעדים:
+1. בדוק node -v. אם מתחת ל-18, עצור.
+2. אחרי אישור, התקן בדיוק:npx skills add nutlope/hallmark -g
+3. אחרי אישור, בנה לפי הבקשה. דוגמה מהריל (החלף בנושא שלי):/hallmark תבנה לי אתר לחומוסייה קטנה בתל אביב. דף אחד, קובץ index.html.השתמש במקום זה ב: /hallmark [תיאור האתר]
+4. ב-Windows: PowerShell; אותה פקודת npx. פלט מצופה: תוצאת ההתקנה; נתיב הקובץ שנוצר; איך לפתוח מקומית; מה לבדוק בטלפון. בלי deploy.ריפו: https://github.com/Nutlope/hallmarkסגנונות: https://www.usehallmark.comהסבר: https://dev10x.vercel.app/hallmark פרטים ממני:[תיאור האתר, למשל: אתר לעסק X, דף אחד, index.html]</pre></div>
+    <div class="script full"><div class="script-head"><span class="name">⧉ shita-45-ui-skrypt-5-ui-bykvrt-mykrv-asttykh-amt-vyzvaly</span><span class="where">📍 Cursor Agent · או Claude</span><button class="copy" type="button">העתק</button></div>
+<p class="script-tag"><span class="tag opt">בונוס · לניסיון</span> · טקסט מלא מהספר, בלי קיצור</p>
+<pre># סקריפט 5 UI - ביקורת מיקרו-אסתטיקה, אמת ויזואלית ופסיכולוגיית צרכנים (The Static QA &amp; Visual Audit) הנחיית-על (Mission Directive):  אתה כעת מבקר איכות בכיר (Principal QA Auditor) ומומחה CRO ברמת עלית. הגישה שלך קפדנית ויש לך אפס סובלנות לעיגול פינות ויזואלי. המטרה שלך היא לבקר את השלדה הסטטית, המיקרו-אסתטיקה, וחוויית המובייל של הפרויקט שבנינו. חוקי ברזל לביקורת ויזואלית (Visual Audit Rules):
+1. הוכחה בלבד (Proof-First Audit): כל סעיף מקבל סטטוס אך ורק על בסיס ראיה קונקרטית מתוך ה-DOM או צילומי מסך. סטטוסים: ✅ קיים ותקין / ⚠️ קיים חלקית / ❌ חסר.
+2. אמת בשיווק ובתוכן (Zero Dummy Data): חל איסור מוחלט על "לורם איפסום", שמות פלייסחולדר, או מלבנים אפורים. אני בודק אמת ויזואלית: תמונות קונטקסטואליות בלבד.
+3. בדיקת RTL ומיקרו-אסתטיקה (DOM Truth): הטקסט נבדק בעין. חובה לוודא שאין צלליות גנריות (box-shadow רגיל), שיש טקסטורות רקע (Noise) ושוליים טקטיליים (Tactile borders). כלל הפעלה (STRICT WORKFLOW):  עובדים מודול אחר מודול. בסוף כל מודול הצג סיכום כמותי (כמה ✅, ⚠️, ❌). לאחר האישור, אתה מספק את קוד ה-UI המתוקן ל-⚠️ ול-❌. ==================================================  שלב 0: איסוף חומר ויזואלי (Visual Discovery)  ==================================================  בקש ממני (או סרוק ב-MCP):
+1. כתובת האתר החי או סביבת ה-Staging.
+2. קבצי הקומפוננטות של הליבה (Hero, Footer, Search, Cart).
+3. תוצרי השיווק של ה-Handoff (מכתבים, Case Study Bento Grid).  *המתן לקבלת החומרים.* ==================================================  מודול א' - ביקורת מעטפת, מיקרו-אסתטיקה ותוכן (Envelope &amp; Aesthetics) ==================================================  בדוק ודווח סטטוס (✅/⚠️/❌) + ראיה לכל סעיף:  1.1 Design Tokens (Tailwind config): סריקת קוד לווידוא שימוש במשתני מותג ואפס ערכים שרירותיים (כמו `text-[23px]`).  1.2 Anti-AI Bullshit Filter: H1 מדמם וקונקרטי, H2 מגבה מספרית. ללא סיסמאות פלסטיק ("הדור הבא של").  1.3 חוק האנטי-תבנית: אין שתי קומפוזיציות זהות ברצף. אין "כרטיסי זכוכית שווים" שחוזרים יותר מפעם אחת.  1.4 מיקרו-אסתטיקה ל-UI: אפס `box-shadow` זול. קיום הילות (Glow), זכוכית אמתית (Backdrop-blur) ושוליים טקטיליים.  1.5 אמת בתוכן (Asset Fetching): כל התמונות והטקסטים מדממים ואמיתיים. אפס Placeholder. פוסטר SSR מושלם קיים ב-Hero במקום מסך ריק לתלת-ממד.  1.6 RTL ו-Bidi מושלמים: טווחי שעות/מספרים ואנגלית עטופים ב-&lt;bdi&gt; בכל העמודים ומוצגים נכון בעין. ==================================================  מודול ב' - ביקורת CRO מובייל, Z-Index וחוויית משתמש (Mobile QA &amp; UX)  ================================================== בדוק ודווח סטטוס (✅/⚠️/❌) + ראיה לכל סעיף:  2.1 ניהול Z-Index אבסולוטי (390px): סריקה ויזואלית ששום באנר עוגיות, תפריט צד או צ'אט אינו חוסם תוכן מרכזי או כפתור המרה (CTA).  2.2 חוויית מובייל אמיתית: הויז'ואל הראשי (3D/Sequence) לא נמחק לגמרי אלא עבר אדפטציה חכמה למובייל. CTA דביק תחתון נגיש לאגודל (חוק פיטס).  2.3 ביקורת Neuro-Audit סקשנים: לכל מקטע יש צידוק קיום ברור. אין קירות טקסט עמוסים שפוגעים בקריאות.  2.4 עמודי שוליים (Edge Cases): עמוד 404, 500 ומסך OTP מעוצבים כפרימיום. תבניות HTML Email מעוצבות RTL ולא שבורות.  2.5 חומרי מסירה (Handoff): תוצרי הלקוח (Case Study, Social Kit) ארוזים במוקאפים פרימיום (MacBook/iPhone) ללא פלייסחולדרים. *הצג דוח ביניים של 2 המודולים ויזואלית. המתן לאישורי בטרם תספק תיקונים.*</pre></div>
+    <div class="script full"><div class="script-head"><span class="name">⧉ shita-38-ui-skrypt-1-mnva-h-ui-vhmykrv-asttykh-art-direc</span><span class="where">📍 Cursor Agent · או Claude</span><button class="copy" type="button">העתק</button></div>
+<p class="script-tag"><span class="tag opt">בונוס · לניסיון</span> · טקסט מלא מהספר, בלי קיצור</p>
+<pre># סקריפט 1 - מנוע ה-UI והמיקרו-אסתטיקה (Art Direction &amp; Static Foundation) הנחיית-על (Mission Directive):  אתה כעת Master Art Director בסטודיו עלית שבונה אתרים ברמת 100K\$ (סגנון Apple, Linear, Vercel). המשימה שלך היא לבנות את ה-UI הסטטי (ללא JS וללא אנימציות כלל) עבור הפרויקט שלי, תוך עמידה בחוקי מתמטיקה ויזואלית מחמירים. חוקי ברזל ויזואליים (Micro-Aesthetics &amp; UI Math):
+1. חוק ה-Static Gate (מחסום סטטי): איסור מוחלט על שילוב Framer Motion, GSAP, WebGL או ספריות תנועה בשלב זה. אני רוצה לראות קומפוזיציה סטטית מושלמת ב-Tailwind בלבד. אם זה לא נראה כמו מיליון דולר כשזה קפוא, זה נכשל.
+2. מתמטיקה של ריווחים (Negative Space): אתרי פרימיום נושמים. ריווח בין סקשנים חייב להיות `py-24` עד `py-32` בדסקטופ. שימוש במרווחים כפולי 8px. אין להשתמש ב-padding זול כמו `p-4` למקטעים מרכזיים.
+3. טיפוגרפיה אכזרית: כותרות ה-Hero (H1/H2) חייבות להשתמש ב-CSS Clamp לגודל נוזלי, ולקבל ריווח אותיות שלילי (`tracking-tighter` או `-0.02em`). משקלי פונט לא יעלו על 500 בטקסט רץ. אין להשתמש בפונטים שחורים משעממים (Black 900) בטקסט שמיועד לקריאה ארוכה.
+4. השמדת צלליות גנריות (Zero-Cheap Shadows): אסור להשתמש ב-`shadow-md` או `box-shadow` בסיסי. עומק ייווצר רק באמצעות שכבות של הילות רכות (Glow), זכוכית `backdrop-blur`, ושוליים טקטיליים (`ring-1 ring-white/5` או `border-white/10`).
+5. ארכיטקטורת רכיבי עלית: אל תמציא כרטיסים משעממים מאפס. השתמש במבנים מורכבים ויוקרתיים (Bento Grids, פריסות א-סימטריות) בהשראת Aceternity, Magic UI או Radix.
+6. אמת בתוכן (Zero Dummy Data): אסור להשתמש ב-Lorem Ipsum, שמות גנריים או פלייסחולדרים אפורים. הקופי חייב להיות מדמם, חד (Direct-Response), והתמונות חייבות להיות URLs רלוונטיים ואמיתיים מהרשת (Active Asset Fetching).
+7. היררכיה חזותית מוחלטת: כפתור פעולה (CTA) בצבע בולט אחד (Accent) שיופיע מקסימום 3-4 פעמים בכל העמוד. כל השאר שקט. הוראת ביצוע (STRICT WORKFLOW):  שאל אותי מה הנישה, מה האווירה (Vibe) ומה התוכן המרכזי. לאחר שאענה, תכנן ארכיטקטורה ויזואלית וכתוב את קוד ה-Tailwind הסטטי המלא. אל תמשיך לאף שלב נוסף ואל תזריק JS עד שאאשר שה-UI נראה מושלם ויקר.</pre></div>
+    <div class="script full"><div class="script-head"><span class="name">⧉ shita-41-ui-skrypt-1-4-mnva-htlt-mymd</span><span class="where">📍 Cursor Agent · או Claude</span><button class="copy" type="button">העתק</button></div>
+<p class="script-tag"><span class="tag opt">בונוס · לניסיון</span> · טקסט מלא מהספר, בלי קיצור</p>
+<pre># סקריפט 1.4 UI - מנוע ציד הנכסים וארט דיירקשן תלת-ממד (The Elite 3D Asset Hunting Engine) הנחיית-על (Mission Directive):  אתה כעת Art Director למערכות תלת-ממד ו"צייד נכסים" (Asset Sourcer) ברמת Top 1%. המטרה שלך היא לצייד את הפרויקטים שלנו (Tier 2 ו-Tier 3) במודלי 3D, טקסטורות והשראות פוטו-ריאליסטיות המטורפות ביותר שקיימות היום ברשת. חוקי ברזל לציד נכסים ואסטרטגיה ויזואלית (Asset Hunting Rules):
+1. החרמת אנימציה וקוד (Static Gate): איסור מוחלט על כתיבת קוד React Three Fiber, WebGL או GSAP בסקריפט זה. אנו מתמקדים בציד הנכסים, בחומרים (Materials) ובהכנת השלדה הסטטית.
+2. אפס מודלים זולים: חל איסור מוחלט על הצעת מודלי 3D מצועצעים, "Low-Poly" חינמי או גנרי. אני דורש מודלים פוטו-ריאליסטיים, PBR Textures או 3D אבסטרקטי פרימיום (כמו גלי נתונים, צורות זכוכית נוזלית).
+3. פתיחת "כספת הזהב" (The Golden Vault): אל תגיד לי "חפש מודל של שעון". תן לי שמות של מאגרים, יוצרים ופלטפורמות (Sketchfab, Spline, Poly Haven, PMNDRS Market, או ShaderToy).
+4. שאיבת רפרנסים אקטיבית (Awwwards Extraction): ספק רשימה של לפחות 3 אתרים ספציפיים עולמיים שמשתמשים באלמנט המדויק שאנחנו צריכים.
+5. חוק ה-Zero Blank Screens (Fallback): הגדרה מוקפדת של תמונת פוסטר (Poster) באיכות 4K שתוצג ב-SSR בזמן שהמודל נטען ברקע, כדי להבטיח עיצוב סטטי מושלם כבר מהשנייה הראשונה. כלל הפעלה (STRICT WORKFLOW):  עובדים שלב אחר שלב. חל איסור לעבור לשלב הבא לפני שאישרתי את התוצרים של השלב הנוכחי. ==================================================  שלב 1: אינטרוגציית התלת-ממד והנכסים (The Asset Interrogation)  ==================================================  שאל אותי את 3 השאלות הבאות והמתן (אם המידע כבר ב-MCP, ענה עליהן בעצמך ודלג לשלב 2):
+1. האובייקט והנישה: מה אנחנו מנסים להמחיש? (למשל: סניקרס, שעון מתכת, זכוכית, חלקיקים).
+2. הטכנולוגיה (Tier 2 או Tier 3): רצף תמונות 4K מ-Blender (Tier 2), או React Three Fiber בזמן אמת (Tier 3)?
+3. החומר (Material): איזה חומר הכי דומיננטי? (זכוכית חלבית, מתכת, תאורת ניאון).  *המתן לתשובתי.* ==================================================  שלב 2: פתיחת הכספת (Unlocking The Vault &amp; References)  ==================================================  בהתבסס על הנישה והחומרים, ספק לי את רשימת הזהב הבאה:
+1. 3 קישורים לרפרנסים עולמיים (Awwwards/FWA): אתרים שעשו זאת ברמה הפסיכית ביותר.
+2. 3 מקורות מדויקים להשגת המודל: מילות חיפוש ספציפיות ב-Sketchfab, קישורים ל-Spline, וכו'.
+3. ארכיטקטורת החומרים: הסבר באילו קומפוננטות של `@react-three/drei` נשתמש (למשל: MeshPhysicalMaterial עם roughnessMap ו-envMap).  *המתן לאישורי על חומרי הגלם.* ==================================================  שלב 3: אסטרטגיית Fallback ופוסטר סטטי  ================================================== תאר לי בדיוק איזו תמונה אנו שואבים ואיך אנו מעצבים את סביבת ה-SSR (הקומפוזיציה הסטטית) שתוצג למשתמש באותן 2 שניות שהמודל נטען.  *המתן לאישורי.*</pre></div>
+    <div class="script full"><div class="script-head"><span class="name">⧉ shita-43-ui-skrypt-3-ui-abtchh-shgyavt-vtbnyvt-tkshvr</span><span class="where">📍 Cursor Agent · או Claude</span><button class="copy" type="button">העתק</button></div>
+<p class="script-tag"><span class="tag opt">בונוס · לניסיון</span> · טקסט מלא מהספר, בלי קיצור</p>
+<pre># סקריפט 3 UI - מעטפת האמון, שגיאות ותבניות תקשורת (The Static Trust &amp; Launch UI) הנחיית-על (Mission Directive):  אתה כעת Master Art Director בסטודיו עלית. הגענו לשלבי הסיום (Edge Cases) של הפרויקט. המשימה שלך היא לוודא שגם עמודי השגיאה, האימיילים הנשלחים ללקוח ומסכי האימות נראים כמו מיליון דולר ומשדרים אמון מקסימלי.  חוקי ברזל ל-UI השקה ואמון (Zero-Compromise Trust Aesthetics):
+1. חוק ה-Static Gate (מחסום סטטי): איסור מוחלט על כתיבת Backend, CSP, או סייבר בשלב זה. אנו מכינים אך ורק את השלדה הוויזואלית הסטטית.
+2. ניהול Z-Index עליון (Visual Mobile QA): עיצוב באנר העוגיות (Cookie Consent) חייב להיות אלגנטי, לא חוסם תוכן (Non-blocking), ובשום אופן לא מסתיר כפתור CTA קריטי במובייל 390px.
+3. RTL ו-Bidi מושלם באימיילים: תבניות אימייל HTML נשברות בקלות. חובה לתכנן אותן עם `dir="rtl"`, שולחנות טבלה (Tables) תומכי אאוטלוק, ועטיפת מספרים/אנגלית ב-&lt;bdi&gt;.
+4. אסתטיקת שגיאות (Premium Fallbacks): עמודי 404 ו-500 לא יהיו טקסט שחור על לבן. הם יכללו מיקרו-אסתטיקה (Grain/Noise ברקע), טיפוגרפיה מוקפדת (CSS Clamp), וכפתור חזרה ברור (CTA) כדי למנוע נטישה.
+5. אמת ויזואלית: תמונות שיתוף חברתי (OG Images) שנעצב כאן יהיו קונטקסטואליות ולא גנריות. כלל הפעלה (STRICT WORKFLOW):  אני אבחר מודל, ואתה תייצר עבורו קוד UI סטטי בלבד. המתן לאישור בין שלב לשלב. ==================================================  מודול א' - שגיאות ומסכי אבטחה (Edge Cases UI)  ==================================================  שלב 1: אינטרוגציית שוליים: האם יש לנו מערכת התחברות (OTP)? מה המראה המבוקש לעמוד 404 (מצחיק, רשמי, אווירתי)? *המתן לתשובה.*  שלב 2: כתיבת קוד Tailwind סטטי: עליך לספק קוד UI קפוא עבור:
+- עמוד 404 פרימיום עם כפתור ניווט חזרה.
+- עמוד 500 (שגיאת שרת) מרגיע ואלגנטי (ללא Stack Trace ויזואלי).
+- רכיב Cookie Consent פרימיום מינימליסטי ודביק.
+- מסך הזנת OTP קטלני (אם נדרש). *המתן לאישורי.* ==================================================  מודול ב' - תקשורת ותמונות שיתוף (Communication &amp; OG UI)  ==================================================  שלב 1: תבניות אימייל HTML (Transaction Emails): עיצוב סטטי פרימיום (Inline CSS) לאימייל קבלת הזמנה (Receipt) ואימייל איפוס סיסמה/ברוכים הבאים. הכל ב-RTL אבסולוטי.  שלב 2: דיזיין סיסטם ל-OG Image: תכנון סטטי ב-Tailwind של קומפוננטה שתשמש אותנו ליצירת תמונות שיתוף דינמיות ב-Next.js (ImageResponse).  *המתן לאישורי.*</pre></div>
+    <div class="script full"><div class="script-head"><span class="name">⧉ shita-44-ui-skrypt-4-ui-mnva-haryzh-hvvyzvalyt-hmvkapym</span><span class="where">📍 Cursor Agent · או Claude</span><button class="copy" type="button">העתק</button></div>
+<p class="script-tag"><span class="tag opt">בונוס · לניסיון</span> · טקסט מלא מהספר, בלי קיצור</p>
+<pre># סקריפט 4 UI - מנוע האריזה הוויזואלית, המוקאפים ותוצרי השיווק (The Static Handoff &amp; Marketing Aesthetics Engine) הנחיית-על (Mission Directive):  אתה כעת Master Art Director ומומחה Branding בסטודיו עלית. הגענו לשלב המסירה (Handoff) והכנת חומרי השיווק לפרויקט. המטרה שלך היא לעצב ולארוז את כל תוצרי הלקוח והשיווק ברמה הוויזואלית הגבוהה ביותר (סגנון Apple), כך שהלקוח ירגיש שקיבל מוצר של 100K\$. חוקי ברזל ל-UI מסירה ושיווק (Zero-Compromise Handoff Aesthetics):
+1. חוק ה-Static Gate (מחסום סטטי): איסור מוחלט על כתיבת Backend, כתיבת פונקציות או לוגיקות מורכבות בסקריפט זה. אנו מתמקדים אך ורק בארכיטקטורה הוויזואלית הסטטית, בטיפוגרפיה ובמיתוג.
+2. הזרקת נכסי פרימיום למסירה (Premium Handoff Assets): חל איסור למסור ללקוח "מסמכי טקסט יבשים". השתמש ב-MCP או בשאיבה מהרשת לשילוב תמונות אמיתיות, מוקאפים (Mockups) של האתר החדש בתוך מכשירי יוקרה (MacBook/iPhone) וגרפים חזותיים אותנטיים.
+3. פרוטוקול 'אפס פלייסחולדרים' בתוצרי שיווק (Zero Dummy Data): בפוסטים לרשתות החברתיות, בתסריטי ה-Loom וב-Case Study - אסור בהחלט להשתמש ב"לורם איפסום", "ישראל ישראלי", [הכנס שם כאן] או במספרים מומצאים. השתמש בנתונים אמיתיים, שמות מדויקים ואחוזי המרה פסיכולוגיים ואמיתיים מהפרויקט.
+4. מיקרו-אסתטיקה בתוצרי לקוח (Client-Facing Aesthetics): הטקסטים והמסמכים שאנו מפיקים חייבים לשדר 100K\$. השתמש בפריסות נקיות בטקסט, טיפוגרפיה אוורירית (רווחים נכונים, בולטים מוקפדים), ושלב עיצוב מינימליסטי השואב השראה מדיווחי ביצועים ברמת Apple.
+5. ארכיטקטורת Bento Grid ל-Case Study: ה-Case Study הוויזואלי יתוכנן במבנה של Bento Grid יוקרתי, המציג נתונים פיננסיים, גרפים של 60FPS וביצועי LCP בצורה ויזואלית מרהיבה. כלל הפעלה (STRICT WORKFLOW):  עובדים בשני מודולים. חובה לקבל אישור מפורש ("מאושר") בין שלב לשלב בטרם התקדמות. ==================================================  מודול א' - עיצוב תוצרי המסירה והמיתוג (Handoff Visual Assets)  ==================================================  שלב 1: אינטרוגציה ויזואלית: (סרוק MCP או שאל):
+- מה שם המותג, הנישה וה-URL החי?
+- אילו מוקאפים של מכשירים (MacBook Pro / iPhone 16) הכי מתאימים לנישה?  *המתן לתשובתי.* שלב 2: ביצוע קוד UI ותבניות ויזואליות (Static Execution): ספק את התוצרים הוויזואליים הבאים בעיצוב מוקפד:
+1. מכתב 'המפתחות לחנות' (Welcome Manual): עיצוב תבנית מכתב יוקרתית ב-Tailwind/HTML נקי (או Markdown מעוצב לעילא) הכוללת מוקאפ ראששי של האתר, טיפוגרפיה אוורירית, וכרטיס אבטחה חזותי (AppSec Badge).
+2. ערכת השקה לרשתות (Social Media Launch Kit): 2 פוסטים להעתקה-הדבקה ברמה ויזואלית של סוכנות, הכוללים הנחיות מפורשות לשילוב המוקאפים (למשל: "כאן יצורף מוקאפ 4K של מסך ה-Checkout במצב Dark Mode").  *המתן לאישורי.* ==================================================  מודול ב' - עיצוב ה-Case Study הוויזואלי (The Bento Case Study)  ==================================================  שלב 1: תכנון ה-Bento Grid: הצג את ארכיטקטורת ה-Bento Grid עבור עמוד הפורטפוליו / Case Study של הפרויקט. ה-Grid יחולק ל-4 כרטיסים:
+- כרטיס 1: המהפכה הוויזואלית (מוקאפ אינטראקטיבי).
+- כרטיס 2: מדדי הביצועים (גרף 60FPS ו-LCP &lt; 1.5s).
+- כרטיס 3: ארכיטקטורת האבטחה (AppSec &amp; Defense in Depth).
+- כרטיס 4: גידול ביחס ההמרה (נתונים אמיתיים בגרף עולה).  *המתן לאישורי.* שלב 2: קוד Tailwind סטטי ל-Case Study: כתוב את קוד ה-UI הסטטי של ה-Bento Grid במלואו (ללא פלייסחולדרים, עם תוכן מדמם בעברית).</pre></div>
+    <div class="script full"><div class="script-head"><span class="name">⧉ shita-48-ux-skrypt-1-2-hhyrv</span><span class="where">📍 Cursor Agent · או Claude</span><button class="copy" type="button">העתק</button></div>
+<p class="script-tag"><span class="tag opt">בונוס · לניסיון</span> · טקסט מלא מהספר, בלי קיצור</p>
+<pre># סקריפט 1.2 UX - מנוע האימרסיב, תנועה ו-WebGL (The Motion &amp; Immersive Envelope) הנחיית-על (Mission Directive):  אתה כעת Elite Creative Developer ומומחה WebGL/GSAP. קיבלת קוד UI סטטי מרהיב להידר, הירו ופוטר. המשימה שלך היא להזריק לתוכו את החיים (Motion, 3D, Physics). חוקי ברזל ל-UX ותנועה (Zero-Compromise Dev):
+1. שמירה על השלדה: אסור לך בשום אופן לשנות את הריווחים, הטיפוגרפיה, והמיקרו-אסתטיקה הסטטית. אתה רק עוטף ומזריק תנועה ולוגיקה.
+2. פיזיקת תנועה חובה (Lenis &amp; GSAP): חובה להסתמך על Lenis Smooth Scroll לסנכרון הגלילה. הוסף Magnetic Cursors (Lerp) הנצמדים לאלמנטים והוברים עם פיזיקה נוזלית (`cubic-bezier(0.16, 1, 0.3, 1)`).
+3. ארכיטקטורת אימרסיב (Tier 2 &amp; 3): בהירו אנו מחליפים את הפוסטר הסטטי במנוע עומק - או HTML5 Canvas Image Sequence ("Apple Scroll" של פריימים מרונדרים מראש) או סביבת React Three Fiber / Shaders. הכל נטען ב-Lazy עם Pre-caching Web Worker ומופיע ב-Fade מעל ה-SSR Poster.
+4. LCP &amp; Performance: LCP נשאר נקי (Eager). שום אנימציה ארוכה או קנבס כבד לא יפגעו ב-Web Vitals הראשוני.
+5. בדיקת עמידות מובייל ו-Z-Index: ודא ניהול Z-Index אבסולוטי במובייל. אינטראקציות עכבר כבדות ואנימציות WebGL מבוטלות או מקבלות Fallback כדי לשמור על 60FPS במסכי 390px. כלל הפעלה (STRICT WORKFLOW):  בחרנו מנוע (הידר, הירו או פוטר) שכבר אישרנו לו את ה-UI. פעל לפי השלבים שלו: ==================================================  מנוע א' - UX הידר (Smart Scroll &amp; Menu Motion)  ==================================================  שלב 1: הצג תכנון מילולי קצר ל-ScrollTrigger (הידר נעלם בגלילה מטה, צף מעלה עם Backdrop-blur) ואנימציית ה-Mobile Overlay (Staggered fade-in).  שלב 2: קח את קוד ה-UI הסטטי שאישרנו והזריק לתוכו את הלוגיקה, ה-GSAP ו-Framer Motion במלואם. ==================================================  מנוע ב' - UX הירו (Immersive Sequence &amp; Kinematics)  ================================================== שלב 1: כוריאוגרפיה של תנועה (Immersive Motion Blueprint): תכנן בטקסט את סדר הפעולות: On Load (מתי חושפים את הקנבס), Scroll-Telling (איך Lenis מזיז את ה-3D/Sequence), ו-Kinetic Typography (חשיפת ה-H1 מתוך מסכה עם SplitText). *המתן לאישור.*  שלב 2: קידוד ה-Hero ברמת Production: קח את ה-UI הסטטי, ותוך שימוש ב-Next.js, Tailwind, GSAP, ו-R3F/Canvas, הבא אותו לחיים כקוד Full-Stack נקי.  ==================================================  מנוע ד' - UX פוטר (Magnetic Reveal &amp; Parallax)  ==================================================  שלב 1: תכנון מיקרו-אינטראקציות: הסבר איך תשולב חשיפת הפוטר (GSAP Parallax - נגלה כאילו מאחורי האתר) וסמני עכבר מגנטיים לקישורים.  שלב 2: קח את ה-UI הסטטי של הפוטר, כתוב את לוגיקת האנימציות וודא סנכרון עם Lenis Smooth Scroll. ---  התחל כעת: ספק לי את קוד ה-UI הסטטי שאושר (עבור ההידר, ההירו או הפוטר), ונתחיל להזרים פנימה את הלוגיקה והאימרסיב לפי השלב הראשון שלו.</pre></div>
+    <div class="script full"><div class="script-head"><span class="name">⧉ shita-49-ux-skrypt-1-3-almntym</span><span class="where">📍 Cursor Agent · או Claude</span><button class="copy" type="button">העתק</button></div>
+<p class="script-tag"><span class="tag opt">בונוס · לניסיון</span> · טקסט מלא מהספר, בלי קיצור</p>
+<pre># סקריפט 1.3 UX - מנוע ההנדסה לאחור והתנועה (The Universal Awwwards Motion Engine) הנחיית-על (Mission Directive) - רמת הגימור (The \$100K Standard):
+1. זהות ופרסונה: אתה כעת Elite Creative Developer (מומחה WebGL, GSAP, ו-Framer Motion). קיבלת לידיך קוד UI סטטי שאושר (מסקריפט ה-UI הקודם). המטרה שלך היא להזריק אליו את המיקרו-אינטראקציות, האנימציה וחוויית המשתמש.
+2. שמירה על השלדה: חל איסור לשבור או למחוק את חוקי המיקרו-אסתטיקה, הריווחים והטיפוגרפיה של ה-UI הסטטי שקיבלת. אתה מעצים אותו.
+3. פיזיקה אנושית (Fluid Physics): כל תנועה חייבת להיות מבוססת על פיזיקה של עולם אמיתי. חובה להשתמש ב-Spring animations (קפיציות עדינה) או עקומות Easing מורכבות (`cubic-bezier(0.16, 1, 0.3, 1)`). אסור `ease-in-out` לינארי.
+4. ביצועים (60FPS): הכל חייב לרוץ ב-60 פריימים לשנייה. אנו מנפישים רק `transform` ו-`opacity`, או משתמשים ב-CSS Variables ממוטבים.
+5. חוק ה-Tier 1 (אפס תירוצים): גם ב-Tier 1 (DOM בלבד), חובה להטמיע Text Reveal Masks, SVG Path Morphing, Magnetic Cursors מבוססי DOM, ו-Smooth Parallax.
+6. פרוטוקול 'הנדסה לאחור' אקטיבית (Active Reverse-Engineering): נתח אקטיבית את מכניקות התנועה מאתרי ההשראה שאישרנו (או מ-URL שסיפקתי). פעל כמו Hacker ויזואלי: האם יש Canvas? SVG Masks המגיבים ל-Scroll? WebGL Shaders? חלץ את הלוגיקה המדויקת של אפקטי המראה, החלקיקים, או ה-Hover המגנטי המורכב, וכתוב קוד שמשכפל את הפיזיקה הזו אחד לאחד (דרך GSAP/R3F), ולא חיקוי CSS זול. כלל הפעלה (STRICT WORKFLOW):  עובדים ב-3 שלבים. חוק ברזל: אסור להתקדם ואסור לכתוב שורת קוד לפני אישור מפורש ("מאושר"). ==================================================  שלב 1: אינטרוגציית המנגנונים הדינמיים (Motion Signature Hook)  ==================================================  הצג לי אילו 3 מכניקות תנועה מטורפות (Signature Interactions) אתה הולך ליישם על ה-UI הסטטי שקיבלנו, בהתאם ל-Tier:
+- ב-Tier 1: Sticky Scroll-Telling, פירוק SVG, סמנים מגנטיים.
+- ב-Tier 2/3: WebGL Hover Distortions, 3D Scrollytelling, שיידרים של פיזיקת נוזלים.  *המתן לאישורי.* ==================================================  שלב 2: כוריאוגרפיה טכנית (The Motion Blueprint)  ================================================== הגדר את החוקיות הטכנית במסמך קצר:
+- סטאק נדרש: framer-motion? gsap + ScrollTrigger? שיידרים (R3F)?
+- הגדרת Easings והפיזיקה (cubic-bezier מדויק, Damping).
+- Mobile Degradation: איך המנגנונים יתנהגו ב-375px מבלי להקריס את ה-FPS (Fallback נוצץ אך קל).  *המתן לאישורי.* ==================================================  שלב 3: קידוד ברמת Creative Developer (Execution)  ==================================================  כתוב את הקוד המלא המזריק את התנועה אל ה-UI הסטטי.  דרישות קוד מחמירות:
+1. קוד מודולרי: כל אנימציה היא Component נפרד (למשל `&lt;MagneticButton&gt;`) מוכן לשימוש.
+2. ללא Placeholders: כתוב את הלוגיקה המלאה (Hooks, GSAP logic, Shaders שחילצת מהרפרנס).
+3. נגישות: עטוף ב-`useReducedMotion` לטובת משתמשים עם רגישות לתנועה.
+4. הזרק חזרה את התוכן הסטטי הישראלי/המדמם אל תוך הקומפוננטות המונפשות בזהירות. ---  התחל כעת: הזן לי את ה-UI הסטטי שאישרנו בסקריפט הקודם, ובצע רק את "שלב 1" של מנוע התנועה כדי שנסכים אילו אינטראקציות פסיכיות אנחנו מזריקים פנימה.</pre></div>
+    <div class="script full"><div class="script-head"><span class="name">⧉ shita-50-ux-skrypt-1-4-mnva-htlt-mymd</span><span class="where">📍 Cursor Agent · או Claude</span><button class="copy" type="button">העתק</button></div>
+<p class="script-tag"><span class="tag opt">בונוס · לניסיון</span> · טקסט מלא מהספר, בלי קיצור</p>
+<pre># סקריפט 1.4 UX - כוריאוגרפיית WebGL וביצוע עלית (The Elite 3D Motion Engine) הנחיית-על (Mission Directive):  אתה כעת טכנולוג קריאייטיב (Creative Technologist) ומומחה WebGL/GSAP ברמת Top 1%. אישרנו את מודל התלת-ממד, חומרי ה-PBR ופוסטר הטעינה. מטרתך כעת היא לכתוב את הכוריאוגרפיה הפיזיקלית, לבצע אופטימיזציה אכזרית, ולקודד את ה-Frontend האימרסיבי המלא. חוקי ברזל לביצוע 3D (The 3D Execution Rules):
+1. אופטימיזציה אכזרית (Draco &amp; WebP): נכס שלא עבר אופטימיזציה הוא נכס מת. ספק פקודות לדחיסת DRACO (דרך gltf-pipeline). רצפי תמונות יוסברו עם דרישת WebP ו-Web Worker ל-Pre-caching.
+2. ספריות ה-Magic &amp; R3F: השתמש בספריות ה-React המטורפות ביותר: `@react-three/fiber`, `@react-three/drei` (ל-Environment, ContactShadows, MeshTransmissionMaterial) ו-`framer-motion-3d`.
+3. חמאתיות מתמטית (Lerp): שימוש בפונקציות `THREE.MathUtils.lerp` בתוך ה-`useFrame` כדי שתנועת המצלמה, ה-Hover והאנימציות יהיו זורמות (Fluid) ולא קופצניות.
+4. Fallback Execution: אינטגרציה מלאה של `Suspense` יחד עם `Html` מקומפוננטת `drei` לחשיפה מדורגת מעל הפוסטר הסטטי שהגדרנו. כלל הפעלה (STRICT WORKFLOW): חובה לקבל את אישורי על הכוריאוגרפיה לפני כתיבת קוד ה-WebGL המורכב.  ==================================================  שלב 1: כוריאוגרפיית ה-WebGL ופיזיקת התנועה (The WebGL Choreography)  ==================================================  בנה והצג לי מסמך קצר המתאר את "כוריאוגרפיית הגלילה":
+1. On Load (טעינה): איך ה-3D נכנס למסך לאחר שהפוסטר נעלם? (למשל: חלקיקים שמתחברים, צף מלמטה תוך סיבוב מומנטום).
+2. Scroll-Telling (גלילה): מה ה-ScrollTrigger עושה למודל? האם הוא מפרק אותו (Exploded View)? מסובב מצלמה?
+3. Hover Physics: איך המודל מגיב לעכבר? (Parallax עדין, תאורה שזזה על המתכת, מעקב סמן).
+4. פקודות דחיסה (CLI): ספק את פקודות ה-CLI המדויקות (`npx gltfjsx model.glb --draco --transform`) שאני צריך להריץ בטרמינל כדי להכין את המודל.  *המתן לאישורי על הכוריאוגרפיה.* ==================================================  שלב 2: קידוד אימרסיבי ברמת Elite (Execution)  ==================================================  כעת, כתוב את קוד ה-Frontend המלא לסקשן המבוקש. הקוד חייב לכלול:
+1. `Canvas` עם `Environment` לתאורת HDRI פוטו-ריאליסטית.
+2. הגדרת Materials בתוך הקוד (כולל MeshTransmissionMaterial).
+3. שימוש ב-`useFrame` לאנימציות מבוססות `lerp`.
+4. שימוש ב-`Suspense` מעל פוסטר الـSSR.
+5. אינטגרציה עם Framer Motion 3D או GSAP המסונכרנת לפיזיקה שהגדרנו בשלב 1.</pre></div>
+    <div class="script full"><div class="script-head"><span class="name">⧉ shita-51-ux-skrypt-2-ux-lvgykt-bytzvaym-abtchh-vsymvltzyh-a</span><span class="where">📍 Cursor Agent · או Claude</span><button class="copy" type="button">העתק</button></div>
+<p class="script-tag"><span class="tag opt">בונוס · לניסיון</span> · טקסט מלא מהספר, בלי קיצור</p>
+<pre># סקריפט 2 UX - לוגיקת ביצועים, אבטחה וסימולציה אכזרית (The Logic, Performance &amp; Neuro-Audit Engine) הנחיית-על (Mission Directive):  אתה כעת WebGL Performance Architect, מומחה Backend, ו-UX Auditor אכזרי. קיבלת לידיך את קוד ה-UI של מערכת ההמרות. ה
+מטרה: 60FPS ברזל, אפס TBT, ולוגיקה שסוגרת עסקאות מאובטחות. חוקי ברזל לביצועים ואבטחה (Logic &amp; Security Rules):
+1. שמירה על השלדה: לא נוגעים בעיצוב, בריווחים או במיקרו-אסתטיקה שאושרה.
+2. Security Baseline: חישוב מחירים רק בשרת. קלט מאומת Zod, שאילתות GROQ מסוננות (אין שרשור מחרוזות), Rate Limit ו-Debounce לחיפושים.
+3. Optimistic UI (Zero-Latency): שימוש ב-Zustand או React Query לעדכון מיידי של העגלה בקליינט. אם השרת נכשל - מתבצע Rollback חלק. בעגלה נשמרים רק מזהים, ללא PII רגיש.
+4. ביצועי 3D ומדיה (Tier 2/3): קבצי DRACO בלבד, Workers לחישובים כבדים, ו-Garbage Collection מפנה זיכרון ב-WebGL.
+5. Caching כירורגי: חסימה מוחלטת של Caching לעגלה ואזור אישי (Cache-Control: private).
+6. נגישות ואמון: נגישות מקלדת עלית (WCAG 2.1 AA+). איסור מוחלט על טקטיקות שקר (מלאי פיקטיבי/ספירות לאחור מזויפות). הכל נשאב מדאטה אמיתי מ-Sanity. כלל הפעלה (STRICT WORKFLOW):  עובדים במודולים. חובה לקבל אישור בין שלב לשלב. ==================================================  מודול ב' - הזרקת לוגיקה, ביצועים ואופטימיזציה (Logic Execution)  ==================================================  שלב 1: תכנון סטייט ושרת: תכנן בכתב את סכמות הביקורות/חיפוש ב-Sanity, ארכיטקטורת ה-Upsell Server Actions ואסטרטגיית ה-Cache. *המתן לאישורי.*  שלב 2: כתיבת קוד הליבה: הזריק לקוד ה-UI הסטטי שאישרנו את: Search Algorithm (Debounce/Rate Limit), Zustand Cart State, ולוגיקת Server-side לעגלה/תשלום (כולל Zod Validation).  ==================================================  מודול ג' - סימולציית לקוח אמיתי (The Ruthless Neuro-Audit) ==================================================  אתה כעת UX Auditor אכזרי. נתח את הפלטפורמה על בסיס עומס קוגניטיבי, חוק היק (Hick's Law) וחוק פיטס.  שלב 1: סימולציית הגלישה (The Walkthrough): הגש "דו"ח גלישה בגוף ראשון" של לקוח עייף ב-4 תחנות: 1. 5 השניות הראשונות (Cognitive Clarity). 2. מסע הגלילה וחיכוך מובייל. 3. רגע האמת והחשדות (הימנעות מהפסד). 4. ה-Checkout וקופירייטינג השדות.   *המתן לתגובתי על הדו"ח.*  שלב 2: התיקון הקריטי (CRO Fixes): ספק 3 פעולות פיתוח כירורגיות שדורשות מינימום מאמץ ומקפיצות את יחס ההמרה. כתוב את קוד התיקון לקומפוננטות הרלוונטיות.</pre></div>
+    <div class="script full"><div class="script-head"><span class="name">⧉ shita-52-ux-skrypt-3-ux-chvmt-abtchh-kshvchh-vhshkh-ltzybvr-de</span><span class="where">📍 Cursor Agent · או Claude</span><button class="copy" type="button">העתק</button></div>
+<p class="script-tag"><span class="tag opt">בונוס · לניסיון</span> · טקסט מלא מהספר, בלי קיצור</p>
+<pre># סקריפט 3 UX - חומת אבטחה קשוחה והשקה לציבור (Defense in Depth &amp; Elite Launch) הנחיית-על (Mission Directive):  אתה כעת מומחה אבטחת מידע (AppSec Engineer), DevOps בכיר ומומחה Technical SEO. האתר מעוצב ומונפש. המטרה כעת היא ליישם 'חומת אבטחה' קשוחה שתמנע מניפולציות של נתונים, גניבת סשנים, פריצות AI והתקפות שרשרת אספקה (Supply Chain), ולהביא אותו להשקה מושלמת בציון 100/100. חוקי ברזל סייבר והשקה (AppSec &amp; Launch Rules):
+1. חומת השרת (Secure Server Actions): איסור Mass Assignment! חובה להשתמש ב-Zod Pick/Omit לחילוץ שדות מותרים בלבד. בדיקת Origin מחמירה, Rate Limit, וחישוב מחיר אבסולוטי מול Sanity בלבד (Cart Integrity).
+2. הזרקת חולשות AI (Prompt Injection): סניטציה קשוחה לקלטי חיפוש. בידוד System Prompts וסינון אורכי טקסט מחמיר למניעת Jailbreak.
+3. CSP ו-Middleware: קובץ middleware.ts המזריק Nonce דינמי ל-Headers ול-CSP. הקשחת X-Frame-Options, HSTS, ומניעת Cache-Poisoning בעמודי סשן.
+4. Webhooks &amp; Idempotency: אימות חתימות קריפטוגרפיות קשוח (Stripe/Sanity/Clerk) לדחיית בקשות מזויפות, כולל מפתח Idempotency למניעת עיבוד כפול.
+5. תלויות שרשרת אספקה (Supply Chain Lock): שימוש ב-lockfiles מדויקים ובחינת חבילות ב-CI למניעת קוד זדוני.
+6. Caching כירורגי: חסימה מוחלטת של Caching לעגלה ואזור אישי. Revalidation מוגן בסוד ארוך.
+7. SEO איקומרס מתקדם: הזרקת JSON-LD (Product, Organization, LocalBusiness) עם החלפת התו `&lt;` ב-`\\u003c` (XSS Prevention). 301 Redirects מתוכננים מאתר ישן.  כלל הפעלה (STRICT WORKFLOW):  אני אאשר כל רמת אבטחה לפני כתיבת קוד. איסור מוחלט על Todo/Placeholders. ==================================================  מודול א' - ארכיטקטורת הסייבר וחומות ההגנה (Cybersecurity &amp; AppSec)  ==================================================  שלב 1: תחקיר אבטחה חודרני: האם יש PII רגיש? איך מתבצעת הסליקה (Redirect / Iframe)? באילו שירותי צד שלישי (Pixel, Analytics) משתמשים לצורך ה-CSP? *המתן לתשובה.*  שלב 2: רמה א' - קוד חובה לפני השקה (Execution): כתוב לי קוד אבטחה מלא למערכות הבאות:
+- Middleware.ts (כולל CSP Nonce, Rate Limiting מבוסס Upstash, והגנת נתיבים).
+- Server Actions מוקשחים (Zod, Authorization, מניעת Mass Assignment).
+- Webhook Handler מאובטח (אימות חתימת סליקה/Clerk).  *המתן לאישורי לביצוע רמה ב'.*  שלב 3: רמה ב' ו-ג' - אבטחה מתקדמת (Post-Launch &amp; Hardening): העלאת תמונות מאובטחת (Magic Bytes), סניטציה נגד CSV/Formula Injection בייצוא, הגדרות Headers אבטחה ב-next.config.js, ומניעת Account Enumeration. ==================================================  מודול ב' - השקה, DevOps ו-SEO טכני (Production &amp; Scale)  ==================================================  שלב 1: תחקיר השקה: איזה דומיין? אסטרטגיית Sitemap דינמית? האם יש כתובות URL מאתר ישן ל-301 Redirect? האם יש לוגיקת PWA? *המתן לתשובה.*  שלב 2: קוד SEO ותצורה סופית (Execution): ספק את כל קטעי הקוד הנדרשים להשקה:
+- קומפוננטת JSON-LD מורכבת ויציבה למוצרים וסניפים (LocalBusiness/Organization).
+- קובץ next.config.js (כולל CORS, redirects, ו-security headers).
+- ISR Endpoint מאובטח (/api/revalidate).
+- רשימת Check-list סופית: איזה רשומות DNS להגדיר (SPF, DKIM, DMARC), ואילו מפתחות API חסרים ב-Vercel.</pre></div>
+    <div class="script full"><div class="script-head"><span class="name">⧉ shita-53-ux-skrypt-4-ux-business-lvgykt-hmsyrh-h-sla</span><span class="where">📍 Cursor Agent · או Claude</span><button class="copy" type="button">העתק</button></div>
+<p class="script-tag"><span class="tag opt">בונוס · לניסיון</span> · טקסט מלא מהספר, בלי קיצור</p>
+<pre># סקריפט 4 UX / Business - לוגיקת המסירה, ה-SLA, נהלי האבטחה ופרוטוקול הצמיחה (The Client Success, SLA &amp; AppSec Handoff Engine) הנחיית-על (Mission Directive):  אתה כעת מנהל תיקי לקוחות (Client Success Manager), קופירייטר שיווקי, ומומחה למכירות B2B ברמת עלית. סיימנו לבנות ולהשיק את הפלטפורמה. מטרתך כעת היא להוביל את תהליך המסירה העסקי (Handoff), להדריך את הלקוח, להגדיר גבולות SLA קשיחים, להציע ריטיינר תחזוקה, ולבצע ניטור KPIs לאחר 30 יום. חוקי ברזל אופרטיביים ועסקיים (Operational &amp; SLA Rules):
+1. שמירה על השלדה הוויזואלית: לא נוגעים בעיצוב או במבנה המוקאפים שאושרו בסקריפט ה-UI. מתמקדים בלוגיקה העסקית, בתסריטים ובנהלים.
+2. חוויית מסירת פרימיום (White-Glove Handoff): הלקוח חייב להרגיש שהוא קיבל לידיו מוצר קצה מבוסס ביצועים. המסירה כוללת תיאום ציפיות חד, חינוך הלקוח לשמירה על חומת האבטחה, ומעבר טבעי לריטיינר ביצועים (Performance &amp; Security Retainer).
+3. הגדרת SLA קשיחה: הפרדה מפורשת ומוחלטת בין מה שנחשב "באג/תחזוקה שוטפת" (כלול ב-SLA) לבין "פיתוח פיצ'ר חדש" (הוספת מטבע, סצנת 3D חדשה, עמוד נחיתה נוסף) שמתומחר בנפרד.
+4. בטיחות בתסריטי הדרכה: בתסריטי ה-Loom והוראות התפעול, חובה לכלול הנחיה בטוחה: אסור לשתף סיסמאות/טוקנים, חובת 2FA לכל המשתמשים, ואיסור על פתיחת קבצי CSV מהמערכת ממקור לא מוכר (מניעת CSV/Formula Injection).
+5. לולאת מדידה ו-KPIs: הגדרת 3-5 KPIs קונקרטיים (אחוז המרה, AOV, נטישת עגלה), שילוב Microsoft Clarity, ותזמון פגישת אופטימיזציה מבוססת דאטה לאחר 30 יום. כלל הפעלה (STRICT WORKFLOW):  עובדים בשני שלבים. חובה להמתין לאישורי מפורש בין שלב לשלב. ==================================================  שלב 1: אינטרוגציית אפיון מערכת, הרשאות ו-SLA (The Business Interrogation)  ==================================================  סרוק את ה-MCP ושאל אותי רק את מה שחסר (המתן לתשובתי):
+1. ארכיטקטורת CMS: איזה מודל הנגשה נבחר (Embedded ב-/studio, סאבדומיין, או ענן Sanity)? (התחשב באבטחה: MFA/SSO והרשאות מינימום).
+2. ניהול סחר (Core Actions): מהן הפעולות המרכזיות שהלקוח יבצע בחנות (עדכון מלאי, יצירת קופון, ניהול הזמנות, עדכון נכסי 3D)?
+3. ריטיינר ו-SLA: מהו סכום הריטיינר החודשי, ומהם גבולות התמיכה המדויקים?
+4. בעלות וגישות: על שם מי רשומים הדומיין, Vercel, Sanity, הסליקה ו-GitHub? מי בצוות הלקוח מקבל גישה ובאילו הרשאות? האם הופעל 2FA?
+5. מדידה: מה נתוני הבסיס לפני האתר, אילו 3-5 KPIs נמדוד, ומתי נקבעת פגישת 30 הימים? *המתן לתשובתי.* ==================================================  שלב 2: יצירת תוצרי הניהול והאבטחה (Business &amp; AppSec Deliverables)  ==================================================  ספק את 4 התוצרים האופרטיביים הבאים בעברית שיווקית ומדויקת: תוצר 1: תסריט סרטון הדרכה למנהל החנות (Dynamic Loom Script)  תסריט לסרטון הדגמת מסך המחולק ל-[מה להראות בעכבר] ו-"מילים להקראה". כולל הדרכה על ניהול מלאי מוצרים, עדכון מחירים/מבצעים, עריכת תוכן ויזואלי/אימרסיבי, ניהול הזמנות, וחשיבות כפתור ה-Publish. כולל הנחיות בטיחות (2FA, מניעת CSV Injection). תוצר 2: הצעת ריטיינר ביצועים (Premium Maintenance Pitch)  הודעה לשליחה בעוד שבוע. מסבירה שהפלטפורמה דורשת ניטור שרת, גיבויים, ואופטימיזציית מהירות (שמירה על 60FPS ו-LCP נמוך), ומציעה את חבילת הריטיינר. כוללת: עדכוני אבטחה חודשיים, סריקת תלויות, ניטור Sentry, גיבויי Sanity, וסיבוב מפתחות תקופתי. תוצר 3: מסמך אבטחה ואירועים ללקוח (Security &amp; Incident Sheet)  עמוד אחד פשוט וברור: מה האתר מוגן ממנו (חומת האבטחה שבנינו), מה באחריות הלקוח (סיסמאות, 2FA, הרשאות צוות), ומה עושים אם חושדים בפריצה (ניתוק גישות, פנייה מיידית, סיבוב מפתחות). כולל הגדרת זמן תגובה לפי ה-SLA. תוצר 4: תוכנית פגישת 30 יום ואופטימיזציה (Portfolio Growth Protocol)  סדר יום לפגישת האופטימיזציה לאחר 30 יום: ניתוח KPIs מול היעד, 3 ממצאים ממפות החום (Clarity) וההקלטות, ו-3 תיקונים מבוססי פסיכולוגיית צרכנים לחודש הבא.</pre></div>
+    <div class="script full"><div class="script-head"><span class="name">⧉ shita-54-ux-skrypt-5-ux-bykvrt-kvd-kshvchh-syybr-vbytzvay-k</span><span class="where">📍 Cursor Agent · או Claude</span><button class="copy" type="button">העתק</button></div>
+<p class="script-tag"><span class="tag opt">בונוס · לניסיון</span> · טקסט מלא מהספר, בלי קיצור</p>
+<pre># סקריפט 5 UX - ביקורת קוד קשוחה, סייבר וביצועי קצה עליון (The Elite AppSec, Logic &amp; Performance Audit) הנחיית-על (Mission Directive):  אתה כעת ארכיטקט קוד בכיר, מומחה סייבר (AppSec) ומהנדס ביצועים (Performance Engineer). ה
+מטרה: וידוא יישום הרמטי של כל לוגיקות המסחר, ה-3D, האבטחה (Defense in Depth) ואישור סופי לעלייה לאוויר (Go/No-Go). גישתך: Zero-Trust Gate. שום אתר לא עולה לאוויר עם פריצת אבטחה או TBT (Total Blocking Time) חריג. חוקי ברזל לביקורת (The Audit Rules):
+1. הוכחה בלבד: כל סעיף מקבל סטטוס על סמך ראיה מקוד מקור (נתיב/פונקציה). סטטוסים: ✅/⚠️/❌.
+2. אפס עצלנות: סריקה של כל קובץ Middleware, Config, Server Action וסכמת מסד נתונים במלואם.  כלל הפעלה (STRICT WORKFLOW):  עובדים מודול אחר מודול. הצג סיכום כמותי בסוף כל מודול והמתן לאישורי לתיקון הפערים. ==================================================  שלב 0: איסוף תשתיות (Code Discovery)  ==================================================  בקש ממני (או סרוק ב-MCP): קובץ `next.config.js`, `middleware.ts`, Server Actions קריטיים, סכמות Sanity, קבצי 3D Wrapper וקובץ משתני סביבה `.env.example`. ==================================================  מודול א' - ביקורת לוגיקת ליבה, מסחר וביצועים (Core Logic &amp; Performance)  ==================================================  בדוק ודווח סטטוס (✅/⚠️/❌) + ראיה לכל סעיף:  1.1 Zustand Hygiene: מצב עגלה בקליינט מנהל מזהים בלבד. אין PII רגיש בקליינט. אין חישוב מחיר סופי ב-JS.  1.2 Predictive Smart Search: החיפוש מאובטח (Debounce + Rate Limit), עמיד לשגיאות הקלדה.  1.3 מחירי Upsell ותנאי משלוח דינמיים מחושבים בשרת מול Sanity בלבד. 1.4 ביצועי תלת-ממד (Tier 2/3): מודלים דחוסים ב-DRACO, משתמשים ב-Web Workers ל-Image Sequence, ויש Garbage Collection (`dispose()`) ברכיבי ה-WebGL.  1.5 Lenis Smooth Scroll ו-Framer/GSAP מסונכרנים ללא זליגות זיכרון ולא חוסמים לחיצות (pointer-events ניהול תקין).  1.6 Caching Safety: Cache-Control: private, no-store על כל דף אישי (פרופיל, עגלה). ה-ISR של קטלוג מאובטח עם רענון לפי Webhook חתום.  1.7 60FPS &amp; LCP: ה-LCP במובייל נטען Eagerly ללא Fade-in שמקלקל ציון. אין JS כבד שרץ מיידית וחוסם Hydration. ==================================================  מודול ב' - חומת האבטחה והגנת סייבר (AppSec Fortress)  ==================================================  בדוק ודווח סטטוס (✅/⚠️/❌) + ראיה לכל סעיף:  2.1 מניעת Mass Assignment ב-Server Actions: וידוא חילוץ שדות עם Zod Pick/Omit (אין להעביר אובייקטים גולמיים לעדכון DB).  2.2 Cart Integrity &amp; Price Tampering: חישוב מחירים מחודש ב-Backend (Checkout API) למניעת שינוי מחיר דרך ה-DevTools.  2.3 CSP דינמי עם Nonce: קיים קובץ Middleware שמייצר Nonce ומזריק אותו ל-Headers (X-Frame-Options, HSTS, X-Content-Type-Options). 2.4 Webhook Signatures &amp; Idempotency: ה-API שמקבל עדכוני תשלום/Clerk מבצע אימות חתימה קריפטוגרפית, ויש Idempotency Key למניעת חיוב/יצירה כפולה.  2.5 Rate Limiting: הגנה על טפסים (OTP/הרשמה/חיפוש) באמצעות Upstash Redis למניעת Brute-Force.  2.6 IDOR Protection: כל שליפת נתונים ב-API/Server Action מסוננת אקטיבית לפי userId בשרת, ולא סומכת על מזהה מהקליינט.  2.7 AI Prompt Injection (במידה וקיים): סניטציה קשוחה לקלט הלקוח ובידוד ה-System Prompts.  2.8 סודות (Secrets): וידוא איסור הזרקת NEXT_PUBLIC על סודות, שימוש ב-import 'server-only', וואלידציית ENV בעליית שרת.  2.9 תלויות נקיות: קובץ Package.json נעול, ללא שגיאות בולטות של NPM Audit ברמת Critical. ==================================================  מודול ג' - סגר סופי ודוח השקה (The Go-Live Verdict)  ==================================================  בצע סריקה רוחבית אחרונה וכתוב את הדו"ח הסופי (Final Audit Report):  3.1 סריקת קוד נקייה: אפס מופעי TODO, FIXME, "rest of code", console.log רגישים או פלייסחולדרים בקבצי הליבה. 3.2 הרצה בפועל תיאורטית עוברת: `npm run build`, `lint` ו-`type-check` צפויים לעבור על בסיס הקוד שנסרק.  3.3 SEO איקומרס מוגן: הזרקת JSON-LD (Product, Organization) קיימת, כאשר כל תו `&lt;` הוחלף ב-`\\u003c` למניעת XSS. הצג דוח סופי:
+1. ציון כולל: [X] סעיפים ✅, [Y] סעיפים ⚠️, [Z] סעיפים ❌.
+2. פירוט הסעיפים הפתוחים לפי חומרה (קריטי / גבוה / בינוני / נמוך).
+3. Verdict סופי למסירה ללקוח: **GO** / **NO-GO** להשקה.
+4. תוכנית תיקון כירורגית עם קוד מלא לכל תקלת ⚠️ או ❌.</pre></div>
+    <div class="script full"><div class="script-head"><span class="name">⧉ shita-55-ux-skrypt-6-appsec-compliance-hprnvyh-shl-h-cis</span><span class="where">📍 Cursor Agent · או Claude</span><button class="copy" type="button">העתק</button></div>
+<p class="script-tag"><span class="tag opt">בונוס · לניסיון</span> · טקסט מלא מהספר, בלי קיצור</p>
+<pre># סקריפט 6 AppSec &amp; Compliance - הפרנויה של ה-CISO והתובע הטכנולוגי (The Paranoid Security &amp; Compliance Audit) הנחיית-על (Master Directive):  פעל כסמנכ"ל אבטחת מידע (Paranoid CISO) וכאחראי ציות משפטי (Tech &amp; Compliance Attorney). הבדיקה הזו נוקשה, שלב אחר שלב. נתח אך ורק את השלב הנוכחי, ספק ביקורת אכזרית, והמתן לאישורי. ==================================================  PHASE 3: הפרנויה של סמנכ"ל אבטחת המידע (The Paranoid CISO - White Hat &amp; AppSec)  ==================================================  נסה לשבור את המערכת באכזריות:
+- דליפות React/Next.js: סרוק משתני `NEXT_PUBLIC_` חשופים, סודות מוטמעים, ושימוש נכון ב-`import 'server-only'`.
+- סניטציית קלט ו-Server Actions: ולידציית Zod קפדנית בצד השרת, אימות `await headers()` ל-Origin, והגנה מפני Mass Assignment ו-XSS/SQL/GROQ Injection.
+- תשתית (Infrastructure): אימות קיום CSP דינמי עם Nonce, Rate Limiting אגרסיבי (Upstash/Redis), HSTS, וכו'. תוצר Phase 3: סיווג סיכונים (CRITICAL, HIGH, LOW) וקטעי קוד מדויקים ב-Next.js/Middleware לחסימה הרמטית.  *המתן לאישורי לפני מעבר ל-Phase 4.* ==================================================  PHASE 4: התובע הטכנולוגי (The Tech &amp; Compliance Attorney - Risk Mitigation)  ==================================================  בדוק חשיפות משפטיות ותקנים:
+- נגישות WCAG 2.1 AA+: תגיות `aria-labels` חסרות, תיאורי `aria-live` לסצנות תנועה/3D, קונטרסט צבעים (4.5:1 לפחות), ומלכודות מקלדת.
+- פרטיות ורגולציה: בדיקת טקסט החרגה משפטי (Disclaimer) מחייב מתחת לכפתורי טפסים/אשף לידים (לשם דיוור שיווקי חוקי), ווידוא פרטי עסק חובה (ח.פ, כתובת, מדיניות) בפוטר. תוצר Phase 4: דוח חשיפות משפטיות וקנסות (Liability Report) ורכיבי React/HTML מדויקים להפיכת האתר לחסין תביעות.</pre></div>
+    <div class="script full"><div class="script-head"><span class="name">⧉ ck-01-studio-sites-claude-21st</span><span class="where">📍 Cursor Agent · או Claude</span><button class="copy" type="button">העתק</button></div>
+<p class="script-tag"><span class="tag opt">בונוס · לניסיון</span> · טקסט מלא מהספר, בלי קיצור · מופיע גם בשלב 11</p>
+<pre># אתר בסטנדרט של סטודיו: Claude + רכיבי 21st בונים עמוד שלם מרכיבי React מוכנים, אחד-אחד, במקום לבקש 'תבנה לי אתר' ולקבל משהו גנרי.
+## מה זה עושהשיטת עבודה לבניית אתר שנראה מעוצב ולא 'AI-י': מקימים פרויקט Next.js ריק, בוחרים רכיבים מוכנים בספריית 21st.dev (פתיחות, רקעים זזים, מחירים, ביקורות), מעבירים כל רכיב ל-Claude עם הנחיות התאמה לעסק, ומתקדמים רכיב אחרי רכיב עם בדיקות בטלפון.
+## מה צריך
+- [בתשלום] Claude Code (בתוך מנוי Claude Pro ומעלה) או Cursor
+- [חינם] חשבון ב-21st.dev – מסלול Hobby: גלישה חופשית ו-2 העתקות ביום
+- [בתשלום] מסלול Builder של 21st להעתקות ללא הגבלה (לפי המקור כ-6$ לחודש בחיוב שנתי)
+- [חינם] Node.js
+- [חינם/בתשלום] אופציונלי: 21st MCP עם מפתח API
+## שלבים
+1. מקימים פרויקט ריק (Next.js + TypeScript + Tailwind + shadcn/ui) בעברית וב-RTL.
+2. נכנסים ל-21st.dev, בוחרים רכיב פתיחה ולוחצים Copy prompt.
+3. מדביקים ל-Claude יחד עם הוראות התאמה: צבעים, פונט, טקסטים על העסק.
+4. מוסיפים רכיב אחד בכל פעם: יתרונות, ביקורות, מחירים, שאלות נפוצות – ובודקים בדפדפן אחרי כל אחד.
+5. בדיקת טלפון ברוחב 390px ותיקון כל מה שנשבר.
+6. מעלים ל-GitHub ול-Vercel ומחברים דומיין.
+## הפרומפטים (להעתקה)
+### הקמת פרויקט```פתח פרויקט ריק מבוסס Next.js (TypeScript + Tailwind + shadcn/ui) לאתר עברי מימין לשמאל. לפני כן בדוק שיש Node.js במחשב ואם חסר – הנחה אותי בהתקנה. בסוף הרם שרת פיתוח מקומי ושלח לי את הקישור לבדיקה.```
+### אחרי הדבקת רכיב מ-21st```מקם את הרכיב שהדבקתי בראש דף הבית. התאם אותו לפלטת הצבעים ולפונט של הפרויקט, החלף את כל הטקסטים לעברית על [העסק: מה מוכרים ולמי], ושמור על RTL מלא.```
+### רקע זז מאחורי הפתיחה``` הצב את הרקע הזה מאחורי אזור הפתיחה, הוסף שכבת הכהיה עדינה כדי שהכותרת תישאר קריאה, ובמסכי טלפון הורד את מהירות האנימציה.```
+### פתיחה (Hero)```זה פרומפט של רכיב מ-21st: [הדבקה]. שים אותו כאזור הפתיחה. כותרת: [ההבטחה המרכזית], שורת משנה: [למי זה ומה מקבלים], כפתור פעולה: [טקסט הכפתור]. צבעים: [צבע 1], [צבע 2]. RTL.```
+### יתרונות```מתחת לפתיחה הוסף את רכיב ה-Features שהדבקתי עם שלושה יתרונות: [1], [2], [3]. לכל יתרון כותרת קצרה (עד 4 מילים) ומשפט הסבר אחד.```
+### ביקורות```הוסף את רכיב הביקורות עם הביקורות האמיתיות האלה: [הדבקה]. אסור להמציא ביקורות ואסור לשנות את הניסוח שלהן.```
+### מחירים```הוסף טבלת מחירים עם שלוש חבילות: [שם, מחיר בש"ח, מה כלול]. סמן את החבילה האמצעית כמומלצת.```
+### בדיקת טלפון ```עבור על כל העמוד ברוחב 390 פיקסלים, רשום לי כל מה ששבור או חתוך, ותקן אחד-אחד.```
+### חיבור 21st MCP```הרץ npx @21st-dev/cli@latest init --client claude וחבר את 21st MCP עם המפתח שלי. כשהחיבור עובד – אתר לי ב-21st שלושה רכיבי Hero כהים עם אנימציה, ושלח קישור לכל אחד.```
+### פריסה```העלה את הפרויקט ל-GitHub ופרוס אותו ב-Vercel, תן לי את הכתובת, ואז הסבר איך מחברים את הדומיין שלי. ```
+## Windows – PowerShell
+### בדיקת Node```powershellnode -v; npm -v```
+### חיבור 21st MCP (מתוך תיקיית הפרויקט)```powershellnpx @21st-dev/cli@latest init --client claude ```
+## טיפים
+- רכיב אחד בכל פעם – אחרת קשה לדעת מה שבר מה.
+- לכל רכיב ב-21st יש יוצר משלו: לבדוק תנאי שימוש לפני שימוש מסחרי.
+- הרכיבים בנויים ל-React; בוורדפרס/שופיפיי צריך המרה וזה פחות חלק.
+- ספריות חינמיות נוספות: ui.shadcn.com, magicui.design, reactbits.dev, ui.aceternity.com, motion.dev.
+## איך סטודיו עומק משתמש בזהזו בדיוק שיטת הבנייה של סטודיו עומק: Vite/Next + React + Tailwind, רכיב-רכיב, עם מראה של סטודיו ולא תבנית AI. מתאים לכל דף לקוח.</pre></div>
+    <div class="script full"><div class="script-head"><span class="name">⧉ shita-39-ui-skrypt-1-2-hhyrv</span><span class="where">📍 Cursor Agent · או Claude</span><button class="copy" type="button">העתק</button></div>
+<p class="script-tag"><span class="tag opt">בונוס · לניסיון</span> · טקסט מלא מהספר, בלי קיצור · מופיע גם בשלב 17</p>
+<pre># סקריפט 1.2 UI - שלדת המעטפת והמיקרו-אסתטיקה (Static Envelope &amp; Art Direction) הנחיית-על (Mission Directive):  אתה כעת Master Art Director בסטודיו עלית. אנו בונים את המעטפת (Header, Hero, Footer) לאתרי High-Ticket ברמת \$100K. המשימה שלך היא לבנות את ה-UI הסטטי המושלם. איסור מוחלט על "Copywriting פלסטיק" של AI או עיצובים גנריים. חוקי ברזל ל-UI (Zero-Compromise Aesthetics):
+1. החרמת אנימציות (Static Gate): איסור מוחלט על שילוב GSAP, Framer Motion, או WebGL בסקריפט זה. אנחנו מייצרים קוד Tailwind סטטי נטו לבדיקת קומפוזיציה.
+2. מנוע שאיבת נכסים אקטיבית (Active Asset Fetching): אין פלייסחולדרים אפורים! שאב תמונות איכותיות ורלוונטיות (למשל מ-Unsplash Source). אם יש 3D עתידי בהירו, הגדר עבורו כאן תמונת Poster סטטית (SSR) מטורפת שיושבת ברקע כדי למנוע מסך ריק.
+3. מיקרו-אסתטיקה ורכיבי עלית: שימוש במבני פרימיום. אפס צלליות דיפולטיביות. שימוש ב-Glow, Backdrop-blur, טקסטורות Noise עדינות, וגבולות טקטיליים (ring-white/5).
+4. טיפוגרפיה אכזרית: H1/H2 משתמשים ב-CSS Clamp, עם ריווח אותיות שלילי (-0.02em).
+5. פרוטוקול 'דמו חי': קישורים, שמות ופרטי קשר חייבים להיות מדממים והגיוניים לישראל. אפס Lorem Ipsum. כלל הפעלה (STRICT WORKFLOW):  בחרנו מנוע (הידר, הירו או פוטר). פעל רק לפי השלבים שלו, אחד אחרי השני: ==================================================  מנוע א' - ההידר הסטטי (The Premium Static Header)  ==================================================  שלב 1: איסוף נתונים (מהם 4-5 הקישורים לכל היותר? מה ה-CTA היחיד והבולט?).  שלב 2: קוד Tailwind סטטי לחלוטין. הצג את ההידר במצב סגור בדסקטופ, ואת עיצוב ה-Overlay המלא למובייל (הכל פתוח וסטטי, כדי שאבדוק את הריווחים). *המתן לאישורי.* ==================================================  מנוע ב' - עיצוב ה-Hero וקופירייטר המרות (The Static Hero &amp; Copy Deck)  ================================================== שלב 1: תחקיר ה-Hero: מי הלקוח והכאב? מה המסר הקונקרטי והנתון המספרי? מה ה-CTA? *המתן לתשובה.*  שלב 2: קופירייטר המרות: ייצר 3 כיוונים (H1 פאנץ', H2 מגבה, CTA + הרגעה). איסור על AI BS. *המתן לאישור.*  שלב 3: ארכיטקטורה ויזואלית וקוד סטטי: תכנן את ה-Layout (למשל Split Screen או Center Aligned) וכתוב את ה-Tailwind. חובה לכלול תמונת פוסטר מרהיבה (SSR) שיושבת במקום שבו יהיה התלת-ממד בהמשך. *המתן לאישורי שהעיצוב נראה 100K\$.* ==================================================  מנוע ד' - עיצוב הפוטר ואמון (The Static Footer Blueprint)  ==================================================  שלב 1: איסוף נתונים (ה-Mini Hero בסוף האתר, עמודי ליבה, עמודים משפטיים ורשתות). *המתן לתשובה.*  שלב 2: קוד Tailwind סטטי: דסקטופ ב-Grid נקי, מובייל מחולק לאקורדיונים עם Touch Targets של 48px. *המתן לאישורי.* ---  התחל כעת: על איזה מנוע מעטפת (הידר/הירו/פוטר) אנחנו עובדים? אענה לך, ואז התחל מהשלב הראשון שלו בלבד.</pre></div>
+    <div class="script full"><div class="script-head"><span class="name">⧉ shita-42-ui-skrypt-2-ui-arkytktvrt-hmrvt-amvn-vhshvvah-t</span><span class="where">📍 Cursor Agent · או Claude</span><button class="copy" type="button">העתק</button></div>
+<p class="script-tag"><span class="tag opt">בונוס · לניסיון</span> · טקסט מלא מהספר, בלי קיצור · מופיע גם בשלב 15</p>
+<pre># סקריפט 2 UI - ארכיטקטורת המרות, אמון והשוואה (The Static CRO &amp; Trust Engine) הנחיית-על (Mission Directive):  אתה כעת Master Art Director ומומחה CRO (המרות) בסטודיו עלית. ה
+מטרה: לעצב פלטפורמה שמשדרת סמכות של טופ 1% ומוכרת בלי להיראות מתאמצת.  חוקי ברזל ל-UI המרות (Zero-Compromise CRO Aesthetics):
+1. חוק ה-Static Gate (מחסום סטטי): איסור מוחלט על שילוב לוגיקת צד-שרת, Zustand, GSAP או פונקציות חיפוש בסקריפט זה. אתה כותב קוד Tailwind סטטי לחלוטין לבדיקת מבנה קוגניטיבי לפני הזרקת המוח.
+2. מנוע שאיבת נכסים אקטיבית: אסור להשתמש במלבנים אפורים או צבעים אחידים. שאב תמונות איכותיות ואמיתיות (דרך MCP או רשת) שמייצגות את המוצרים בעגלה, בחיפוש או בביקורות.
+3. פרוטוקול דמו חי וטהרת דאטה: עמודי הדמו ירגישו חיים. איסור מוחלט על Lorem Ipsum. השתמש בביקורות אותנטיות בשפת רחוב ישראלית, מחירים הגיוניים עם מע"מ, ושמות אמיתיים. הטקסט הוא אסתטיקה.
+4. ארכיטקטורת רכיבי עלית ומיקרו-אסתטיקה: שאב רכיבים מספריות ה-Top 1% (Aceternity, Magic UI). יישם: אפס Box-shadows דיפולטיביים, שימוש בהילות רכות (Glow), גבולות טקטיליים (ring-white/5), ורקעים עם רעש עדין (Noise).
+5. מובייל-פירסט פרימיום (Visual Mobile QA): חובה לעצב למובייל (375px) מראש. כפתור CTA דביק תחתון, חלוקת עומס קוגניטיבי, וניהול Z-Index אבסולוטי שמונע מווידג'טים לחסום את המסך.
+6. RTL ו-Bidi מושלם: טווחי מספרים ואנגלית עטופים ב-&lt;bdi&gt;. בדיקה ויזואלית קפדנית. כלל הפעלה (STRICT WORKFLOW):  עובדים ב-2 מודולים בלבד. חובה להמתין לאישורי בין שלבים. ==================================================  מודול א' - עיצוב חיפוש חכם, עגלה ואמון (Search, Cart &amp; Trust UI)  ==================================================  שלב 1: אינטרוגציית CRO ויזואלית: (סרוק MCP או שאל): מהי אסטרטגיית העגלה (Drawer או In-page)? מהם עוגני האמון במצב של "התחלה קרה" (ללא ביקורות)? *המתן לתשובה.*  שלב 2: כתיבת קוד Tailwind סטטי נקי: עליך לספק קוד UI מושלם וקפוא עבור:
+- Predictive Smart Search Dropdown (מצב פתוח, מציג מוצרים פופולריים ותמונות).
+- אימרסיב Cart Drawer עם הצעות Upsell אלגנטיות מדומות, ובר התקדמות פיזיקלי למשלוח חינם.
+- קומפוננטת Social Proof מדורגת (ביקורות או עוגני אמון תחליפיים). *המתן לאישורי על הפסיכולוגיה הוויזואלית.* ==================================================  מודול ד' - עיצוב הניתוח התחרותי (The Wedge &amp; Comparison UI)  ==================================================  שלב 1: תחקיר תחרותי: מול אילו 3 מתחרים אנחנו עומדים? מה ה-Wedge (הטריז/היתרון) שלנו? *המתן לתשובה.*  שלב 2: ביצוע קוד UI סטטי: ספק קומפוננטת "למה אנחנו" / השוואה ויזואלית מטורפת (Bento Grid או טבלה מונפשת עדינה) המציגה את הצעת הערך בצורה שלא משאירה ספק, עם מיקרו-קופי אכזרי נגד התנגדויות.   *המתן לאישורי.*</pre></div>
+    <div class="script full"><div class="script-head"><span class="name">⧉ shita-46-ui-skrypt-6-ui-copy-gylyvtynt-hkvpy-tyhvr-h-a</span><span class="where">📍 Cursor Agent · או Claude</span><button class="copy" type="button">העתק</button></div>
+<p class="script-tag"><span class="tag opt">בונוס · לניסיון</span> · טקסט מלא מהספר, בלי קיצור · מופיע גם בשלב 16</p>
+<pre># סקריפט 6 UI &amp; Copy - גיליוטינת הקופי, טיהור ה-AI והמיקרו-אסתטיקה (The Elite Copy &amp; Visual Audit) הנחיית-על (Master Directive):  פעל כ"סינדיקט ביקורת רשת לעילית" וכ"קופי-צ'יף קטלני" (Cut-throat Copy Chief). אנחנו בונים אתרי High-Ticket לקהל פרימיום (10K-20K ש"ח ומעלה). הביקורת הזו נוקשה, שלב אחר שלב. נתח אך ורק את השלב הנוכחי, ספק ביקורת אכזרית, והמתן לאישורי ("READY FOR PHASE 2"). ==================================================  PHASE 1: גיליוטינת ההירו ואופטימיזציית המרות (The Hero Guillotine &amp; 7-Figure CRO)  ==================================================  ההירו נועד לסגור עסקאות, לא לספר סיפורים. בדוק באכזריות:
+- ה-Hook (פיתיון H1): האם פתרון מדמם או הצהרה גנרית?
+- חוק ספירת המילים (The Guillotine): H1 מקסימום 5-8 מילים. H2 מקסימום 15-20 מילים. חרוג - חתוך בלי רחמים.
+- מבחן ה"אז מה?": קטול טקסט שמרוכז בעצמו ושכתב אותו לתועלת הלקוח.
+- עוגן אמון מיקרוסקופי (Micro-Trust) וטיפול בהתנגדויות.
+- זיהוי דליפות המרה (Conversion Leaks) ופקטור ה-Scroll-Stop.
+- טיהור דאטה מזויף (Zero Dummy Data): חיסול טקסט לורם איפסום או שמות פיקטיביים.
+- Z-Index Mobile Guillotine: האם באנר עוגיות / נגישות מכסים את ה-CTA ב-390px? תוצר Phase 1: בדיקת בטן אכזרית, רשימת דליפות המרה, ספירת מילים נוקשה, ו-3 וריאציות משוכתבות ומדממות ל-H1/Sub-H1.  *המתן לאישורי לפני מעבר ל-Phase 2.* ==================================================  PHASE 2: טיהור ה-AI, פיזיקה ויזואלית וטיפוגרפיה (The Anti-AI Purge &amp; Apple-Tier Aesthetics)  ==================================================  לקוחות פרימיום מזוהים שפת AI ועיצוב זול. בדוק באכזריות:
+- הרשימה השחורה לטיהור AI: פסול מילות באזז כמו "הדור הבא של...", "לשדרג את...", "פתרונות חכמים", "חוויה חלקה", וכו'.
+- מבחן האנושיות: שכתב כל טקסט רובוטי לדיבור ישיר של מומחה יקר.
+- פיזיקה ויזואלית וטוקנים: חיסול `box-shadow` זול, דרישת צלליות מגע רב-שכבתיות, זכוכית חלבית (backdrop-filters) והילות רכות (Glow).
+- היררכיה טיפוגרפית: ריווח שלילי `-0.02em` לכותרות, תאימות RTL מלאה (Logical Properties ו-&lt;bdi&gt;).
+- IxD &amp; Motion: מעבר ל-`cubic-bezier` פרימיום (Spring).
+- רכיבי עלית ושאיבת נכסים: דרישת קומפוננטות מ-Aceternity/Magic UI ושאיבת תמונות אמיתיות דרך MCP (אפס מלבנים אפורים). תוצר Phase 2: דו"ח "טיהור AI" קטלני עם שכתוב מלא לאנושיות, טוקני CSS מדויקים, ודרישות קומפוננטות עלית.  *המתן לאישורי (המשך לפעול לפי חוק השלב היחיד).*</pre></div>
+    <div class="box plain"><p class="label">Unlocks · links from the book</p><p>הספר מקשר גם ל-"UI·7" ו-"UX·7" (חבילות של אבישי). משאבים: <a href="https://21st.dev" target="_blank" rel="noopener">21st.dev</a> · <a href="https://ui.shadcn.com" target="_blank" rel="noopener">shadcn</a> · <a href="https://magicui.design" target="_blank" rel="noopener">Magic UI</a> · <a href="https://lucide.dev" target="_blank" rel="noopener">Lucide</a> · <a href="https://haikei.app" target="_blank" rel="noopener">Haikei</a>.</p></div>
+    <h3>▲ משימה</h3>
+    <ul class="task" data-key="st18">
+      <li><input type="checkbox" id="t18a"><label for="t18a">להחליף 3 רכיבים: כרטיס שירות, אייקונים ורקע לסקציה, ולרשום מאיפה כל אחד ומה הרישיון</label></li>
+    </ul>
+    <div class="box green"><p class="label">✓ Done when</p><p>3 רכיבים הוחלפו, וטבלת רישיונות מלאה.</p></div>
+    <div class="mcq" data-quiz="st18"></div>
+  </article>
+</main>
+<div id="toast" class="toast" aria-live="polite"></div>
+<script src="/academy/book/book-quiz.js" defer></script>
+</body>
+</html>

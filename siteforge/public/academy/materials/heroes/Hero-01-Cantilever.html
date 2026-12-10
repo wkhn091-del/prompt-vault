@@ -1,0 +1,742 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>Hero 01 | נדל״ן | The Cantilever</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&family=Heebo:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column, an architect's title block under the hero name, every prompt in its own card with a copy button. */
+:root{--bg:#F2F3F1;--surface:#FFFFFF;--sunk:#E8EBE7;--ink:#15191C;--muted:#59626A;--line:#D2D7D2;--accent:#2D3FD3;--on-accent:#FFFFFF;--ok:#0B7550;--ok-bg:#DCF2E7;
+--ui:"Heebo",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;--display:"Frank Ruhl Libre","Times New Roman",serif;--mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0D1013;--surface:#151A1E;--sunk:#101519;--ink:#E8EBED;--muted:#98A2A9;--line:#283037;--accent:#9AA7FF;--on-accent:#0D1013;--ok:#5ED9A6;--ok-bg:#12281F;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0D1013;--surface:#151A1E;--sunk:#101519;--ink:#E8EBED;--muted:#98A2A9;--line:#283037;--accent:#9AA7FF;--on-accent:#0D1013;--ok:#5ED9A6;--ok-bg:#12281F;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.7 var(--ui);-webkit-text-size-adjust:100%}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+.wrap{max-width:900px;margin:0 auto;padding-block:36px 96px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+a{color:var(--accent);text-underline-offset:3px}
+p{margin:0 0 14px}
+strong{font-weight:700}
+.crumbs{display:flex;gap:8px;font:500 13px/1.4 var(--ui);color:var(--muted)}
+.head{display:grid;gap:24px;align-items:end;margin-block:14px 28px}
+@media (min-width:820px){.head{grid-template-columns:minmax(0,1fr) auto}}
+.title{margin:0;text-align:right;font:700 clamp(48px,11vw,96px)/.95 var(--display);letter-spacing:-.01em;text-wrap:balance}
+.tb{margin:0;border:1px solid var(--ink);min-width:min(100%,290px)}
+.tb>div{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:7px 12px;border-top:1px solid var(--line)}
+.tb>div:first-child{border-top:0}
+.tb dt{color:var(--muted);font-size:13px}
+.tb dd{margin:0;font:500 14px/1.5 var(--ui);font-variant-numeric:tabular-nums}
+.tb dd [dir=ltr]{font-family:var(--mono);font-size:13px}
+.pill{display:inline-block;padding:0 10px;border:1px solid var(--line);border-radius:999px;font:500 12.5px/1.7 var(--ui);color:var(--muted)}
+.pill.ok{color:var(--ok);border-color:var(--ok);background:var(--ok-bg)}
+.lede{color:var(--muted);max-width:64ch}
+.facts{display:grid;margin:24px 0 0;border-top:1px solid var(--ink)}
+.facts>div{padding:18px 0;border-bottom:1px solid var(--line)}
+.facts dt{font:700 15px/1.4 var(--ui);margin-bottom:6px}
+.facts dd{margin:0;color:var(--muted);font-size:15px;line-height:1.7}
+@media (min-width:820px){.facts{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:32px}.facts>div{border-bottom:0;padding:18px 0 0}}
+.part,.plain{margin-top:64px}
+.part>h2,.plain>h2{margin:0 0 12px;font:700 clamp(26px,4.6vw,34px)/1.2 var(--display);text-wrap:balance}
+.step{display:grid;grid-template-columns:48px minmax(0,1fr);gap:0 16px;padding-block:28px;border-top:1px solid var(--line)}
+.num{font:700 40px/1 var(--display)}
+.sb{min-width:0}
+.step-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;margin-bottom:10px}
+.step h3{margin:0;font:700 20px/1.35 var(--ui);text-wrap:balance}
+.step p{max-width:64ch}
+.note{color:var(--muted);font-size:15px;margin:14px 0 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.card.spec{overflow:visible}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;min-height:50px;padding:6px 6px 6px 12px;background:var(--sunk);border-bottom:1px solid var(--line)}
+.specbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;border-radius:5px 5px 0 0}
+.tag{font:500 13px/1.4 var(--ui);color:var(--muted)}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+pre{margin:0;padding:16px;font:400 13px/1.75 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;direction:ltr;text-align:left;tab-size:2;color:var(--ink);background:var(--surface)}
+.btn,.chip{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:38px;padding:0 14px;border-radius:4px;font:500 14px/1 var(--ui);cursor:pointer;white-space:nowrap}
+.btn{border:1px solid var(--accent);background:transparent;color:var(--accent)}
+.btn:hover{background:var(--accent);color:var(--on-accent)}
+.btn.solid{background:var(--accent);color:var(--on-accent)}
+.btn.solid:hover{filter:brightness(1.1)}
+.btn.is-done,.btn.solid.is-done{background:var(--ok-bg);border-color:var(--ok);color:var(--ok);filter:none}
+.chip{border:1px dashed var(--muted);background:transparent;color:var(--ink);font:500 13px/1 var(--mono)}
+.chip:hover{border-style:solid;border-color:var(--accent);color:var(--accent)}
+.chip.is-done{border-style:solid;border-color:var(--ok);background:var(--ok-bg);color:var(--ok)}
+.btn:focus-visible,.chip:focus-visible,.toggle:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.ic-done{display:none}
+.is-done .ic-done{display:inline}
+.is-done .ic-copy{display:none}
+.panel{border-top:1px solid var(--line)}
+.ph{display:flex;align-items:center;gap:8px;padding:2px 12px 2px 6px}
+.toggle{flex:1;min-width:0;display:flex;align-items:center;gap:10px;min-height:48px;padding:0;border:0;background:none;color:var(--ink);cursor:pointer;text-align:start}
+.pt{font:500 13.5px/1.4 var(--mono);overflow-wrap:anywhere}
+.chev{flex:none;color:var(--muted);transform:rotate(90deg)}
+.toggle[aria-expanded="true"] .chev{transform:none}
+.sp{background:var(--sunk);border-top:1px solid var(--line)}
+.panel:last-of-type .sp{border-radius:0 0 5px 5px}
+.pl{font:500 14px/1.4 var(--ui)}
+.plain>.lede{margin:0 0 16px}
+.plain>.card{margin-top:4px}
+@media (prefers-reduced-motion:no-preference){.chev{transition:transform .15s}.btn,.chip{transition:background-color .15s,color .15s,border-color .15s}}
+.rows,.howto,.road{list-style:none;margin:8px 0 0;padding:0;border-top:1px solid var(--line)}
+.rows li{padding:14px 0;border-bottom:1px solid var(--line);max-width:68ch}
+.howto{counter-reset:h}
+.howto li{counter-increment:h;display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line);max-width:68ch}
+.howto li::before{content:counter(h);font:500 14px/1.7 var(--mono);color:var(--muted)}
+.road{border-top-color:var(--ink)}
+.road li{display:grid;grid-template-columns:72px 190px minmax(0,1fr) auto;gap:4px 16px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line)}
+.road li[aria-current]{background:var(--sunk);padding-inline:10px}
+.rid,.rn{font:500 13.5px/1.5 var(--mono)}
+.mech{color:var(--muted);font-size:15px}
+@media (max-width:620px){.road li{grid-template-columns:auto minmax(0,1fr) auto}.road .mech{grid-column:1/-1}
+.step{display:block;position:relative}.num{position:absolute;top:26px;right:0;font-size:28px}.step-head{padding-right:34px}
+.tb{display:grid;grid-template-columns:1fr 1fr;min-width:0}.tb>div{flex-direction:column;align-items:flex-start;gap:0;border-top:1px solid var(--line)}
+.tb>div:nth-child(-n+2){border-top:0}.tb>div:nth-child(even){border-inline-start:1px solid var(--line)}.tb>div:last-child{grid-column:1/-1;border-inline-start:0}}
+</style>
+<div class="wrap" dir="rtl" lang="he"><div class="crumbs" aria-label="מיקום"><span dir="ltr">Hero</span><span aria-hidden="true">/</span><span>נדל״ן</span><span aria-hidden="true">/</span><span dir="ltr">01</span></div><header class="head"><h1 class="title" dir="ltr">The Cantilever</h1><dl class="tb"><div><dt>גיליון</dt><dd><span dir="ltr">RE-01</span></dd></div><div><dt>תחום</dt><dd>נדל״ן יוקרה</dd></div><div><dt>תמונות</dt><dd>3</dd></div><div><dt>סעיפי מפרט</dt><dd>15</dd></div><div><dt>סטטוס</dt><dd><span class="pill ok">מוכן, גרסה 4</span></dd></div></dl></header><p class="lede">ספר בלופרינטים ל-Hero Sections ברמת Awwwards. כל Hero בנוי משני חלקים: פרומפטים ליצירת התמונות (ChatGPT Images, Nano Banana או Midjourney) ופרומפט בנייה אחד ל-Cursor או לכל בילדר אחר.</p><dl class="facts"><div><dt>מה תקבלו פה</dt><dd>Hero שנראה כמו קמפיין של משרד אדריכלים. וילה על צוק בשעת דמדומים, מילה ענקית מאחוריה, חלונות שמתעוררים לאט, ומפתח פליז שתלוי מראש המסך ומתנדנד.</dd></div><div><dt>למי זה מתאים</dt><dd>פרויקטי נדל״ן יוקרה, וילות, פנטהאוזים, משרדי אדריכלות ומעצבי פנים.</dd></div><div><dt>איך זה עובד</dt><dd>מתמונה אחת של הסצנה בונים בקוד שלוש שכבות: שמיים וים ריקים, הווילה בלי רקע ומפת הזוהר של החלונות. הענף הקרוב והמפתח הם שתי תמונות קטנות נפרדות. המילה הענקית יושבת בין הים לווילה, ובגלילה היא שוקעת מאחורי הבית.</dd></div></dl><section class="plain"><h2>איך עובדים עם הספר</h2><ol class="howto"><li>מייצרים את התמונות לפי חלק 1, בסדר המספרים ובאותו צ׳אט, כדי שכל הקבצים ייצאו באותו גודל פיקסלים.</li><li>שומרים כל קובץ בדיוק בשם שמופיע בפרומפט, בתיקייה /images/hero/ בפרויקט.</li><li>מדביקים את חלק 2 כולו ב-Cursor כשהפרויקט פתוח. הכפתור ״העתק את כל המפרט״ מעתיק אותו בלחיצה אחת.</li><li>מכווננים לפי הסעיף CALIBRATE. סקשן שלא יצא כמו שצריך מעתיקים לבדו, עם הכפתור שלו, והשורה Fix this section to match exactly לפניו.</li><li>אחרי הבנייה Cursor מצלם את התוצאה ובודק אותה. אם משהו עדיין לא תקין (משבצות, קווים, מילה שלא שוקעת מאחורי הבית), מדביקים את פרומפט התיקון שמופיע מתחת לחלק 2, ומצרפים צילום מסך.</li></ol></section><section class="part"><h2>חלק 1: פרומפטים לתמונות</h2><p class="lede">רק שלבים 1, 3 ו-4 יוצרים תמונות. שלב 2 לא דורש תמונה: Cursor בונה אותו בקוד. שלב 1 הוא התמונה היחידה של הבית, והיא חייבת לצאת ביחס 16:9 מדויק.</p><p class="lede"><strong>למה תמונה אחת בלבד?</strong> ChatGPT Images ו-Nano Banana לא יודעים לתת שקיפות אמיתית: הם מציירים משבצות אפורות-לבנות שנראות כמו שקיפות, והמשבצות נשארות בדף. לכן מבקשים תמונה אחת רגילה של הסצנה, ו-Cursor חותך ממנה את הווילה בקוד, לפי ההבדל בין הבית לשמיים והים החלקים, ובונה ממנה גם את הרקע הריק ואת מפת החלונות. הענף והמפתח מתבקשים על רקע אחיד.</p><section class="step"><div class="num" aria-hidden="true">1</div><div class="sb"><div class="step-head"><h3><span class="sr">שלב 1: </span>הסצנה המלאה</h3><button type="button" class="chip" data-copy="scene.jpg" aria-label="העתק את שם הקובץ scene.jpg"><svg class="ic ic-copy" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="ic ic-done" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="lbl" dir="ltr">scene.jpg</span></button></div><p>מדביקים ב-ChatGPT Images או ב-Nano Banana. שומרים בשם scene.jpg, בתיקייה /images/hero/. זו התמונה שממנה נגזרים הווילה, הרקע והחלונות, ולכן היא חייבת להיות נקייה וחלקה.</p><div class="card"><div class="bar"><span class="tag">פרומפט</span><button type="button" class="btn" data-copy="#p1" aria-label="העתק את הפרומפט של שלב 1"><svg class="ic ic-copy" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="ic ic-done" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="lbl">העתק</span></button></div><pre id="p1" dir="ltr">Wide 16:9 architectural photograph of a modernist cantilevered villa on a sea cliff at blue hour, 15 minutes after sunset. Shot from the garden side at eye level, 35mm lens, perfectly level horizon, razor sharp, natural color grade, calm and expensive, no HDR look.
+
+IMPORTANT: software will cut the villa out of this picture, so the sky and the sea must be perfectly even, like a flat painted backdrop.
+- SKY: one seamless vertical gradient. The colour changes ONLY from top to bottom: every pixel in the same horizontal row has the same colour from the left edge to the right edge, so the top-right corner is exactly as bright as the top-left corner. Top to bottom: deep indigo #1B2B57, steel blue #44679A at 40% height, soft peach #E8B38C hugging the horizon (below 50% height only).
+- SEA: calm like glass and also even from left to right, from #4B6684 at the horizon down to #122638 at the bottom of the water. No waves, no ripples, no foam, no sun disc, no glare path, no reflection or shadow of the villa on the water.
+- No vignette, no darker corners, no light falloff, no haze, no glow in the sky, no clouds, no lens flare, no light leaks.
+
+COMPOSITION (critical, follow the percentages):
+- The horizon is a straight line at 58% from the top.
+- The whole left 30% of the frame is open sea and sky only: no villa, no rocks, no boats.
+- The villa spans from 32% to 86% of the frame width, on a dark cliff in the lower right. It never touches the top, left or right edge of the frame, and the sky above and to the right of it is empty.
+- A long low pavilion with a flat concrete roof slab cantilevers out to the LEFT over the sea, its tip at 32% of the width, the top of its roof at 47% height.
+- A taller two-storey glass volume stands in the middle-right (x 55%-72%), its flat roof at 34% from the top: the highest point of the building.
+- ONE tall slim cypress tree to the right of the villa, tip at 28% height, x around 82%.
+- The sky holds nothing but its gradient: no clouds, no stars, no moon, no birds.
+- The bottom 18% is dark cliff rock and gravel, no props.
+
+THE VILLA: board-formed pale concrete, honed travertine, blackened steel frames, floor-to-ceiling glass. Every window glows warm 2700K amber, with simple visible interiors (linen sofa, long dining table, one pendant lamp). An infinity pool on the cliff-top terrace in front of the glass volume, reflecting the dusk sky. One tiny silhouetted figure (about 1.2% of the frame height) stands at the pool edge, back to the camera, looking at the sea.
+
+LIGHT: cold blue ambient light; the warm interior light is the only warm source besides the thin horizon band. Clean shadows inside the building only: no long cast shadows on the sea or the sky. Very subtle film grain.
+No text, no logos, no signs, no watermark, no cars, no other buildings, no boats, no grid, no lines, no overlays. Exactly 16:9, as large as the tool allows (at least 1792 px wide).</pre></div><p class="note">בודקים לפני שממשיכים: האופק ישר, האגף המרכזי הוא הנקודה הגבוהה ביותר, והשמיים מעל הבית כהים וריקים (שם תשב המילה). אם יצאה שקיעה כתומה רחבה, מריצים שוב.</p><p class="note">בודקים גם: השמיים והים חלקים, בלי עננים וגלים, והשליש השמאלי של התמונה ריק מהבית. הצבע חייב להיות זהה בכל שורה משמאל לימין: הפינה הימנית העליונה באותו גוון כמו השמאלית, בלי וינייטה ובלי פינות כהות. תמונה עם עננים, פינות כהות או בית שנכנס לשמאל מריצים שוב, כי הסקריפט ב-Cursor יסרב לחתוך אותה. חלופה: חותכים את הווילה ב-remove.bg ומריצים עם --villa.</p></div></section><section class="step"><div class="num" aria-hidden="true">2</div><div class="sb"><div class="step-head"><h3><span class="sr">שלב 2: </span>הווילה, הרקע ומפת החלונות (אוטומטי)</h3><span class="pill">אוטומטי, בלי תמונה</span></div><p>לא יוצרים תמונה בשלב הזה. Cursor בונה מתוך scene.jpg, בסקריפט אחד שנבדק, את villa.png (הווילה והצוק עם שקיפות אמיתית), את plate.jpg (שמיים וים בלי בית) ואת windows.jpg (החלונות הדלוקים על שחור מלא).</p><p>למה בקוד: מחולל תמונות לא נותן שקיפות אמיתית ולא נותן שחור מלא, ואחרי כל ״הסרת רקע״ נשארו משבצות ורשת דקה. בקוד שלושת הקבצים תמיד באותו גודל, באותו מקום ובלי שאריות.</p><p class="note">הסקריפט נמצא בסעיף ASSET CHECK בחלק 2, ומתחת לחלק 2 בפרומפט התיקון. אם הסצנה לא מתאימה (עננים, גלים, בית שנכנס לשמאל) הוא עוצר ולא דורס שום קובץ, ואז מריצים שוב את שלב 1. חלופה: חותכים את הווילה ב-remove.bg והסקריפט ממשיך משם.</p></div></section><section class="step"><div class="num" aria-hidden="true">3</div><div class="sb"><div class="step-head"><h3><span class="sr">שלב 3: </span>הענף הקרוב</h3><button type="button" class="chip" data-copy="branch.png" aria-label="העתק את שם הקובץ branch.png"><svg class="ic ic-copy" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="ic ic-done" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="lbl" dir="ltr">branch.png</span></button></div><p>שומרים בשם branch.png. הרקע לבן אחיד. Cursor ממיר אותו לשקיפות אמיתית, ולכן אין צורך ב-multiply.</p><div class="card"><div class="bar"><span class="tag">פרומפט</span><button type="button" class="btn" data-copy="#p2" aria-label="העתק את הפרומפט של שלב 3"><svg class="ic ic-copy" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="ic ic-done" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="lbl">העתק</span></button></div><pre id="p2" dir="ltr">A branch of olive leaves entering from the top-right corner, shot extremely close to the lens so it is heavily out of focus (strong bokeh blur), almost a dark silhouette with a soft cool rim light, a few leaf tips partly sharp. On ONE flat pure white (#FFFFFF) fill from edge to edge: no gradient, no vignette, no shadow on the background, no paper texture, no transparency and no checkerboard pattern (do not try to draw transparency). 4:3, no trunk, no other objects, no text.</pre></div></div></section><section class="step"><div class="num" aria-hidden="true">4</div><div class="sb"><div class="step-head"><h3><span class="sr">שלב 4: </span>מקרו, המפתח</h3><button type="button" class="chip" data-copy="key.png" aria-label="העתק את שם הקובץ key.png"><svg class="ic ic-copy" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="ic ic-done" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="lbl" dir="ltr">key.png</span></button></div><p>שומרים בשם key.png. כל הקבצים נכנסים לתיקייה /images/hero/.</p><div class="card"><div class="bar"><span class="tag">פרומפט</span><button type="button" class="btn" data-copy="#p3" aria-label="העתק את הפרומפט של שלב 4"><svg class="ic ic-copy" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="ic ic-done" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="lbl">העתק</span></button></div><pre id="p3" dir="ltr">Extreme close-up macro product photo of a single modern architectural key in brushed brass, hanging perfectly vertical from a short loop of thin PALE LINEN cord at the top. Slim shank with a precisely milled bit, rounded-rectangle bow with a clean round hole, subtle patina on the edges. Cold blue light from above-left, warm amber rim light from the right, shallow depth of field, hyper-real, 4K, 1:2 vertical frame. On one flat solid magenta (#FF00FF) background, no gradient, no shadow, no checkerboard pattern (do not try to draw transparency), no text, no engraving, no tag.</pre></div></div></section></section><section class="part"><h2>חלק 2: מפרט הבנייה ל-Cursor</h2><p class="lede">מדביקים בצ׳אט חדש ב-Cursor, כשהפרויקט פתוח והתמונות כבר בתיקייה (scene.jpg, branch.png, key.png). הפרומפט פותח בסעיף ASSET CHECK: Cursor מריץ סקריפט שחותך את הווילה מהסצנה, בונה את שאר השכבות ובודק אותן, לפני שהוא כותב קוד. מעתיקים את כולו בלחיצה אחת.</p><div class="card spec" id="spec"><div class="bar specbar"><span class="tag">15 סעיפים</span><span class="acts"><button type="button" class="btn" id="toggleall" data-open="false"><span class="lbl">פתח הכל</span></button><button type="button" class="btn solid" data-copy="#spec" aria-label="העתק את כל המפרט"><svg class="ic ic-copy" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="ic ic-done" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="lbl">העתק את כל המפרט</span></button></span></div><div class="panel"><div class="ph"><button type="button" class="toggle" aria-expanded="false" aria-controls="s0"><svg class="chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span class="pt" dir="ltr">פתיחה</span></button><button type="button" class="btn" data-copy="#s0" aria-label="העתק את הסעיף פתיחה"><svg class="ic ic-copy" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="ic ic-done" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="lbl">העתק</span></button></div><pre id="s0" class="sp" dir="ltr" hidden>Build a full-screen HERO section. Use the project's existing stack and conventions. Static, lightweight, no libraries (one small vanilla JS file for the parallax loop). Do NOT redesign or "improve": reproduce the layers, proportions and timings exactly. Work in this order: ASSET CHECK first, then the build, then CALIBRATE with real screenshots.</pre></div><div class="panel"><div class="ph"><button type="button" class="toggle" aria-expanded="false" aria-controls="s1"><svg class="chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span class="pt" dir="ltr">ASSETS</span></button><button type="button" class="btn" data-copy="#s1" aria-label="העתק את הסעיף ASSETS"><svg class="ic ic-copy" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="ic ic-done" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="lbl">העתק</span></button></div><pre id="s1" class="sp" dir="ltr" hidden>=== ASSETS (/images/hero/) ===
+scene.jpg : the full 16:9 render (villa + cliff + pool + cypress + sea + sky). The ONLY AI image of the scene; never shown on the page
+plate.jpg : clean dusk sea + sky, no building, no lines or grid. BUILT from scene.jpg by ASSET CHECK, opaque JPG
+villa.png : villa + cliff + pool + cypress, REAL alpha, SAME canvas size as plate.jpg. BUILT from scene.jpg by ASSET CHECK, RGBA PNG
+windows.jpg : lit windows + glow on pure black, SAME canvas size. BUILT from villa.png by ASSET CHECK, opaque JPG. A delivered copy is never used
+branch.png : out-of-focus olive branch, delivered on pure white (or already with real alpha): ASSET CHECK turns it into real alpha
+key.png : brass key on a pale cord, delivered on flat magenta (or already with real alpha): ASSET CHECK turns it into real alpha
+When ASSET CHECK is done: villa, branch and key are real RGBA PNG, plate and windows are opaque JPG; villa, plate and windows share one canvas size.</pre></div><div class="panel"><div class="ph"><button type="button" class="toggle" aria-expanded="false" aria-controls="s2"><svg class="chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span class="pt" dir="ltr">ASSET CHECK</span></button><button type="button" class="btn" data-copy="#s2" aria-label="העתק את הסעיף ASSET CHECK"><svg class="ic ic-copy" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="ic ic-done" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="lbl">העתק</span></button></div><pre id="s2" class="sp" dir="ltr" hidden>=== ASSET CHECK (run this FIRST, before any layout code) ===
+Image generators cannot output real transparency: they paint a grey/white checkerboard (or a flat colour) into the file, and a "black" map is never pure black. So the AI makes ONE image of the scene (scene.jpg) and a tested script builds everything else from it. Never trust a file because it looks right in a viewer.
+1. FILES. The images folder is the one that serves /images/hero/ (for example public/images/hero/). It must contain: scene.jpg (the full 16:9 render), branch.png (olive branch on pure white, or already with real alpha) and key.png (brass key on flat magenta, or already with real alpha). If scene.jpg is missing, STOP and tell me.
+2. SCRIPT. Create scripts/hero/hero_assets.py with EXACTLY the code between the two marker lines. Do not edit it, rewrite it or "improve" it. It needs python3 with numpy, scipy and pillow (pip install numpy scipy pillow).
+----- BEGIN scripts/hero/hero_assets.py -----
+#!/usr/bin/env python3
+"""hero_assets.py - build villa.png (REAL alpha), plate.jpg and windows.jpg from ONE scene render,
+and clean key.png (flat magenta) / branch.png (dark on white). Nothing here trusts AI "transparency".
+Needs numpy, scipy, pillow.   Exit code 0 = every gate passed, 2 = a gate failed (message says which)."""
+import argparse, json, os, shutil, sys
+import numpy as np
+from PIL import Image
+from scipy import ndimage as ndi
+
+def rd(p, mode='RGB'): return np.asarray(Image.open(p).convert(mode)).astype(np.float32)
+def luma(a): return a[..., 0] * .2126 + a[..., 1] * .7152 + a[..., 2] * .0722
+def disk(r):
+    y, x = np.ogrid[-r:r + 1, -r:r + 1]; return x * x + y * y &lt;= r * r + .5
+def dil(m, r): return ndi.binary_dilation(m, disk(r)) if r &gt; 0 else m
+def ero(m, r): return ndi.binary_erosion(m, disk(r), border_value=1) if r &gt; 0 else m
+def u8(a): return np.clip(a + .5, 0, 255).astype(np.uint8)
+
+def drop_small(m, frac):
+    lab, n = ndi.label(m)
+    if n == 0: return m
+    keep = np.zeros(n + 1, bool); keep[1:] = ndi.sum(m, lab, range(1, n + 1)) &gt;= frac * m.size
+    return keep[lab]
+
+def fill_holes(m, max_frac=.05):
+    holes = ndi.binary_fill_holes(m) &amp; ~m
+    lab, n = ndi.label(holes)
+    if n == 0: return m
+    keep = np.zeros(n + 1, bool); keep[1:] = ndi.sum(holes, lab, range(1, n + 1)) &lt;= max_frac * m.size
+    return m | keep[lab]
+
+# ---- smooth sky/sea model: what the picture would look like WITHOUT the villa -------------------------------
+# B(y,x) = L(y) + s(y)*(x-xc) + residual.  L = row colour of the clean left strip, s = a tilt per row fitted ONLY on pixels that
+# still look like sky/sea, residual = smooth correction learned from the visible sky/sea and faded to zero inside the villa.
+# The villa can never be absorbed into the model, because every inlier must stay within a tolerance of the left-strip colour.
+def smooth(S): return ndi.gaussian_filter(S, (1.2, 1.2, 0))
+
+def left_col(Ss):
+    W = Ss.shape[1]; return ndi.gaussian_filter(np.median(Ss[:, int(.01 * W):int(.18 * W)], axis=1), (1.0, 0))[:, None, :]
+
+def tilt_model(Ss, L, inl):
+    H, W, _ = Ss.shape; x = (np.arange(W) - .10 * W)[None, :, None].astype(np.float32); w = inl[..., None]
+    s = ndi.gaussian_filter1d(((x * w) * (Ss - L)).sum(1) / (((x * w) * x).sum(1) + .016 * W ** 3), 10, axis=0)
+    s *= np.minimum(1, 10 / (np.sqrt((s ** 2).sum(-1, keepdims=True)) * .9 * W + 1e-6))     # tilt may never move the model by more than 10 levels
+    return L + s[:, None, :] * x
+
+def refine(Ss, B, M, T):
+    H, W, _ = Ss.shape; f = 8; w8 = W // f * f; k = (~dil(M, 8)).astype(np.float32)          # smooth in x on a 1/8 grid: fast
+    ds = lambda a: a[:, :w8].reshape(H, w8 // f, f, *a.shape[2:]).mean(2)
+    sg = (3, .06 * W / f); num = ndi.gaussian_filter(ds((Ss - B) * k[..., None]), (*sg, 0)); den = ndi.gaussian_filter(ds(k), sg)[..., None]
+    r = ndi.zoom(np.clip(num / np.maximum(den, 1e-3), -T, T) * np.clip(den / .05, 0, 1), (1, f, 1), order=1)
+    return B + np.pad(r, ((0, 0), (0, W - w8), (0, 0)), mode='edge')
+
+def dev(Ss, B): return np.sqrt(((Ss - B) ** 2).sum(-1))
+
+def tidy(m, hi=None):
+    if hi is not None:                                   # hysteresis: weak pixels survive only if they touch a strong one
+        lab, n = ndi.label(m); ok = np.zeros(n + 1, bool); ok[np.unique(lab[hi &amp; m])] = True; ok[0] = False; m = ok[lab]
+    m = drop_small(m, 3e-4)
+    p = np.pad(m, 6); p = ndi.binary_closing(p, disk(3)); m = p[6:-6, 6:-6]
+    return drop_small(fill_holes(m), 3e-4)
+
+def keep_main(m):
+    """keep the biggest part plus anything within 1.2% of the frame width of it (a cypress next to the roof); drops stray cloud/glare blobs"""
+    lab, n = ndi.label(m)
+    if n &lt;= 1: return m
+    main = lab == 1 + int(np.argmax(ndi.sum(m, lab, range(1, n + 1))))
+    near = ndi.distance_transform_edt(~main) &lt;= .012 * m.shape[1]
+    ids = np.unique(lab[near &amp; m]); ids = ids[ids &gt; 0]; return np.isin(lab, ids)
+
+def extract(S, T):
+    Ss = smooth(S); L = left_col(Ss); inl = dev(Ss, L) &lt; T - 2
+    for _ in range(3): B = tilt_model(Ss, L, inl); d = dev(Ss, B); inl = d &lt; T - 2
+    M = keep_main(tidy(d &gt; T, d &gt; 1.6 * T))
+    for _ in range(2):
+        B2 = refine(Ss, B, M, T); d = dev(Ss, B2); M = keep_main(tidy(d &gt; T, d &gt; 1.6 * T))
+    return M, refine(Ss, B, M, T)
+
+def model_from_mask(S, M, T=16):
+    Ss = smooth(S); L = left_col(Ss); B = tilt_model(Ss, L, ~dil(M, 8)); return refine(Ss, B, M, T)
+
+# ---- alpha: exact two-colour matting in a 2px band around the silhouette ----------------------------------------
+def matte(S, B, M):
+    """Edge pixels are mixtures of the old background and the nearest SOLID colour of the villa: alpha = position on that line.
+    Colour = the solid colour, on every pixel within 3px of the silhouette, so no fringe of the old background survives."""
+    Ss = ndi.gaussian_filter(S, (.7, .7, 0))
+    def near(core):
+        d, idx = ndi.distance_transform_edt(~core, return_indices=True); return Ss[idx[0], idx[1]], d
+    dB = np.sqrt(((Ss - B) ** 2).sum(-1)) * M; best = dB.copy(); F = Ss.copy()       # thin parts: take the most villa-like pixel nearby
+    for dy in range(-2, 3):
+        for dx in range(-2, 3):
+            if 0 &lt; dx * dx + dy * dy &lt;= 5:
+                sh = np.roll(dB, (dy, dx), (0, 1)); up = sh &gt; best; best = np.where(up, sh, best); F = np.where(up[..., None], np.roll(Ss, (dy, dx), (0, 1)), F)
+    c4 = ero(M, 4)
+    if c4.any(): F4, d4 = near(c4); F = np.where((d4 &lt;= 7)[..., None], F4, F)
+    FB = F - B; den = (FB ** 2).sum(-1); t = ((S - B) * FB).sum(-1) / np.maximum(den, 1)
+    res = np.sqrt(((S - B - t[..., None] * FB) ** 2).sum(-1))
+    a = np.where((res &lt; 30) &amp; (den &gt;= 225), np.clip(t, 0, 1), M.astype(np.float32))
+    band = dil(M, 3) &amp; ~ero(M, 3)
+    alpha = np.where(band, a, M.astype(np.float32)); alpha[alpha &lt; .04] = 0; alpha[alpha &gt; .96] = 1
+    return alpha, np.where((band | (alpha &lt; 1))[..., None], F, S)
+
+def grain_like(S, known, shape, rng):
+    hp = (S - ndi.gaussian_filter(S, (1.5, 1.5, 0)))[ero(known, 4)]
+    sd = 1.4826 * np.median(np.abs(hp - np.median(hp, 0)), 0)
+    n = ndi.gaussian_filter(rng.standard_normal(shape), (.5, .5, 0)); return n / n.std((0, 1)) * sd
+
+def make_plate(S, M, B):
+    rng = np.random.default_rng(7); Md = dil(M, 6); w = ndi.gaussian_filter(Md.astype(np.float32), 2.5)[..., None]
+    return S * (1 - w) + (B + grain_like(S, ~Md, S.shape, rng)) * w
+
+def make_windows(rgb, alpha, width):
+    R, G, Bc = rgb[..., 0], rgb[..., 1], rgb[..., 2]; L = luma(rgb); solid = alpha &gt; .8; best = None
+    for r, rb, l in ((140, 35, 110), (120, 30, 90), (160, 45, 130), (180, 55, 150), (100, 25, 70)):
+        lit = ndi.binary_closing(solid &amp; (R &gt;= r) &amp; (R - Bc &gt;= rb) &amp; (L &gt;= l), disk(1)); share = lit.sum() / max(solid.sum(), 1)
+        if .004 &lt;= share &lt;= .30: best = (lit, share); break
+        if best is None or abs(np.log(max(share, 1e-6) / .05)) &lt; abs(np.log(max(best[1], 1e-6) / .05)): best = (lit, share)
+    lit, share = best; win = rgb * lit[..., None] / 255.
+    glow = ndi.gaussian_filter(win, (.012 * width, .012 * width, 0)); out = 1 - (1 - win) * (1 - .35 * glow)
+    reach = ndi.gaussian_filter(dil(alpha &gt; .2, 6).astype(np.float32), 1.0)[..., None]
+    return u8(out * reach * 255), share
+
+# ---- key (flat magenta) and branch (dark on white) -----------------------------------------------------------
+def ring(a, f=.01):
+    h, w = a.shape[:2]; t = max(2, int(min(h, w) * f)); m = np.zeros((h, w), bool); m[:t] = m[-t:] = True; m[:, :t] = m[:, -t:] = True; return m
+
+def clean_key(S, log):
+    rg = ring(S); bg = np.median(S[rg], 0); flat = float(np.std(S[rg], 0).max())
+    if flat &gt; 12: log('  key: background is not flat (std %.1f). Regenerate it on flat magenta.' % flat); return None
+    M = drop_small(np.sqrt(((ndi.gaussian_filter(S, (.6, .6, 0)) - bg) ** 2).sum(-1)) &gt; 45, 5e-5)
+    return matte(S, np.broadcast_to(bg, S.shape).astype(np.float32), M)
+
+def clean_branch(S, log):
+    L = luma(S); bgL = L[ring(S) &amp; (L &gt; 150)]; lo = float(np.percentile(bgL, 10)) if bgL.size else 255.     # the DARKER background tone (a checker has two)
+    a = np.clip((lo - L) / (lo - 60), 0, 1); a[a &lt; .08] = 0
+    idx = ndi.distance_transform_edt(a &lt; .9, return_distances=False, return_indices=True)
+    return a, np.where(a[..., None] &gt;= .9, S, S[idx[0], idx[1]])
+
+def save_rgba(path, rgb, a): Image.fromarray(np.dstack([u8(rgb), u8(a * 255)]), 'RGBA').save(path, optimize=True)
+
+def has_real_alpha(path):
+    im = Image.open(path)
+    if im.mode not in ('RGBA', 'LA', 'PA'): return False
+    a = np.asarray(im.convert('RGBA'))[..., 3]; return bool(a.min() &lt; 250 and .02 &lt; (a &lt; 250).mean() &lt; .98)
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument('--scene', required=True, help='the full scene render (16:9): villa + cliff + sea + sky')
+    ap.add_argument('--out', required=True, help='the images folder: villa.png, plate.jpg, windows.jpg (and key.png, branch.png) are written here')
+    ap.add_argument('--villa', help='optional hand-cut RGBA of the villa (remove.bg, same 16:9 framing) - used instead of the automatic cut')
+    ap.add_argument('--key', help='key render on flat magenta (or a PNG that already has real alpha)')
+    ap.add_argument('--branch', help='branch render on flat white (or a PNG that already has real alpha)')
+    a = ap.parse_args(); out = a.out; chk = os.path.join(out, '_check'); os.makedirs(chk, exist_ok=True)
+    log = lambda *s: print(*s, flush=True); fails = []; rep = {}
+    S = rd(a.scene); H, W, _ = S.shape; log('scene %dx%d' % (W, H))
+    if abs(W / H - 16 / 9) &gt; .02: fails.append('the scene is %dx%d, not 16:9 - generate it again at 16:9' % (W, H))
+    if a.villa:
+        V = np.asarray(Image.open(a.villa).convert('RGBA').resize((W, H), Image.LANCZOS)).astype(np.float32)
+        M = V[..., 3] &gt; 127; B = model_from_mask(S, M); alpha = V[..., 3] / 255.; rgb = V[..., :3]; log('villa: the hand-cut file is used')
+    else:
+        best = None
+        for T in (16, 12, 22, 30):
+            M, B = extract(S, T); cov = M.mean(); left = M[:, :int(W * .12)].mean(); n = ndi.label(M)[1]
+            ok = .08 &lt;= cov &lt;= .65 and left &lt; 5e-4 and n &lt;= 8
+            log('  threshold %2d: villa = %.1f%% of the frame, %d part(s), %s' % (T, cov * 100, n, 'ok' if ok else 'rejected')); best = best or (M, B, T)
+            if ok: best = (M, B, T); break
+        M, B, T = best; alpha, rgb = matte(S, B, M); rep['threshold'] = T
+    alpha = alpha * dil(drop_small(alpha &gt; .5, 5e-5), 4)                      # no stray specks outside the real shapes
+    P = make_plate(S, M, B); win, share = make_windows(rgb, alpha, W)
+    comp = alpha[..., None] * rgb + (1 - alpha[..., None]) * P; err = np.abs(comp - S).mean(-1)
+    solid = alpha &gt; .5; rows = solid.sum(1); wide = np.nonzero(rows &gt; .08 * W)[0]; cov = float(solid.mean())
+    left = float((alpha[:, :int(W * .12)] &gt; .05).mean()); parts = int(ndi.label(drop_small(solid, 5e-5))[1])
+    rep.update(villa_share=round(cov, 4), parts=parts, left_strip=round(left, 5), recomposite_mean_err=round(float(err.mean()), 3),
+               recomposite_p99_err=round(float(np.percentile(err, 99)), 2), lit_share_of_villa=round(float(share), 4),
+               roof_y_pct=round(100 * float(wide[0]) / H, 1) if len(wide) else None, top_y_pct=round(100 * float(np.nonzero(rows)[0][0]) / H, 1) if solid.any() else None,
+               left_x_pct=round(100 * float(np.nonzero(solid.any(0))[0][0]) / W, 1) if solid.any() else None)
+    if len(wide):                                                          # where the tall roof is (for the word and for --fx on mobile)
+        lab, n = ndi.label(solid[min(H - 1, int(wide[0]) + 4)]); run = np.argmax(np.bincount(lab[lab &gt; 0])) if n else 0; xs = np.nonzero(lab == run)[0] if n else np.array([0])
+        rep.update(roof_x_pct=round(100 * float(xs.mean()) / W, 1), roof_x0_pct=round(100 * float(xs[0]) / W, 1), roof_x1_pct=round(100 * float(xs[-1]) / W, 1))
+    if not .08 &lt;= cov &lt;= .65: fails.append('the villa covers %.1f%% of the frame (expected 8-65%%)' % (cov * 100))
+    if left &gt; 5e-4: fails.append('the left 12%% of the frame is not clean sea/sky (%.2f%% of it was marked as villa)' % (left * 100))
+    if parts &gt; 8: fails.append('%d separate parts: the sky/sea is not smooth enough (clouds, waves, glare)' % parts)
+    if err.mean() &gt; 2.5 or np.percentile(err, 99) &gt; 16: fails.append('villa over plate does not reproduce the scene (mean %.2f, p99 %.1f)' % (err.mean(), np.percentile(err, 99)))
+    if not .003 &lt;= share &lt;= .35: fails.append('the lit windows are %.2f%% of the villa (expected 0.3-35%%): the scene needs warm lit windows' % (share * 100))
+    extra = {}; mag = np.array([255, 0, 255], np.float32)
+    for name, src, fn in (('key', a.key, clean_key), ('branch', a.branch, clean_branch)):
+        if not src: continue
+        if has_real_alpha(src): rgba = np.asarray(Image.open(src).convert('RGBA')).astype(np.float32); extra[name] = (rgba[..., :3], rgba[..., 3] / 255.); log('%s: the file already has real alpha, kept' % name); continue
+        r = fn(rd(src), log)
+        if r is None: fails.append(name + '.png: the background is not flat'); continue
+        extra[name] = (r[1], r[0]); rep[name + '_opaque_share'] = round(float((r[0] &gt; .5).mean()), 4)
+        if not .002 &lt;= rep[name + '_opaque_share'] &lt;= .6: fails.append('%s.png: %.1f%% is opaque, the cut looks wrong' % (name, rep[name + '_opaque_share'] * 100))
+    dest = out if not fails else os.path.join(chk, 'failed'); os.makedirs(dest, exist_ok=True)       # fail closed: bad results never replace the project's files
+    if not fails:
+        bk = os.path.join(out, '_orig')
+        if not os.path.isdir(bk):                                      # first run only: keep what was delivered
+            os.makedirs(bk)
+            for n in ('villa.png', 'plate.jpg', 'windows.jpg', 'key.png', 'branch.png'):
+                if os.path.exists(os.path.join(out, n)): shutil.copy(os.path.join(out, n), os.path.join(bk, n))
+    save_rgba(os.path.join(dest, 'villa.png'), rgb, alpha); Image.fromarray(u8(P)).save(os.path.join(dest, 'plate.jpg'), quality=92, subsampling=0)
+    Image.fromarray(win).save(os.path.join(dest, 'windows.jpg'), quality=92, subsampling=0)
+    for name, (c, al) in extra.items():
+        save_rgba(os.path.join(dest, name + '.png'), c, al); v = al[..., None] * c + (1 - al[..., None]) * mag
+        Image.fromarray(u8(v)).save(os.path.join(chk, name + '-on-magenta.jpg'), quality=90)
+    on_mag = alpha[..., None] * rgb + (1 - alpha[..., None]) * mag
+    sheet = np.hstack([S, np.repeat(alpha[..., None] * 255, 3, -1), on_mag, P]); Image.fromarray(u8(sheet)).resize((W * 2, H // 2), Image.LANCZOS).save(os.path.join(chk, 'sheet.jpg'), quality=88)
+    Image.fromarray(u8(np.clip(err * 10, 0, 255))).save(os.path.join(chk, 'recomposite-error-x10.png'))
+    json.dump(rep, open(os.path.join(chk, 'report.json'), 'w'), indent=1); log(json.dumps(rep))
+    if fails: log('GATES FAILED (nothing in %s was changed; the rejected files are in %s):\n - ' % (out, dest) + '\n - '.join(fails)); sys.exit(2)
+    log('ALL GATES PASSED. Look at %s: panel 3 (villa on magenta) must show no grey or white squares, panel 4 (plate) must show no building.' % os.path.join(chk, 'sheet.jpg'))
+
+if __name__ == '__main__': main()
+----- END scripts/hero/hero_assets.py -----
+3. RUN: python3 scripts/hero/hero_assets.py --scene &lt;images&gt;/scene.jpg --out &lt;images&gt; --branch &lt;images&gt;/branch.png --key &lt;images&gt;/key.png
+It writes villa.png (RGBA, real alpha), plate.jpg (sea and sky only), windows.jpg (lit windows on pure black) and real-alpha branch.png and key.png. On the first run it copies the files that were there to &lt;images&gt;/_orig/. It ends with ALL GATES PASSED, or it lists what failed and changes nothing in &lt;images&gt;.
+4. IF A GATE FAILS: do not edit the script, do not fake or patch any image. Read the messages, open &lt;images&gt;/_check/failed/sheet.jpg and tell me which gate failed and what the sheet shows. Usual causes: clouds, waves or glare in scene.jpg, or the villa reaching into the left 12% of the frame (I generate scene.jpg again); a branch or key that was not on a flat background (I generate it again). Fallback for the villa only: I cut it by hand in remove.bg and you run the same command with --villa &lt;that file&gt;.
+5. PROOF. Open &lt;images&gt;/_check/sheet.jpg (4 panels: scene | alpha | villa on magenta | plate), branch-on-magenta.jpg and key-on-magenta.jpg, and show me sheet.jpg. Confirm: the villa panel shows only the villa, cliff, pool and cypress on magenta, with no grey or white squares and no pieces of sky or sea; the plate panel shows only sea and sky, no building; the branch and the key have no white or pink fringe.
+6. FROM NOW ON use only the final files. villa.png, plate.jpg and windows.jpg share the canvas size of scene.jpg; branch.png and key.png keep their own. scene.jpg, _orig/ and _check/ are never shown on the page and never deployed. windows.jpg is NEVER used as delivered.</pre></div><div class="panel"><div class="ph"><button type="button" class="toggle" aria-expanded="false" aria-controls="s3"><svg class="chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span class="pt" dir="ltr">CONTENT VARIABLES</span></button><button type="button" class="btn" data-copy="#s3" aria-label="העתק את הסעיף CONTENT VARIABLES"><svg class="ic ic-copy" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="ic ic-done" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="lbl">העתק</span></button></div><pre id="s3" class="sp" dir="ltr" hidden>=== CONTENT VARIABLES (edit only these; all copy and numbers are SAMPLES, never invent real figures) ===
+BRAND_NAME = "SOLIS" (also the giant word, 4-6 letters)
+NAV_LINKS = ["Residences", "Architecture", "Location", "Journal"]
+HEADLINE = "Built where the land runs out."
+SUBTEXT = "Four houses on one cliff. Nobody above you, nothing between you and the water."
+CTA_PRIMARY = "Request a private viewing"
+CTA_LINK = "See the floor plans"
+SPECS = [{v:"4", l:"houses"}, {v:"1,240 m²", l:"built area"}, {v:"2.1 ha", l:"private land"}, {v:"270°", l:"open sea view"}]</pre></div><div class="panel"><div class="ph"><button type="button" class="toggle" aria-expanded="false" aria-controls="s4"><svg class="chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span class="pt" dir="ltr">TOKENS</span></button><button type="button" class="btn" data-copy="#s4" aria-label="העתק את הסעיף TOKENS"><svg class="ic ic-copy" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="ic ic-done" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="lbl">העתק</span></button></div><pre id="s4" class="sp" dir="ltr" hidden>=== TOKENS ===
+--night:#070D14 --dusk:#16293A --cream:#F0E6D3 --amber:#F2A65A --ink:#0B1620 --muted:rgba(240,230,211,.68)
+Fonts (Google Fonts): Display = "Cormorant Garamond" 500 + italic 400, with "Frank Ruhl Libre" 500 as the Hebrew fallback in the same stack. UI = "Manrope" 400/500/600.
+Load all three in ONE Google Fonts &lt;link&gt;: https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400&amp;family=Frank+Ruhl+Libre:wght@500&amp;family=Manrope:wght@400;500;600&amp;display=swap . Without the italic axis the H1 renders upright; check it with document.fonts.check('italic 400 20px "Cormorant Garamond"').
+@property --lights { syntax:"&lt;number&gt;"; inherits:true; initial-value:0 }
+@property --hover { syntax:"&lt;number&gt;"; inherits:true; initial-value:0 }</pre></div><div class="panel"><div class="ph"><button type="button" class="toggle" aria-expanded="false" aria-controls="s5"><svg class="chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span class="pt" dir="ltr">LAYERS</span></button><button type="button" class="btn" data-copy="#s5" aria-label="העתק את הסעיף LAYERS"><svg class="ic ic-copy" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="ic ic-done" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="lbl">העתק</span></button></div><pre id="s5" class="sp" dir="ltr" hidden>=== LAYERS (the core trick, do not change) ===
+html, body: margin:0; background:var(--night). Hero: position:relative; height:100svh; min-height:640px; overflow:hidden; background:var(--night); it starts at y=0, no strip above it.
+STAGE, locked 16:9 and covering the hero like object-fit: cover:
+  --fx:50% (the x of the art that sits at the viewport center; on mobile it is roof_x_pct from &lt;images&gt;/_check/report.json, see MOBILE)
+  width:max(100vw, 100svh*16/9); aspect-ratio:16/9; container-type:inline-size;
+  position:absolute; left:50%; top:50%; transform:translate(calc(var(--fx) * -1), -50%); z-index:1
+Every layer inside the stage: position:absolute; inset:0; width:100%; height:100%. Exception: .word and .spill have their own boxes, given in their sections below (.word is NOT inset:0 and NOT 100% wide).
+  z1 plate.jpg : object-fit:cover; scale(1.04) (hides parallax edges)
+  z2 .word : the giant BRAND_NAME
+  z3 .spill : warm light falling on the letters
+  z4 villa.png : object-fit:cover; scale(1.02); transform-origin:50% 100%
+  z5 .night : flat var(--night) veil, intro only
+  z6 windows.jpg : object-fit:cover; scale(1.02); transform-origin:50% 100%; mix-blend-mode:screen
+Outside the stage (anchored to the hero): z7 branch.png, z8 thread + key, z9 bottom scrim, z10 nav, headline block, specs.
+WARNING: villa.png and windows.jpg must be DIRECT children of the stage. Never wrap them in a transformed or filtered parent: it isolates the blend mode and paints a black rectangle over the sea.</pre></div><div class="panel"><div class="ph"><button type="button" class="toggle" aria-expanded="false" aria-controls="s6"><svg class="chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span class="pt" dir="ltr">GIANT WORD</span></button><button type="button" class="btn" data-copy="#s6" aria-label="העתק את הסעיף GIANT WORD"><svg class="ic ic-copy" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="ic ic-done" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="lbl">העתק</span></button></div><pre id="s6" class="sp" dir="ltr" hidden>=== GIANT WORD (z2) ===
+&lt;div class="word" aria-hidden="true"&gt;, one &lt;span&gt; per letter (inline-block, intro animation only).
+Cormorant Garamond 500 (Frank Ruhl Libre 500 for Hebrew), uppercase, solid var(--cream). Not outlined, not gradient.
+ONE tight word: letter-spacing -0.01em, no spread.
+font-size:var(--word-size,31cqw); line-height:.8; white-space:nowrap.
+position:absolute; inset:auto; width:max-content; height:auto (this is the one layer that is NOT full size); left:var(--fx); top:var(--word-top,10%); transform:translateX(-50%) translate3d(var(--wx,0px),var(--wy,0px),0). The mouse and scroll parallax script writes --wx and --wy on .word and never assigns style.transform, so the centering is never lost.
+Verify: the word spans ~10% to ~90% of the stage and never more than 90% of the viewport width (it is never cut off at the screen edges); the roof of the tall glass volume hides only the bottom quarter of the letters behind it; letters with no roof in front of them stay whole; the first letter stays fully readable. The default top:10% is only a starting point: CALIBRATE 2 sets the real --word-top by measurement.
+user-select:none; pointer-events:none.</pre></div><div class="panel"><div class="ph"><button type="button" class="toggle" aria-expanded="false" aria-controls="s7"><svg class="chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span class="pt" dir="ltr">SPILL</span></button><button type="button" class="btn" data-copy="#s7" aria-label="העתק את הסעיף SPILL"><svg class="ic ic-copy" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="ic ic-done" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="lbl">העתק</span></button></div><pre id="s7" class="sp" dir="ltr" hidden>=== SPILL (z3) and LIGHTS ===
+.spill: left 36%; top 20%; width 58%; height 30% (of the stage).
+background:radial-gradient(ellipse 60% 75% at 50% 100%, rgba(242,166,90,.6) 0%, rgba(242,166,90,.2) 45%, transparent 72%); mix-blend-mode:screen.
+Opacity of .spill = calc((var(--lights) + var(--hover)*.2) * .75). Opacity of windows.jpg = calc((var(--lights) + var(--hover)*.2) * .8).
+.night: opacity .6 -&gt; 0 over 2.6s, starting at .2s. It sits BELOW windows.jpg, so the glass wakes up while the scene brightens.</pre></div><div class="panel"><div class="ph"><button type="button" class="toggle" aria-expanded="false" aria-controls="s8"><svg class="chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span class="pt" dir="ltr">TYPOGRAPHY</span></button><button type="button" class="btn" data-copy="#s8" aria-label="העתק את הסעיף TYPOGRAPHY"><svg class="ic ic-copy" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="ic ic-done" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="lbl">העתק</span></button></div><pre id="s8" class="sp" dir="ltr" hidden>=== TYPOGRAPHY ===
+Logo: BRAND_NAME, Cormorant 500, 24px, letter-spacing .28em, cream.
+H1 = HEADLINE: Cormorant italic 400, clamp(36px,3.3vw,56px)/1.04, cream, letter-spacing -.005em (Hebrew: Frank Ruhl Libre 400, no italic, -.01em).
+SUBTEXT: Manrope 400 15px/1.6, var(--muted), max-width 30ch.
+Spec value: Cormorant 500, 40px/1, lining numerals. Spec label: Manrope 400 12.5px, var(--muted), sentence case.
+No tracked all-caps labels, no monospace, no arrows in buttons.</pre></div><div class="panel"><div class="ph"><button type="button" class="toggle" aria-expanded="false" aria-controls="s9"><svg class="chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span class="pt" dir="ltr">UI / NAV</span></button><button type="button" class="btn" data-copy="#s9" aria-label="העתק את הסעיף UI / NAV"><svg class="ic ic-copy" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="ic ic-done" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="lbl">העתק</span></button></div><pre id="s9" class="sp" dir="ltr" hidden>=== UI / NAV (z10) ===
+NAV: position:absolute; top:0; inset-inline:0; z-index:10 (above the stage, the word and the branch); padding 28px 48px; flex, space-between, centered. The logo and all 4 links stay visible at every width above 767px. Links: Manrope 500 14px, cream at .88, gap 40px; hover = full cream + 1px underline growing from the start edge (scaleX 0 -&gt; 1, .3s). No button in the nav. Use logical properties (mirrors in RTL).
+Art-tied elements below use PHYSICAL left/right, even in RTL.
+HEADLINE BLOCK: left 48px; bottom 13svh; width min(360px, 26vw). Order: H1, SUBTEXT (margin-top 18px), then the CTA row (margin-top 30px, gap 26px, centered; display:flex; flex-wrap:nowrap; width:max-content, so it may be wider than the text above it; white-space:nowrap on both labels, they NEVER wrap onto two lines):
+  CTA_PRIMARY: background var(--cream); color var(--ink); height 58px; padding-inline 32px; border-radius 0; Manrope 600 15px, sentence case. Hover: #fff + translateY(-2px), .25s, and add class .is-warm to the hero (animates --hover 0 -&gt; 1 over .6s: the house glows brighter). Focus-visible: 2px cream ring, 3px offset, and also .is-warm.
+  CTA_LINK: Manrope 500 14px cream; 1px underline, offset 6px; hover = underline shrinks toward the end.
+SPECS STRIP: right 48px; bottom 7svh; flex row. Measure its box in a screenshot at every width: if it is closer than 24px to another block (the headline block or the CTA row), hide it at that width (display:none). Each cell: padding-inline 28px, border-left 1px solid rgba(240,230,211,.22), the first has none.
+BOTTOM SCRIM (z9): height 46%; linear-gradient(to top, rgba(7,13,20,.82), rgba(7,13,20,0)); pointer-events:none. It sits under the headline block, the specs and the nav, above the stage. Measure the contrast behind the H1 in a screenshot: cream H1 at least 7:1, SUBTEXT at least 4.5:1.
+BRANCH (z7): top -3%; right -4%; width clamp(240px,24vw,460px); transform-origin:100% 0. It must never hide the last letter of the word: if it covers more than 20% of that letter, reduce the width in 5% steps.
+THREAD + KEY (z8): wrapper .depth at left 21vw, top 0. Inside it .pendulum (transform-origin:50% 0) holding a 1px x 46svh line rgba(240,230,211,.5) and key.png (width clamp(34px,3.2vw,64px)) centered on the line's end, cord loop touching the line.
+Parallax and sway ALWAYS live on different elements (outer .depth = JS, inner = CSS animation).</pre></div><div class="panel"><div class="ph"><button type="button" class="toggle" aria-expanded="false" aria-controls="s10"><svg class="chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span class="pt" dir="ltr">MOTION / PARALLAX</span></button><button type="button" class="btn" data-copy="#s10" aria-label="העתק את הסעיף MOTION / PARALLAX"><svg class="ic ic-copy" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="ic ic-done" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="lbl">העתק</span></button></div><pre id="s10" class="sp" dir="ltr" hidden>=== MOTION / PARALLAX (transform/opacity only; easing cubic-bezier(.16,1,.3,1)) ===
+LOAD
+  0.0s stage scale 1.06 -&gt; 1, 2.4s
+  0.5s letters: opacity 0 -&gt; 1, blur(14px) -&gt; 0, translateY(4%) -&gt; 0, stagger 110ms, 1.1s each
+  0.8s --lights 0 -&gt; 1, 2s, cubic-bezier(.4,0,.2,1)
+  1.1s nav fades in .8s; H1 lines fade up 14px, stagger 90ms; SUBTEXT 1.4s; CTA row 1.6s; spec cells 1.7s, stagger 80ms
+  1.9s key drops from -120% with a damped swing (rotate 7deg -&gt; -4deg -&gt; 2deg -&gt; 0, 2.4s)
+IDLE
+  key sways +-1.6deg, 8s ease-in-out infinite. Branch rotates -1.2deg &lt;-&gt; 1.2deg, 9s. --lights breathes 1 &lt;-&gt; .92, 7s.
+MOUSE (pointer: fine only): nx, ny in [-1,1], lerp .06, one rAF loop.
+  plate +-3px | word -8px (opposite direction) | villa AND windows +-12px, the identical value on both | branch -26px | key wrapper -18px
+SCROLL (translateY = k * scrollY, scrollY capped at the hero height):
+  plate +0.45 | word +0.32 | villa and windows 0 | branch -0.25 | key -0.15
+  Result: the word sinks behind the house as you scroll. The villa never moves vertically, so the cliff base stays on the bottom edge.
+prefers-reduced-motion: no intro, no sway, no parallax; final state with --lights at 1.</pre></div><div class="panel"><div class="ph"><button type="button" class="toggle" aria-expanded="false" aria-controls="s11"><svg class="chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span class="pt" dir="ltr">MOBILE</span></button><button type="button" class="btn" data-copy="#s11" aria-label="העתק את הסעיף MOBILE"><svg class="ic ic-copy" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="ic ic-done" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="lbl">העתק</span></button></div><pre id="s11" class="sp" dir="ltr" hidden>=== MOBILE (max-width 767px) ===
+Keep the stage (cover by height) with --fx = roof_x_pct from &lt;images&gt;/_check/report.json (the horizontal center of the tall glass volume, as a % of the image width; clamp it to 15%-85%; use 60% only if the report has no value), so the tall glass volume sits at the viewport center.
+Word: start at font-size 34vw, then measure the word and set the font-size (through --word-size) so it spans 88vw, never more than 90vw. Calibrate --word-top with the same measurement and the same collision rule as CALIBRATE 2.
+Nav: logo + burger (two 1.5px lines). Links hidden.
+Headline block: left 20px; right 20px; bottom 5svh; H1 clamp(30px,8.4vw,38px); SUBTEXT, CTA_LINK and SPECS hidden; CTA_PRIMARY full width, height 56px.
+Scrim height 58%. Branch width 52vw, top -2%, right -8%. Key: left 12vw, thread 38svh, key width 38px.
+No mouse parallax; scroll parallax at 50%. CTA :active triggers .is-warm.</pre></div><div class="panel"><div class="ph"><button type="button" class="toggle" aria-expanded="false" aria-controls="s12"><svg class="chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span class="pt" dir="ltr">ACCESSIBILITY</span></button><button type="button" class="btn" data-copy="#s12" aria-label="העתק את הסעיף ACCESSIBILITY"><svg class="ic ic-copy" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="ic ic-done" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="lbl">העתק</span></button></div><pre id="s12" class="sp" dir="ltr" hidden>=== ACCESSIBILITY ===
+One &lt;h1&gt; (HEADLINE). The giant word is aria-hidden (the brand lives in the logo link). villa.png gets a real alt ("A concrete villa glowing above the sea at dusk", adapt to the project); plate, windows, branch and key: alt="" aria-hidden. The CTA is a real &lt;a&gt;. Cream on dark stays above 7:1.</pre></div><div class="panel"><div class="ph"><button type="button" class="toggle" aria-expanded="false" aria-controls="s13"><svg class="chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span class="pt" dir="ltr">CALIBRATE</span></button><button type="button" class="btn" data-copy="#s13" aria-label="העתק את הסעיף CALIBRATE"><svg class="ic ic-copy" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="ic ic-done" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="lbl">העתק</span></button></div><pre id="s13" class="sp" dir="ltr" hidden>=== CALIBRATE (at 1440x900, then 1920x900, 1024x768 and 390x844, then tell me the final values) ===
+1. --word-size by MEASUREMENT: read the rendered width of the word (getBoundingClientRect) and solve so it spans 10% to 90% of the stage width, but never more than 90% of the viewport width. On a viewport narrower than 16:9 (1024x768, for example) the stage is wider than the screen, and a word at 80% of the stage would be cut off at both edges: there use the smaller size (a media query or min()). Do not guess.
+2. --word-top by MEASUREMENT (the generated art never matches the percentages in the image prompts):
+  a) roof_y = "roof_y_pct" in &lt;images&gt;/_check/report.json (the roof of the tall glass volume, as a % of the image height). The villa is rendered with scale(1.02) about its bottom edge, so the rendered roof sits at 100 - (100 - roof_y) * 1.02 (% of the stage height).
+  b) Measure the ink of the word at its final size: the baseline from a zero-size inline-block probe inside .word, the ink height from canvas measureText (actualBoundingBoxAscent + actualBoundingBoxDescent) with the same font.
+  c) Move --word-top until the rendered roof falls at 68%-78% of the ink height, counted from the top of the letters: the roof hides only the bottom quarter of the letters behind the tall volume, letters with no roof in front of them stay whole, the first letter is fully readable and nothing touches the nav.
+  d) COLLISION: the ink box of the word and the headline block (H1 + SUBTEXT + CTA row) must never overlap; keep at least 24px between them (solve for 28px, so rounding never breaks it). If they are closer, change in this order and re-solve --word-top after each step: (1) lower the headline block, never below bottom 5svh; (2) hide SUBTEXT at that width; (3) reduce --word-size, never below 26cqw.
+3. --fx on mobile = roof_x_pct from &lt;images&gt;/_check/report.json (clamped to 15%-85%); then check in a 390x844 screenshot that the tall glass volume is at the horizontal center, and correct it by hand only if it is not.
+4. Check with REAL screenshots at all four sizes (do not assume): no checkerboard squares, no dashes or dots, no black rectangle anywhere, no seam on the roofline when the mouse moves, the headline never touches the word, the whole word is inside the viewport (at least 2% margin on each side), the specs strip never touches another block, the key never touches the headline, the glow stays inside the glass, the nav is visible, nothing wraps. The H1 is a real italic: getComputedStyle(h1).fontStyle is "italic" and document.fonts.check('italic 400 20px "Cormorant Garamond"') is true.
+5. Report: the printed result of the asset script (villa_share, parts, roof_y_pct) and the final --word-size, --word-top and --fx values.</pre></div><div class="panel"><div class="ph"><button type="button" class="toggle" aria-expanded="false" aria-controls="s14"><svg class="chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span class="pt" dir="ltr">QUALITY CHECK</span></button><button type="button" class="btn" data-copy="#s14" aria-label="העתק את הסעיף QUALITY CHECK"><svg class="ic ic-copy" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="ic ic-done" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="lbl">העתק</span></button></div><pre id="s14" class="sp" dir="ltr" hidden>=== QUALITY CHECK ===
+- The word is BEHIND the house and IN FRONT of the sky, and it sinks when scrolling.
+- The only saturated color is the warm amber of the windows and the spill. No cards, icons, badges or extra gradients (only the spill and the scrim).
+- Lots of dark air around the headline.
+- Nothing wraps: every button and link label sits on one line at every width.
+- No checkerboard squares, no dashes or dots, no black rectangle, and nothing decorative that is not in this spec (no magnifier or search icon, no blueprint overlay, no badges).
+- The nav (logo + 4 links) is fully visible above every layer, and the page starts at y=0 with no white strip.
+- The branch never hides the last letter; the H1 is a real italic and reads at 7:1 contrast; the headline never touches the giant word.
+- The whole giant word is visible at every width, with at least 2% of the viewport as a margin on each side; the specs strip is hidden at any width where it would touch another block.</pre></div></div></section><section class="plain" id="fix"><h2>אם הבנייה כבר יצאה עם משבצות, קווים או מילה שלא שוקעת</h2><p class="lede">לפני שמדביקים: שומרים את תמונת הסצנה משלב 1 בשם scene.jpg בתיקיית /images/hero/. אם אין לכם אותה, מריצים שוב את שלב 1. אחר כך מדביקים ב-Cursor, בצ׳אט שבו נבנה ה-Hero, ומצרפים צילום מסך של התוצאה. הפרומפט מתקן הכל בהרצה אחת: בונה מחדש את הווילה, הרקע וחלונות הזוהר בסקריפט שנבדק, מנקה את הענף והמפתח, מכוון את המילה במדידה, מתקן כפתורים, תפריט וכותרת, ואז מצלם ומאמת.</p><div class="card"><div class="bar"><span class="tag">פרומפט אחד, בלי עריכה</span><button type="button" class="btn solid" data-copy="#fixp" aria-label="העתק את פרומפט התיקון"><svg class="ic ic-copy" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="ic ic-done" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="lbl">העתק את פרומפט התיקון</span></button></div><div class="panel"><div class="ph"><button type="button" class="toggle" aria-expanded="false" aria-controls="fixp"><svg class="chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span class="pl">הטקסט המלא</span></button></div><pre id="fixp" class="sp" dir="ltr" hidden>The RE-01 hero is built, but it renders wrong (screenshot attached). Fix ALL the problems below in ONE pass, then verify with real screenshots and report. Do not redesign or add anything that is not in the original spec: same layers, proportions, timings and copy. Before changing anything, back up the HTML, CSS and JS you are going to touch into &lt;images&gt;/_orig/ (next to the images).
+
+=== WHAT IS WRONG (from the screenshot) ===
+1. Gray/white CHECKERBOARD squares are visible over the sea, inside the glass of the house, around the cypress, and as a pale ghost rectangle over the olive branch. The PNGs contain a FAKE baked-in checkerboard instead of real transparency.
+2. A lattice of white dashes and dots covers the sky and the sea. It is baked into plate.jpg (that file was regenerated from the checkered image). Do not try to clean plate.jpg: it is rebuilt in STEP 1.
+3. The giant word does not sink behind the roof, and its first letter collides with the headline block. The generated art's roofline is not where the spec assumed.
+4. The CTA labels wrap onto two lines, the nav is not visible, a strip shows at the very top, and the headline is hard to read.
+5. The H1 is upright; it must be a real italic.
+6. A small magnifier icon sits at the top-left. It probably belongs to the browser tooling and not to the page: search the code for it and remove it only if it is in the page.
+
+=== STEP 1: ASSET CHECK ===
+Image generators cannot output real transparency: they paint a grey/white checkerboard (or a flat colour) into the file, and a "black" map is never pure black. So the AI makes ONE image of the scene (scene.jpg) and a tested script builds everything else from it. Never trust a file because it looks right in a viewer.
+1. FILES. The images folder is the one that serves /images/hero/ (for example public/images/hero/). It must contain: scene.jpg (the full 16:9 render), branch.png (olive branch on pure white, or already with real alpha) and key.png (brass key on flat magenta, or already with real alpha). If scene.jpg is missing, STOP and tell me.
+2. SCRIPT. Create scripts/hero/hero_assets.py with EXACTLY the code between the two marker lines. Do not edit it, rewrite it or "improve" it. It needs python3 with numpy, scipy and pillow (pip install numpy scipy pillow).
+----- BEGIN scripts/hero/hero_assets.py -----
+#!/usr/bin/env python3
+"""hero_assets.py - build villa.png (REAL alpha), plate.jpg and windows.jpg from ONE scene render,
+and clean key.png (flat magenta) / branch.png (dark on white). Nothing here trusts AI "transparency".
+Needs numpy, scipy, pillow.   Exit code 0 = every gate passed, 2 = a gate failed (message says which)."""
+import argparse, json, os, shutil, sys
+import numpy as np
+from PIL import Image
+from scipy import ndimage as ndi
+
+def rd(p, mode='RGB'): return np.asarray(Image.open(p).convert(mode)).astype(np.float32)
+def luma(a): return a[..., 0] * .2126 + a[..., 1] * .7152 + a[..., 2] * .0722
+def disk(r):
+    y, x = np.ogrid[-r:r + 1, -r:r + 1]; return x * x + y * y &lt;= r * r + .5
+def dil(m, r): return ndi.binary_dilation(m, disk(r)) if r &gt; 0 else m
+def ero(m, r): return ndi.binary_erosion(m, disk(r), border_value=1) if r &gt; 0 else m
+def u8(a): return np.clip(a + .5, 0, 255).astype(np.uint8)
+
+def drop_small(m, frac):
+    lab, n = ndi.label(m)
+    if n == 0: return m
+    keep = np.zeros(n + 1, bool); keep[1:] = ndi.sum(m, lab, range(1, n + 1)) &gt;= frac * m.size
+    return keep[lab]
+
+def fill_holes(m, max_frac=.05):
+    holes = ndi.binary_fill_holes(m) &amp; ~m
+    lab, n = ndi.label(holes)
+    if n == 0: return m
+    keep = np.zeros(n + 1, bool); keep[1:] = ndi.sum(holes, lab, range(1, n + 1)) &lt;= max_frac * m.size
+    return m | keep[lab]
+
+# ---- smooth sky/sea model: what the picture would look like WITHOUT the villa -------------------------------
+# B(y,x) = L(y) + s(y)*(x-xc) + residual.  L = row colour of the clean left strip, s = a tilt per row fitted ONLY on pixels that
+# still look like sky/sea, residual = smooth correction learned from the visible sky/sea and faded to zero inside the villa.
+# The villa can never be absorbed into the model, because every inlier must stay within a tolerance of the left-strip colour.
+def smooth(S): return ndi.gaussian_filter(S, (1.2, 1.2, 0))
+
+def left_col(Ss):
+    W = Ss.shape[1]; return ndi.gaussian_filter(np.median(Ss[:, int(.01 * W):int(.18 * W)], axis=1), (1.0, 0))[:, None, :]
+
+def tilt_model(Ss, L, inl):
+    H, W, _ = Ss.shape; x = (np.arange(W) - .10 * W)[None, :, None].astype(np.float32); w = inl[..., None]
+    s = ndi.gaussian_filter1d(((x * w) * (Ss - L)).sum(1) / (((x * w) * x).sum(1) + .016 * W ** 3), 10, axis=0)
+    s *= np.minimum(1, 10 / (np.sqrt((s ** 2).sum(-1, keepdims=True)) * .9 * W + 1e-6))     # tilt may never move the model by more than 10 levels
+    return L + s[:, None, :] * x
+
+def refine(Ss, B, M, T):
+    H, W, _ = Ss.shape; f = 8; w8 = W // f * f; k = (~dil(M, 8)).astype(np.float32)          # smooth in x on a 1/8 grid: fast
+    ds = lambda a: a[:, :w8].reshape(H, w8 // f, f, *a.shape[2:]).mean(2)
+    sg = (3, .06 * W / f); num = ndi.gaussian_filter(ds((Ss - B) * k[..., None]), (*sg, 0)); den = ndi.gaussian_filter(ds(k), sg)[..., None]
+    r = ndi.zoom(np.clip(num / np.maximum(den, 1e-3), -T, T) * np.clip(den / .05, 0, 1), (1, f, 1), order=1)
+    return B + np.pad(r, ((0, 0), (0, W - w8), (0, 0)), mode='edge')
+
+def dev(Ss, B): return np.sqrt(((Ss - B) ** 2).sum(-1))
+
+def tidy(m, hi=None):
+    if hi is not None:                                   # hysteresis: weak pixels survive only if they touch a strong one
+        lab, n = ndi.label(m); ok = np.zeros(n + 1, bool); ok[np.unique(lab[hi &amp; m])] = True; ok[0] = False; m = ok[lab]
+    m = drop_small(m, 3e-4)
+    p = np.pad(m, 6); p = ndi.binary_closing(p, disk(3)); m = p[6:-6, 6:-6]
+    return drop_small(fill_holes(m), 3e-4)
+
+def keep_main(m):
+    """keep the biggest part plus anything within 1.2% of the frame width of it (a cypress next to the roof); drops stray cloud/glare blobs"""
+    lab, n = ndi.label(m)
+    if n &lt;= 1: return m
+    main = lab == 1 + int(np.argmax(ndi.sum(m, lab, range(1, n + 1))))
+    near = ndi.distance_transform_edt(~main) &lt;= .012 * m.shape[1]
+    ids = np.unique(lab[near &amp; m]); ids = ids[ids &gt; 0]; return np.isin(lab, ids)
+
+def extract(S, T):
+    Ss = smooth(S); L = left_col(Ss); inl = dev(Ss, L) &lt; T - 2
+    for _ in range(3): B = tilt_model(Ss, L, inl); d = dev(Ss, B); inl = d &lt; T - 2
+    M = keep_main(tidy(d &gt; T, d &gt; 1.6 * T))
+    for _ in range(2):
+        B2 = refine(Ss, B, M, T); d = dev(Ss, B2); M = keep_main(tidy(d &gt; T, d &gt; 1.6 * T))
+    return M, refine(Ss, B, M, T)
+
+def model_from_mask(S, M, T=16):
+    Ss = smooth(S); L = left_col(Ss); B = tilt_model(Ss, L, ~dil(M, 8)); return refine(Ss, B, M, T)
+
+# ---- alpha: exact two-colour matting in a 2px band around the silhouette ----------------------------------------
+def matte(S, B, M):
+    """Edge pixels are mixtures of the old background and the nearest SOLID colour of the villa: alpha = position on that line.
+    Colour = the solid colour, on every pixel within 3px of the silhouette, so no fringe of the old background survives."""
+    Ss = ndi.gaussian_filter(S, (.7, .7, 0))
+    def near(core):
+        d, idx = ndi.distance_transform_edt(~core, return_indices=True); return Ss[idx[0], idx[1]], d
+    dB = np.sqrt(((Ss - B) ** 2).sum(-1)) * M; best = dB.copy(); F = Ss.copy()       # thin parts: take the most villa-like pixel nearby
+    for dy in range(-2, 3):
+        for dx in range(-2, 3):
+            if 0 &lt; dx * dx + dy * dy &lt;= 5:
+                sh = np.roll(dB, (dy, dx), (0, 1)); up = sh &gt; best; best = np.where(up, sh, best); F = np.where(up[..., None], np.roll(Ss, (dy, dx), (0, 1)), F)
+    c4 = ero(M, 4)
+    if c4.any(): F4, d4 = near(c4); F = np.where((d4 &lt;= 7)[..., None], F4, F)
+    FB = F - B; den = (FB ** 2).sum(-1); t = ((S - B) * FB).sum(-1) / np.maximum(den, 1)
+    res = np.sqrt(((S - B - t[..., None] * FB) ** 2).sum(-1))
+    a = np.where((res &lt; 30) &amp; (den &gt;= 225), np.clip(t, 0, 1), M.astype(np.float32))
+    band = dil(M, 3) &amp; ~ero(M, 3)
+    alpha = np.where(band, a, M.astype(np.float32)); alpha[alpha &lt; .04] = 0; alpha[alpha &gt; .96] = 1
+    return alpha, np.where((band | (alpha &lt; 1))[..., None], F, S)
+
+def grain_like(S, known, shape, rng):
+    hp = (S - ndi.gaussian_filter(S, (1.5, 1.5, 0)))[ero(known, 4)]
+    sd = 1.4826 * np.median(np.abs(hp - np.median(hp, 0)), 0)
+    n = ndi.gaussian_filter(rng.standard_normal(shape), (.5, .5, 0)); return n / n.std((0, 1)) * sd
+
+def make_plate(S, M, B):
+    rng = np.random.default_rng(7); Md = dil(M, 6); w = ndi.gaussian_filter(Md.astype(np.float32), 2.5)[..., None]
+    return S * (1 - w) + (B + grain_like(S, ~Md, S.shape, rng)) * w
+
+def make_windows(rgb, alpha, width):
+    R, G, Bc = rgb[..., 0], rgb[..., 1], rgb[..., 2]; L = luma(rgb); solid = alpha &gt; .8; best = None
+    for r, rb, l in ((140, 35, 110), (120, 30, 90), (160, 45, 130), (180, 55, 150), (100, 25, 70)):
+        lit = ndi.binary_closing(solid &amp; (R &gt;= r) &amp; (R - Bc &gt;= rb) &amp; (L &gt;= l), disk(1)); share = lit.sum() / max(solid.sum(), 1)
+        if .004 &lt;= share &lt;= .30: best = (lit, share); break
+        if best is None or abs(np.log(max(share, 1e-6) / .05)) &lt; abs(np.log(max(best[1], 1e-6) / .05)): best = (lit, share)
+    lit, share = best; win = rgb * lit[..., None] / 255.
+    glow = ndi.gaussian_filter(win, (.012 * width, .012 * width, 0)); out = 1 - (1 - win) * (1 - .35 * glow)
+    reach = ndi.gaussian_filter(dil(alpha &gt; .2, 6).astype(np.float32), 1.0)[..., None]
+    return u8(out * reach * 255), share
+
+# ---- key (flat magenta) and branch (dark on white) -----------------------------------------------------------
+def ring(a, f=.01):
+    h, w = a.shape[:2]; t = max(2, int(min(h, w) * f)); m = np.zeros((h, w), bool); m[:t] = m[-t:] = True; m[:, :t] = m[:, -t:] = True; return m
+
+def clean_key(S, log):
+    rg = ring(S); bg = np.median(S[rg], 0); flat = float(np.std(S[rg], 0).max())
+    if flat &gt; 12: log('  key: background is not flat (std %.1f). Regenerate it on flat magenta.' % flat); return None
+    M = drop_small(np.sqrt(((ndi.gaussian_filter(S, (.6, .6, 0)) - bg) ** 2).sum(-1)) &gt; 45, 5e-5)
+    return matte(S, np.broadcast_to(bg, S.shape).astype(np.float32), M)
+
+def clean_branch(S, log):
+    L = luma(S); bgL = L[ring(S) &amp; (L &gt; 150)]; lo = float(np.percentile(bgL, 10)) if bgL.size else 255.     # the DARKER background tone (a checker has two)
+    a = np.clip((lo - L) / (lo - 60), 0, 1); a[a &lt; .08] = 0
+    idx = ndi.distance_transform_edt(a &lt; .9, return_distances=False, return_indices=True)
+    return a, np.where(a[..., None] &gt;= .9, S, S[idx[0], idx[1]])
+
+def save_rgba(path, rgb, a): Image.fromarray(np.dstack([u8(rgb), u8(a * 255)]), 'RGBA').save(path, optimize=True)
+
+def has_real_alpha(path):
+    im = Image.open(path)
+    if im.mode not in ('RGBA', 'LA', 'PA'): return False
+    a = np.asarray(im.convert('RGBA'))[..., 3]; return bool(a.min() &lt; 250 and .02 &lt; (a &lt; 250).mean() &lt; .98)
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument('--scene', required=True, help='the full scene render (16:9): villa + cliff + sea + sky')
+    ap.add_argument('--out', required=True, help='the images folder: villa.png, plate.jpg, windows.jpg (and key.png, branch.png) are written here')
+    ap.add_argument('--villa', help='optional hand-cut RGBA of the villa (remove.bg, same 16:9 framing) - used instead of the automatic cut')
+    ap.add_argument('--key', help='key render on flat magenta (or a PNG that already has real alpha)')
+    ap.add_argument('--branch', help='branch render on flat white (or a PNG that already has real alpha)')
+    a = ap.parse_args(); out = a.out; chk = os.path.join(out, '_check'); os.makedirs(chk, exist_ok=True)
+    log = lambda *s: print(*s, flush=True); fails = []; rep = {}
+    S = rd(a.scene); H, W, _ = S.shape; log('scene %dx%d' % (W, H))
+    if abs(W / H - 16 / 9) &gt; .02: fails.append('the scene is %dx%d, not 16:9 - generate it again at 16:9' % (W, H))
+    if a.villa:
+        V = np.asarray(Image.open(a.villa).convert('RGBA').resize((W, H), Image.LANCZOS)).astype(np.float32)
+        M = V[..., 3] &gt; 127; B = model_from_mask(S, M); alpha = V[..., 3] / 255.; rgb = V[..., :3]; log('villa: the hand-cut file is used')
+    else:
+        best = None
+        for T in (16, 12, 22, 30):
+            M, B = extract(S, T); cov = M.mean(); left = M[:, :int(W * .12)].mean(); n = ndi.label(M)[1]
+            ok = .08 &lt;= cov &lt;= .65 and left &lt; 5e-4 and n &lt;= 8
+            log('  threshold %2d: villa = %.1f%% of the frame, %d part(s), %s' % (T, cov * 100, n, 'ok' if ok else 'rejected')); best = best or (M, B, T)
+            if ok: best = (M, B, T); break
+        M, B, T = best; alpha, rgb = matte(S, B, M); rep['threshold'] = T
+    alpha = alpha * dil(drop_small(alpha &gt; .5, 5e-5), 4)                      # no stray specks outside the real shapes
+    P = make_plate(S, M, B); win, share = make_windows(rgb, alpha, W)
+    comp = alpha[..., None] * rgb + (1 - alpha[..., None]) * P; err = np.abs(comp - S).mean(-1)
+    solid = alpha &gt; .5; rows = solid.sum(1); wide = np.nonzero(rows &gt; .08 * W)[0]; cov = float(solid.mean())
+    left = float((alpha[:, :int(W * .12)] &gt; .05).mean()); parts = int(ndi.label(drop_small(solid, 5e-5))[1])
+    rep.update(villa_share=round(cov, 4), parts=parts, left_strip=round(left, 5), recomposite_mean_err=round(float(err.mean()), 3),
+               recomposite_p99_err=round(float(np.percentile(err, 99)), 2), lit_share_of_villa=round(float(share), 4),
+               roof_y_pct=round(100 * float(wide[0]) / H, 1) if len(wide) else None, top_y_pct=round(100 * float(np.nonzero(rows)[0][0]) / H, 1) if solid.any() else None,
+               left_x_pct=round(100 * float(np.nonzero(solid.any(0))[0][0]) / W, 1) if solid.any() else None)
+    if len(wide):                                                          # where the tall roof is (for the word and for --fx on mobile)
+        lab, n = ndi.label(solid[min(H - 1, int(wide[0]) + 4)]); run = np.argmax(np.bincount(lab[lab &gt; 0])) if n else 0; xs = np.nonzero(lab == run)[0] if n else np.array([0])
+        rep.update(roof_x_pct=round(100 * float(xs.mean()) / W, 1), roof_x0_pct=round(100 * float(xs[0]) / W, 1), roof_x1_pct=round(100 * float(xs[-1]) / W, 1))
+    if not .08 &lt;= cov &lt;= .65: fails.append('the villa covers %.1f%% of the frame (expected 8-65%%)' % (cov * 100))
+    if left &gt; 5e-4: fails.append('the left 12%% of the frame is not clean sea/sky (%.2f%% of it was marked as villa)' % (left * 100))
+    if parts &gt; 8: fails.append('%d separate parts: the sky/sea is not smooth enough (clouds, waves, glare)' % parts)
+    if err.mean() &gt; 2.5 or np.percentile(err, 99) &gt; 16: fails.append('villa over plate does not reproduce the scene (mean %.2f, p99 %.1f)' % (err.mean(), np.percentile(err, 99)))
+    if not .003 &lt;= share &lt;= .35: fails.append('the lit windows are %.2f%% of the villa (expected 0.3-35%%): the scene needs warm lit windows' % (share * 100))
+    extra = {}; mag = np.array([255, 0, 255], np.float32)
+    for name, src, fn in (('key', a.key, clean_key), ('branch', a.branch, clean_branch)):
+        if not src: continue
+        if has_real_alpha(src): rgba = np.asarray(Image.open(src).convert('RGBA')).astype(np.float32); extra[name] = (rgba[..., :3], rgba[..., 3] / 255.); log('%s: the file already has real alpha, kept' % name); continue
+        r = fn(rd(src), log)
+        if r is None: fails.append(name + '.png: the background is not flat'); continue
+        extra[name] = (r[1], r[0]); rep[name + '_opaque_share'] = round(float((r[0] &gt; .5).mean()), 4)
+        if not .002 &lt;= rep[name + '_opaque_share'] &lt;= .6: fails.append('%s.png: %.1f%% is opaque, the cut looks wrong' % (name, rep[name + '_opaque_share'] * 100))
+    dest = out if not fails else os.path.join(chk, 'failed'); os.makedirs(dest, exist_ok=True)       # fail closed: bad results never replace the project's files
+    if not fails:
+        bk = os.path.join(out, '_orig')
+        if not os.path.isdir(bk):                                      # first run only: keep what was delivered
+            os.makedirs(bk)
+            for n in ('villa.png', 'plate.jpg', 'windows.jpg', 'key.png', 'branch.png'):
+                if os.path.exists(os.path.join(out, n)): shutil.copy(os.path.join(out, n), os.path.join(bk, n))
+    save_rgba(os.path.join(dest, 'villa.png'), rgb, alpha); Image.fromarray(u8(P)).save(os.path.join(dest, 'plate.jpg'), quality=92, subsampling=0)
+    Image.fromarray(win).save(os.path.join(dest, 'windows.jpg'), quality=92, subsampling=0)
+    for name, (c, al) in extra.items():
+        save_rgba(os.path.join(dest, name + '.png'), c, al); v = al[..., None] * c + (1 - al[..., None]) * mag
+        Image.fromarray(u8(v)).save(os.path.join(chk, name + '-on-magenta.jpg'), quality=90)
+    on_mag = alpha[..., None] * rgb + (1 - alpha[..., None]) * mag
+    sheet = np.hstack([S, np.repeat(alpha[..., None] * 255, 3, -1), on_mag, P]); Image.fromarray(u8(sheet)).resize((W * 2, H // 2), Image.LANCZOS).save(os.path.join(chk, 'sheet.jpg'), quality=88)
+    Image.fromarray(u8(np.clip(err * 10, 0, 255))).save(os.path.join(chk, 'recomposite-error-x10.png'))
+    json.dump(rep, open(os.path.join(chk, 'report.json'), 'w'), indent=1); log(json.dumps(rep))
+    if fails: log('GATES FAILED (nothing in %s was changed; the rejected files are in %s):\n - ' % (out, dest) + '\n - '.join(fails)); sys.exit(2)
+    log('ALL GATES PASSED. Look at %s: panel 3 (villa on magenta) must show no grey or white squares, panel 4 (plate) must show no building.' % os.path.join(chk, 'sheet.jpg'))
+
+if __name__ == '__main__': main()
+----- END scripts/hero/hero_assets.py -----
+3. RUN: python3 scripts/hero/hero_assets.py --scene &lt;images&gt;/scene.jpg --out &lt;images&gt; --branch &lt;images&gt;/branch.png --key &lt;images&gt;/key.png
+It writes villa.png (RGBA, real alpha), plate.jpg (sea and sky only), windows.jpg (lit windows on pure black) and real-alpha branch.png and key.png. On the first run it copies the files that were there to &lt;images&gt;/_orig/. It ends with ALL GATES PASSED, or it lists what failed and changes nothing in &lt;images&gt;.
+4. IF A GATE FAILS: do not edit the script, do not fake or patch any image. Read the messages, open &lt;images&gt;/_check/failed/sheet.jpg and tell me which gate failed and what the sheet shows. Usual causes: clouds, waves or glare in scene.jpg, or the villa reaching into the left 12% of the frame (I generate scene.jpg again); a branch or key that was not on a flat background (I generate it again). Fallback for the villa only: I cut it by hand in remove.bg and you run the same command with --villa &lt;that file&gt;.
+5. PROOF. Open &lt;images&gt;/_check/sheet.jpg (4 panels: scene | alpha | villa on magenta | plate), branch-on-magenta.jpg and key-on-magenta.jpg, and show me sheet.jpg. Confirm: the villa panel shows only the villa, cliff, pool and cypress on magenta, with no grey or white squares and no pieces of sky or sea; the plate panel shows only sea and sky, no building; the branch and the key have no white or pink fringe.
+6. FROM NOW ON use only the final files. villa.png, plate.jpg and windows.jpg share the canvas size of scene.jpg; branch.png and key.png keep their own. scene.jpg, _orig/ and _check/ are never shown on the page and never deployed. windows.jpg is NEVER used as delivered.
+
+=== STEP 2: LAYER AND CSS FIXES ===
+- Layer order and blend modes stay exactly as in the original spec. villa.png and windows.jpg remain DIRECT children of the stage: never inside a transformed or filtered wrapper (that paints a black rectangle).
+- GIANT WORD: calibrate by MEASUREMENT, not by eye.
+  a) --word-size: read the rendered width of the word (getBoundingClientRect) and solve so it spans 10% to 90% of the stage width, but never more than 90% of the viewport width. On a viewport narrower than 16:9 (1024x768, for example) the stage is wider than the screen, and a word at 80% of the stage would be cut off at both edges: there use the smaller size (a media query or min()).
+     The .word box is position:absolute; inset:auto; width:max-content; height:auto; left:var(--fx); top:var(--word-top); transform:translateX(-50%) translate3d(var(--wx,0px),var(--wy,0px),0). It is the one layer that is NOT inset:0 / 100% x 100%. The parallax script writes --wx and --wy and never assigns style.transform.
+  b) roof_y = "roof_y_pct" in &lt;images&gt;/_check/report.json (the roof of the tall glass volume, as a % of the image height). The villa is rendered with scale(1.02) about its bottom edge, so the rendered roof sits at 100 - (100 - roof_y) * 1.02 (% of the stage height).
+  c) Measure the ink of the word at its final size: the baseline from a zero-size inline-block probe inside .word, the ink height from canvas measureText (actualBoundingBoxAscent + actualBoundingBoxDescent) with the same font.
+  d) Move --word-top until the rendered roof falls at 68%-78% of the ink height, counted from the top of the letters: the roof hides only the bottom quarter of the letters behind the tall volume, letters with no roof in front of them stay whole, and the first letter is fully readable. The word stays BEHIND the villa and IN FRONT of the sky.
+  e) COLLISION: the ink box of the word and the headline block (H1 + SUBTEXT + CTA row) must never overlap; keep at least 24px between them (solve for 28px, so rounding never breaks it). If they are closer, change in this order and re-solve --word-top after each step: (1) lower the headline block, never below bottom 5svh; (2) hide SUBTEXT at that width; (3) reduce --word-size, never below 26cqw.
+  Confirm with screenshots at 1440x900 and 1920x900.
+- MOBILE (390x844): --fx = roof_x_pct from &lt;images&gt;/_check/report.json (clamped to 15%-85%) so the tall glass volume is centered; the word starts at 34vw and is then measured and set to span 88vw (never more than 90vw); --word-top by the same measurement and collision rule.
+- SPECS STRIP: measure its box at every width; if it is closer than 24px to another block (the headline block or the CTA row), hide it at that width (display:none).
+- BRANCH: width clamp(240px,24vw,460px); top -3%; right -4%. It must never hide the last letter of the word: if it covers more than 20% of that letter, reduce the width in 5% steps.
+- CTAs: white-space:nowrap on CTA_PRIMARY and CTA_LINK. The CTA row is display:flex; flex-wrap:nowrap; width:max-content, and may be wider than the text block above it. Both labels sit on ONE line at every width; the primary button is 58px high.
+- NAV: position:absolute; top:0; inset-inline:0; z-index:10, above the stage, the word and the branch. The logo and all 4 links are visible, cream, padding 28px 48px.
+- TOP STRIP: html and body margin 0, background var(--night); the hero starts at y=0.
+- LEGIBILITY: the bottom scrim (z9, height 46%, linear-gradient(to top, rgba(7,13,20,.82), rgba(7,13,20,0))) sits under the headline block and above the stage. Measure the contrast behind the H1 in a screenshot: cream H1 at least 7:1, SUBTEXT at least 4.5:1.
+- H1: Cormorant Garamond ITALIC 400, a real italic face (not a synthetic slant). Load all fonts in ONE link: https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400&amp;family=Frank+Ruhl+Libre:wght@500&amp;family=Manrope:wght@400;500;600&amp;display=swap . Then verify it: getComputedStyle(h1).fontStyle is "italic", document.fonts.check('italic 400 20px "Cormorant Garamond"') is true, and the network panel shows the italic file loaded.
+- Remove decorative extras: no grids, no blueprint overlays, no badges, nothing that is not in the spec.
+
+=== STEP 3: VERIFY ===
+Take REAL screenshots at 1440x900, 1920x900, 1024x768 and 390x844, look at each one, and confirm: no checker squares, no dashes or dots, no black rectangle, nothing wraps, the nav is visible, the word is partly hidden behind the roof and still reads clearly, the whole word is inside the viewport (at least 2% margin on each side), the headline does not touch the word, the key does not touch the headline, the glow stays inside the glass, and there is no seam on the roofline when the mouse moves.
+Then reply with: the printed result of the asset script (villa_share, parts, roof_y_pct); the final --word-top, --word-size and --fx values; and anything you could not fix.</pre></div></div></section><section class="plain"><h2>ארבעה דברים שעושים את כל ההבדל</h2><ul class="rows"><li><strong>שמיים כהים וריקים מעל הבית.</strong> אם יצאה שקיעה כתומה רחבה, המילה בצבע שמנת נבלעת. מריצים שוב עם השורה: the sky above 50% height is dark indigo and steel blue only.</li><li><strong>סצנה נקייה וחלקה.</strong> הסקריפט חותך את הווילה לפי ההבדל בינה לבין השמיים והים. עננים, גלים או זוהר חזק מבלבלים אותו, והבית חייב להישאר מחוץ ל-30% השמאליים של התמונה. אם הסקריפט עוצר, מריצים שוב את שלב 1.</li><li><strong>מלבן שחור על הים.</strong> מפת הזוהר נכנסה לתוך עטיפה עם transform. מבקשים מ-Cursor: Make windows.jpg a direct child of the stage, no transformed parent.</li><li><strong>משבצות או קווים על הסצנה.</strong> זו שקיפות מזויפת או מפה לא נקייה. סעיף ASSET CHECK מונע את זה: Cursor בונה את הקבצים בקוד ובודק אותם. אם זה כבר קרה אחרי הבנייה, מדביקים את פרומפט התיקון שמופיע מתחת לחלק 2.</li></ul></section><section class="plain"><h2>למה זה עובד</h2><ul class="rows"><li>הדמות הקטנה והחלונות הדלוקים גורמים לצופה לדמיין את עצמו בבית.</li><li>הכפתור מדליק את הבית: פעולה מקבלת תגמול מיידי. המפתח התלוי נותן תחושת בעלות מוקדמת.</li><li>המילה ששוקעת בגלילה יוצרת תחושה של כניסה פנימה. הכותרת הקצרה והאוויר הכהה מסמנים יוקרה.</li></ul></section><section class="plain"><h2>איך מתאימים ללקוח</h2><ul class="rows"><li><strong>הבית:</strong> מחליפים בצלייה, צימר בשלג, מגדל זכוכית או וילה במדבר. הכלל היחיד הוא שהנפח הגבוה עולה לשמיים כהים ונקיים, ושהחלונות דלוקים.</li><li><strong>המקרו:</strong> מחליפים את המפתח באובייקט של הפרויקט: מפתח לדירות, גליל תוכניות ליזם, ידית דלת למעצבי פנים.</li><li><strong>צבע וטקסט:</strong> משנים את --amber ורק את ה-CONTENT VARIABLES. בעברית הפונט עובר ל-Frank Ruhl Libre.</li></ul></section><section class="plain"><h2>נדל״ן יוקרה: חמישה סוגי Hero</h2><ul class="road"><li aria-current="page"><span class="rid" dir="ltr">RE-01</span><span class="rn" dir="ltr">The Cantilever</span><span class="mech">המילה שוקעת מאחורי הבית בגלילה, החלונות נדלקים, ומפתח מתנדנד על חוט.</span><span class="pill ok">מוכן</span></li><li><span class="rid" dir="ltr">RE-02</span><span class="rn" dir="ltr"><a href="https://claude.ai/artifact/75NFFeGuFPhJp1VntekvmG" target="_blank" rel="noopener noreferrer">The Arch</a></span><span class="mech">מבט מתוך הבית דרך קשת ענקית, והמילה חרוטה על הזכוכית.</span><span class="pill ok">מוכן</span></li><li><span class="rid" dir="ltr">RE-03</span><span class="rn" dir="ltr">Day to Night</span><span class="mech">אותו בית משעות היום עד הלילה בגרירה, וכדור שמש או ירח עובר מאחורי המילה.</span><span class="pill">בהכנה</span></li><li><span class="rid" dir="ltr">RE-04</span><span class="rn" dir="ltr">Exploded Axonometric</span><span class="mech">קומות הבית מרחפות בנפרד ונערמות בגלילה.</span><span class="pill">בהכנה</span></li><li><span class="rid" dir="ltr">RE-05</span><span class="rn" dir="ltr">The Scale Model</span><span class="mech">מקרו של מודל גבס, זרקור שעוקב אחרי העכבר וקווי תכנון שנמשכים.</span><span class="pill">בהכנה</span></li></ul></section></div>
+<div id="live" class="sr" role="status" aria-live="polite"></div>
+<script>
+(function(){
+  var live=document.getElementById('live');
+  function say(t){live.textContent='';setTimeout(function(){live.textContent=t},30)}
+  function legacy(text){
+    var ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');
+    ta.style.cssText='position:fixed;top:0;left:0;width:1px;height:1px;opacity:0';
+    document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,text.length);
+    var ok=false;try{ok=document.execCommand('copy')}catch(e){}
+    document.body.removeChild(ta);return ok}
+  function copyText(text){
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      return navigator.clipboard.writeText(text).then(function(){return true},function(){return legacy(text)})}
+    return Promise.resolve(legacy(text))}
+  function specText(){
+    var m=document.getElementById('spec-master');if(m)return m.textContent;
+    return Array.prototype.map.call(document.querySelectorAll('#spec pre.sp'),function(p){return p.textContent}).join('\n\n')}
+  function textFor(key){
+    if(key==='#spec')return specText();
+    if(key.charAt(0)==='#'){var el=document.getElementById(key.slice(1));return el?el.textContent:''}
+    return key}
+  var timers=new WeakMap();
+  function flash(b,ok){
+    var l=b.querySelector('.lbl'),chip=b.classList.contains('chip');
+    if(!b._lbl&&l)b._lbl=l.textContent;
+    clearTimeout(timers.get(b));
+    b.classList.toggle('is-done',ok);
+    if(l&&!chip)l.textContent=ok?'הועתק':'סמנו והעתיקו ידנית';
+    say(ok?'הועתק ללוח':'ההעתקה לא הצליחה. סמנו את הטקסט והעתיקו ידנית');
+    timers.set(b,setTimeout(function(){b.classList.remove('is-done');if(l&&!chip)l.textContent=b._lbl},2000))}
+  function selectTarget(key){
+    var el=key==='#spec'?document.querySelector('#spec .sp'):(key.charAt(0)==='#'?document.getElementById(key.slice(1)):null);
+    if(!el)return;el.hidden=false;
+    var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r)}
+  function sync(){
+    var tg=document.getElementById('toggleall');if(!tg)return;
+    var all=document.querySelectorAll('#spec .toggle'),n=0;
+    all.forEach(function(x){if(x.getAttribute('aria-expanded')==='true')n++});
+    var open=n===all.length;tg.setAttribute('data-open',open);tg.querySelector('.lbl').textContent=open?'סגור הכל':'פתח הכל'}
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('[data-copy]');
+    if(b){var key=b.getAttribute('data-copy');
+      copyText(textFor(key)).then(function(ok){flash(b,ok);if(!ok)selectTarget(key)});return}
+    var t=e.target.closest('.toggle');
+    if(t){var o=t.getAttribute('aria-expanded')!=='true';t.setAttribute('aria-expanded',o);
+      document.getElementById(t.getAttribute('aria-controls')).hidden=!o;sync();return}
+    if(e.target.closest('#toggleall')){
+      var tg=document.getElementById('toggleall'),open=tg.getAttribute('data-open')!=='true';
+      document.querySelectorAll('#spec .toggle').forEach(function(x){
+        x.setAttribute('aria-expanded',open);document.getElementById(x.getAttribute('aria-controls')).hidden=!open});
+      sync()}});
+})();
+</script>
+</body></html>

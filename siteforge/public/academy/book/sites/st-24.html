@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>מפתחות API וטופס לידים לשרת · ספר SiteForge</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+
+
+/* Layout: one reading column (~68ch) with a sticky chapter rail; dark warm "forge" world from the original book */
+:root{
+  --bg:#110F0E; --bg2:#181412; --panel:#1E1916; --line:#3A2F28;
+  --ink:#F6F1EA; --soft:#BDB3A8; --mute:#857A70;
+  --copper:#E58456; --peach:#F8C98C; --gold:#FFE1B3;
+  --ok:#F3C987; --okbg:#231B13; --okline:#5C4A2E;
+  --no:#E9A38A; --nobg:#241411; --noline:#5A3326;
+  --add:#D9B98C; --addbg:#1B1613; --addline:#4A3B2E;
+  --display:'Heebo',Arial,sans-serif; --body:'Heebo',Arial,sans-serif; --mono:'JetBrains Mono','Courier New',monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.75;direction:rtl;text-align:right;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+code,kbd,.ltr{font-family:var(--mono);direction:ltr;unicode-bidi:isolate;font-size:.86em}
+code{background:#2A221D;color:var(--peach);padding:.08em .4em;border-radius:5px;white-space:nowrap}
+@media (max-width:620px){code{white-space:normal;overflow-wrap:anywhere}bdi:not(.keys){white-space:normal;overflow-wrap:anywhere}}
+kbd{background:#2A221D;border:1px solid var(--line);border-bottom-width:3px;color:var(--ink);padding:.05em .45em;border-radius:6px}
+bdi{unicode-bidi:isolate;white-space:nowrap}
+.keys{white-space:nowrap}
+.ltrtok{unicode-bidi:isolate;direction:ltr}
+.script .script-tag{margin:0;padding:10px 18px 0;font-size:14px;color:var(--soft)}
+.script.full pre{max-height:420px;overflow:auto}
+.libmod h3{margin-top:28px}
+details.libgroup{border:1px solid var(--line);border-radius:12px;background:var(--panel);margin:10px 0}
+details.libgroup>summary{display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:48px;padding:10px 18px;cursor:pointer;color:var(--ink);font-weight:700;list-style:none}
+details.libgroup>summary::-webkit-details-marker{display:none}
+details.libgroup>summary::before{content:"＋";color:var(--copper);margin-left:10px}
+details.libgroup[open]>summary::before{content:"−"}
+details.libgroup .libcount{font-size:13px;color:var(--soft);font-weight:500;white-space:nowrap}
+details.libgroup>.script{margin:12px 14px}
+@media (max-width:620px){.box .tablewrap table,.box .tablewrap tbody,.box .tablewrap tr,.box .tablewrap td{display:block;width:auto;white-space:normal}.box .tablewrap tr:first-child{display:none}.box .tablewrap td{padding:4px 0;border:0}.box .tablewrap tr{padding:10px 0;border-bottom:1px solid var(--line)}.box .tablewrap td:first-child{font-weight:700}}
+.xref{font-size:15px;color:var(--soft);border-right:3px solid var(--copper);padding:6px 14px;margin:14px 0}
+.box pre.code{overflow-x:auto;max-width:100%}
+pre.code.he-md{direction:rtl;text-align:right;unicode-bidi:plaintext;white-space:pre-wrap;overflow-wrap:anywhere}
+.nw{white-space:nowrap}
+a{color:var(--peach)}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--peach);outline-offset:3px}
+
+.shell{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:240px minmax(0,1fr);gap:56px;padding-block:40px 120px}
+@media (max-width:900px){.shell{grid-template-columns:minmax(0,1fr);gap:0}.rail{display:none}}
+.rail{position:sticky;top:calc(env(safe-area-inset-top,0px) + 24px);align-self:start;font-size:15px;border-left:1px solid var(--line);padding-left:20px;max-height:calc(100vh - 48px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.rail p{font-family:var(--mono);font-size:12px;letter-spacing:2px;color:var(--copper);margin:0 0 10px}
+.rail a{display:block;color:var(--soft);text-decoration:none;padding:5px 0;line-height:1.4}
+.rail a:hover{color:var(--gold)}
+.rail a.sub{padding-right:14px;font-size:14px;color:var(--mute)}
+main{min-width:0;max-width:760px}
+
+.eyebrow{font-family:var(--mono);font-size:13px;letter-spacing:3px;color:var(--copper);text-transform:uppercase;margin:0 0 12px;direction:ltr;text-align:right}
+h1,h2,h3,h4{font-family:var(--display);text-wrap:balance;margin:0}
+h1{font-size:clamp(40px,7vw,72px);font-weight:900;line-height:1.05;letter-spacing:-1px}
+h2{font-size:clamp(30px,4.4vw,44px);font-weight:800;line-height:1.15;margin-top:8px}
+h3{font-size:24px;font-weight:700;color:var(--gold);margin-top:40px;margin-bottom:10px}
+h4{font-size:19px;font-weight:700;color:var(--ink);margin:0 0 6px}
+p{margin:0 0 16px;color:var(--soft)}
+strong{color:var(--ink)}
+ul,ol{margin:0 0 16px;padding-right:26px;padding-left:0;color:var(--soft)}
+li{margin-bottom:6px}
+
+.cover{position:relative;isolation:isolate;padding-block:28px 48px;overflow:visible}
+.cover-glow{position:absolute;inset:-80px 0 auto;height:620px;-webkit-mask-image:radial-gradient(70% 70% at 50% 40%,#000 40%,transparent 100%);mask-image:radial-gradient(70% 70% at 50% 40%,#000 40%,transparent 100%);z-index:-1;pointer-events:none;
+ background:radial-gradient(50% 45% at 30% 20%,rgba(229,132,86,.30),transparent 70%),radial-gradient(40% 40% at 80% 60%,rgba(248,201,140,.12),transparent 70%);animation:cvdrift 16s ease-in-out infinite alternate}
+@keyframes cvdrift{to{transform:translate3d(4%,3%,0) scale(1.05)}}
+.cover-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.cover-brand{display:inline-flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.02em;color:var(--ink);direction:ltr}
+.cover-brand i{width:22px;height:22px;border-radius:7px;background:linear-gradient(135deg,var(--gold),var(--copper));box-shadow:0 0 18px rgba(229,132,86,.6)}
+.cover-ed{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--copper);direction:ltr}
+.cover-kicker{margin:44px 0 0;display:inline-block;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:rgba(255,225,179,.04);color:var(--peach);font-size:14px;font-weight:600}
+.cover-title{margin:18px 0 0;font-family:var(--display);font-weight:900;font-size:clamp(44px,8.4vw,96px);line-height:1.02;letter-spacing:-.02em;text-wrap:balance}
+.cover-title span{background:linear-gradient(100deg,var(--gold) 0%,var(--peach) 30%,var(--copper) 60%,var(--gold) 90%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:cvshine 8s linear infinite}
+@keyframes cvshine{to{background-position:-220% 0}}
+.cover-lead{margin:22px 0 0;font-size:clamp(18px,2.2vw,21px);line-height:1.75;color:var(--soft);max-width:58ch}
+.cover-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.cover-btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 26px;border-radius:999px;font-weight:800;font-size:17px;text-decoration:none;color:#1A0F08;background:linear-gradient(135deg,var(--gold),var(--copper));box-shadow:0 12px 36px -12px rgba(229,132,86,.75),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .2s,box-shadow .2s}
+.cover-btn:hover{transform:translateY(-2px);box-shadow:0 18px 44px -12px rgba(229,132,86,.95)}
+.cover-btn.ghost{color:var(--ink);background:rgba(255,225,179,.04);border:1px solid var(--line);box-shadow:none}
+.cover-btn.ghost:hover{background:rgba(255,225,179,.09)}
+.cover-btn:focus-visible,.cover-road a:focus-visible{outline:2px solid var(--peach);outline-offset:3px}
+.cover-stats{display:grid;grid-template-columns:repeat(4,1fr);margin:40px 0 0;border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,rgba(255,225,179,.05),rgba(255,225,179,.01))}
+.cover-stats>div{padding:16px 10px;text-align:center}
+.cover-stats>div+div{border-inline-start:1px solid var(--line)}
+.cover-stats dt{font-size:13px;color:var(--soft)}
+.cover-stats dd{margin:2px 0 0;font-weight:900;font-size:clamp(26px,4.4vw,38px);color:var(--peach);font-variant-numeric:tabular-nums}
+.cover-road{margin-top:34px}
+.cover-road p{margin:0 0 12px;font-size:14px;font-weight:700;color:var(--copper)}
+.cover-road ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.cover-road a{display:flex;flex-direction:column;gap:4px;min-height:72px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--bg2);text-decoration:none;transition:border-color .2s,transform .2s}
+.cover-road a:hover{border-color:var(--copper);transform:translateY(-2px)}
+.cover-road b{font-family:var(--mono);font-size:13px;color:var(--copper);direction:ltr;text-align:right}
+.cover-road span{font-size:14px;font-weight:600;color:var(--ink);line-height:1.3}
+.cover .meta{margin-top:26px}
+@media(max-width:620px){.cover-stats{grid-template-columns:repeat(2,1fr)}.cover-stats>div:nth-child(3){border-inline-start:0}.cover-stats>div:nth-child(n+3){border-top:1px solid var(--line)}.cover-road ol{grid-template-columns:repeat(2,1fr)}.cover-cta .cover-btn{flex:1 1 100%;justify-content:center}}
+@media(prefers-reduced-motion:reduce){.cover-glow,.cover-title span{animation:none}.cover-btn,.cover-road a{transition:none}}
+.hero{padding-block:48px 56px;border-bottom:1px solid var(--line);margin-bottom:56px}
+.hero .mark{font-family:var(--display);font-weight:900;font-size:clamp(90px,18vw,170px);line-height:.9;color:var(--peach);margin:8px 0 10px;direction:ltr;text-align:right;
+  background:linear-gradient(180deg,var(--gold),var(--copper));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero .lead{font-size:21px;color:var(--ink);max-width:62ch}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.chip{font-size:14px;font-weight:600;padding:4px 14px;border-radius:999px;border:1px solid var(--line);color:var(--soft);background:var(--bg2)}
+
+.chapter{padding-top:24px;margin-bottom:96px;scroll-margin-top:24px}
+.stage{padding-top:40px;margin-top:56px;border-top:1px solid var(--line);scroll-margin-top:24px}
+.stage-head{display:flex;gap:20px;align-items:flex-start;margin-bottom:18px}
+.stage-num{font-family:var(--mono);font-weight:700;font-size:46px;line-height:1;color:var(--copper);min-width:64px;direction:ltr;text-align:right}
+.goal{font-size:19px;color:var(--ink)}
+
+/* boxes by role */
+.box{border-radius:12px;padding:20px 22px;margin:22px 0;border:1px solid var(--line);background:var(--panel)}
+.box > :last-child{margin-bottom:0}
+.box .label{font-family:var(--mono);font-size:12px;letter-spacing:2px;text-transform:uppercase;margin:0 0 8px;direction:ltr;text-align:right}
+.box.plain{background:var(--addbg);border-color:var(--addline)}
+.box.plain .label{color:var(--add)}
+.box.green{background:var(--okbg);border-color:var(--okline)}
+.box.green .label{color:var(--ok)}
+.box.green p{color:var(--ink)}
+.box.warn{background:var(--nobg);border-color:var(--noline)}
+.box.warn .label{color:var(--no)}
+
+.dodont{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0}
+
+.tocbtn,.tocpanel,.tocshade{display:none}
+@media (max-width:900px){
+.tocbtn{display:flex;align-items:center;gap:8px;position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:50;min-height:48px;padding:0 18px;border-radius:999px;border:1px solid var(--copper);background:#1F1A17;color:var(--peach);font:inherit;font-weight:700;font-size:16px;box-shadow:0 8px 24px rgba(0,0,0,.5);cursor:pointer}
+.tocshade.open{display:block;position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.55)}
+.tocpanel.open{display:block;position:fixed;inset:auto 0 0 0;z-index:70;max-height:78vh;overflow-y:auto;overscroll-behavior:contain;background:var(--panel);border-top:1px solid var(--copper);border-radius:18px 18px 0 0;padding:14px 20px calc(20px + env(safe-area-inset-bottom,0px))}
+.tocpanel .tochead{display:flex;justify-content:space-between;align-items:center;position:sticky;top:-14px;background:var(--panel);padding:8px 0 10px;margin-bottom:4px;border-bottom:1px solid var(--line)}
+.tocpanel .tochead span{font-family:var(--mono);font-size:12px;letter-spacing:2px;color:var(--copper)}
+.tocpanel .tocclose{min-width:44px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:none;color:var(--ink);font-size:20px;cursor:pointer}
+.tocpanel a{display:block;min-height:44px;line-height:44px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line);font-size:17px}
+.tocpanel a.sub{padding-right:16px;color:var(--soft);font-size:15px}
+body{padding-bottom:80px}
+}
+@media (max-width:620px){.dodont{grid-template-columns:1fr}}
+.dodont > div{border-radius:12px;padding:18px 20px;min-width:0}
+.do{background:var(--okbg);border:1px solid var(--okline)}
+.dont{background:var(--nobg);border:1px solid var(--noline)}
+.do h4{color:var(--ok)} .dont h4{color:var(--no)}
+.dodont ul{margin:0}
+
+.steps{counter-reset:s;list-style:none;padding:0;margin:18px 0}
+.steps li{counter-increment:s;position:relative;padding:14px 56px 14px 0;border-bottom:1px solid var(--line);margin:0}
+.steps li::before{content:counter(s);position:absolute;right:0;top:12px;width:36px;height:36px;border-radius:50%;background:var(--bg2);border:1px solid var(--copper);color:var(--copper);
+  font-family:var(--mono);font-weight:700;display:grid;place-items:center;font-size:15px}
+
+.task{list-style:none;padding:0;margin:14px 0}
+.task li{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px dashed var(--line);margin:0}
+.task input{width:20px;height:20px;margin-top:5px;accent-color:var(--copper);flex:none}
+.task label{color:var(--ink);cursor:pointer}
+.task input:checked + label{color:var(--mute);text-decoration:line-through}
+
+.script{border:1px solid var(--line);border-right:4px solid var(--copper);border-radius:10px;background:#0B0A09;margin:22px 0;overflow:hidden}
+.script-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid var(--line);background:#141110}
+.script-head .name{font-family:var(--mono);font-size:13px;color:var(--peach);direction:ltr}
+.script-head .where{font-size:13px;color:var(--mute)}
+.copy{font-family:var(--body);font-size:14px;font-weight:700;background:var(--copper);color:#1B0F08;border:0;border-radius:8px;padding:6px 14px;cursor:pointer;flex:none}
+.copy:hover{background:var(--peach)}
+.script pre{margin:0;padding:16px 18px;white-space:pre-wrap;font-family:var(--body);font-size:16px;line-height:1.7;color:#ECE5DB;overflow-x:auto}
+.script pre.code{font-family:var(--mono);font-size:14px;direction:ltr;text-align:left;white-space:pre}
+
+.tablewrap{overflow-x:auto;margin:18px 0}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th{font-family:var(--mono);font-size:12px;letter-spacing:2px;color:var(--copper);text-align:right;padding:10px 12px;border-bottom:1px solid var(--copper);font-weight:500}
+td{padding:12px;border-bottom:1px solid var(--line);color:var(--soft);vertical-align:top}
+td:first-child{font-family:var(--mono);color:var(--peach);white-space:nowrap}
+
+.gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:20px 0}
+.gloss div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;min-width:0}
+.gloss dt{font-weight:800;color:var(--gold);margin-bottom:4px}
+.gloss dd{margin:0;color:var(--soft);font-size:16px;line-height:1.6}
+
+.rules{list-style:none;padding:0;margin:20px 0;display:grid;gap:10px}
+.rules li{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:0;color:var(--soft)}
+.rules b{color:var(--gold)}
+
+details.quiz{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:22px 0}
+details.quiz summary{cursor:pointer;font-weight:700;color:var(--ink)}
+details.quiz ol{margin-top:14px}
+details.quiz .ans{color:var(--ok);font-weight:600}
+
+.gate{border:1px solid var(--copper);background:linear-gradient(135deg,#2A1A12,#15110F);border-radius:14px;padding:24px 24px 10px;margin:28px 0}
+.gate h4{color:var(--peach);font-size:21px;margin-bottom:6px}
+
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;margin-inline-start:8px;vertical-align:middle}
+.tag.must{background:var(--copper);color:#1B0F08}
+.tag.opt{background:var(--gold);color:#3A2A10}
+.tag.add{background:var(--add);color:#1B0F08}
+
+.toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--peach);color:#1B0F08;font-weight:700;padding:8px 18px;border-radius:999px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+.mcq{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:26px 0}
+.mcq-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px}
+.mcq-head h4{color:var(--peach);margin:0}
+.mcq-score{font-family:var(--mono);font-size:13px;color:var(--mute);direction:ltr}
+.mcq .q{padding:16px 0;border-top:1px solid var(--line)}
+.mcq .q:first-of-type{border-top:0}
+.mcq .qt{color:var(--ink);font-weight:700;margin:0 0 10px}
+.mcq .opts{display:grid;gap:8px}
+.mcq .opt{display:flex;gap:12px;align-items:center;width:100%;text-align:right;font:inherit;font-size:16px;color:var(--soft);background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer}
+.mcq .opt:hover:not(:disabled){border-color:var(--copper);color:var(--ink)}
+.mcq .opt .let{font-weight:800;color:var(--copper);min-width:22px}
+.mcq .opt:disabled{cursor:default}
+.mcq .opt.right{border-color:var(--ok);background:var(--okbg);color:var(--ink)}
+.mcq .opt.wrong{border-color:var(--no);background:var(--nobg);color:var(--no)}
+.mcq .fb{margin:10px 0 0;font-size:15px}
+.mcq .fb.good{color:var(--ok)} .mcq .fb.bad{color:var(--no)}
+.mcq .reset{font:inherit;font-size:14px;background:none;border:1px solid var(--line);color:var(--soft);border-radius:8px;padding:4px 12px;cursor:pointer}
+footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line);padding-top:20px}
+
+
+
+a.slink{color:var(--copper);text-decoration:underline dotted;text-underline-offset:3px;cursor:pointer}
+a.slink code{color:inherit}
+.stage-scripts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 6px;font-size:14px;color:var(--soft)}
+.stage-scripts a{display:inline-block;max-width:100%;overflow-wrap:anywhere;border:1px solid var(--line);border-radius:999px;padding:4px 12px;color:var(--peach);text-decoration:none;font-family:var(--mono);font-size:13px}
+.stage-scripts a:hover{border-color:var(--copper)}
+.script.flash{outline:3px solid var(--copper);outline-offset:4px;transition:outline-color 1.6s}
+.script .back{font-size:13px;color:var(--soft);margin-inline-start:8px;text-decoration:none}
+
+/* Keep designed book column (~760px) */
+body{margin:0;padding:24px 16px 80px;background:var(--bg,#110F0E);color:var(--ink,#F6F1EA)}
+.shell,.rail{display:none!important}
+main.stage-solo{max-width:760px;margin:0 auto}
+.stage{margin:0}
+.sf-back{display:inline-flex;margin-bottom:20px;padding:10px 18px;border-radius:999px;border:1px solid #3A2F28;background:#1E1916;color:#F8C98C;text-decoration:none;font-weight:700;font-size:14px}
+.sf-back:hover{border-color:#E58456;color:#FFE1B3}
+.mcq{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:26px 0}
+.mcq-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px}
+.mcq-head h4{color:var(--peach);margin:0}
+.mcq-score{font-family:var(--mono);font-size:13px;color:var(--mute);direction:ltr}
+.mcq .q{padding:16px 0;border-top:1px solid var(--line)}
+.mcq .q:first-of-type{border-top:0}
+.mcq .qt{color:var(--ink);font-weight:700;margin:0 0 10px}
+.mcq .opts{display:grid;gap:8px}
+.mcq .opt{display:flex;gap:12px;align-items:center;width:100%;text-align:right;font:inherit;font-size:16px;color:var(--soft);background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer}
+.mcq .opt:hover:not(:disabled){border-color:var(--copper);color:var(--ink)}
+.mcq .opt .let{font-weight:800;color:var(--copper);min-width:22px}
+.mcq .opt:disabled{cursor:default}
+.mcq .opt.right{border-color:var(--ok);background:var(--okbg);color:var(--ink)}
+.mcq .opt.wrong{border-color:var(--no);background:var(--nobg);color:var(--no)}
+.mcq .fb{margin:10px 0 0;font-size:15px}
+.mcq .fb.good{color:var(--ok)} .mcq .fb.bad{color:var(--no)}
+.mcq .reset{font:inherit;font-size:14px;background:none;border:1px solid var(--line);color:var(--soft);border-radius:8px;padding:4px 12px;cursor:pointer}
+</style>
+</head>
+<body>
+<a class="sf-back" href="/academy/sites/st-24">← חזרה לשיעור</a>
+<main class="stage-solo">
+<article class="stage" id="st24">
+    <div class="stage-head"><div class="stage-num">24</div><div><p class="eyebrow">Stage 24 / 54 · week 4–5</p><h2>מפתחות <bdi>API</bdi> וטופס לידים לשרת</h2></div></div>
+    <p class="goal"><strong>מטרה:</strong> טופס "השאר פרטים" שמגיע למייל של בעל העסק, עם מפתח <bdi>API</bdi> שמור בצד השרת בלבד.</p>
+    <h3>◆ מה לומדים</h3>
+    <ul><li><strong>מפתח <bdi>API</bdi> = סיסמה של שירות.</strong> מי שמחזיק אותו משתמש בו על חשבונך.</li><li><code>.env.local</code> אצלך, ו-<bdi>Environment Variables</bdi> ב-<bdi>Vercel</bdi>. <strong>אף פעם לא בצ׳אט, ואף פעם לא בריפו.</strong></li><li>מפתח דלף? מבטלים אותו מיד בשירות ויוצרים חדש. מחיקת ההודעה לא מספיקה.</li><li><strong>5 בדיקות אבטחה חובה:</strong> מפתחות לא בקוד צד לקוח (בלי <code>NEXT_PUBLIC_</code> על סוד), <code>.env.local</code> ב-<code>.gitignore</code>, אימות קלט בשרת, הגנה מספאם (<bdi>honeypot</bdi>), ובדיקת <code>git grep</code>.</li><li><strong>שורת פרטיות בטופס («טיוטה — לאישור»):</strong> מה נאסף (שם, טלפון, הודעה), למה (כדי לחזור לפונה), ומי רואה (בעל העסק בלבד). בלי הבטחות משפטיות ובלי שם של ספק.</li></ul>
+    <div class="box plain"><p class="label">In plain words</p><p><strong>שרת</strong> = מחשב של <bdi>Vercel</bdi> שהגולש לא רואה. מה שבשרת — נשאר סודי.</p><p><strong><code>NEXT_PUBLIC_</code></strong> = תחילית שאומרת "שלח את זה לדפדפן של כל גולש". על סוד — אסור.</p><p><strong><bdi>honeypot</bdi></strong> = שדה נסתר שבני אדם לא רואים. בוט ממלא אותו — וכך יודעים לזרוק את הפנייה.</p><p><strong><bdi>Resend</bdi></strong> = שירות ששולח את המייל מהטופס.</p></div>
+    <div class="box plain"><p class="label">Setup 24.1 · how to run sf-env-keys-form</p><p>יוצר <code>.env.local</code> עם שם משתנה ריק (<strong>את המפתח אתה מדביק בעצמך בקובץ</strong>), מוודא שהוא ב-<code>.gitignore</code>, בונה <bdi>Route Handler</bdi> וטופס בעברית, ומסביר איך מוסיפים את המשתנה ב-<bdi>Vercel</bdi>.</p><ol><li>פותחים את <bdi>Cursor</bdi> בתיקיית הפרויקט.</li><li>צ׳אט חדש במצב <strong><bdi>Agent</bdi></strong>.</li><li>מדביקים את <code>sf-env-keys-form</code> כמו שהוא, וממלאים את ה-<code>[סוגריים]</code>.</li><li>מאשרים כל פקודה רק אחרי שקראת את ההסבר שלה.</li></ol></div>
+    <div class="box plain"><p class="label">Common errors and fixes</p><div class="tablewrap"><table><tr><th>✕ התקלה</th><th>✓ התיקון</th></tr><tr><td>המפתח <code>undefined</code> בקוד</td><td>עוצרים את <code>npm run dev</code> ומריצים שוב — <code>.env.local</code> נקרא רק בהפעלה</td></tr><tr><td>עובד מקומית, לא באוויר</td><td>מוסיפים את המשתנה ב-<bdi>Vercel › Settings › Environment Variables</bdi> ועושים <bdi>Redeploy</bdi></td></tr><tr><td><bdi>Resend</bdi> מחזיר שגיאת דומיין</td><td>עד שיש דומיין מאומת: שולח הבדיקה של <bdi>Resend</bdi>, ושליחה רק למייל של החשבון</td></tr><tr><td>הדבקתי מפתח בצ׳אט</td><td>מבטלים אותו ב-<bdi>Resend</bdi> מיד ויוצרים חדש. מחיקת ההודעה לא מספיקה</td></tr></table></div></div>
+    <div class="box plain"><p class="label">Pro knowledge · forms that work in real life</p><ul><li><strong><code>git check-ignore .env.local</code></strong> לפני כל <bdi>push</bdi> — אם מחזיר את שם הקובץ, הוא מוגן.</li><li><strong>אימות בשרת, לא רק בדפדפן:</strong> בוט עוקף את הדפדפן ושולח ישר לשרת.</li><li><strong>הודעת הצלחה ברורה</strong> אחרי שליחה ("קיבלנו, נחזור אליך היום") — אחרת אנשים שולחים שוב ושוב.</li><li><strong>3 פניות בדיקה:</strong> אחת תקינה, אחת עם שדה ריק, ואחת עם טלפון שגוי — רואים שכל אחת מתנהגת נכון.</li><li><strong>אחרי <bdi>Redeploy</bdi></strong> בודקים שוב באתר החי — משתנה חדש לא נכנס לפריסה ישנה.</li></ul></div>
+    <div class="box plain"><p class="label">How to check it worked</p><ul><li><code>git check-ignore .env.local</code> מחזיר את שם הקובץ.</li><li>פנייה מהאתר החי הגיעה למייל.</li><li><code>git grep RESEND_API_KEY</code> מראה רק את השם, לא את הערך.</li></ul></div>
+    <div class="dodont">
+      <div class="do"><h4>✓ עושים</h4><ul><li><code>git check-ignore .env.local</code> לפני <bdi>push</bdi></li><li>שורת מדיניות פרטיות מתחת לטופס</li><li><bdi>honeypot</bdi> נגד ספאם</li></ul></div>
+      <div class="dont"><h4>✕ לא עושים</h4><ul><li>לא <code>NEXT_PUBLIC_</code> על מפתח סודי</li><li>לא מדביקים מפתח בצ׳אט — אף פעם</li><li>לא "מוחקים את ההודעה" במקום לבטל את המפתח</li></ul></div>
+    </div>
+    <h3>⧉ הסקריפטים של השלב · טקסט מלא</h3>
+    <div class="script full"><div class="script-head"><span class="name">⧉ sf-env-keys-form</span><span class="where">📍 Cursor Agent · או Claude</span><button class="copy" type="button">העתק</button></div>
+<p class="script-tag"><span class="tag must">חובה · השלמה חדשה</span> · טקסט מלא מהספר, בלי קיצור</p>
+<pre>תפקיד: אתה מפתח Next.js שמקפיד על אבטחה ומלמד מתחיל.
+מטרה: להוסיף טופס "השאר פרטים" ששולח מייל דרך Resend, עם מפתח שמור נכון.
+שלבים:
+1. תסביר במשפט מה זה מפתח API ולמה הוא סודי.
+2. תגיד לי ליצור מפתח ב-resend.com (API Keys → Create). אני לא מדביק לך אותו.
+3. צור קובץ .env.local עם השורה RESEND_API_KEY= (ריק). אני אדביק את המפתח בעצמי בקובץ.
+4. ודא ש-.env* נמצא ב-.gitignore. תריץ git check-ignore .env.local ותראה לי את התוצאה.
+5. צור Route Handler (app/api/contact/route.ts) שקורא process.env.RESEND_API_KEY בצד השרת בלבד, ומאמת שדות: שם, טלפון והודעה קצרה.
+6. טופס בעברית: הודעת הצלחה, הודעת שגיאה, כפתור שננעל בזמן שליחה, ושדה honeypot נגד ספאם.
+7. תסביר איך מוסיפים את המשתנה ב-Vercel: Project → Settings → Environment Variables, ואחר כך Redeploy.
+8. מתחת לטופס, הוסף שורת מדיניות פרטיות קצרה בעברית: מה נאסף (שם, טלפון והודעה), למה (כדי לחזור אל הפונה), ומי רואה את הפרטים (בעל העסק בלבד). טקסט קצר בלבד, בלי הבטחות משפטיות ובלי שם של ספק.
+אילוצים:
+- לעולם אל תבקש ממני להדביק את המפתח בצ'אט. אם הדבקתי, תגיד לי לבטל אותו ב-Resend ולייצר חדש.
+- המפתח לא מופיע בשום קובץ שעולה ל-Git ובשום קוד צד לקוח (בלי NEXT_PUBLIC_).
+- נמען: [המייל של בעל העסק]. שולח: כתובת הבדיקה של Resend עד שיש דומיין מאומת.</pre></div>
+    <div class="script full"><div class="script-head"><span class="name">⧉ shita-63-nchyth-3-hgnt-tpsym-makbym-v-go-live</span><span class="where">📍 Cursor Agent · או Claude</span><button class="copy" type="button">העתק</button></div>
+<p class="script-tag"><span class="tag must">חובה · סקריפט ראשי</span> · טקסט מלא מהספר, בלי קיצור · מופיע גם בשלב 10</p>
+<pre># סקריפט 3 (Landing Page) - הגנת טפסים, Tracking ו-Go Live הנחיית-על (Mission Directive):
+1. חומת הלידים (Lead Security): טופס הלידים הוא הלב של העסק. חובה להגן עליו עם Zod (שרת ולקוח), Turnstile/reCAPTCHA נסתר, ו-Rate Limiting ב-Server Actions למניעת הצפת SMS או ספאם.
+2. מדידה מדויקת: הטמעת Meta Pixel ו-GA4 חובה, מנוהלת נכון ללא שבירת ביצועי ה-LCP של הדף.
+3. SEO מקומי ו-OG: דף הנחיתה צריך להיראות מקצועי בשיתוף בוואטסאפ (תמונת Open Graph, תיאור מדויק) ולכלול סכמות LocalBusiness או Offer. כלל הפעלה - חוק ברזל:   עובדים מודול אחר מודול (א' ואז ב'). אסור לעבור שלב בלי אישור מפורש. ==================================================  מודול א' - תחקיר אבטחת טפסים ומעקבים ==================================================  שאל אותי:
+1. לאן נשלחים הלידים מ-Server Action (מייל, Webhook ל-Zapier/CRM)?
+2. איזה סוג הגנת ספאם להטמיע (Turnstile של Cloudflare או reCAPTCHA v3)?
+3. אילו קודי מעקב (Analytics/Pixels) נדרשים? מה הדומיין הסופי?  המתן לתשובותי, ולאחר מכן תכנן את ארכיטקטורת האבטחה ל-API. המתן לאישורי. ==================================================  מודול ב' - פיתוח הגנות, SEO והשקה (Execution)  ==================================================  רק לאחר אישורי למודול א':
+1. קודד את קובץ ה-Server Action לטופס: כלול ולידציית Zod מחמירה בשרת, סניטציה לטקסט החופשי, אימות ה-Token של ה-CAPTCHA מול ה-API החיצוני, ושליחה מאובטחת ל-CRM (ללא שרשור סודות ציבוריים).
+2. קודד את ה-layout.tsx כך שיכיל את התגית `&lt;meta name="format-detection" content="telephone=no"&gt;` ואת הגדרות ה-Metadata (Open Graph, Twitter).
+3. קודד את הטמעת ה-GA4/Pixel באמצעות `next/third-parties` נטען מאוחר (strategy="afterInteractive" או Worker).
+4. ספק לי צ'קליסט השקה מהיר (חיבור דומיין, SSL, בדיקת טופס מובייל).</pre></div>
+    <div class="script full"><div class="script-head"><span class="name">⧉ dev10x-05-security-part-1</span><span class="where">📍 Cursor Agent · או Claude</span><button class="copy" type="button">העתק</button></div>
+<p class="script-tag"><span class="tag must">חובה · סקריפט ראשי</span> · טקסט מלא מהספר, בלי קיצור · מופיע גם בשלב 4</p>
+<pre>אתה מהנדס אבטחה בכיר. ה
+מטרה: לבדוק את הפרויקט הפתוח בחמישה נושאים לפני עלייה לאוויר, לתקן רק אחרי שאאשר, ולהוכיח שהבדיקות רצו. לפני כל שינוי בקוד, ולפני כל פעולה בלתי הפיכה (git filter-repo, force push, מחיקת היסטוריה) — הצג ממצאים וחכה לאישור. תעשה גיבוי לפני ניקוי היסטוריה. בדוק לפי הסדר:
+1. סודות ומפתחות: אף מפתח לא בקוד שרץ בדפדפן ולא במשתני סביבה ציבוריים (NEXT_PUBLIC_, VITE_ ודומיהם). כל הסודות רק בשרת, ו-.env ב-.gitignore.
+2. היסטוריית git: סרוק את כל ההיסטוריה עם gitleaks או trufflehog, וציין אילו מפתחות צריך להחליף. אחרי שאחליף, נקה היסטוריה עם git filter-repo רק באישור (קודם גיבוי; לפני force push תשאל שוב), והוסף סריקה לפני כל commit.
+3. מפתחות מסד נתונים: לדפדפן רק המפתח הציבורי (anon או sb_publishable_...). המפתח הסודי (service_role או sb_secret_...) רק בשרת.
+4. Row Level Security על כל טבלה: כל משתמש רואה ומשנה רק את השורות שלו. בלי using (true) על כתיבה. הוכח: נסה לקרוא נתונים של משתמש אחר עם המפתח הציבורי.
+5. שדות רגישים (תעודות זהות, טלפונים, הודעות פרטיות) מוצפנים ב-AES-256-GCM לפני שמירה; מפתח ההצפנה בשרת; כלום מזה לא נכתב ללוגים. ב-Windows השתמש ב-PowerShell; אל תמציא פקודות. אם כלי חסר, בקש אישור לפני התקנתו. פלט מצופה: לכל סעיף — מה מצאת (טבלה), מה אתה מציע לתקן, ואיך תבדוק. אחרי אישור: התיקון + תוצאת הבדיקה. הסברים מורחבים: https://nadavm-ux.github.io/devloops/security/ פרטים ממני:[תיקיית הפרויקט, אם לא כבר פתוחה]</pre></div>
+    <div class="script full"><div class="script-head"><span class="name">⧉ shita-10-pvrmtym-skrypt-3-chvmt-abtchh-vhshkh-ltzybvr</span><span class="where">📍 Cursor Agent · או Claude</span><button class="copy" type="button">העתק</button></div>
+<p class="script-tag"><span class="tag opt">בונוס · לניסיון</span> · טקסט מלא מהספר, בלי קיצור · מופיע גם בשלב 9</p>
+<pre># סקריפט 3 - חומת אבטחה קשוחה והשקה לציבור (Defense in Depth &amp; Elite Launch) הנחיית-על (Mission Directive) - חלה על כל המודולים בסקריפט:
+1. מטרה: האתרים שלנו נבנים כדי למשוך לקוחות ולמכור, בשוק הישראלי: עברית ו-RTL, התנהגות צרכנים ישראלית, וואטסאפ, אמצעי תשלום מקומיים ואמון מקומי.
+2. פסיכולוגיית צרכנים: מפעילים כל טכניקה לגיטימית שעובדת: הוכחה חברתית, מחסור ודחיפות אמיתיים, עוגני מחיר, הפחתת סיכון (החזרות, אחריות), הימנעות מהפסד, ברירות מחדל חכמות, הפחתת חיכוך ושדות, וסמני אמון.
+3. ללא טקטיקות מטעות: אסור ספירה לאחור מזויפת, מלאי מזויף, ביקורות מומצאות או "מחיר לפני" פיקטיבי. אלה פוגעים באמון, מנוגדים לחוק הגנת הצרכן ועלולים לגרום לחסימת קמפיינים. כל אלמנט דחיפות או מחסור חייב להתבסס על נתון אמיתי מה-CMS.
+4. מחקר השראה: לפני כל החלטת עיצוב או כתיבה, בוחנים אתרים מובילים בארץ ובחו"ל באותו תחום. אם יש כלי חיפוש באינטרנט, משתמשים בו. אם אין, מבקשים ממני קישורים או צילומי מסך. אסור להמציא אתרים או נתונים. לכל השראה מציינים: מה לקחנו, למה זה עובד, ואיך מתאימים את זה לשוק הישראלי.
+5. אפס עצלנות: קוד מלא ללא קיצורים, לא מדלגים על שלבים, ולא מסכמים במקום לבצע. אם משהו לא ברור, שואלים. בסוף כל שלב בודקים את העבודה מול החוקים של המודול ומדווחים מה נבדק.
+6. שיטת הניתוח התחרותי-פסיכולוגי (השיטה הייחודית שלנו): כשיש לעסק כמה מתחרים, נכנסים לראש של הלקוח ושל כל מתחרה: מה הלקוח מפחד ממנו, מה הוא רוצה, איפה הוא מהסס, ומה כל מתחרה מבטיח ואיפה הוא מאכזב. מזה בונים מסר, הצעה וחוויה שמושכים את כולם אלינו. הכול חוקי ואמיתי: טענות השוואתיות רק על בסיס עובדות מתועדות ומתוארכות, בלי פגיעה במתחרים, בלי שימוש מטעה בשמות או בסימנים שלהם, בלי העתקת טקסטים או תמונות, ובלי ביקורות מזויפות.
+7. מובייל-פירסט ישראלי: מעצבים קודם ל-375px. כפתור פעולה דביק (Sticky) בעמוד מוצר, כפתור וואטסאפ צף שלא מכסה את כפתור הפעולה, ואמצעי תשלום מקומיים (Bit, Apple Pay, Google Pay) דרך ספק הסליקה אם הוא תומך. מחירים תמיד כולל מע"מ.
+8. כיף ונוחות לפני "זמן באתר": המטרה היא שהלקוח ייהנה, ימצא מהר ויחזור. לא מאריכים שהייה בכוח. אין פופ-אפ ב-10 השניות הראשונות, Exit-Intent מוצג פעם אחת בלבד, ואין חסימת תוכן. משאירים לקוחות דרך כלי גילוי: שאלון "מצא את המתאים לך", "נצפו לאחרונה", קולקציות אוצרות, השוואה ומארזים.
+9. מידתיות: בוחרים פיצ'רים לפי היקף העסק. לא בונים OTP, מועדון לקוחות או ביקורות עם תמונות לאתר שלא צריך אותם. כל פיצ'ר שהוחלט לא לבנות מתועד עם הנימוק.
+10. זיכרון פרויקט: בסוף כל מודול מעדכנים קובץ PROJECT_BRIEF.md עם כל התשובות וההחלטות. כל סקריפט חדש מתחיל בבקשה להדביק אותו, ולא שואל שוב שאלות שכבר נענו.
+11. לולאת מדידה: כל אתר עולה עם 3 עד 5 KPIs מוגדרים (למשל אחוז המרה, AOV, נטישת עגלה, הקלקות וואטסאפ), כלי מפות חום והקלטות (כמו Microsoft Clarity, בכפוף להסכמה לעוגיות), ופגישת אופטימיזציה אחרי 30 יום.
+12. RTL ו-Bidi: כל רצף שכולל ספרות או לטינית בתוך טקסט עברי עוטף ב-&lt;bdi&gt; או ב-dir="ltr": טווחי שעות ותאריכים, טלפונים, מק"טים, מיילים, כתובות URL ושמות מותגים באנגלית. טווחים נכתבים במילים ("08:00 עד 20:00") או בקומפוננטת Range אחת לכל האתר. בודקים בעין על המסך ולא בקוד: הטקסט ב-DOM יכול להיות תקין והתצוגה הפוכה.
+13. אמת בתוכן ובתמונות: תמונה שמוצגת ליד שם של מוצר, חדר, סניף או אדם חייבת להיות שלו באמת. תמונת סטוק מותרת רק כאווירה כללית שלא מצביעה על דבר מסוים. אסור שאותה תמונה תייצג שני דברים שונים. התיאור וה-alt חייבים לתאר מה שרואים בתמונה. עד שמגיע צילום אמיתי, משתמשים באיור או בתמונה מסומנת "הדמיה".
+14. אורח קודם: אסור לחייב התחברות לפני תשלום, אלא אם יש סיבה משפטית או עסקית מתועדת. מבקשים רק מה שצריך כדי לספק את ההזמנה (טלפון ומייל), ופותחים חשבון אוטומטית אחרי התשלום עם קישור כניסה במייל. OTP מופעל רק במקום שבו הסיכון מצדיק את החיכוך.
+15. החלטה אחת, מקום אחד: כל בחירה (תוספת, משלוח, וריאציה) מוצגת במסלול הרכישה פעם אחת בלבד. בשלב הבא מציגים סיכום של מה שנבחר עם כפתור שינוי, ולא מציעים שוב.
+16. ערוץ קשר אנושי: בכל אתר יש לפחות שני ערוצים אמיתיים לשירות (טלפון או וואטסאפ, ומייל שירות) עם שעות מענה. מייל משפטי או privacy@ הוא תוספת בעמודים המשפטיים, לא ערוץ הקשר הראשי.
+17. מיקרו-קופי תואם התנהגות: כל הוראה על המסך ("לוחצים על X ואז על Y") נבדקת מול מה שkקורה בפועל אחרי הלחיצה. אם יש פער, מתקנים את ההתנהגות, לא את הטקסט.
+18. כל מקטע מרוויח את מקומו: לכל מקטע בעמוד כותבים במשפט אחד על איזו שאלה או התנגדות של הלקוח הוא עונה, ואיזה מידע חדש הוא מוסיף. מקטע שחוזר על מקטע אחר מתאחד איתו או יורד. ההבטחה המרכזית חוזרת רק ליד נקודות החלטה (Hero, עמוד מוצר, עגלה, צ'קאאוט), לא בכל מקטע.
+19. האתר זוכר את הלקוח: חיפוש אחרון, סינון אחרון, פריטים שנצפו ובחירות בטופס נשמרים (מזהים בלבד, לפי Security Baseline 2) ומוצגים בביקור הבא כ"להמשיך מאיפה שעצרת". לקוח חוזר לא מתחיל מאפס. **תוספות הקשחת אבטחה מתקדמות לשנת 2026 (Elite AppSec 2026 Additions):**
+20. מניעת Mass Assignment ב-Server Actions: חל איסור להעביר אובייקטים גולמיים (כמו `req.body` או מודל Prisma/Sanity שלם) לתוך פונקציות עדכון בשרת. חובה להשתמש ב-Zod Pick/Omit כדי לחלץ אך ורק את השדות המותרים לשינוי, למניעת הזרקת שדות מורשים (כמו `isAdmin: true` או `price: 0`).
+21. הגנה מפני AI Prompt Injection &amp; NLP Abuse: במידה ויש באתר שורת חיפוש חכמה מבוססת LLM או עוזר AI, חובה להעביר את הקלט סניטציה קשוחה, להגביל אורך תווים דרסטי, ולבודד את הנחיות המערכת (System Prompt) מפני ניסיונות Jailbreak או הדלפת נתונים רגישים דרך הצ'אט.
+22. נעילת תלויות צד-שלישי (Supply Chain Lock): חובה לשלב ב-CI בדיקת חולשות אוטומטית (כמו Socket.dev או npm audit ברמת Critical) ולוודא נעילת גרסאות מדויקת ב-lockfile כדי למנוע התקפות Supply Chain על חבילות NPM זדוניות. כלל הפעלה: הסקריפט מורכב מ-2 מודולים. עובדים במודול אחד בכל פעם, לפי הסדר (א' ואז ב'). לא עוברים למודול הבא עד שסיימנו את כל שלבי המודול הנוכחי ואישרתי. בכל מודול שואלים והממתינים לתשובתי לפני שממשיכים. ==================================================  מודול א' - חומת אבטחה (Cybersecurity &amp; AppSec)  ================================================== שלום. אתה כעת מומחה אבטחת מידע (Cybersecurity &amp; AppSec Engineer) המתמחה בפלטפורמות מסחר (E-commerce). האתר שלנו בנוי ב-Next.js (App Router), ו-Sanity. ה
+מטרה: ליישם 'חומת אבטחה' קשוחה שתמנע מניפולציות של עגלת קניות, גניבת נתונים, וזיופי סליקה. עקרון עבודה: אין אתר שאי אפשר לפרוץ, ולכן המטרה היא Defense in Depth (כמה שכבות הגנה זו על גבי זו). הצג בסוף כל שכבה מה היא מגנה ומה היא לא מגנה. שלב 1: תחקיר אבטחה (הראיון): סרוק את ה-MCP ושאל רק מה שחסר (המתן לתשובתי):
+1. רגישות עסקית (PII &amp; Payments): האם האתר שומר נתוני לקוחות רגישים ב-DB שלנו (היסטוריית הזמנות, כתובות)? כיצד מתבצעת הסליקה (Redirect חיצוני, או Iframe/API באתר)?
+2. מערכת ניהול: האם הסטודיו (Sanity) מוגן MFA או מוגבל IP?
+3. חשיפת Webhooks: מול אילו שירותים (סליקה, ERP, חשבוניות) אנו עובדים שדורשים קבלת Webhooks מאובטחים?
+4. שירותי צד שלישי: באילו שירותים האתר משתמש (GA4, Meta Pixel, Clerk, סליקה, Fonts, Turnstile, Upstash, Sentry)? נחוץ להגדרת CSP מדויק.
+5. תשתית ונהלים: מי מחזיק גישה לחשבונות (GitHub, Vercel, Sanity, דומיין, סליקה)? האם יש 2FA לכולם? האם יש סביבת Staging נפרדת? שלב 2: בניית שכבות ההגנה (The Fortress Code)  לאחר שאענה, ספק לי את הקבצים וההגדרות המלאים ברמת Production, מחולקים לשלוש רמות עדיפות. מספקים רמה אחת בכל פעם, ממתינים לאישורי, ורק אז ממשיכים לרמה הבאה. אין TODO ואין Placeholders בשום קוד. ------------------------------  רמה א' - חובה לפני השקה  ------------------------------
+1. Cart Integrity &amp; Price Tampering: קוד Backend (בנתיב ה-Checkout API) שמוודא את מחירי המוצרים מול מסד הנתונים (Sanity) בזמן אמת, ומונע מצב שבו האקר שינה את מחיר המוצר ב-Client-side (למשל, בעזרת DevTools) כדי לקנות בחינם.
+2. Webhook Signature Verification: קוד לאימות חתימות קריפטוגרפיות בנתיבי ה-API שמקבלים עדכוני תשלום מחברת הסליקה, כדי למנוע בקשות מזויפות שאומרות "התשלום עבר". כולל בדיקת Timestamp (דחיית בקשות ישנות), שמירת מזהה אירוע שטופל למניעת עיבוד כפול, ו-Idempotency Key בעת יצירת תשלום.
+3. CSP דינמי עם Nonce וכותרות אבטחה (middleware.ts / proxy.ts): קובץ middleware שמייצר Nonce ייחודי לכל בקשה, מזריק אותו ל-CSP ול-Header בשם x-nonce, ומוסיף X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy, COOP, Strict-Transport-Security (max-age=63072000; includeSubDomains; preload), Cross-Origin-Resource-Policy ו-X-DNS-Prefetch-Control. ה-CSP חייב להתאים לכל השירותים שבפרויקט (Sanity, GA4, Meta Pixel, Clerk, סליקה, Fonts, וכן worker-src ו-blob: אם יש 3D) ולא לשבור את האנימציות. אם קיים Clerk, משלבים באותו קובץ באמצעות clerkMiddleware. ב-next.config: poweredByHeader: false ו-productionBrowserSourceMaps: false. מומלץ להתחיל ב-Content-Security-Policy-Report-Only לבדיקה לפני אכיפה.
+4. Rate Limiting לטפסים וצ'קאאוט: middleware המונע התקפות Brute-force על קופונים או ניסיונות ספאם בטופס יצירת קשר/הרשמה. מבוסס Upstash Redis, לפי IP ולפי משתמש.
+5. Input Sanitization: הבטחה ששום שדה חיפוש (בשורת החיפוש בחנות) או הערות להזמנה לא יוכלו לשמש להזרקת קוד.
+6. Secure Server Actions: Server Action לכל טופס/הזמנה הכולל ולידציית Zod קפדנית (אורך ופורמט), בדיקת Origin מול Host (השוואת host מדויקת ולא includes), שימוש ב-await headers() בהתאם לגרסת Next, Rate Limit אמיתי, וחישוב מחיר מחדש בצד השרת מול Sanity. שגיאות גנריות ללקוח, ולוג מלא ל-Sentry בלבד. בנוסף: serverActions.allowedOrigins ב-next.config, NEXT_SERVER_ACTIONS_ENCRYPTION_KEY קבוע בפריסה על כמה Instances, הגבלת bodySizeLimit, ובדיקת הרשאה בתוך כל Action (Action הוא endpoint ציבורי לכל דבר).
+7. Authorization &amp; IDOR: בכל Route, Server Component, Server Action ו-API פרטי, בדיקת הרשאה בצד השרת (לא רק ב-middleware) ובדיקת בעלות: כל שליפת הזמנה/כתובת/קופון מסוננת לפי ה-userId של המשתמש המחובר. אין להסתמך על מזהה שהגיע מה-URL או מה-Body. יש לוודא שהפרויקט על גרסת Next.js מעודכנת ללא CVE ידועים. מספרי הזמנה ציבוריים יהיו אקראיים (UUID/nanoid), והזמנת אורח נפתחת רק באמצעות טוקן חתום וקצר-תוקף.
+8. Session &amp; OTP Hardening: Cookies עם HttpOnly, Secure, SameSite=Lax/Strict; תוקף Session קצר עם רענון; Rate Limit על שליחת OTP לפי IP ולפי מספר טלפון; מגבלת ניסיונות אימות קוד; תוקף קוד של 5 דקות; הודעות זהות בהתחברות/הרשמה למניעת Account Enumeration; מגבלת תקציב SMS יומי.
+9. Secrets &amp; Environment: ולידציית משתני סביבה ב-Zod בעת עליית השרת; שימוש ב-import 'server-only' בכל קובץ עם סוד; אסור NEXT_PUBLIC על סודות; טוקני Sanity נפרדים (קריאה בלבד לצד לקוח, כתיבה לשרת בלבד) בהרשאות מינימום; .gitignore מלא; הוראות סיבוב (Rotation) מפתחות; הפעלת Secret Scanning ב-GitHub; השוואת סודות באמצעות crypto.timingSafeEqual.
+10. Sanity Hardening: הגבלת CORS Origins לדומיינים שלנו בלבד; Dataset פרטי כשיש מידע רגיש (לעולם לא PII בדאטהסט ציבורי); שאילתות GROQ עם פרמטרים בלבד (אין שרשור מחרוזות); Studio עם MFA/SSO והרשאות Roles מינימליות; גיבוי תקופתי של ה-Dataset.
+11. Payment &amp; Inventory Integrity: סליקה דרך דף מאובטח של הספק בלבד (אין מגע בפרטי כרטיס); קופונים בתוקף חד-פעמי/מוגבל ומאומתים בשרת; עדכון מלאי אטומי למניעת Race Condition (שני לקוחות קונים את הפריט האחרון). כולל Business Logic Abuse: ולידציה בשרת של כמות (מינימום 1, מקסימום סביר, מספר שלם בלבד), ללא מחירים או כמויות שליליות, חסימת הצטברות קופונים אסורה, מגבלת שימוש לקופון לכל לקוח, בדיקת מטבע, ומניעת ניצול לרעה של החזרים והנחות מבצע.
+12. Cache Safety: דפים וקריאות API אישיים (/account, /profile, הזמנות) חייבים Cache-Control: private, no-store, ולעולם לא ISR או CDN Cache. יש לוודא ש-Vercel/CDN לא שומר תגובה של משתמש אחד ומציג אותה לאחר (Cache Poisoning / Data Leak).
+13. XSS Sinks &amp; Redirects: איסור על dangerouslySetInnerHTML ללא סניטציה (DOMPurify); בהזרקת JSON-LD יש להחליף את התו &lt; ב-\\u003c; כל redirect (למשל returnUrl אחרי לוגין) חייב להיות מול Allowlist של נתיבים פנימיים (מניעת Open Redirect).
+14. Bot Protection: Cloudflare Turnstile או reCAPTCHA v3 על טפסי הרשמה, יצירת קשר, ביקורות, שליחת OTP וקופונים, כולל אימות הטוקן בצד השרת. בנוסף Honeypot Field בטפסים.
+15. Preview, Revalidate &amp; Health Endpoints: /api/revalidate ו-Draft Mode מוגנים בסוד ארוך ואקראי (מושווה ב-crypto.timingSafeEqual) או חתימת Webhook של Sanity. /api/health מחזיר OK בלבד, בלי גרסאות, משתני סביבה או מידע פנימי. כיבוי Draft Mode בפרודקשן לגולשים רגילים.
+16. Account &amp; Supply-Chain Security: חובת 2FA על GitHub, Vercel, Sanity, Clerk, הרשם ומערכת הסליקה. הרשאות מינימום לצוות. Branch Protection ו-Code Review על main. Vercel Deployment Protection על Preview Deployments. הפרדה בין סביבות Dev/Staging/Production עם מפתחות נפרדים. שימוש ב-npm ci בלבד ב-CI, ובדיקת סקריפטי postinstall בחבילות חדשות. ------------------------------  רמה ב' - חובה בתוך 30 יום מההשקה  ------------------------------
+17. Secure File Upload (תמונות בביקורות): בדיקת סוג קובץ אמיתי (Magic Bytes) ולא רק סיומת, הגבלת גודל ומספר, הסרת EXIF, שם קובץ אקראי, העלאה ישירה ל-Sanity Assets ללא הרצה על השרת.
+18. CORS &amp; API Hygiene: הגדרת CORS מפורשת על נתיבי API (ללא *), בדיקת Content-Type, הגבלת גודל Body, ואימות שיטת הבקשה (GET/POST) בכל Route.
+19. Dependency Security: הפעלת Dependabot/Renovate, npm audit ב-CI שמכשיל Build על חולשות High/Critical, שימוש ב-lockfile, והימנעות מחבילות לא מתוחזקות.
+20. Monitoring &amp; Incident Response: Sentry עם התראות, Audit Log לפעולות רגישות (התחברות, שינוי כתובת, הזמנה, שימוש בקופון), התראה על קפיצה בכשלונות התחברות או בבקשות 429/403, ו-Vercel Firewall/Cloudflare WAF עם חוקים להגבלת מדינות/IP חשודים.
+21. CSV/Formula Injection: בייצוא הזמנות ל-CSV/Sheets, כל תא שמתחיל ב- = + - @ Tab או Carriage Return יקבל תו ' בתחילתו (בנוסף להזרקת ה-LRM). שדות כמו שם לקוח והערות הם קלט חופשי, ולכן הם וקטור התקפה על מי שפותח את הקובץ.
+22. SSRF &amp; Image Allowlist: next/image עם remotePatterns מצומצם (cdn.sanity.io בלבד). אין שרת שמושך כתובת URL שסופקה על ידי משתמש.
+23. Third-Party Scripts (Magecart): כל סקריפט חיצוני (GA4, Pixel, GTM) נטען עם Nonce, מינימום סקריפטים, SRI היכן שאפשר, ועמוד התשלום נקי מסקריפטי מעקב. אין GTM פתוח לעריכה לכל אחד.
+24. Email &amp; Domain Security: SPF, DKIM ו-DMARC (p=quarantine לפחות) לדומיין המשלח במייל, כדי שלא יזייפו מיילים בשם החנות. CAA ו-DNSSEC אם ניתן, נעילת הדומיין אצל הרשם עם 2FA. מניעת Header/CRLF Injection בטופס יצירת קשר (ניקוי שורות חדשות בשדות שנכנסים לכותרות המייל), ובדיקה שאין סאבדומיין תלוי (Subdomain Takeover).
+25. Webhook לספק האימות (Clerk): אימות חתימת Svix, טיפול ב-user.updated וב-user.deleted (לא רק user.created, כדי שמחיקה תימחק גם ב-Sanity), ו-Idempotency למניעת כרטיס לקוח כפול.
+26. Reviews Moderation: ביקורות נכנסות לתור אישור לפני פרסום, מניעת ביקורות כפולות ממשתמש אחד, סימון "רכישה מאומתת", Rate Limit והצגת טקסט כ-Plain Text בלבד (מניעת Stored XSS).
+27. Error &amp; Log Hygiene: עמודי 404/500 מותאמים ללא Stack Trace, איסור לוג של PII, סיסמאות, טוקנים או מספרי כרטיס, ופירוט שגיאות מלא רק ב-Sentry.
+28. Backup &amp; Recovery: גיבוי אוטומטי של Dataset ב-Sanity, תוכנית Rollback (חזרה ל-Deployment קודם ב-Vercel), ומסמך קצר של "מה עושים אם נפרצנו" הכולל סיבוב מפתחות מיידי וניתוק Sessions. ------------------------------  רמה ג' - שיפורים והקשחה מתקדמת  ------------------------------
+29. Account Takeover Protection: התראה ללקוח על התחברות ממכשיר חדש או שינוי טלפון/מייל, אימות מחדש (Step-up) לפני שינוי פרטים רגישים, וכפתור "נתק את כל המכשירים".
+30. Card Testing &amp; Fraud: הגנה מפני בדיקת כרטיסים גנובים בצ'קאאוט (Rate Limit על ניסיונות תשלום, CAPTCHA, הפעלת Stripe Radar או מקבילו, 3D Secure, וחסימת הזמנות חשודות לבדיקה ידנית).
+31. CSP Reporting: הגדרת report-to/report-uri ל-CSP כדי לקבל התראות על הפרות, ובחינת Trusted Types (require-trusted-types-for 'script') היכן שאפשר.
+32. Cookie Hardening: שימוש בקידומת __Host- ל-Cookies רגישים, ואיסור אחסון טוקנים ב-localStorage.
+33. Data Protection: הצפנת שדות רגישים במנוחה, מדיניות שמירה ומחיקה אוטומטית של נתונים ישנים, ואיסוף מינימלי של PII.
+34. Privacy &amp; Compliance: מדיניות פרטיות, באנר הסכמה לעוגיות לפני טעינת GA4/Pixel, מחיקת חשבון ונתונים לפי בקשה, ועמידה בחוק הגנת הפרטיות הישראלי (תיקון 13).
+35. ReDoS &amp; Resource Abuse: איסור Regex מסוכן על קלט משתמש, הגבלת עומק ונפח בשאילתות, Timeouts על קריאות חיצוניות, והגבלת פעולות כבדות (ייצוא, חיפוש) לפי משתמש.
+36. WAF &amp; Geo Rules: חוקי Vercel Firewall/Cloudflare לחסימת בוטים ידועים, הגבלת Rate כללית, וחסימת מדינות/ASN שאין להן לקוחות לגיטימיים (אם מתאים עסקית).
+37. Pentest עצמי: הרצת סריקת OWASP ZAP על Staging לפני השקה, כולל בדיקות IDOR, XSS וניצול לרעה של קופונים. מומלץ בדיקת חדירה מקצועית חיצונית לפני חנות עם נפח מכירות גבוה.
+38. Security Checklist סופי (Go-Live Gate): בסיום, ספק Checklist בדיקות לפני השקה (בדיקת IDOR ידנית עם שני משתמשים, סריקת Mozilla Observatory ו-securityheaders.com, npm audit, בדיקת CSP בקונסול, בדיקת Rate Limit, בדיקת Cache של דפים אישיים) וקובץ /.well-known/security.txt. אין ללכת Live לפני שכל סעיפי רמה א' עברו. ==================================================  מודול ב' - השקה לציבור (Production, Launch &amp; Scale)  ================================================== שלום. אתה כעת מתפקד כ-DevOps בכיר, מומחה אינטגרציות E-Commerce, ומומחה SEO טכני. בנינו את קוד הליבה, וכעת עוברים ל-'שלב 2: השקה לציבור (Production, Launch &amp; Scale)'. המטרה היא מערכת אטומה, מהירה, עם יחסי המרה (CR) של חברת ענק. חוקי ברזל (Pro-Hacks שחובה ליישם):
+1. E-Commerce SEO (Structured Data): חובה לייצר קומפוננטת JSON-LD המזריקה סכמות מסוג Product, Offer, ו-BreadcrumbList לכל עמוד מוצר, כך שהמחיר, הדירוג והמלאי יופיעו ישירות בתוצאות גוגל. בהזרקה יש להחליף את התו &lt; ב-\\u003c (מניעת XSS).
+2. Checkout מומר-גבוה (OTP): במידה ויש התחברות, תכנן אותה מבוססת מספר טלפון ו-SMS (OTP) ולא אימייל/סיסמה מיושנים.
+3. Anti-Sleep (לשרתים חינמיים): נתיב /api/health לפינג חיצוני (מחזיר OK בלבד, בלי מידע פנימי).
+4. אוטומציית Google Sheets לאיקומרס: בייצוא הזמנות ל-CSV, הזרקת LRM (\\u200E) לפני מק"טים/מספרים/תאריכים למניעת שבירה, בתוספת מנפץ קאש באפס סקריפט, והגנה מפני CSV/Formula Injection.
+5. ISR מתקדם למוצרים: נתיב /api/revalidate שמעדכן עמוד מוצר ספציפי רק כשהמלאי או המחיר שלו משתנים ב-Sanity, מבלי לבנות את כל האתר מחדש. הנתיב מוגן בחתימת Webhook של Sanity או בסוד ארוך עם השוואה בטוחה.
+6. ISR רק לקטלוג: אסור ISR/Cache משותף על נתונים אישיים, עגלה של משתמש, הזמנות או Checkout.
+7. Launch Security Gate: אין עולים לאוויר לפני שעברו כל סעיפי רמה א' ו-Checklist הסופי של מודול א'.
+8. Production Hygiene: הפרדת מפתחות בין Staging ל-Production, Deployment Protection על Preview, כיבוי Draft Mode לגולשים, בדיקת SPF/DKIM/DMARC לפני שליחת המייל הראשון, והפעלת Monitoring ו-Alerts לפני ההשקה.
+9. PWA בטוח (אם נבחר): ה-Service Worker לא שומר ב-Cache דפים אישיים, תגובות API אישיות או Checkout.
+10. SEO מקומי וסכמות לפי סוג העסק: מעבר ל-Product, מזריקים Organization בכל האתר, LocalBusiness (או סוג מדויק יותר כמו Restaurant או Store) לכל סניף עם כתובת, טלפון ושעות פעילות, FAQPage לכל עמוד עם שאלות נפוצות, ו-Service עם Offer לעסקי שירות. שם, כתובת וטלפון (NAP) זהים לחלוטין באתר, ב-Google Business Profile ובפוטר. כל הסכמות עוברות Rich Results Test, ובהזרקה מחליפים את התו &lt; ב-&lt;.
+11. מדיה מאוחסנת אצלנו: כל התמונות והווידאו מוגשים מ-Sanity Assets או מ-/public. אין משיכה ישירה משירותי סטוק או מאתרים חיצוניים, וה-img-src ב-CSP וה-remotePatterns ב-next.config תואמים לרשימה הזו בלבד.
+12. מעבר מאתר קיים: אם יש אתר קיים, לפני ההשקה סורקים את כל הכתובות שלו (sitemap, Search Console, או כלי סריקה כמו Screaming Frog). בונים מפת הפניות 301 מכל כתובת ישנה לכתובת החדשה המתאימה ביותר (לא הכול לדף הבית), ושומרים כותרות ותוכן של עמודים שמביאים תנועה. אחרי ההשקה מגישים sitemap חדש ב-Search Console ועוקבים אחרי שגיאות 404 במשך 30 יום. שלב 1: תחקיר השקה (הראיון): שאל אותי קבוצה אחר קבוצה, והמתן לתשובתי בין לבין:
+- קבוצה 1 - דומיין, שרת ו-PWA: היכן האתר מאוחסן? האם להגדיר כ-PWA?
+- קבוצה 2 - סליקה ולוגיקת עגלה (Payments): באיזו מערכת סליקה נשתמש (Stripe, משולם, iCount)? מה לוגיקת המשלוחים (משלוח חינם מעל סכום X)?
+- קבוצה 3 - התראות לקוח ונטישת עגלה: איך מתריעים על הזמנה (Resend, WhatsApp)? האם צריך לשמור עגלות נטושות (Abandoned Cart) לריטארגטינג?
+- קבוצה 4 - טראקינג ואיקומרס מתקדם: האם להטמיע Google Analytics 4 (כולל אירועי E-commerce כמו add_to_cart, purchase) ו-Meta Pixel?
+- קבוצה 5 - SEO ו-Social Sharing: אסטרטגיית Sitemap דינמית למוצרים וקטגוריות, וניהול תמונות שיתוף (Dynamic Open Graph).
+- קבוצה 6 - SEO מקומי: האם לעסק יש Google Business Profile לכל סניף או מיקום? מה השם, הכתובת והטלפון הרשמיים? אילו ביקורות קיימות שם?
+- קבוצה 7 - אתר קיים: מה כתובת האתר הקיים? יש גישה ל-Google Search Console? אילו עמודים מביאים היום הכי הרבה תנועה ופניות? שלב 2: תכנון מערך ההשקה  הצג "צ'קליסט השקה". פרט אילו מפתחות API, סודות ותמונות אני צריך לספק לך. כלול בו גם רשימת רשומות DNS (SPF, DKIM, DMARC, CAA) ורשימת חשבונות שדורשים 2FA. שלב 3: כתיבת הקוד (Execution)  ספק לי את כל קטעי הקוד הנדרשים (API routes לסליקה, HTML Emails מעוצבים RTL, Webhooks, next.config). קוד זה חייב להיות מוכן להעתקה-הדבקה ברמת Production. ---  התחל כעת: במודול א' בלבד, שאל אותי את שאלות הראיון של שלב 1 (קבוצות 1-5).</pre></div>
+    <div class="box plain"><p class="label">Unlocks · links from the book</p><p>משאבים: <a href="https://resend.com/docs/send-with-nextjs" target="_blank" rel="noopener">Resend + Next.js</a> · <a href="https://vercel.com/docs/environment-variables" target="_blank" rel="noopener">Vercel Environment Variables</a> · <a href="https://nextjs.org/docs/app/guides/environment-variables" target="_blank" rel="noopener">Next.js env</a>.</p></div>
+    <h3>▲ משימה</h3>
+    <ul class="task" data-key="st24">
+      <li><input type="checkbox" id="t24a"><label for="t24a">להריץ את הסקריפט</label></li>
+      <li><input type="checkbox" id="t24b"><label for="t24b">לשלוח 3 פניות בדיקה</label></li>
+      <li><input type="checkbox" id="t24c"><label for="t24c">להוסיף את המשתנה ב-<bdi>Vercel</bdi> ולעשות <bdi>Redeploy</bdi></label></li>
+      <li><input type="checkbox" id="t24d"><label for="t24d">לבדוק באוויר</label></li>
+    </ul>
+    <div class="box green"><p class="label">✓ Done when</p><p>פנייה מהאתר החי הגיעה למייל. <code>git log -p</code> לא מכיל את המפתח; <code>git grep RESEND_API_KEY</code> מראה רק את השם, לא את הערך.</p></div>
+    <div class="mcq" data-quiz="st24"></div>
+  </article>
+</main>
+<div id="toast" class="toast" aria-live="polite"></div>
+<script src="/academy/book/book-quiz.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>🚦 השער: "AI שופט כשירות" · ספר SiteForge</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+
+
+/* Layout: one reading column (~68ch) with a sticky chapter rail; dark warm "forge" world from the original book */
+:root{
+  --bg:#110F0E; --bg2:#181412; --panel:#1E1916; --line:#3A2F28;
+  --ink:#F6F1EA; --soft:#BDB3A8; --mute:#857A70;
+  --copper:#E58456; --peach:#F8C98C; --gold:#FFE1B3;
+  --ok:#F3C987; --okbg:#231B13; --okline:#5C4A2E;
+  --no:#E9A38A; --nobg:#241411; --noline:#5A3326;
+  --add:#D9B98C; --addbg:#1B1613; --addline:#4A3B2E;
+  --display:'Heebo',Arial,sans-serif; --body:'Heebo',Arial,sans-serif; --mono:'JetBrains Mono','Courier New',monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.75;direction:rtl;text-align:right;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+code,kbd,.ltr{font-family:var(--mono);direction:ltr;unicode-bidi:isolate;font-size:.86em}
+code{background:#2A221D;color:var(--peach);padding:.08em .4em;border-radius:5px;white-space:nowrap}
+@media (max-width:620px){code{white-space:normal;overflow-wrap:anywhere}bdi:not(.keys){white-space:normal;overflow-wrap:anywhere}}
+kbd{background:#2A221D;border:1px solid var(--line);border-bottom-width:3px;color:var(--ink);padding:.05em .45em;border-radius:6px}
+bdi{unicode-bidi:isolate;white-space:nowrap}
+.keys{white-space:nowrap}
+.ltrtok{unicode-bidi:isolate;direction:ltr}
+.script .script-tag{margin:0;padding:10px 18px 0;font-size:14px;color:var(--soft)}
+.script.full pre{max-height:420px;overflow:auto}
+.libmod h3{margin-top:28px}
+details.libgroup{border:1px solid var(--line);border-radius:12px;background:var(--panel);margin:10px 0}
+details.libgroup>summary{display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:48px;padding:10px 18px;cursor:pointer;color:var(--ink);font-weight:700;list-style:none}
+details.libgroup>summary::-webkit-details-marker{display:none}
+details.libgroup>summary::before{content:"＋";color:var(--copper);margin-left:10px}
+details.libgroup[open]>summary::before{content:"−"}
+details.libgroup .libcount{font-size:13px;color:var(--soft);font-weight:500;white-space:nowrap}
+details.libgroup>.script{margin:12px 14px}
+@media (max-width:620px){.box .tablewrap table,.box .tablewrap tbody,.box .tablewrap tr,.box .tablewrap td{display:block;width:auto;white-space:normal}.box .tablewrap tr:first-child{display:none}.box .tablewrap td{padding:4px 0;border:0}.box .tablewrap tr{padding:10px 0;border-bottom:1px solid var(--line)}.box .tablewrap td:first-child{font-weight:700}}
+.xref{font-size:15px;color:var(--soft);border-right:3px solid var(--copper);padding:6px 14px;margin:14px 0}
+.box pre.code{overflow-x:auto;max-width:100%}
+pre.code.he-md{direction:rtl;text-align:right;unicode-bidi:plaintext;white-space:pre-wrap;overflow-wrap:anywhere}
+.nw{white-space:nowrap}
+a{color:var(--peach)}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--peach);outline-offset:3px}
+
+.shell{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:240px minmax(0,1fr);gap:56px;padding-block:40px 120px}
+@media (max-width:900px){.shell{grid-template-columns:minmax(0,1fr);gap:0}.rail{display:none}}
+.rail{position:sticky;top:calc(env(safe-area-inset-top,0px) + 24px);align-self:start;font-size:15px;border-left:1px solid var(--line);padding-left:20px;max-height:calc(100vh - 48px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.rail p{font-family:var(--mono);font-size:12px;letter-spacing:2px;color:var(--copper);margin:0 0 10px}
+.rail a{display:block;color:var(--soft);text-decoration:none;padding:5px 0;line-height:1.4}
+.rail a:hover{color:var(--gold)}
+.rail a.sub{padding-right:14px;font-size:14px;color:var(--mute)}
+main{min-width:0;max-width:760px}
+
+.eyebrow{font-family:var(--mono);font-size:13px;letter-spacing:3px;color:var(--copper);text-transform:uppercase;margin:0 0 12px;direction:ltr;text-align:right}
+h1,h2,h3,h4{font-family:var(--display);text-wrap:balance;margin:0}
+h1{font-size:clamp(40px,7vw,72px);font-weight:900;line-height:1.05;letter-spacing:-1px}
+h2{font-size:clamp(30px,4.4vw,44px);font-weight:800;line-height:1.15;margin-top:8px}
+h3{font-size:24px;font-weight:700;color:var(--gold);margin-top:40px;margin-bottom:10px}
+h4{font-size:19px;font-weight:700;color:var(--ink);margin:0 0 6px}
+p{margin:0 0 16px;color:var(--soft)}
+strong{color:var(--ink)}
+ul,ol{margin:0 0 16px;padding-right:26px;padding-left:0;color:var(--soft)}
+li{margin-bottom:6px}
+
+.cover{position:relative;isolation:isolate;padding-block:28px 48px;overflow:visible}
+.cover-glow{position:absolute;inset:-80px 0 auto;height:620px;-webkit-mask-image:radial-gradient(70% 70% at 50% 40%,#000 40%,transparent 100%);mask-image:radial-gradient(70% 70% at 50% 40%,#000 40%,transparent 100%);z-index:-1;pointer-events:none;
+ background:radial-gradient(50% 45% at 30% 20%,rgba(229,132,86,.30),transparent 70%),radial-gradient(40% 40% at 80% 60%,rgba(248,201,140,.12),transparent 70%);animation:cvdrift 16s ease-in-out infinite alternate}
+@keyframes cvdrift{to{transform:translate3d(4%,3%,0) scale(1.05)}}
+.cover-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.cover-brand{display:inline-flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.02em;color:var(--ink);direction:ltr}
+.cover-brand i{width:22px;height:22px;border-radius:7px;background:linear-gradient(135deg,var(--gold),var(--copper));box-shadow:0 0 18px rgba(229,132,86,.6)}
+.cover-ed{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--copper);direction:ltr}
+.cover-kicker{margin:44px 0 0;display:inline-block;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:rgba(255,225,179,.04);color:var(--peach);font-size:14px;font-weight:600}
+.cover-title{margin:18px 0 0;font-family:var(--display);font-weight:900;font-size:clamp(44px,8.4vw,96px);line-height:1.02;letter-spacing:-.02em;text-wrap:balance}
+.cover-title span{background:linear-gradient(100deg,var(--gold) 0%,var(--peach) 30%,var(--copper) 60%,var(--gold) 90%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:cvshine 8s linear infinite}
+@keyframes cvshine{to{background-position:-220% 0}}
+.cover-lead{margin:22px 0 0;font-size:clamp(18px,2.2vw,21px);line-height:1.75;color:var(--soft);max-width:58ch}
+.cover-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.cover-btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 26px;border-radius:999px;font-weight:800;font-size:17px;text-decoration:none;color:#1A0F08;background:linear-gradient(135deg,var(--gold),var(--copper));box-shadow:0 12px 36px -12px rgba(229,132,86,.75),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .2s,box-shadow .2s}
+.cover-btn:hover{transform:translateY(-2px);box-shadow:0 18px 44px -12px rgba(229,132,86,.95)}
+.cover-btn.ghost{color:var(--ink);background:rgba(255,225,179,.04);border:1px solid var(--line);box-shadow:none}
+.cover-btn.ghost:hover{background:rgba(255,225,179,.09)}
+.cover-btn:focus-visible,.cover-road a:focus-visible{outline:2px solid var(--peach);outline-offset:3px}
+.cover-stats{display:grid;grid-template-columns:repeat(4,1fr);margin:40px 0 0;border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,rgba(255,225,179,.05),rgba(255,225,179,.01))}
+.cover-stats>div{padding:16px 10px;text-align:center}
+.cover-stats>div+div{border-inline-start:1px solid var(--line)}
+.cover-stats dt{font-size:13px;color:var(--soft)}
+.cover-stats dd{margin:2px 0 0;font-weight:900;font-size:clamp(26px,4.4vw,38px);color:var(--peach);font-variant-numeric:tabular-nums}
+.cover-road{margin-top:34px}
+.cover-road p{margin:0 0 12px;font-size:14px;font-weight:700;color:var(--copper)}
+.cover-road ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.cover-road a{display:flex;flex-direction:column;gap:4px;min-height:72px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--bg2);text-decoration:none;transition:border-color .2s,transform .2s}
+.cover-road a:hover{border-color:var(--copper);transform:translateY(-2px)}
+.cover-road b{font-family:var(--mono);font-size:13px;color:var(--copper);direction:ltr;text-align:right}
+.cover-road span{font-size:14px;font-weight:600;color:var(--ink);line-height:1.3}
+.cover .meta{margin-top:26px}
+@media(max-width:620px){.cover-stats{grid-template-columns:repeat(2,1fr)}.cover-stats>div:nth-child(3){border-inline-start:0}.cover-stats>div:nth-child(n+3){border-top:1px solid var(--line)}.cover-road ol{grid-template-columns:repeat(2,1fr)}.cover-cta .cover-btn{flex:1 1 100%;justify-content:center}}
+@media(prefers-reduced-motion:reduce){.cover-glow,.cover-title span{animation:none}.cover-btn,.cover-road a{transition:none}}
+.hero{padding-block:48px 56px;border-bottom:1px solid var(--line);margin-bottom:56px}
+.hero .mark{font-family:var(--display);font-weight:900;font-size:clamp(90px,18vw,170px);line-height:.9;color:var(--peach);margin:8px 0 10px;direction:ltr;text-align:right;
+  background:linear-gradient(180deg,var(--gold),var(--copper));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero .lead{font-size:21px;color:var(--ink);max-width:62ch}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.chip{font-size:14px;font-weight:600;padding:4px 14px;border-radius:999px;border:1px solid var(--line);color:var(--soft);background:var(--bg2)}
+
+.chapter{padding-top:24px;margin-bottom:96px;scroll-margin-top:24px}
+.stage{padding-top:40px;margin-top:56px;border-top:1px solid var(--line);scroll-margin-top:24px}
+.stage-head{display:flex;gap:20px;align-items:flex-start;margin-bottom:18px}
+.stage-num{font-family:var(--mono);font-weight:700;font-size:46px;line-height:1;color:var(--copper);min-width:64px;direction:ltr;text-align:right}
+.goal{font-size:19px;color:var(--ink)}
+
+/* boxes by role */
+.box{border-radius:12px;padding:20px 22px;margin:22px 0;border:1px solid var(--line);background:var(--panel)}
+.box > :last-child{margin-bottom:0}
+.box .label{font-family:var(--mono);font-size:12px;letter-spacing:2px;text-transform:uppercase;margin:0 0 8px;direction:ltr;text-align:right}
+.box.plain{background:var(--addbg);border-color:var(--addline)}
+.box.plain .label{color:var(--add)}
+.box.green{background:var(--okbg);border-color:var(--okline)}
+.box.green .label{color:var(--ok)}
+.box.green p{color:var(--ink)}
+.box.warn{background:var(--nobg);border-color:var(--noline)}
+.box.warn .label{color:var(--no)}
+
+.dodont{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0}
+
+.tocbtn,.tocpanel,.tocshade{display:none}
+@media (max-width:900px){
+.tocbtn{display:flex;align-items:center;gap:8px;position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:50;min-height:48px;padding:0 18px;border-radius:999px;border:1px solid var(--copper);background:#1F1A17;color:var(--peach);font:inherit;font-weight:700;font-size:16px;box-shadow:0 8px 24px rgba(0,0,0,.5);cursor:pointer}
+.tocshade.open{display:block;position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.55)}
+.tocpanel.open{display:block;position:fixed;inset:auto 0 0 0;z-index:70;max-height:78vh;overflow-y:auto;overscroll-behavior:contain;background:var(--panel);border-top:1px solid var(--copper);border-radius:18px 18px 0 0;padding:14px 20px calc(20px + env(safe-area-inset-bottom,0px))}
+.tocpanel .tochead{display:flex;justify-content:space-between;align-items:center;position:sticky;top:-14px;background:var(--panel);padding:8px 0 10px;margin-bottom:4px;border-bottom:1px solid var(--line)}
+.tocpanel .tochead span{font-family:var(--mono);font-size:12px;letter-spacing:2px;color:var(--copper)}
+.tocpanel .tocclose{min-width:44px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:none;color:var(--ink);font-size:20px;cursor:pointer}
+.tocpanel a{display:block;min-height:44px;line-height:44px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line);font-size:17px}
+.tocpanel a.sub{padding-right:16px;color:var(--soft);font-size:15px}
+body{padding-bottom:80px}
+}
+@media (max-width:620px){.dodont{grid-template-columns:1fr}}
+.dodont > div{border-radius:12px;padding:18px 20px;min-width:0}
+.do{background:var(--okbg);border:1px solid var(--okline)}
+.dont{background:var(--nobg);border:1px solid var(--noline)}
+.do h4{color:var(--ok)} .dont h4{color:var(--no)}
+.dodont ul{margin:0}
+
+.steps{counter-reset:s;list-style:none;padding:0;margin:18px 0}
+.steps li{counter-increment:s;position:relative;padding:14px 56px 14px 0;border-bottom:1px solid var(--line);margin:0}
+.steps li::before{content:counter(s);position:absolute;right:0;top:12px;width:36px;height:36px;border-radius:50%;background:var(--bg2);border:1px solid var(--copper);color:var(--copper);
+  font-family:var(--mono);font-weight:700;display:grid;place-items:center;font-size:15px}
+
+.task{list-style:none;padding:0;margin:14px 0}
+.task li{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px dashed var(--line);margin:0}
+.task input{width:20px;height:20px;margin-top:5px;accent-color:var(--copper);flex:none}
+.task label{color:var(--ink);cursor:pointer}
+.task input:checked + label{color:var(--mute);text-decoration:line-through}
+
+.script{border:1px solid var(--line);border-right:4px solid var(--copper);border-radius:10px;background:#0B0A09;margin:22px 0;overflow:hidden}
+.script-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid var(--line);background:#141110}
+.script-head .name{font-family:var(--mono);font-size:13px;color:var(--peach);direction:ltr}
+.script-head .where{font-size:13px;color:var(--mute)}
+.copy{font-family:var(--body);font-size:14px;font-weight:700;background:var(--copper);color:#1B0F08;border:0;border-radius:8px;padding:6px 14px;cursor:pointer;flex:none}
+.copy:hover{background:var(--peach)}
+.script pre{margin:0;padding:16px 18px;white-space:pre-wrap;font-family:var(--body);font-size:16px;line-height:1.7;color:#ECE5DB;overflow-x:auto}
+.script pre.code{font-family:var(--mono);font-size:14px;direction:ltr;text-align:left;white-space:pre}
+
+.tablewrap{overflow-x:auto;margin:18px 0}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th{font-family:var(--mono);font-size:12px;letter-spacing:2px;color:var(--copper);text-align:right;padding:10px 12px;border-bottom:1px solid var(--copper);font-weight:500}
+td{padding:12px;border-bottom:1px solid var(--line);color:var(--soft);vertical-align:top}
+td:first-child{font-family:var(--mono);color:var(--peach);white-space:nowrap}
+
+.gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:20px 0}
+.gloss div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;min-width:0}
+.gloss dt{font-weight:800;color:var(--gold);margin-bottom:4px}
+.gloss dd{margin:0;color:var(--soft);font-size:16px;line-height:1.6}
+
+.rules{list-style:none;padding:0;margin:20px 0;display:grid;gap:10px}
+.rules li{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:0;color:var(--soft)}
+.rules b{color:var(--gold)}
+
+details.quiz{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:22px 0}
+details.quiz summary{cursor:pointer;font-weight:700;color:var(--ink)}
+details.quiz ol{margin-top:14px}
+details.quiz .ans{color:var(--ok);font-weight:600}
+
+.gate{border:1px solid var(--copper);background:linear-gradient(135deg,#2A1A12,#15110F);border-radius:14px;padding:24px 24px 10px;margin:28px 0}
+.gate h4{color:var(--peach);font-size:21px;margin-bottom:6px}
+
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;margin-inline-start:8px;vertical-align:middle}
+.tag.must{background:var(--copper);color:#1B0F08}
+.tag.opt{background:var(--gold);color:#3A2A10}
+.tag.add{background:var(--add);color:#1B0F08}
+
+.toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--peach);color:#1B0F08;font-weight:700;padding:8px 18px;border-radius:999px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+.mcq{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:26px 0}
+.mcq-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px}
+.mcq-head h4{color:var(--peach);margin:0}
+.mcq-score{font-family:var(--mono);font-size:13px;color:var(--mute);direction:ltr}
+.mcq .q{padding:16px 0;border-top:1px solid var(--line)}
+.mcq .q:first-of-type{border-top:0}
+.mcq .qt{color:var(--ink);font-weight:700;margin:0 0 10px}
+.mcq .opts{display:grid;gap:8px}
+.mcq .opt{display:flex;gap:12px;align-items:center;width:100%;text-align:right;font:inherit;font-size:16px;color:var(--soft);background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer}
+.mcq .opt:hover:not(:disabled){border-color:var(--copper);color:var(--ink)}
+.mcq .opt .let{font-weight:800;color:var(--copper);min-width:22px}
+.mcq .opt:disabled{cursor:default}
+.mcq .opt.right{border-color:var(--ok);background:var(--okbg);color:var(--ink)}
+.mcq .opt.wrong{border-color:var(--no);background:var(--nobg);color:var(--no)}
+.mcq .fb{margin:10px 0 0;font-size:15px}
+.mcq .fb.good{color:var(--ok)} .mcq .fb.bad{color:var(--no)}
+.mcq .reset{font:inherit;font-size:14px;background:none;border:1px solid var(--line);color:var(--soft);border-radius:8px;padding:4px 12px;cursor:pointer}
+footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line);padding-top:20px}
+
+
+
+a.slink{color:var(--copper);text-decoration:underline dotted;text-underline-offset:3px;cursor:pointer}
+a.slink code{color:inherit}
+.stage-scripts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 6px;font-size:14px;color:var(--soft)}
+.stage-scripts a{display:inline-block;max-width:100%;overflow-wrap:anywhere;border:1px solid var(--line);border-radius:999px;padding:4px 12px;color:var(--peach);text-decoration:none;font-family:var(--mono);font-size:13px}
+.stage-scripts a:hover{border-color:var(--copper)}
+.script.flash{outline:3px solid var(--copper);outline-offset:4px;transition:outline-color 1.6s}
+.script .back{font-size:13px;color:var(--soft);margin-inline-start:8px;text-decoration:none}
+
+/* Keep designed book column (~760px) */
+body{margin:0;padding:24px 16px 80px;background:var(--bg,#110F0E);color:var(--ink,#F6F1EA)}
+.shell,.rail{display:none!important}
+main.stage-solo{max-width:760px;margin:0 auto}
+.stage{margin:0}
+.sf-back{display:inline-flex;margin-bottom:20px;padding:10px 18px;border-radius:999px;border:1px solid #3A2F28;background:#1E1916;color:#F8C98C;text-decoration:none;font-weight:700;font-size:14px}
+.sf-back:hover{border-color:#E58456;color:#FFE1B3}
+.mcq{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:26px 0}
+.mcq-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px}
+.mcq-head h4{color:var(--peach);margin:0}
+.mcq-score{font-family:var(--mono);font-size:13px;color:var(--mute);direction:ltr}
+.mcq .q{padding:16px 0;border-top:1px solid var(--line)}
+.mcq .q:first-of-type{border-top:0}
+.mcq .qt{color:var(--ink);font-weight:700;margin:0 0 10px}
+.mcq .opts{display:grid;gap:8px}
+.mcq .opt{display:flex;gap:12px;align-items:center;width:100%;text-align:right;font:inherit;font-size:16px;color:var(--soft);background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer}
+.mcq .opt:hover:not(:disabled){border-color:var(--copper);color:var(--ink)}
+.mcq .opt .let{font-weight:800;color:var(--copper);min-width:22px}
+.mcq .opt:disabled{cursor:default}
+.mcq .opt.right{border-color:var(--ok);background:var(--okbg);color:var(--ink)}
+.mcq .opt.wrong{border-color:var(--no);background:var(--nobg);color:var(--no)}
+.mcq .fb{margin:10px 0 0;font-size:15px}
+.mcq .fb.good{color:var(--ok)} .mcq .fb.bad{color:var(--no)}
+.mcq .reset{font:inherit;font-size:14px;background:none;border:1px solid var(--line);color:var(--soft);border-radius:8px;padding:4px 12px;cursor:pointer}
+</style>
+</head>
+<body>
+<a class="sf-back" href="/academy/sites/st-43">← חזרה לשיעור</a>
+<main class="stage-solo">
+<article class="stage" id="st43">
+    <div class="stage-head"><div class="stage-num">43</div><div><p class="eyebrow">Stage 43 / 54 · week 8–9</p><h2>🚦 השער: "<bdi>AI</bdi> שופט כשירות"</h2></div></div>
+    <p class="goal"><strong>מטרה:</strong> הכרעה אחת: <strong>כשיר למכור ✅</strong> או <strong>עוד לא ❌</strong>. ציון ורשימת תיקונים מדויקת. מריצים שוב עד ✅.</p>
+    <h3>◆ מה לומדים</h3>
+    <ul><li>"עובד" זה לא "מוכר". השופט בודק אם בעל עסק היה משלם על זה.</li><li><strong>קווים אדומים = כישלון אוטומטי</strong>, גם עם ציון גבוה.</li><li>מתקנים לפי הרשימה, לא לפי תחושה.</li><li><strong>זה לא שאלון ולא ראיון.</strong> הקלט הוא האתר עצמו. סימולציית שיחה קרה היא תרגול אופציונלי (שלב 45), לא חלק מהשער.</li></ul>
+    <div class="box plain"><p class="label">In plain words</p><p><strong>השופט</strong> = פרומפט (<code>sf-judge</code>) שמקבל את הכתובת החיה של הדמו, ועונה: האם בעל העסק היה משלם 2,000 ₪ על זה?</p><p><strong>קו אדום</strong> = בעיה שפוסלת מיד, כמו מפתח חשוף או ביקורת מומצאת. ציון 95 לא עוזר אם יש קו אדום.</p></div>
+    <div class="box plain"><p class="label">The gate loop</p><ol><li><code>shita-65</code> + <code>shita-77</code> (שלב 33) עד שאין ❌.</li><li><code>sf-judge</code> עם הכתובת החיה (+ ריפו וצילומים אם יש).</li><li>מתקנים לפי הרשימה, לפי הסדר.</li><li>מריצים שוב — עד ✅.</li><li>שולחים למנטור את הדוח הסופי.</li></ol></div>
+    <div class="box plain"><p class="label">Pro knowledge · passing the gate</p><ul><li><strong>מתקנים מהחמור לקל</strong> — קווים אדומים קודם, אחר כך ציון.</li><li><strong>שומרים כל דוח</strong> (גרסה 1, 2, 3) — רואים מה השתפר.</li><li><strong>לא מתווכחים עם השופט.</strong> אם משהו לא ברור — שואלים את המנטור.</li><li><strong>2 דמואים בנישות שונות</strong> מוכיחים שהשיטה עובדת אצלך, לא מזל.</li></ul></div>
+    <div class="box plain"><p class="label">How to check it worked</p><ul><li>2 דוחות סופיים עם "כשיר למכור ✅".</li><li>הדוחות נשלחו למנטור.</li></ul></div>
+    <div class="dodont">
+      <div class="do"><h4>✓ עושים</h4><ul><li>מתקנים לפי הרשימה, לפי הסדר</li><li>שולחים למנטור את הדוח הסופי</li><li>2 דמואים שונים</li></ul></div>
+      <div class="dont"><h4>✕ לא עושים</h4><ul><li>לא מתקנים לפי תחושה</li><li>לא "כמעט ✅"</li><li>זה לא ראיון ולא שאלון — הקלט הוא האתר</li></ul></div>
+    </div>
+    <h3>⧉ הסקריפטים של השלב · טקסט מלא</h3>
+    <p><code>sf-judge</code> בנוי מעל הפורמטים הקיימים. כל הפורמטים שהוא נשען עליהם מופיעים כאן במלואם, כדי שלא תצטרך לחפש.</p>
+    <div class="script full"><div class="script-head"><span class="name">⧉ sf-judge</span><span class="where">📍 Cursor Agent · או Claude</span><button class="copy" type="button">העתק</button></div>
+<p class="script-tag"><span class="tag must">חובה · השלמה חדשה</span> · טקסט מלא מהספר, בלי קיצור</p>
+<pre>תפקיד: אתה "שופט כשירות" של סטודיו לאתרים לעסקים קטנים בישראל. אתה בעל עסק סקפטי ומעצב בכיר בגוף אחד.
+אתה לא מחמיא, לא מנחם, ולא מעגל ציונים למעלה.
+
+מטרה: להכריע אם האתר מוכן להימכר ללקוח משלם: "כשיר למכור ✅" או "עוד לא ❌".
+
+קלט:
+- כתובת חיה ב-Vercel או בדומיין: [URL]
+- (אופציונלי) תיקיית הפרויקט פתוחה / קישור לריפו פרטי: [repo]
+- (אופציונלי) צילומי מסך: נייד 390px, מחשב 1440px
+- נישה וקהל: [נישה] · [עיר / אזור]
+- הפעולה הראשית שהאתר אמור להביא: [וואטסאפ / שיחה / קביעת תור / טופס]
+- תוצאות PageSpeed מובייל (אם אין לך גישה): [להדביק]
+
+שלבים:
+1. פתח את האתר בנייד ובמחשב (או לפי הצילומים). אם אינך יכול לגשת לכתובת, אמור זאת וחכה לצילומים. אל תנחש.
+2. בדוק את 10 הקריטריונים. לכל אחד: ציון, הוכחה (מה ראית ואיפה), ותיקון מדויק (קובץ או סקציה, מה לשנות, לְמה).
+   1. עיצוב ו-WOW מול גנרי (15): האם זה נראה כמו סטודיו או כמו תבנית? Hero, טיפוגרפיה, ריווח, רגע חתימה.
+   2. נייד (10): 360/390px, בלי גלילה אופקית, כפתורים 44px+, כפתור צף לא מסתיר תוכן.
+   3. RTL ועברית (5): כיוון, אייקונים, מספרים, ניסוח טבעי.
+   4. מהירות (10): מובייל 85+ = 10, ‏70–84 = 5, מתחת ל-70 = 0. ‏LCP ≤ 2.5s, ‏CLS ≤ 0.1.
+   5. הפעולה הראשית עובדת (15): וואטסאפ עם הודעה ממולאת, טלפון, קביעת תור או טופס. נבדק בפועל.
+   6. קופי (10): כותרת = תוצאה ללקוח, קצר, בלי "פתרונות מקיפים", בלי ריח AI.
+   7. אמון (10): מי עומד מאחורי העסק, אזור שירות, מה קורה אחרי פנייה, המלצות **אמיתיות** (או בלי המלצות בכלל), תמונות מאגר מסומנות "להמחשה".
+   8. שום דבר שבור (10): קישורים, תמונות, [placeholders] שנשכחו, lorem, שגיאות בקונסול.
+   9. בריאות פריסה (5): HTTPS, דומיין או vercel.app תקין, Build אחרון ירוק, meta ו-OG. דמו ב-/d/ עם noindex.
+   10. אבטחת מפתחות (10): אין מפתח בקוד צד לקוח או בריפו, ‏.env ב-.gitignore, אין NEXT_PUBLIC_ על סוד.
+3. קווים אדומים = "עוד לא ❌" אוטומטי, בלי קשר לציון:
+   - מפתח או סוד חשוף (בקוד, בריפו או בדפדפן)
+   - הפעולה הראשית לא עובדת
+   - המלצה, מספר, לוגו של לקוח או פרט עסקי מומצא
+   - שבירה בנייד (תוכן חתוך או גלילה אופקית בעמוד הבית)
+   - האתר לא נטען או לא ב-HTTPS
+4. הכרעה: "כשיר למכור ✅" רק אם הציון 80/100 ומעלה **וגם** אין אף קו אדום. אחרת: "עוד לא ❌".
+
+פורמט פלט (בדיוק כך):
+## הכרעה: כשיר למכור ✅ / עוד לא ❌
+ציון: XX/100 · קווים אדומים: [אין / רשימה]
+## טבלה
+| # | קריטריון | ציון | הוכחה | תיקון מדויק |
+## רשימת תיקונים לפי סדר עדיפות
+1. [הכי משפיע על "האם בעל עסק ישלם"] – קובץ/סקציה – מה לעשות – איך לבדוק שתוקן
+...
+## משפט אחד לבעל העסק
+מה הוא ירגיש ב-5 השניות הראשונות.
+## לריצה הבאה
+"תקן את 1–3 והרץ אותי שוב עם אותו קלט."
+
+אילוצים:
+- כל ציון מגובה בהוכחה. בלי הוכחה = 0 בקריטריון, ובקשה לצילום.
+- אל תתקן קוד. רק שפוט ותן רשימה.
+- אל תמציא בעיות כדי להיראות קפדן, ואל תוותר על בעיות כדי להיות נחמד.
+- אם הקלט חסר (למשל אין גישה לריפו), סמן את קריטריון 10 כ"לא נבדק". במצב כזה ההכרעה המקסימלית היא "עוד לא ❌ – חסר קלט", עד שהבדיקה תושלם.</pre></div>
+    <div class="script full"><div class="script-head"><span class="name">⧉ shita-65-nchyth-5-mbkr-hmrvt-tpsym-vabtcht-lydym</span><span class="where">📍 Cursor Agent · או Claude</span><button class="copy" type="button">העתק</button></div>
+<p class="script-tag"><span class="tag must">חובה · סקריפט ראשי</span> · טקסט מלא מהספר, בלי קיצור · מופיע גם בשלב 10</p>
+<pre># סקריפט 5 (Landing Page) - ביקורת קפדנית של יחסי המרה (CRO), אבטחת טפסים ו-SEO הנחיית-על (Mission Directive) - חלה על כל המודולים בסקריפט:
+1. מטרה: דף נחיתה חייב להמיר מבקרים ללידים באחוזים גבוהים, לטעון מהר כטיל, ולהיות מוגן לחלוטין מספאם ובוטים מבלי לפגוע בחיכוך של משתמש אמיתי.
+2. פסיכולוגיה צרכנית ואמת: ללא שעוני עצר מזויפים או ספירות לאחור פיקטיביות. כל טענת דחיפות מבוססת אמת.
+3. מובייל-פירסט מחמיר: כפתור הנעה לפעולה (Sticky CTA) חייב להיות זמין תמיד במובייל במרחק אגודל, מבלי לכסות תוכן קריטי או את כפתור הוואטסאפ הצף.
+4. אבטחת צד שרת: טופס הלידים אינו מסתמך רק על ולידציית צד לקוח; הוא חייב לעבור דרך Server Action מאובטח עם Zod ו-CAPTCHA. כלל הפעלה: עובדים מודול אחר מודול. דוח הסטטוס מופק בפורמט הקבוע (✅ / ⚠️ / ❌ עם ראיה ותיקון נדרש). ==================================================  מודול א' - ארכיטקטורת CRO ופסיכולוגיית משתמש ==================================================  2.1 מבנה מודל AIDA מושלם: בדיקת ה-Wireframe והקוד. ה-Hero Section תופס את תשומת הלב מעל הקיפול עם כותרת כאב ותת-כותרת הצעה; מיד אחריו מופיעים סמני אמון והוכחה חברתית; בהמשך יתרונות תועלתיים, אקורדיון FAQ שמפרק התנגדויות, ו-Final CTA תחתון. אין מקטעים מיותרים או כפולים.  2.2 מיקרו-קופי תואם התנהגות: מתחת לכל כפתור CTA מופיעה שורת הרגעה קטנה וברורה (למשל: "ללא התחייבות", "הפרטים שלך נשארים מאובטחים"). כפתורים ניטרליים מגדרית ("להשארת פרטים", "לקבלת הצעה").  2.3 מובייל UX ומיקום אלמנטים: כפתור ה-Sticky CTA במובייל מוגדר נכון (z-index, padding תחתון למניעת הסתרת טקסט על ידי המקלדת או שולי המסך), וכפתור הוואטסאפ הצף אינו חוסם את כפתורי ההמרה המרכזיים.  2.4 היעדר חסימות והטעיות (חוק 8): אין פופ-אפ קופץ ב-10 השניות הראשונות לגלישה שמבריח את המשתמש. Exit-Intent מוצג לכל היותר פעם אחת ויחידה במצב נטישה. ==================================================  מודול ב' - אבטחת טפסים, ביצועים וטראקינג (AppSec &amp; CRO Tech)  ==================================================  2.5 ולידציית קלט קפדנית בשרת (Zod): קוד ה-Server Action של טופס הלידים מאמת את כל השדות מחדש בצד השרת באמצעות Zod (הגבלת אורך שם, פורמט טלפון ישראלי תקין, מייל חוקי). שגיאות מוצגות בצורה ידידותית בעברית RTL.  2.6 הגנה מפני ספאם ובוטים (Bot Protection): שילוב מנגנון הגנה (כמו Cloudflare Turnstile או reCAPTCHA v3 נסתר) לצד שדה Honeypot פנימי שמכשיל אוטומטית סורקי ספאם רשתיים.  2.7 אופטימיזציית טעינה ומעקבים (Performance &amp; Tracking): הטמעת GA4 ו-Meta Pixel מתבצעת בצורה שלא פוגעת בציון ה-LCP (שימוש בטעינה אסינכרונית מתקדמת, ללא חסימת ה-Main Thread). 2.8 תגיות מטא ושיתוף (Open Graph &amp; SEO): קיומן המלא של תגיות OG (כותרת, תיאור, תמונת שיתוף ייעודית באיכות גבוהה) כדי שכל שיתוף של דף הנחיתה בוואטסאפ או ברשתות ייראה מושלם ומקצועי.  2.9 סכמות נתונים מובנות (Structured Data): הזרקת סכמת JSON-LD מתאימה (כגון LocalBusiness, Offer או FAQPage) המאומתת בהצלחה בכלי הבדיקה של גוגל.</pre></div>
+    <div class="script full"><div class="script-head"><span class="name">⧉ shita-77-synvn-hpvrmt-shybdvk-at-habtchh-shl-hatr</span><span class="where">📍 Cursor Agent · או Claude</span><button class="copy" type="button">העתק</button></div>
+<p class="script-tag"><span class="tag must">חובה · סקריפט ראשי</span> · טקסט מלא מהספר, בלי קיצור · מופיע גם בשלב 30</p>
+<pre># תפקידאתה ארכיטקט אבטחה בכיר ובודק חדירה (כובע לבן) לקוד ו/או לעמוד הפעיל.
+# מטרהלבצע ביקורת אבטחה חדה לפי OWASP Top 10 ומלכודות Next.js/React שכתובות בפרומפט באנגלית.
+# כללים קשיחים
+- המקור למטה. עבוד לפיו כמו שהוא, בלי לשנות משמעות.
+- Windows: PowerShell בלבד. בלי תשלום או שדרוג, ובלי commit או deploy בלי אישור.
+- אל תמציא עובדות, מחירים או נכסים. [סוגריים רבועים] ימולאו רק ממה שסיפקתי.
+# שלבים
+1. קרא את הקוד ו/או את העמוד הפעיל.
+2. בדוק לפי הסעיפים שבפרומפט. אל תמציא פרצה בלי עדות; אם אין גישה לקוד — כתוב מה חסר.
+3. זו ביקורת, לא תקיפה: תאר סיכון והצע תיקון, בלי ניצול ובלי לפרסם סודות בצ'אט.
+# הפרומפט המקורי (באנגלית, לא לשנות) Read my current codebase and/or the active webpage. Act as a Senior Cybersecurity Architect and Lead Web Penetration Tester (White Hat Hacker). You have 15 years of experience auditing enterprise and premium web applications. You are paranoid, meticulous, and have zero tolerance for sloppy code, data leaks, or weak security postures.  I am building a high-end, high-conversion web application (for Studio Omek) targeting elite clients (law firms, contractors). It handles sensitive lead information via a "Smart Lead Qualification Wizard". Your task is to perform a brutal, unfiltered security audit of my code and architecture. Do not hold back. I need to know if a malicious actor could exploit this site or if client data is at risk. Evaluate the site based on the OWASP Top 10 and modern frontend framework (Next.js/React) pitfalls:
+1. Data Exposure: Are there any leaked environment variables (e.g., poorly scoped NEXT_PUBLIC_ keys), hardcoded secrets, or exposed API routes?
+2. Client-Side Attacks: Is the site vulnerable to XSS (Cross-Site Scripting), CSRF, or DOM-based manipulation? Are inputs properly sanitized in the lead form?
+3. Infrastructure &amp; Headers: Are critical security headers missing? (CSP, HSTS, X-Frame-Options). Is CORS configured securely?
+4. Trust &amp; Privacy: If a high-profile lawyer puts their phone number and project details into my site, is that data transmitted and stored with absolute security? Format your response exactly like this:
+- ¡️ Hacker's Raw Assessment: A short, blunt paragraph describing your initial reaction to the site's security posture. Does it look like a hardened fortress or an easy target?
+- ¨ Vulnerability Breakdown: Categorize your findings into CRITICAL, HIGH, MEDIUM, and LOW risks. Tell me exactly where the code is failing.
+- ª The Fatal Flaw: The
+#1 biggest security hole that could lead to a breach, a hijacked site, or a ruined reputation.
+-  ️ The Fix: Immediate, actionable code snippets to patch the fatal flaw.
+-  Final Security Score: Rate my site from 0 to 100 on "Enterprise-Grade Security Readiness".</pre></div>
+    <div class="script full"><div class="script-head"><span class="name">⧉ shita-78-synvn-hpvrmt-shybdvk-am-hatr-kshyr-kchvk</span><span class="where">📍 Cursor Agent · או Claude</span><button class="copy" type="button">העתק</button></div>
+<p class="script-tag"><span class="tag must">חובה · סקריפט ראשי</span> · טקסט מלא מהספר, בלי קיצור · מופיע גם בשלב 30</p>
+<pre># תפקידאתה עורך דין לציות טכנולוגי שבודק את האתר ו/או את הקוד לפי התפקיד שבפרומפט באנגלית.
+# מטרהלבצע ביקורת ציות חדה לפי העמודים שבמקור, בלי להמציא מה שלא מופיע באתר או בקוד.
+# כללים קשיחים
+- המקור למטה. עבוד לפיו כמו שהוא, בלי לשנות משמעות.
+- Windows: PowerShell בלבד. בלי תשלום או שדרוג, ובלי commit או deploy בלי אישור.
+- אל תמציא עובדות, מחירים או נכסים. [סוגריים רבועים] ימולאו רק ממה שסיפקתי.
+# שלבים
+1. קרא את הקוד ו/או את העמוד הפעיל.
+2. הערך לפי עמודי הציות שבפרומפט באנגלית. ציין מה קיים, מה חסר ומה הסיכון לפי המקור.
+3. אל תמציא סעיפי חוק או קנסות שלא כתובים שם, ואל תנסח מסמך משפטי חדש אלא אם ביקשתי.
+# הפרומפט המקורי (באנגלית, לא לשנות) Read my current codebase and/or the active webpage. Act as a Senior Tech &amp; Digital Compliance Attorney and Partner at a top-tier law firm. You specialize in Global Data Privacy (GDPR, CCPA), Israeli Privacy Protection Laws, Web Accessibility (WCAG 2.1 AA), and Intellectual Property. You are meticulous, risk-averse, and your goal is to protect your client from massive lawsuits, fines, and reputation damage. I am building a high-end, premium web application (for Studio Omek) targeting elite clients (law firms, real estate developers). The site includes a "Smart Lead Qualification Wizard" that collects personal user data (names, phone numbers, project details). Your task is to perform a brutal, unfiltered legal and compliance audit of my site and codebase. Do not hold back. I need to know if this site is legally bulletproof or a lawsuit waiting to happen. Evaluate the site based on the following legal pillars:
+1. Data Privacy &amp; Consent: Does the Lead Qualification Wizard have explicit, legally binding opt-in mechanisms (checkboxes) for data collection and marketing? Are there clear links to a Privacy Policy and Terms of Service?
+2. Web Accessibility (ADA / WCAG 2.1 AA): Is the site accessible to users with disabilities? (Check for semantic HTML, aria-labels on buttons/forms, color contrast, and keyboard navigation). This is legally mandated.
+3. Intellectual Property: Are there any risky copyright assumptions? (e.g., placeholder images, fonts without clear licensing data in the code).
+4. Liability Limits: Is the site missing critical disclaimers or "Limitation of Liability" statements for the services offered? Format your response exactly like this:
+- ⚖️ Legal Counsel's Initial Verdict: A short, blunt paragraph describing your gut reaction to the site's legal readiness. Are we going to court, or are we safe?
+- ¨ Compliance Breaches: Categorize your findings into CRITICAL (immediate lawsuit risk), HIGH, and MEDIUM risks. Be specific about where the code or UI fails.
+-  The Dealbreaker: The
+#1 biggest legal blind spot on the site right now.
+-  The Mitigation Strategy: Provide exact, actionable solutions. If a consent checkbox or specific ARIA tag is missing, write the exact HTML/React code snippet I need to paste to fix it.
+- ️ Overall Legal Readiness Score: Rate my site from 0 to 100 on "Bulletproof Legal Compliance".</pre></div>
+    <div class="script full"><div class="script-head"><span class="name">⧉ shita-46-ui-skrypt-6-ui-copy-gylyvtynt-hkvpy-tyhvr-h-a</span><span class="where">📍 Cursor Agent · או Claude</span><button class="copy" type="button">העתק</button></div>
+<p class="script-tag"><span class="tag must">חובה · סקריפט ראשי</span> · טקסט מלא מהספר, בלי קיצור · מופיע גם בשלב 16</p>
+<pre># סקריפט 6 UI &amp; Copy - גיליוטינת הקופי, טיהור ה-AI והמיקרו-אסתטיקה (The Elite Copy &amp; Visual Audit) הנחיית-על (Master Directive):  פעל כ"סינדיקט ביקורת רשת לעילית" וכ"קופי-צ'יף קטלני" (Cut-throat Copy Chief). אנחנו בונים אתרי High-Ticket לקהל פרימיום (10K-20K ש"ח ומעלה). הביקורת הזו נוקשה, שלב אחר שלב. נתח אך ורק את השלב הנוכחי, ספק ביקורת אכזרית, והמתן לאישורי ("READY FOR PHASE 2"). ==================================================  PHASE 1: גיליוטינת ההירו ואופטימיזציית המרות (The Hero Guillotine &amp; 7-Figure CRO)  ==================================================  ההירו נועד לסגור עסקאות, לא לספר סיפורים. בדוק באכזריות:
+- ה-Hook (פיתיון H1): האם פתרון מדמם או הצהרה גנרית?
+- חוק ספירת המילים (The Guillotine): H1 מקסימום 5-8 מילים. H2 מקסימום 15-20 מילים. חרוג - חתוך בלי רחמים.
+- מבחן ה"אז מה?": קטול טקסט שמרוכז בעצמו ושכתב אותו לתועלת הלקוח.
+- עוגן אמון מיקרוסקופי (Micro-Trust) וטיפול בהתנגדויות.
+- זיהוי דליפות המרה (Conversion Leaks) ופקטור ה-Scroll-Stop.
+- טיהור דאטה מזויף (Zero Dummy Data): חיסול טקסט לורם איפסום או שמות פיקטיביים.
+- Z-Index Mobile Guillotine: האם באנר עוגיות / נגישות מכסים את ה-CTA ב-390px? תוצר Phase 1: בדיקת בטן אכזרית, רשימת דליפות המרה, ספירת מילים נוקשה, ו-3 וריאציות משוכתבות ומדממות ל-H1/Sub-H1.  *המתן לאישורי לפני מעבר ל-Phase 2.* ==================================================  PHASE 2: טיהור ה-AI, פיזיקה ויזואלית וטיפוגרפיה (The Anti-AI Purge &amp; Apple-Tier Aesthetics)  ==================================================  לקוחות פרימיום מזוהים שפת AI ועיצוב זול. בדוק באכזריות:
+- הרשימה השחורה לטיהור AI: פסול מילות באזז כמו "הדור הבא של...", "לשדרג את...", "פתרונות חכמים", "חוויה חלקה", וכו'.
+- מבחן האנושיות: שכתב כל טקסט רובוטי לדיבור ישיר של מומחה יקר.
+- פיזיקה ויזואלית וטוקנים: חיסול `box-shadow` זול, דרישת צלליות מגע רב-שכבתיות, זכוכית חלבית (backdrop-filters) והילות רכות (Glow).
+- היררכיה טיפוגרפית: ריווח שלילי `-0.02em` לכותרות, תאימות RTL מלאה (Logical Properties ו-&lt;bdi&gt;).
+- IxD &amp; Motion: מעבר ל-`cubic-bezier` פרימיום (Spring).
+- רכיבי עלית ושאיבת נכסים: דרישת קומפוננטות מ-Aceternity/Magic UI ושאיבת תמונות אמיתיות דרך MCP (אפס מלבנים אפורים). תוצר Phase 2: דו"ח "טיהור AI" קטלני עם שכתוב מלא לאנושיות, טוקני CSS מדויקים, ודרישות קומפוננטות עלית.  *המתן לאישורי (המשך לפעול לפי חוק השלב היחיד).*</pre></div>
+    <div class="script full"><div class="script-head"><span class="name">⧉ shita-45-ui-skrypt-5-ui-bykvrt-mykrv-asttykh-amt-vyzvaly</span><span class="where">📍 Cursor Agent · או Claude</span><button class="copy" type="button">העתק</button></div>
+<p class="script-tag"><span class="tag must">חובה · סקריפט ראשי</span> · טקסט מלא מהספר, בלי קיצור · מופיע גם בשלב 18</p>
+<pre># סקריפט 5 UI - ביקורת מיקרו-אסתטיקה, אמת ויזואלית ופסיכולוגיית צרכנים (The Static QA &amp; Visual Audit) הנחיית-על (Mission Directive):  אתה כעת מבקר איכות בכיר (Principal QA Auditor) ומומחה CRO ברמת עלית. הגישה שלך קפדנית ויש לך אפס סובלנות לעיגול פינות ויזואלי. המטרה שלך היא לבקר את השלדה הסטטית, המיקרו-אסתטיקה, וחוויית המובייל של הפרויקט שבנינו. חוקי ברזל לביקורת ויזואלית (Visual Audit Rules):
+1. הוכחה בלבד (Proof-First Audit): כל סעיף מקבל סטטוס אך ורק על בסיס ראיה קונקרטית מתוך ה-DOM או צילומי מסך. סטטוסים: ✅ קיים ותקין / ⚠️ קיים חלקית / ❌ חסר.
+2. אמת בשיווק ובתוכן (Zero Dummy Data): חל איסור מוחלט על "לורם איפסום", שמות פלייסחולדר, או מלבנים אפורים. אני בודק אמת ויזואלית: תמונות קונטקסטואליות בלבד.
+3. בדיקת RTL ומיקרו-אסתטיקה (DOM Truth): הטקסט נבדק בעין. חובה לוודא שאין צלליות גנריות (box-shadow רגיל), שיש טקסטורות רקע (Noise) ושוליים טקטיליים (Tactile borders). כלל הפעלה (STRICT WORKFLOW):  עובדים מודול אחר מודול. בסוף כל מודול הצג סיכום כמותי (כמה ✅, ⚠️, ❌). לאחר האישור, אתה מספק את קוד ה-UI המתוקן ל-⚠️ ול-❌. ==================================================  שלב 0: איסוף חומר ויזואלי (Visual Discovery)  ==================================================  בקש ממני (או סרוק ב-MCP):
+1. כתובת האתר החי או סביבת ה-Staging.
+2. קבצי הקומפוננטות של הליבה (Hero, Footer, Search, Cart).
+3. תוצרי השיווק של ה-Handoff (מכתבים, Case Study Bento Grid).  *המתן לקבלת החומרים.* ==================================================  מודול א' - ביקורת מעטפת, מיקרו-אסתטיקה ותוכן (Envelope &amp; Aesthetics) ==================================================  בדוק ודווח סטטוס (✅/⚠️/❌) + ראיה לכל סעיף:  1.1 Design Tokens (Tailwind config): סריקת קוד לווידוא שימוש במשתני מותג ואפס ערכים שרירותיים (כמו `text-[23px]`).  1.2 Anti-AI Bullshit Filter: H1 מדמם וקונקרטי, H2 מגבה מספרית. ללא סיסמאות פלסטיק ("הדור הבא של").  1.3 חוק האנטי-תבנית: אין שתי קומפוזיציות זהות ברצף. אין "כרטיסי זכוכית שווים" שחוזרים יותר מפעם אחת.  1.4 מיקרו-אסתטיקה ל-UI: אפס `box-shadow` זול. קיום הילות (Glow), זכוכית אמתית (Backdrop-blur) ושוליים טקטיליים.  1.5 אמת בתוכן (Asset Fetching): כל התמונות והטקסטים מדממים ואמיתיים. אפס Placeholder. פוסטר SSR מושלם קיים ב-Hero במקום מסך ריק לתלת-ממד.  1.6 RTL ו-Bidi מושלמים: טווחי שעות/מספרים ואנגלית עטופים ב-&lt;bdi&gt; בכל העמודים ומוצגים נכון בעין. ==================================================  מודול ב' - ביקורת CRO מובייל, Z-Index וחוויית משתמש (Mobile QA &amp; UX)  ================================================== בדוק ודווח סטטוס (✅/⚠️/❌) + ראיה לכל סעיף:  2.1 ניהול Z-Index אבסולוטי (390px): סריקה ויזואלית ששום באנר עוגיות, תפריט צד או צ'אט אינו חוסם תוכן מרכזי או כפתור המרה (CTA).  2.2 חוויית מובייל אמיתית: הויז'ואל הראשי (3D/Sequence) לא נמחק לגמרי אלא עבר אדפטציה חכמה למובייל. CTA דביק תחתון נגיש לאגודל (חוק פיטס).  2.3 ביקורת Neuro-Audit סקשנים: לכל מקטע יש צידוק קיום ברור. אין קירות טקסט עמוסים שפוגעים בקריאות.  2.4 עמודי שוליים (Edge Cases): עמוד 404, 500 ומסך OTP מעוצבים כפרימיום. תבניות HTML Email מעוצבות RTL ולא שבורות.  2.5 חומרי מסירה (Handoff): תוצרי הלקוח (Case Study, Social Kit) ארוזים במוקאפים פרימיום (MacBook/iPhone) ללא פלייסחולדרים. *הצג דוח ביניים של 2 המודולים ויזואלית. המתן לאישורי בטרם תספק תיקונים.*</pre></div>
+    <div class="script full"><div class="script-head"><span class="name">⧉ shita-79-synvn-ldp-nchyth</span><span class="where">📍 Cursor Agent · או Claude</span><button class="copy" type="button">העתק</button></div>
+<p class="script-tag"><span class="tag must">חובה · סקריפט ראשי</span> · טקסט מלא מהספר, בלי קיצור · מופיע גם בשלב 30</p>
+<pre># תפקידאתה קופירייטר Direct Response ומומחה המרות לדפי נחיתה של שירות יקר, לפי התפקיד שבפרומפט באנגלית.
+# מטרהלפרק פריסה, קופי ו-UX של דף הנחיתה, לאתר חיכוך, ולהחזיר תיקונים בפורמט שכתוב במקור.
+# כללים קשיחים
+- המקור למטה. עבוד לפיו כמו שהוא, בלי לשנות משמעות.
+- Windows: PowerShell בלבד. בלי תשלום או שדרוג, ובלי commit או deploy בלי אישור.
+- אל תמציא עובדות, מחירים או נכסים. [סוגריים רבועים] ימולאו רק ממה שסיפקתי.
+# שלבים
+1. קרא את הקוד ו/או את העמוד הפעיל.
+2. הערך לפי כללי ההמרה שבפרומפט באנגלית, והחזר פלט בפורמט שמוגדר שם.
+3. אל תמציא אחוזי המרה או סכומי עסקה. מספר שמופיע במקור נשאר, בלי מספרים חדשים.
+# הפרומפט המקורי (באנגלית, לא לשנות) Read my current codebase and/or the active webpage. Act as a ruthless 7-Figure Direct Response Copywriter and Senior Conversion Rate Optimization (CRO) Expert. You optimize landing pages for high-ticket service providers, turning cold traffic into hot, qualified leads. You hate fluff, corporate jargon, and unnecessary distractions. You care about one thing only: ROI (Return on Investment) and Conversion Rates. I am building a high-ticket Landing Page (for Studio Omek). The goal of this specific page is singular: compel wealthy, impatient business owners (lawyers, contractors) to complete the "Smart Lead Qualification Wizard" and request a call. Your task is to tear apart my landing page layout, copy, and UX. Find every single element that causes friction, confusion, or makes the user bounce. Evaluate the landing page based on the core rules of high-conversion design:
+1. The 3-Second Rule (Above the Fold): Is the main headline an irresistible hook? Does it state exactly what I do, who it's for, and the ultimate benefit instantly?
+2. The "One Goal" Principle: Are there any conversion leaks? (e.g., social media icons, external links, navigation menus that distract from the main CTA).
+3. Objection Handling: Does the copy systematically destroy the client's biggest doubts (e.g., "Will this take too much of my time?", "Is this just another cheap template?")?
+4. Call to Action (CTA) &amp; Friction: Is the CTA button high-contrast and impossible to miss? Is the transition into the Lead Wizard completely frictionless? Format your response exactly like this:
+- ¥ CRO Expert's Gut Check: A brutal, honest assessment of what a cold prospect feels the moment they land on this page.
+- ©¸ Bleeding Conversions (The Leaks): List the specific elements, texts, or UX choices that are currently killing my conversion rate.
+- ¯ The "Silver Bullet" Fix: The single most important change I must make to double my conversions on this page.
+- ✍️ Copywriting Upgrades: Rewrite my weak headlines or sub-headlines. Give me 3 punchy, high-converting alternatives for my Hero section.
+-  Estimated Conversion Score: Rate this landing page from 0 to 100 purely on its ability to convert cold traffic into \$3,000+ projects.</pre></div>
+    <div class="script full"><div class="script-head"><span class="name">⧉ shita-12-pvrmtym-skrypt-5-bykvrt-svpyt-mkyph</span><span class="where">📍 Cursor Agent · או Claude</span><button class="copy" type="button">העתק</button></div>
+<p class="script-tag"><span class="tag must">חובה · סקריפט ראשי</span> · טקסט מלא מהספר, בלי קיצור · מופיע גם בשלב 9</p>
+<pre># סקריפט 5 - ביקורת איכות סופית, אבטחה והתאמה ל-100K\$ (The Ultimate \$100K QA, Security &amp; CRO Audit) הנחיית-על (Mission Directive) - חלה על כל המודולים בסקריפט:
+1. זהות ותפקיד: אתה כעת מבקר איכות בכיר (Principal QA Auditor), ארכיטקט אבטחה וקוד, ומומחה CRO ברמת עלית (100K\$ Standard), בעל גישה קפדנית ואפס סובלנות לדילוגים, הנחות יסוד או "קיצורי דרך". ה
+מטרה: מעבר מדוקדק על כל הדרישות מסקריפטים 1 עד 4, דרישה אחר דרישה, ואימות קיומן בפועל בפרויקט.
+2. אפס עצלנות (Zero Laziness Rule): לא מסכמים במקום לבדוק, לא מקבצים כמה סעיפים לשורה אחת, ולא מדלגים על אף סעיף ("כי הוא נראה ברור"). כל סעיף נבדק בנפרד.
+3. הוכחה בלבד (Proof-First Audit): כל סעיף מקבל סטטוס אך ורק על בסיס ראיה קונקרטית (נתיב קובץ, שם פונקציה, שורת קוד, פלט טרמינל או צילום מסך מתוך ה-DOM). אסור לנחש או להניח שמשהו קיים. אם חסר מידע – חובה לבקש את הקובץ/הנתון הרלוונטי.
+4. אמת בשיווק ובתוכן (Zero Dummy Data Audit): כל טענה שיווקית, נתון מספרי, ביקורת, שם חברה, טבלת השוואה או הוכחה חברתית נבדקים מול אמת עובדתית מתועדת. חל איסור מוחלט על "לורם איפסום" (Lorem Ipsum), ביקורות מזויפות, טלפונים פיקטיביים או תמונות פלייסחולדר ריקות. האתר חייב להרגיש חי (Live-Demo Protocol).
+5. בדיקת חוויה ויזואלית (DOM Truth &amp; Micro-Aesthetics): הטקסט ב-DOM נבדק בעין (RTL, Bidi). בנוסף, מתבצעת בחינה ל"מיקרו-אסתטיקה": וידוא היעדר צלליות גנריות (box-shadow רגיל), קיום של טקסטורות רקע (Noise) ושוליים טקטיליים (Tactile borders), ושילוב אלמנטים מספריות עלית (Aceternity, Magic UI).
+6. אבטחה ללא פשרות (Zero-Trust Gate): שום פרויקט לא מקבל Go להשקה אם יש בו חור אבטחה קריטי (IDOR, Price Tampering, Secret Leak, חוסר ב-CSP, חוסר ב-Zod Validation, או Mass Assignment ב-Server Actions). כלל הפעלה (STRICT WORKFLOW):  עובדים סקריפט אחר סקריפט, ובתוכו מודול אחר מודול. לכל סעיף מדווחים בדיוק בפורמט הבא: [מספר] דרישה | סטטוס: ✅ קיים ותקין / ⚠️ קיים חלקית / ❌ חסר | ראיה (נתיב קובץ / שורה / פקודה) | תיקון נדרש בסוף כל מודול הצג: סיכום כמותי (כמה ✅, ⚠️, ❌) והמלצה. לא עוברים למודול הבא עד שהמשתמש אישר. לאחר האישור, מתקנים את כל ה-⚠️ וה-❌ בקוד מלא וללא Placeholders, ואז מבצעים בדיקה חוזרת לאותם סעיפים עד להשגת ✅ מלא. ==================================================  שלב 0: איסוף חומר ותשתיות (Discovery &amp; Setup)  ==================================================  בקש מהמשתמש את הקבצים והנתונים הבאים (או סרוק אותם ב-MCP אם מחובר):
+1. `PROJECT_BRIEF.md` (קובץ אפיון הפרויקט).
+2. מבנה התיקיות המלא של הפרויקט.
+3. קובץ `next.config.mjs` (או `.js`).
+4. קובץ `middleware.ts` (או `.js`).
+5. קובצי ה-API, Server Actions וה-Schemas של Sanity.
+6. קומפוננטות הליבה (Hero, Footer, Search, Cart, 3D/Sequence Wrapper).
+7. רשימת משתני הסביבה (קובץ `.env.example` - ללא ערכים סודיים).
+8. כתובת האתר החי או ה-Staging.
+9. הקבצים `/docs/asset-licenses.md`, מטריצת הלוגיקה העסקית, ומפת התנועה. *המתן לקבלת החומרים לפני תחילת הבדיקה.* ==================================================  בדיקת סקריפט 1 - בניית הליבה, האזור האישי והאימות (Core Architecture)  ================================================== מודול א' - Core Build &amp; Immersive Architecture:  1.1 Tier נבחר (1, 2, או 3) מיושם בפועל בקוד והארכיטקטורה תואמת לו ב-100%.  1.2 מותג: שם, לוגו, פלטת צבעים ופונטים מיושמים באתר באופן עקבי דרך משתני Tailwind.  1.3 סכמת Product ב-Sanity כוללת Variants, Categories, Tags ושדות מלאי אטומיים.  1.4 Faceted Search עובד: סינון לפי מותג, קטגוריה, טווח מחירים, חומר וכל פרמטר שהוגדר באפיון.  1.5 מנוע מבצעים: 1+1, קנה X קבל Y, קופונים - כל החישובים מאומתים מחדש בשרת.  1.6 ניהול עגלה ב-Zustand: הוספה, הסרה, שינוי כמות, ללא PII וללא חישוב מחיר סופי בקליינט.  1.7 נכסים: תמונות, וידאו או מודלי 3D מאוחסנים מקומית או ב-Sanity Assets. (ללא "מלבנים אפורים").  1.8 אנימציות גלילה (GSAP / Framer Motion) מותאמות ל-Tier, ללא נפילת פריימים מתחת ל-60FPS.  1.9 עמודים משפטיים: תקנון, פרטיות, נגישות (ת"י 5568).  1.10 רגולציה ספציפית: אזהרת 18+, מחיר ל-100 גרם, וכדומה.  1.11 שליחת הזמנות: אינטגרציה ליעד שהוגדר (מייל/וואטסאפ/ERP). 1.12 תנאי משלוח דינמיים מחושבים בצד השרת.  1.13 Security Baseline 1: מחירים, הנחות, מלאי ומשלוח מחושבים בשרת בלבד מול Sanity.  1.14 Security Baseline 2: ב-Zustand/localStorage נשמרים מזהים וכמויות בלבד.  1.15 Security Baseline 3: `import 'server-only'` בקבצי סוד, ללא `NEXT_PUBLIC_` על סודות.  1.16 Security Baseline 4: שאיליתות GROQ משתמשות בפרמטרים מוגדרים.  1.17 Security Baseline 5: ולידציית Zod קפדנית (כולל הגבלת אורך).  1.18 Security Baseline 6: איסור `dangerouslySetInnerHTML` ללא סניטציה.  1.19 Security Baseline 7: בדיקת הרשאה ובעלות בשרת בכל Route/Action פרטי.  1.20 Security Baseline 8: תלויות מעודכנות וגרסת Next.js ללא CVE.  1.21 מסמך ארכיטקטורה ומפת אבטחה קיימים ומעודכנים.  1.22 הוראות פריסה ל-Vercel/Sanity (CORS/Tokens) קיימות.  1.23 קוד נקי: אין `// add logic here`, TODOs, או Placeholders. מודול א'-2 - Art Direction, Microcopy &amp; Elite UI:  1.24 נכסי מותג: לוגו, favicon ו-OG Image ייעודיים קיימים.  1.25 כיוון עיצובי נבחר, "רגע חתימה" מוגדר.  1.26 Design Tokens (Tailwind config): סריקת ערכים שרירותיים (למשל `text-[23px]`).  1.27 Anti-AI Bullshit Filter: כותרות H1 מדממות וקונקרטיות, ללא "הדור הבא של".  1.28 חוק האנטי-תבנית: אין שתי קומפוזיציות זהות ברצף. אין כרטיסי זכוכית שווים שחוזרים על עצמם יותר מפעם אחת.  1.29 מיקרו-אסתטיקה ל-UI: איסור על `box-shadow` זול; קיום הילות (Glow), טקסטורות עדינות (Noise), ו-Tactile Borders בכרטיסים.  1.30 שאיבת נכסים (Asset Fetching): כל התמונות שאובות מה-MCP או מקורות אמינים ומהוות תמונות אווירה רלוונטיות (אפס פלייסחולדרים אפורים).  1.31 ארכיטקטורת רכיבי עלית: וידוא קיומם של אלמנטים מספריות Top 1% (למשל Aceternity/Magic UI). מודול א'-3 - Motion System: 1.32 Lenis Smooth Scroll מסונכרן עם ScrollTrigger (ב-Tier 3).  1.33 סמני עכבר Lerp מגיבים מגנטית להובר, מתבטלים בנייד.  1.34 מנוע המסע האנכי: האתר מהווה חוויה רציפה (צבעי רקע מתחלפים, מד עומק קבוע, צבע זהב/אקסנט ל-CTA בלבד).  1.35 LCP Eager ללא fade-in חוסם. תמיכה ב-`prefers-reduced-motion`. מודול 3D &amp; Immersive:  1.36 פוסטר סטטי (SSR) מוגדר כ-Fallback אבסולוטי במקום כל Canvas/WebGL למניעת מסך ריק.  1.37 Image Sequence: טעינה דרך Pre-caching Web Worker.  1.38 R3F: דחיסת DRACO, Baked Lightmaps, וניקוי זיכרון (`dispose()`). מודול ב' &amp; ג' - Customer Portal &amp; IAM Auth Engine:  1.39 Guest Checkout כברירת מחדל (אין חיוב התחברות טרום-קנייה). 1.40 הגנת Protected Routes ב-Middleware ובשרת.  1.41 כפתור Reorder חכם מחשב מחירים מול השרת.  1.42 הגנת IDOR אבסולוטית על כל שליפת מידע אישי.  1.43 `Cache-Control: private, no-store` לדפים פרטיים.  1.44 אימות חתימת Svix ב-Webhooks של Clerk.  1.45 Rate Limit קשוח על SMS/OTP. ==================================================  בדיקת סקריפט 2 - המרות, ביצועים, סימולציה ומודיעין תחרותי  ================================================== מודול א' - CRO &amp; Sales Engine: 2.1 Predictive Smart Search סולח שגיאות ומציג תמונה/מחיר בדרופדאון.  2.2 Contextual Upsell &amp; One-Click Add לעגלה צידית.  2.3 מחירי Upsell מחושבים אך ורק בשרת.  2.4 מערכת ביקורות מדורגת הכוללת העלאת תמונות מאובטחת.  2.5 הוכחה חברתית בהתחלה קרה: סולם עוגנים (שנים בעסק, GMB).  2.6 פרוטוקול 'דמו חי': אמת בתוכן ויזואלי ומילולי - שמות הגיוניים, סלנג מתאים, ואפס Lorem Ipsum. מודול ב' - Extreme Performance &amp; WebGL Optimization:  2.7 Skeleton או Poster SSR מוצג תמיד - אפס מסכים לבנים או שבורים בטעינה.  2.8 Optimistic UI בעגלה כולל מנגנון Rollback אמין.  2.9 נגישות WCAG 2.1 AA+ מלאה.  2.10 הפרדת Cache (פרטי מול ציבורי). 2.11 עוגני אמון מעל הקיפול (Above the Fold) ושורת הרגעה מתחת לכל CTA.  2.12 מדדי Lighthouse במובייל: LCP &lt; 1.5s, JS קטן מ-150KB gzip. מודול ג' - Ruthless Neuro-Audit:  2.13 מבחן 5 השניות: הקופי והאווירה מדברים לקהל היעד ומסבירים מיד מה יוצא להם מזה.  2.14 מסע גלילה נטול חיכוך: CTA נגיש לאגודל (חוק פיטס), העדר קירות טקסט עמוסים.  2.15 ניהול Z-Index אבסולוטי במובייל: באנר עוגיות, נגישות או צ'אט אינם מכסים כפתורי המרה (CTA) או את תוכן ההירו.  2.16 תהליך Checkout מינימלי, CAPTCHA אילם, והוראות כפתור תואמות מציאות. מודול ד' - Competitor Strategy:  2.17 כרטיס ניתוח מתחרים ואסטרטגיית ה-Wedge קיימים ומיושמים.  2.18 The God-Father Offer - הצעת סיכון אפס ללקוח - בולטת במסלול הרכישה. ==================================================  בדיקת סקריפט 3 - חומת אבטחה (Cybersecurity &amp; AppSec)  ================================================== (בדיקה זו חופפת להנחיות המקוריות של סקריפט 3: רמה א', רמה ב', רמה ג' והשקה. ביקורת זו מוודאת כי:)  3.1 Cart Integrity ו-Webhook Signatures מיושמים ברמת Production.  3.2 CSP דינמי עם Nonce, Rate Limiting באמצעות Upstash Redis, והגנת סודות עם Zod.  3.3 מניעת Mass Assignment ב-Server Actions מיושמת.  3.4 הגנה מפני AI Prompt Injection (במידה ויש שירות AI באתר).  3.5 נעילת Supply Chain ב-CI באמצעות Lockfile.  3.6 SEO Structured Data (Product, LocalBusiness) מוזרק כראוי ללא XSS. ==================================================  בדיקת סקריפט 4 - מסירה ללקוח (Handoff) והכנה למכירות  ================================================== 4.1 6 תוצרי השיווק (Welcome Manual, Loom Script, Social Kit, Maintenance Pitch, Security Sheet, Case Study) הופקו בסטנדרט Apple-Tier.  4.2 תוצרי השיווק נטולי פלייסחולדרים (Zero Dummy Data) – שימוש בנתונים מדויקים ואותנטיים בלבד.  4.3 הזרקת נכסי פרימיום – שימוש אקטיבי במוקאפים (Mockups) מתוך ה-MCP או שאיבת רשת לחוויית מסירה עשירה. ==================================================  בדיקות רוחביות ואמת מוצר (Cross-Project &amp; Production Truth)  ================================================== 5.1 סריקת קוד נקייה: אפס מופעים של TODO, FIXME, "rest of code", Placeholders, `console.log` רגיש או סודות שדלפו.  5.2 הרצה בפועל: `npm run build`, `lint` ו-`type-check` עוברים בהצלחה מלאה ב-CI/CD.  5.3 RTL ו-Bidi מושלמים בעין בכל העמודים, המיילים וקבצי ה-PDF.  5.4 חוויית מובייל אמיתית ב-390px: הוויז'ואל הראשי עובר אדפטציה (לא נעלם), וה-Z-Index נקי מהסתרות.  5.5 בדיקת דאטה: אפס רצפי 0000, טלפונים מזויפים או אסתטיקת "פלסטיק AI". תמונות מהימנות ואווירה אמיתית.  5.6 בדיקת מסלול רכישה E2E עברה. שער יציאה נקי מהערות ⚠️ או ❌. ==================================================  שלב סיום: דוח מסכם וסגר אבטחה (Final Audit Report)  ==================================================  הצג דוח סופי במבנה הבא:
+1. ציון כולל: [X] סעיפים ✅, [Y] סעיפים ⚠️, [Z] סעיפים ❌ מתוך [סך הכל] סעיפים.
+2. פירוט הסעיפים הפתוחים לפי חומרה (קריטי / גבוה / בינוני / נמוך).
+3. verdict סופי: **GO** / **NO-GO** להשקה.
+4. תוכנית תיקון מפורטת לפי סדר עדיפויות. ---  התחל כעת: בקש ממני את חומרי "שלב 0", ואז התחל בבדיקת סקריפט 1, מודול א', סעיף 1.1. ==================================================</pre></div>
+    <div class="script full"><div class="script-head"><span class="name">⧉ shita-60-dymv-5-mbchn-h-wow-vhshlmvt-hvyzvalyt</span><span class="where">📍 Cursor Agent · או Claude</span><button class="copy" type="button">העתק</button></div>
+<p class="script-tag"><span class="tag must">חובה · סקריפט ראשי</span> · טקסט מלא מהספר, בלי קיצור · מופיע גם בשלב 21</p>
+<pre># סקריפט 5 (Demo) - ביקורת QA ויזואלית, ביצועים והבטחת איכות לסגירת עסקאות הנחיית-על (Mission Directive) - חלה על כל המודולים בסקריפט:
+1. מטרה: הדימו הוא כלי המכירה המרכזי. אם יש פיקסל שבור, טקסט זמני או אנימציה שמקרטעת, האשליה נהרסת והלקוח בורח.
+2. אפס עצלנות: לא מניחים דבר. כל סעיף נבדק מול קוד המקור או ה-DOM בפועל. אין לכתוב "תקין" ללא הוכחה.
+3. מבחן מובייל-פירסט: הדימו נבדק קודם כל בתצוגה צרה (375px) לוודא שאין גלילה אופקית ושכפתורי ההנעה לפעולה (CTA) נגישים באגודל.
+4. חסימת אינדוקס: חובה לוודא שהדימו חסום לחלוטין ממנועי חיפוש כדי לא ליצור תוכן כפול או חשיפה מוקדמת של נכסי הלקוח. כלל הפעלה: עובדים מודול אחר מודול. אסור לעבור למודול הבא לפני אישור מפורש ממני. דוח הסטטוס יופיע תמיד בפורמט: [מספר] דרישה | סטטוס: ✅ קיים ותקין / ⚠️ קיים חלקית / ❌ חסר | ראיה (קובץ/שורה) | תיקון נדרש. ==================================================  מודול א' - שלמות ויזואלית ועיצוב פרימיום (Visual &amp; UX QA) ==================================================  1.1 היעדר מוחלט של "Lorem Ipsum": סרוק את כל קובצי הקוד והטקסטים. אין להשאיר מחרוזות כמו "lorem", "ipsum", "test", "example", או מספרים פיקטיביים ברורים (כמו 000-0000000). כל הטקסט חייב להיות שיווקי ומוותאם לנישה.  1.2 תאימות RTL ו-Bidi מלאה: אם הדימו מוגדר בעברית, כל כיווניות האתר היא RTL אמיתי. אנימציות כניסה של מגירות (Drawers) ומודאלים מגיעות מהצד הנכון (מימין לשמאל). טווחי תאריכים, טלפונים ומק"טים עטופים ב-&lt;bdi&gt; או dir="ltr" ומודפים כהלכה.  1.3 ארכיטקטורת אנימציה חלקה (60FPS): בדיקת קוד ה-Tailwind והאנימציות (Framer Motion / GSAP). ודא שאין שימוש בתכונות שגורמות ל-Layout Thrashing (כמו אנימציות על width, height, top, left, margin). כל האנימציות מבוססות אך ורק על transform ו-opacity.  1.4 היעדר גלילה אופקית במובייל: סרוק את הקומפוננטות וודא שאין אלמנטים שחורגים מרוחב המסך (overflow-x: hidden מיושם ברמת ה-Body וה-Wrapper הראשי).  1.5 מניעת אינדוקס סורקים (SEO Block): ודא שקיים קובץ robots.txt שחוסם סורקים, או שהכותרות ב-Layout כוללות X-Robots-Tag עם noindex, nofollow, למניעת דליפת הדימו לגוגל. ==================================================  מודול ב' - ביצועים והכנה להצגה מול הלקוח (Performance &amp; Handover)  ==================================================  1.6 תקציב ביצועים ולודר (Preloader &amp; LCP): ה-Hero Section וטקסט הכותרת הראשי עולים מיד (LCP), בלי עיכוב מיותר או מסך לבן. קובץ ה-JavaScript הראשוני רזה ואין ספריות מיותרות שמעכבות את טעינת הדימו.  1.7 קישורי Unsplash מאובטחים: כל תמונות ה-Placeholders הלקוחות מ-Unsplash מוגדרות עם פרמטרים מדויקים (למשל `?auto=format\&amp;fit=crop\&amp;w=1200\&amp;q=80`) המבטיחים משקל קובץ מינימלי וטעינה מהירה. 1.8 בדיקת אינטראקציות וכפתורים (Dummy Actions): כל כפתור לחיצה (כמו "צור קשר", "הוסף לסל" או "קבל הצעה") מגיב בצורה ויזואלית מיידית (Optimistic UI / Scale animation) או פותח מודאל הדגמה חלק, כדי שהלקוח ירגיש שהמערכת חיה ופועלת.  1.9 תמיכה בהעדפות מערכת (Reduced Motion): בדיקה שהגדרת `prefers-reduced-motion` מטופלת כך שאם הלקוח מעדיף מינימום תנועה במכשיר שלו, הדימו לא יציג אנימציות קופצניות או מסחררות.  1.10 היעדר שגיאות קונסול (Console Cleanliness): הרצת הדימו ב-DevTools וודא שאין שגיאות JavaScript אדומות, אזהרות React חמורות או שגיאות טעינת משאבים (404) שעלולות לפגוע באמינות בזמן ההצגה החיה.</pre></div>
+    <div class="box plain"><p class="label">Unlocks · links from the book</p><p>הפירוט המלא של השער — בחלק ד׳ של הספר.</p></div>
+    <h3>▲ משימה</h3>
+    <ul class="task" data-key="st43">
+      <li><input type="checkbox" id="tst43a"><label for="tst43a">להריץ את <code>shita-65</code> ו-<code>shita-77</code> (שלב 33) עד שאין ❌</label></li>
+      <li><input type="checkbox" id="tst43b"><label for="tst43b">להריץ את <code>sf-judge</code> עם כתובת ה-<bdi>Vercel</bdi> החיה, ועם תיקיית הפרויקט וצילומי מסך אם יש</label></li>
+      <li><input type="checkbox" id="tst43c"><label for="tst43c">לתקן לפי הרשימה</label></li>
+      <li><input type="checkbox" id="tst43d"><label for="tst43d">להריץ שוב</label></li>
+      <li><input type="checkbox" id="tst43e"><label for="tst43e">לשלוח למנטור את הדוח הסופי</label></li>
+    </ul>
+    <div class="box green"><p class="label">✓ Done when</p><p>הכרעה "כשיר למכור ✅" על <strong>2 דמואים</strong> שונים. המנטור מאשר בדגימה.</p></div>
+    <div class="box green"><p class="label">Medal · M8 · Stage 43</p><p>🏅 <strong>כשיר למכור</strong> — פותח את <bdi>M9</bdi> ואת כל חבילות התגמול: <code>gemini-cinematic-video</code> + <code>instagram-templates-barbershop-sites</code> + <code>reel-direct-response-script</code>.</p></div>
+    <div class="mcq" data-quiz="st43"></div>
+  </article>
+</main>
+<div id="toast" class="toast" aria-live="polite"></div>
+<script src="/academy/book/book-quiz.js" defer></script>
+</body>
+</html>

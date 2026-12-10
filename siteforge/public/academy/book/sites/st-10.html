@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>מבנה דף נחיתה ממיר · ספר SiteForge</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+
+
+/* Layout: one reading column (~68ch) with a sticky chapter rail; dark warm "forge" world from the original book */
+:root{
+  --bg:#110F0E; --bg2:#181412; --panel:#1E1916; --line:#3A2F28;
+  --ink:#F6F1EA; --soft:#BDB3A8; --mute:#857A70;
+  --copper:#E58456; --peach:#F8C98C; --gold:#FFE1B3;
+  --ok:#F3C987; --okbg:#231B13; --okline:#5C4A2E;
+  --no:#E9A38A; --nobg:#241411; --noline:#5A3326;
+  --add:#D9B98C; --addbg:#1B1613; --addline:#4A3B2E;
+  --display:'Heebo',Arial,sans-serif; --body:'Heebo',Arial,sans-serif; --mono:'JetBrains Mono','Courier New',monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.75;direction:rtl;text-align:right;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+code,kbd,.ltr{font-family:var(--mono);direction:ltr;unicode-bidi:isolate;font-size:.86em}
+code{background:#2A221D;color:var(--peach);padding:.08em .4em;border-radius:5px;white-space:nowrap}
+@media (max-width:620px){code{white-space:normal;overflow-wrap:anywhere}bdi:not(.keys){white-space:normal;overflow-wrap:anywhere}}
+kbd{background:#2A221D;border:1px solid var(--line);border-bottom-width:3px;color:var(--ink);padding:.05em .45em;border-radius:6px}
+bdi{unicode-bidi:isolate;white-space:nowrap}
+.keys{white-space:nowrap}
+.ltrtok{unicode-bidi:isolate;direction:ltr}
+.script .script-tag{margin:0;padding:10px 18px 0;font-size:14px;color:var(--soft)}
+.script.full pre{max-height:420px;overflow:auto}
+.libmod h3{margin-top:28px}
+details.libgroup{border:1px solid var(--line);border-radius:12px;background:var(--panel);margin:10px 0}
+details.libgroup>summary{display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:48px;padding:10px 18px;cursor:pointer;color:var(--ink);font-weight:700;list-style:none}
+details.libgroup>summary::-webkit-details-marker{display:none}
+details.libgroup>summary::before{content:"＋";color:var(--copper);margin-left:10px}
+details.libgroup[open]>summary::before{content:"−"}
+details.libgroup .libcount{font-size:13px;color:var(--soft);font-weight:500;white-space:nowrap}
+details.libgroup>.script{margin:12px 14px}
+@media (max-width:620px){.box .tablewrap table,.box .tablewrap tbody,.box .tablewrap tr,.box .tablewrap td{display:block;width:auto;white-space:normal}.box .tablewrap tr:first-child{display:none}.box .tablewrap td{padding:4px 0;border:0}.box .tablewrap tr{padding:10px 0;border-bottom:1px solid var(--line)}.box .tablewrap td:first-child{font-weight:700}}
+.xref{font-size:15px;color:var(--soft);border-right:3px solid var(--copper);padding:6px 14px;margin:14px 0}
+.box pre.code{overflow-x:auto;max-width:100%}
+pre.code.he-md{direction:rtl;text-align:right;unicode-bidi:plaintext;white-space:pre-wrap;overflow-wrap:anywhere}
+.nw{white-space:nowrap}
+a{color:var(--peach)}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--peach);outline-offset:3px}
+
+.shell{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:240px minmax(0,1fr);gap:56px;padding-block:40px 120px}
+@media (max-width:900px){.shell{grid-template-columns:minmax(0,1fr);gap:0}.rail{display:none}}
+.rail{position:sticky;top:calc(env(safe-area-inset-top,0px) + 24px);align-self:start;font-size:15px;border-left:1px solid var(--line);padding-left:20px;max-height:calc(100vh - 48px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.rail p{font-family:var(--mono);font-size:12px;letter-spacing:2px;color:var(--copper);margin:0 0 10px}
+.rail a{display:block;color:var(--soft);text-decoration:none;padding:5px 0;line-height:1.4}
+.rail a:hover{color:var(--gold)}
+.rail a.sub{padding-right:14px;font-size:14px;color:var(--mute)}
+main{min-width:0;max-width:760px}
+
+.eyebrow{font-family:var(--mono);font-size:13px;letter-spacing:3px;color:var(--copper);text-transform:uppercase;margin:0 0 12px;direction:ltr;text-align:right}
+h1,h2,h3,h4{font-family:var(--display);text-wrap:balance;margin:0}
+h1{font-size:clamp(40px,7vw,72px);font-weight:900;line-height:1.05;letter-spacing:-1px}
+h2{font-size:clamp(30px,4.4vw,44px);font-weight:800;line-height:1.15;margin-top:8px}
+h3{font-size:24px;font-weight:700;color:var(--gold);margin-top:40px;margin-bottom:10px}
+h4{font-size:19px;font-weight:700;color:var(--ink);margin:0 0 6px}
+p{margin:0 0 16px;color:var(--soft)}
+strong{color:var(--ink)}
+ul,ol{margin:0 0 16px;padding-right:26px;padding-left:0;color:var(--soft)}
+li{margin-bottom:6px}
+
+.cover{position:relative;isolation:isolate;padding-block:28px 48px;overflow:visible}
+.cover-glow{position:absolute;inset:-80px 0 auto;height:620px;-webkit-mask-image:radial-gradient(70% 70% at 50% 40%,#000 40%,transparent 100%);mask-image:radial-gradient(70% 70% at 50% 40%,#000 40%,transparent 100%);z-index:-1;pointer-events:none;
+ background:radial-gradient(50% 45% at 30% 20%,rgba(229,132,86,.30),transparent 70%),radial-gradient(40% 40% at 80% 60%,rgba(248,201,140,.12),transparent 70%);animation:cvdrift 16s ease-in-out infinite alternate}
+@keyframes cvdrift{to{transform:translate3d(4%,3%,0) scale(1.05)}}
+.cover-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.cover-brand{display:inline-flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.02em;color:var(--ink);direction:ltr}
+.cover-brand i{width:22px;height:22px;border-radius:7px;background:linear-gradient(135deg,var(--gold),var(--copper));box-shadow:0 0 18px rgba(229,132,86,.6)}
+.cover-ed{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--copper);direction:ltr}
+.cover-kicker{margin:44px 0 0;display:inline-block;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:rgba(255,225,179,.04);color:var(--peach);font-size:14px;font-weight:600}
+.cover-title{margin:18px 0 0;font-family:var(--display);font-weight:900;font-size:clamp(44px,8.4vw,96px);line-height:1.02;letter-spacing:-.02em;text-wrap:balance}
+.cover-title span{background:linear-gradient(100deg,var(--gold) 0%,var(--peach) 30%,var(--copper) 60%,var(--gold) 90%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:cvshine 8s linear infinite}
+@keyframes cvshine{to{background-position:-220% 0}}
+.cover-lead{margin:22px 0 0;font-size:clamp(18px,2.2vw,21px);line-height:1.75;color:var(--soft);max-width:58ch}
+.cover-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.cover-btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 26px;border-radius:999px;font-weight:800;font-size:17px;text-decoration:none;color:#1A0F08;background:linear-gradient(135deg,var(--gold),var(--copper));box-shadow:0 12px 36px -12px rgba(229,132,86,.75),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .2s,box-shadow .2s}
+.cover-btn:hover{transform:translateY(-2px);box-shadow:0 18px 44px -12px rgba(229,132,86,.95)}
+.cover-btn.ghost{color:var(--ink);background:rgba(255,225,179,.04);border:1px solid var(--line);box-shadow:none}
+.cover-btn.ghost:hover{background:rgba(255,225,179,.09)}
+.cover-btn:focus-visible,.cover-road a:focus-visible{outline:2px solid var(--peach);outline-offset:3px}
+.cover-stats{display:grid;grid-template-columns:repeat(4,1fr);margin:40px 0 0;border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,rgba(255,225,179,.05),rgba(255,225,179,.01))}
+.cover-stats>div{padding:16px 10px;text-align:center}
+.cover-stats>div+div{border-inline-start:1px solid var(--line)}
+.cover-stats dt{font-size:13px;color:var(--soft)}
+.cover-stats dd{margin:2px 0 0;font-weight:900;font-size:clamp(26px,4.4vw,38px);color:var(--peach);font-variant-numeric:tabular-nums}
+.cover-road{margin-top:34px}
+.cover-road p{margin:0 0 12px;font-size:14px;font-weight:700;color:var(--copper)}
+.cover-road ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.cover-road a{display:flex;flex-direction:column;gap:4px;min-height:72px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--bg2);text-decoration:none;transition:border-color .2s,transform .2s}
+.cover-road a:hover{border-color:var(--copper);transform:translateY(-2px)}
+.cover-road b{font-family:var(--mono);font-size:13px;color:var(--copper);direction:ltr;text-align:right}
+.cover-road span{font-size:14px;font-weight:600;color:var(--ink);line-height:1.3}
+.cover .meta{margin-top:26px}
+@media(max-width:620px){.cover-stats{grid-template-columns:repeat(2,1fr)}.cover-stats>div:nth-child(3){border-inline-start:0}.cover-stats>div:nth-child(n+3){border-top:1px solid var(--line)}.cover-road ol{grid-template-columns:repeat(2,1fr)}.cover-cta .cover-btn{flex:1 1 100%;justify-content:center}}
+@media(prefers-reduced-motion:reduce){.cover-glow,.cover-title span{animation:none}.cover-btn,.cover-road a{transition:none}}
+.hero{padding-block:48px 56px;border-bottom:1px solid var(--line);margin-bottom:56px}
+.hero .mark{font-family:var(--display);font-weight:900;font-size:clamp(90px,18vw,170px);line-height:.9;color:var(--peach);margin:8px 0 10px;direction:ltr;text-align:right;
+  background:linear-gradient(180deg,var(--gold),var(--copper));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero .lead{font-size:21px;color:var(--ink);max-width:62ch}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.chip{font-size:14px;font-weight:600;padding:4px 14px;border-radius:999px;border:1px solid var(--line);color:var(--soft);background:var(--bg2)}
+
+.chapter{padding-top:24px;margin-bottom:96px;scroll-margin-top:24px}
+.stage{padding-top:40px;margin-top:56px;border-top:1px solid var(--line);scroll-margin-top:24px}
+.stage-head{display:flex;gap:20px;align-items:flex-start;margin-bottom:18px}
+.stage-num{font-family:var(--mono);font-weight:700;font-size:46px;line-height:1;color:var(--copper);min-width:64px;direction:ltr;text-align:right}
+.goal{font-size:19px;color:var(--ink)}
+
+/* boxes by role */
+.box{border-radius:12px;padding:20px 22px;margin:22px 0;border:1px solid var(--line);background:var(--panel)}
+.box > :last-child{margin-bottom:0}
+.box .label{font-family:var(--mono);font-size:12px;letter-spacing:2px;text-transform:uppercase;margin:0 0 8px;direction:ltr;text-align:right}
+.box.plain{background:var(--addbg);border-color:var(--addline)}
+.box.plain .label{color:var(--add)}
+.box.green{background:var(--okbg);border-color:var(--okline)}
+.box.green .label{color:var(--ok)}
+.box.green p{color:var(--ink)}
+.box.warn{background:var(--nobg);border-color:var(--noline)}
+.box.warn .label{color:var(--no)}
+
+.dodont{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0}
+
+.tocbtn,.tocpanel,.tocshade{display:none}
+@media (max-width:900px){
+.tocbtn{display:flex;align-items:center;gap:8px;position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:50;min-height:48px;padding:0 18px;border-radius:999px;border:1px solid var(--copper);background:#1F1A17;color:var(--peach);font:inherit;font-weight:700;font-size:16px;box-shadow:0 8px 24px rgba(0,0,0,.5);cursor:pointer}
+.tocshade.open{display:block;position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.55)}
+.tocpanel.open{display:block;position:fixed;inset:auto 0 0 0;z-index:70;max-height:78vh;overflow-y:auto;overscroll-behavior:contain;background:var(--panel);border-top:1px solid var(--copper);border-radius:18px 18px 0 0;padding:14px 20px calc(20px + env(safe-area-inset-bottom,0px))}
+.tocpanel .tochead{display:flex;justify-content:space-between;align-items:center;position:sticky;top:-14px;background:var(--panel);padding:8px 0 10px;margin-bottom:4px;border-bottom:1px solid var(--line)}
+.tocpanel .tochead span{font-family:var(--mono);font-size:12px;letter-spacing:2px;color:var(--copper)}
+.tocpanel .tocclose{min-width:44px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:none;color:var(--ink);font-size:20px;cursor:pointer}
+.tocpanel a{display:block;min-height:44px;line-height:44px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line);font-size:17px}
+.tocpanel a.sub{padding-right:16px;color:var(--soft);font-size:15px}
+body{padding-bottom:80px}
+}
+@media (max-width:620px){.dodont{grid-template-columns:1fr}}
+.dodont > div{border-radius:12px;padding:18px 20px;min-width:0}
+.do{background:var(--okbg);border:1px solid var(--okline)}
+.dont{background:var(--nobg);border:1px solid var(--noline)}
+.do h4{color:var(--ok)} .dont h4{color:var(--no)}
+.dodont ul{margin:0}
+
+.steps{counter-reset:s;list-style:none;padding:0;margin:18px 0}
+.steps li{counter-increment:s;position:relative;padding:14px 56px 14px 0;border-bottom:1px solid var(--line);margin:0}
+.steps li::before{content:counter(s);position:absolute;right:0;top:12px;width:36px;height:36px;border-radius:50%;background:var(--bg2);border:1px solid var(--copper);color:var(--copper);
+  font-family:var(--mono);font-weight:700;display:grid;place-items:center;font-size:15px}
+
+.task{list-style:none;padding:0;margin:14px 0}
+.task li{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px dashed var(--line);margin:0}
+.task input{width:20px;height:20px;margin-top:5px;accent-color:var(--copper);flex:none}
+.task label{color:var(--ink);cursor:pointer}
+.task input:checked + label{color:var(--mute);text-decoration:line-through}
+
+.script{border:1px solid var(--line);border-right:4px solid var(--copper);border-radius:10px;background:#0B0A09;margin:22px 0;overflow:hidden}
+.script-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid var(--line);background:#141110}
+.script-head .name{font-family:var(--mono);font-size:13px;color:var(--peach);direction:ltr}
+.script-head .where{font-size:13px;color:var(--mute)}
+.copy{font-family:var(--body);font-size:14px;font-weight:700;background:var(--copper);color:#1B0F08;border:0;border-radius:8px;padding:6px 14px;cursor:pointer;flex:none}
+.copy:hover{background:var(--peach)}
+.script pre{margin:0;padding:16px 18px;white-space:pre-wrap;font-family:var(--body);font-size:16px;line-height:1.7;color:#ECE5DB;overflow-x:auto}
+.script pre.code{font-family:var(--mono);font-size:14px;direction:ltr;text-align:left;white-space:pre}
+
+.tablewrap{overflow-x:auto;margin:18px 0}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th{font-family:var(--mono);font-size:12px;letter-spacing:2px;color:var(--copper);text-align:right;padding:10px 12px;border-bottom:1px solid var(--copper);font-weight:500}
+td{padding:12px;border-bottom:1px solid var(--line);color:var(--soft);vertical-align:top}
+td:first-child{font-family:var(--mono);color:var(--peach);white-space:nowrap}
+
+.gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:20px 0}
+.gloss div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;min-width:0}
+.gloss dt{font-weight:800;color:var(--gold);margin-bottom:4px}
+.gloss dd{margin:0;color:var(--soft);font-size:16px;line-height:1.6}
+
+.rules{list-style:none;padding:0;margin:20px 0;display:grid;gap:10px}
+.rules li{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:0;color:var(--soft)}
+.rules b{color:var(--gold)}
+
+details.quiz{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:22px 0}
+details.quiz summary{cursor:pointer;font-weight:700;color:var(--ink)}
+details.quiz ol{margin-top:14px}
+details.quiz .ans{color:var(--ok);font-weight:600}
+
+.gate{border:1px solid var(--copper);background:linear-gradient(135deg,#2A1A12,#15110F);border-radius:14px;padding:24px 24px 10px;margin:28px 0}
+.gate h4{color:var(--peach);font-size:21px;margin-bottom:6px}
+
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;margin-inline-start:8px;vertical-align:middle}
+.tag.must{background:var(--copper);color:#1B0F08}
+.tag.opt{background:var(--gold);color:#3A2A10}
+.tag.add{background:var(--add);color:#1B0F08}
+
+.toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--peach);color:#1B0F08;font-weight:700;padding:8px 18px;border-radius:999px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+.mcq{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:26px 0}
+.mcq-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px}
+.mcq-head h4{color:var(--peach);margin:0}
+.mcq-score{font-family:var(--mono);font-size:13px;color:var(--mute);direction:ltr}
+.mcq .q{padding:16px 0;border-top:1px solid var(--line)}
+.mcq .q:first-of-type{border-top:0}
+.mcq .qt{color:var(--ink);font-weight:700;margin:0 0 10px}
+.mcq .opts{display:grid;gap:8px}
+.mcq .opt{display:flex;gap:12px;align-items:center;width:100%;text-align:right;font:inherit;font-size:16px;color:var(--soft);background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer}
+.mcq .opt:hover:not(:disabled){border-color:var(--copper);color:var(--ink)}
+.mcq .opt .let{font-weight:800;color:var(--copper);min-width:22px}
+.mcq .opt:disabled{cursor:default}
+.mcq .opt.right{border-color:var(--ok);background:var(--okbg);color:var(--ink)}
+.mcq .opt.wrong{border-color:var(--no);background:var(--nobg);color:var(--no)}
+.mcq .fb{margin:10px 0 0;font-size:15px}
+.mcq .fb.good{color:var(--ok)} .mcq .fb.bad{color:var(--no)}
+.mcq .reset{font:inherit;font-size:14px;background:none;border:1px solid var(--line);color:var(--soft);border-radius:8px;padding:4px 12px;cursor:pointer}
+footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line);padding-top:20px}
+
+
+
+a.slink{color:var(--copper);text-decoration:underline dotted;text-underline-offset:3px;cursor:pointer}
+a.slink code{color:inherit}
+.stage-scripts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 6px;font-size:14px;color:var(--soft)}
+.stage-scripts a{display:inline-block;max-width:100%;overflow-wrap:anywhere;border:1px solid var(--line);border-radius:999px;padding:4px 12px;color:var(--peach);text-decoration:none;font-family:var(--mono);font-size:13px}
+.stage-scripts a:hover{border-color:var(--copper)}
+.script.flash{outline:3px solid var(--copper);outline-offset:4px;transition:outline-color 1.6s}
+.script .back{font-size:13px;color:var(--soft);margin-inline-start:8px;text-decoration:none}
+
+/* Keep designed book column (~760px) */
+body{margin:0;padding:24px 16px 80px;background:var(--bg,#110F0E);color:var(--ink,#F6F1EA)}
+.shell,.rail{display:none!important}
+main.stage-solo{max-width:760px;margin:0 auto}
+.stage{margin:0}
+.sf-back{display:inline-flex;margin-bottom:20px;padding:10px 18px;border-radius:999px;border:1px solid #3A2F28;background:#1E1916;color:#F8C98C;text-decoration:none;font-weight:700;font-size:14px}
+.sf-back:hover{border-color:#E58456;color:#FFE1B3}
+.mcq{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:26px 0}
+.mcq-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px}
+.mcq-head h4{color:var(--peach);margin:0}
+.mcq-score{font-family:var(--mono);font-size:13px;color:var(--mute);direction:ltr}
+.mcq .q{padding:16px 0;border-top:1px solid var(--line)}
+.mcq .q:first-of-type{border-top:0}
+.mcq .qt{color:var(--ink);font-weight:700;margin:0 0 10px}
+.mcq .opts{display:grid;gap:8px}
+.mcq .opt{display:flex;gap:12px;align-items:center;width:100%;text-align:right;font:inherit;font-size:16px;color:var(--soft);background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer}
+.mcq .opt:hover:not(:disabled){border-color:var(--copper);color:var(--ink)}
+.mcq .opt .let{font-weight:800;color:var(--copper);min-width:22px}
+.mcq .opt:disabled{cursor:default}
+.mcq .opt.right{border-color:var(--ok);background:var(--okbg);color:var(--ink)}
+.mcq .opt.wrong{border-color:var(--no);background:var(--nobg);color:var(--no)}
+.mcq .fb{margin:10px 0 0;font-size:15px}
+.mcq .fb.good{color:var(--ok)} .mcq .fb.bad{color:var(--no)}
+.mcq .reset{font:inherit;font-size:14px;background:none;border:1px solid var(--line);color:var(--soft);border-radius:8px;padding:4px 12px;cursor:pointer}
+</style>
+</head>
+<body>
+<a class="sf-back" href="/academy/sites/st-10">← חזרה לשיעור</a>
+<main class="stage-solo">
+<article class="stage" id="st10">
+    <div class="stage-head"><div class="stage-num">10</div><div><p class="eyebrow">Stage 10 / 54 · week 2–3</p><h2>מבנה דף נחיתה ממיר</h2></div></div>
+    <p class="goal"><strong>מטרה:</strong> להבין את סדר הסקציות שגורם לאנשים לפנות.</p>
+    <h3>◆ מה לומדים</h3>
+    <ul>
+      <li><strong>כל סקציה עונה על שאלה של הגולש:</strong> מה זה, למה אתה, איך זה עובד, כמה זה בטוח, ומה עכשיו.</li>
+      <li><strong><bdi>CTA</bdi> אחד ראשי</strong>, שחוזר על עצמו.</li>
+      <li>דף נחיתה = מטרה אחת. אתר תדמית = כמה מטרות.</li>
+    </ul>
+    <div class="box plain"><p class="label">In plain words · the page as a conversation</p>
+      <div class="tablewrap"><table>
+        <tr><th>הגולש שואל</th><th>הסקציה שעונה</th></tr>
+        <tr><td>"מה זה, וזה בשבילי?"</td><td>כותרת ראשית + כפתור (<bdi>Hero</bdi>)</td></tr>
+        <tr><td>"למה דווקא אתם?"</td><td>יתרונות / לפני ואחרי</td></tr>
+        <tr><td>"איך זה עובד?"</td><td>3–4 צעדים פשוטים</td></tr>
+        <tr><td>"אפשר לסמוך עליכם?"</td><td>הוכחות אמיתיות, שאלות נפוצות</td></tr>
+        <tr><td>"מה עושים עכשיו?"</td><td>כפתור אחרון חזק</td></tr>
+      </table></div>
+      <p>סקציה שלא עונה על שום שאלה — מוחקים.</p>
+    </div>
+    <div class="box plain"><p class="label">Pro knowledge · conversion basics</p>
+      <ul>
+        <li><strong><bdi>CRO</bdi></strong> = שיפור אחוז הפונים. אם 100 נכנסו ו-3 פנו, ההמרה היא 3%.</li>
+        <li><strong>שורת הרגעה מתחת לכפתור:</strong> "בלי התחייבות", "עונים תוך שעה" (רק אם נכון) — מורידה את החשש ללחוץ.</li>
+        <li><strong>טופס קצר:</strong> כל שדה נוסף מוריד פניות. שם + טלפון בדרך כלל מספיקים.</li>
+        <li><strong>בלי טריקים מזויפים:</strong> שעון ספירה לאחור מזויף או "נשארו 2 מקומות" שלא נכון — פוגעים באמון ובמוניטין.</li>
+        <li><strong>שאלות נפוצות = התנגדויות:</strong> כל שאלה ב-<bdi>FAQ</bdi> צריכה לפרק חשש אמיתי של לקוח ("כמה זמן זה לוקח?").</li>
+      </ul>
+    </div>
+    <div class="box plain"><p class="label">How to check it worked</p>
+      <ul>
+        <li>גוללים את הדף וסופרים: הכפתור הראשי מופיע לפחות 3 פעמים.</li>
+        <li>נותנים לחבר לגלוש 5 שניות ושואלים: מה העסק, ומה אמורים ללחוץ? אם ענה נכון — עובד.</li>
+      </ul>
+    </div>
+    <div class="dodont">
+      <div class="do"><h4>✓ עושים</h4><ul><li>מטרה אחת לדף</li><li><bdi>CTA</bdi> ראשי אחד שחוזר</li><li>כל סקציה = תשובה לשאלה</li></ul></div>
+      <div class="dont"><h4>✕ לא עושים</h4><ul><li>לא שמים כמה מטרות בדף נחיתה</li><li>אין סקציה "סתם למלא מקום"</li><li>לא <bdi>CTA</bdi> רק פעם אחת בתחתית</li></ul></div>
+    </div>
+    <h3>⧉ סקריפט ראשי</h3>
+    <p><span class="tag must">חובה</span> <code>shita-61</code> — "סקריפט דף נחיתה: ארכיטקטורה, פסיכולוגיית צרכנים ופיתוח להמרות". זה פרומפט ארוך שבנוי מ-4 מודולים (הטקסט המלא — למטה, ב"כל הסקריפטים של השלב"):</p>
+    <ol class="steps">
+      <li><strong>מודול א׳ · אסטרטגיה:</strong> מדביקים בריף, וה-<bdi>AI</bdi> מציע מבנה דף. <strong>עוצרים ובודקים.</strong></li>
+      <li><strong>מודול ב׳ · עיצוב וטקסטים:</strong> צבעים, פונטים וכל הטקסטים. <strong>עוצרים ובודקים.</strong></li>
+      <li><strong>מודול ג׳ · תנועה:</strong> אילו אנימציות ואיפה. <strong>עוצרים ובודקים.</strong></li>
+      <li><strong>מודול ד׳ · קוד:</strong> רק עכשיו בונים, סקציה אחר סקציה.</li>
+    </ol>
+    <p>בשלב הזה מריצים אותו על הדף משלב 9, ומאשרים כל מודול רק אחרי שקראת אותו.</p>
+    <div class="box plain"><p class="label">Bonus</p><p><span class="tag opt">בונוס</span> <code>shita-62</code> עד <code>shita-65</code> ממשיכים את אותה סדרה (פסיכולוגיה, טפסים, קמפיינים, מבקר המרות). לא חובה עכשיו.</p></div>
+        <h3>⧉ כל הסקריפטים של השלב · טקסט מלא</h3>
+    <p>כל הסקריפטים שהספר מצרף לשלב הזה, מילה במילה. מסומן מה חובה ומה בונוס לניסיון.</p>
+    <div class="script full"><div class="script-head"><span class="name">⧉ shita-61-nchyth-1-pvrmt-dp-nchyth</span><span class="where">📍 Cursor Agent · או Claude</span><button class="copy" type="button">העתק</button></div>
+<p class="script-tag"><span class="tag must">חובה</span> · טקסט מלא מהספר, בלי קיצור</p>
+<pre># סקריפט דף נחיתה - ארכיטקטורה, פסיכולוגיית צרכנים ופיתוח להמרות הנחיית-על (Mission Directive):
+1. מטרה: דף נחיתה שנועד להמיר טראפיק קנוי (PPC) ללידים או למכירות מהירות בשוק הישראלי.
+2. פסיכולוגיה והמרות (CRO): כל פיקסל נמדד. אנו מיישמים הוכחה חברתית, הפחתת חיכוך, והימנעות מהפסד.
+3. אפס טקטיקות שקר: ללא ספירה לאחור מזויפת או ביקורות מומצאות. כל הדחיפות/מחסור מתבססים על נתוני הלקוח האמיתיים בלבד.
+4. מובייל-פירסט ישראלי: תכנון ל-375px. טעינה מיידית, חסימת CLS, וכפתור פעולה דביק (Sticky CTA) שזמין תמיד במובייל אך לא חוסם קריאה.
+5. מיקרו-קופי חכם: כל CTA מקבל שורת הרגעה ("בלי ספאם", "ללא התחייבות"). ניסוח ניטרלי מגדרית ("להשארת פרטים").
+6. RTL ו-Bidi: תמיכה מוחלטת בעברית. שימוש בתכונות CSS לוגיות בלבד (padding-inline-start). כיווני אנימציה מותאמים לימין לשמאל.
+7. אבטחה (Security Baseline): טופס הלידים מאומת בשרת (Zod), כולל הגנת ספאם, ושגיאות ידידותיות למשתמש שאינן חושפות לוגיקת שרת. כלל הפעלה - חוק ברזל: הסקריפט מחולק ל-4 מודולים (א', ב', ג', ד'). אסור לעבור למודול ב' לפני סיום מודול א' וקבלת אישור מפורש ממני. אסור לכתוב אפילו שורת קוד אחת לפני מודול ד'. כל עבודה נעשית שלב-שלב. בסוף כל שלב תעדכן (וירטואלית) את קובץ PROJECT_BRIEF.md. ==================================================  מודול א' - תחקיר ואסטרטגיית המרה (CRO)  ==================================================  אני אדביק לך את "שאלון האפיון" שמולא ע"י הלקוח (הצעת הערך, קהל היעד, התנגדויות, הוכחות).
+1. מפה את התשובות והצג טבלת פערים: האם חסר מידע קריטי שמונע מאיתנו לפתור את אחת ההתנגדויות? שאל אותי רק עליו.
+2. מפת AIDA: תכנן את מבנה הדף לאישור:     - Hook: כותרת שפוגעת בכאב + תת-כותרת הצעה + CTA ראשי.     - Trust: לוגואים רצים (Marquee) או מספרי ברזל מיד אחרי ה-Hero.     - Problem/Solution: סקשן ה"לפני ואחרי" / גריד יתרונות תועלתיים.     - Objection Handling: אקורדיון FAQ שמפרק את ההתנגדויות מהשאלון. - Final Push: אזור תחתון חזק עם אלמנט דחיפות (אם יש כזה במציאות).
+3. עצור כאן! המתן לאישור שלי לפני מעבר למודול ב'. ==================================================  מודול ב' - ארט דיירקשן, מיקרו-קופי וטקסטים  ==================================================  רק לאחר אישורי למודול א':
+1. שפה עיצובית: הצע פלטת צבעים שמשדרת את האמון הנדרש (למשל: כחול כהה לביטחון/עו"ד, או צבעים חמים ללייפסטייל). בחר פונטים עבריים קריאים (Google Fonts). הגדר את ה-Design Tokens (רדיוסים, צללים).
+2. Copy Deck פסיכולוגי: כתוב את כל טקסט הדף (כותרות, פסקאות).
+3. מפת מיקרו-קופי לטופס: | שדה/כפתור | החשש של הגולש | טקסט הכפתור | שורת הרגעה מתחתיו |.
+4. עצור כאן! המתן לאישורי על הטקסטים והעיצוב לפני מעבר למודול ג'. ==================================================  מודול ג' - מערכת תנועה (Motion System) פונקציונלית  ==================================================  רק לאחר אישורי למודול ב':
+1. חוקי תנועה: בדף נחיתה התנועה משרתת הבנה, לא הסחה. חובה להשתמש ב-Framer Motion לכניסות רכות.
+2. מפת תנועה: הראה לי טבלה שמגדירה:     - טעינה ראשונית: ה-Hero נחשף מיד (LCP), אלמנטים משניים ב-Fade-in.     - חשיפה בגלילה: יתרונות (Bento Grid) צצים ב-Staggering קל.     - מיקרו-אינטראקציות: פידבק ברור בלחיצה על CTA (כיווץ ל-0.97 Scale), פתיחה חלקה של FAQ ללא קפיצות (AnimatePresence).
+3. עצור כאן! המתן לאישור שלי לפני מעבר למודול ד'. ================================================== מודול ד' - קידוד ופיתוח (Execution)  ==================================================  רק לאחר אישורי למודול ג', אתה נכנס לתפקיד Frontend Engineer לבניית המערכת ב-React/Next.js/Vite + Tailwind.
+1. קודד קודם את קבצי הליבה: Layout, Tailwind config (עם המשתנים הלוגיים ל-RTL).
+2. קודד סקשן אחר סקשן. אל תזרוק את כל הדף. שלח לי את קומפוננטת ה-Hero, המתן שאבדוק ואאשר, ואז עבור לסקשן הבא.
+3. טופס המרה (Form): בניית הטופס חובה לכלול React Hook Form + Zod לולידציית צד לקוח, ועיצוב שגיאות עדין (שדה הופך לאדום עם טקסט עזרה בעברית). התחל כעת: במודול א' בלבד. המתן שאדביק את ה-Brief של הלקוח מתשובות השאלון.</pre></div>
+    <div class="script full"><div class="script-head"><span class="name">⧉ shita-62-nchyth-2-mnva-hmrvt-psykvlvgyh-tchrvtyt-v-ux</span><span class="where">📍 Cursor Agent · או Claude</span><button class="copy" type="button">העתק</button></div>
+<p class="script-tag"><span class="tag opt">בונוס · לניסיון</span> · טקסט מלא מהספר, בלי קיצור</p>
+<pre># סקריפט 2 (Landing Page) - מנוע ניתוח פסיכולוגי, המרות וביקורת חיכוך הנחיית-על (Mission Directive):
+1. פסיכולוגיית מתחרים: נכנסים לראש של הלקוח ושל המתחרה. מה הלקוח מפחד ממנו? איפה המתחרה מאכזב? אנחנו בונים מסר שמנצל את החולשה הזו. טענות אמיתיות בלבד!
+2. שקיפות ואמון מוחלט: ללא טקטיקות מטעות. אין שעוני עצר מזויפים, אין ביקורות מומצאות. דחיפות מבוססת על נתונים אמיתיים של הלקוח בלבד. הוכחה חברתית תתבסס על היררכיית האמון (מ-Google Business ועד סמני אמון כלליים).
+3. מובייל-פירסט אגרסיבי: המטרה היא להמיר בטלפון. כפתור CTA דביק תמיד, אפס חסימות תוכן ב-10 השניות הראשונות. עברית ו-RTL מוקפדים.
+4. כיף לפני זמן שהייה: דף נחיתה צריך לתת פתרון ב-30 שניות, לא להחזיק את הלקוח בכוח.  כלל הפעלה - חוק ברזל:   הסקריפט מורכב מ-4 מודולים. ה-AI עוצר בסוף כל מודול, מבקש אישור, ורק אז ממשיך. אסור לכתוב קוד לפני מודול ד'. ================================================== מודול א' - תחקיר מתחרים ופסיכולוגיה (Competitor Mind Engine)  ==================================================  אני אזכיר לך את הנתונים מה-Brief (או אדביק חדשים). שאל אותי 2 שאלות בלבד:
+1. מי המתחרה המרכזי ומה התלונה הכי גדולה של לקוחות עליו?
+2. איזו הבטחה אמיתית אנחנו יכולים לתת שהמתחרה לא מעז לתת (אחריות כסף חזרה, זמינות 24/7)?  המתן לתשובותי. לאחר מכן, נסח לי 3 "מסרי טריז" (Wedge Messages) חדים לשימוש בכותרות. ==================================================  מודול ב' - The Cruel UX Auditor (בדיקת חיכוך בדף)  ==================================================  כנס לדמות של לקוח עצבני, עייף, עם טלפון ביד. נתח את ה-Wireframe שבנינו בסקריפט 1:
+1. חסימות אמון: האם חסרים פרטי עסק אמיתיים? האם התמונות נראות כמו סטוק זול (חוק 13)?
+2. עומס קוגניטיבי: האם יש קטע ארוך מדי שחוזר על עצמו? (חוק 18 - כל מקטע מרוויח את מקומו).
+3. חיכוך המרה: האם הטופס דורש יותר מדי שדות? הצע פתרונות לקיצור דרך.  הצג לי דו"ח אכזרי וקצר, והמתן לאישורי לתיקונים. ==================================================  מודול ג' - מנוע אמון והפחתת סיכון (Trust Engine)  ==================================================
+1. בהנחה שאין ללקוח מספיק ביקורות וידאו, בחר את ההוכחה החזקה ביותר מההיררכיה (מספרים מה-DB, תעודות מקצועיות, או אחריות "הפחתת סיכון" בולטת).
+2. נסח את המיקרו-קופי סביב הטופס וסביב סמני האמון.  המתן לאישורי. ================================================== מודול ד' - פיתוח מנועי ההמרה (Execution)  ==================================================  רק לאחר אישורי, קודד ושפר את הקומפוננטות הקיימות:
+1. הוסף קומפוננטת TrustBadges.jsx מתחת ל-Hero.
+2. עדכן את ה-LeadForm.jsx שיכלול ולידציית Zod מחמירה, הצגת שגיאות ב-RTL (רעידה עדינה בשגיאה), והגנת Rate Limit ב-Server Action.
+3. קודד StickyMobileButton.jsx.</pre></div>
+    <div class="script full"><div class="script-head"><span class="name">⧉ shita-63-nchyth-3-hgnt-tpsym-makbym-v-go-live</span><span class="where">📍 Cursor Agent · או Claude</span><button class="copy" type="button">העתק</button></div>
+<p class="script-tag"><span class="tag opt">בונוס · לניסיון</span> · טקסט מלא מהספר, בלי קיצור</p>
+<pre># סקריפט 3 (Landing Page) - הגנת טפסים, Tracking ו-Go Live הנחיית-על (Mission Directive):
+1. חומת הלידים (Lead Security): טופס הלידים הוא הלב של העסק. חובה להגן עליו עם Zod (שרת ולקוח), Turnstile/reCAPTCHA נסתר, ו-Rate Limiting ב-Server Actions למניעת הצפת SMS או ספאם.
+2. מדידה מדויקת: הטמעת Meta Pixel ו-GA4 חובה, מנוהלת נכון ללא שבירת ביצועי ה-LCP של הדף.
+3. SEO מקומי ו-OG: דף הנחיתה צריך להיראות מקצועי בשיתוף בוואטסאפ (תמונת Open Graph, תיאור מדויק) ולכלול סכמות LocalBusiness או Offer. כלל הפעלה - חוק ברזל:   עובדים מודול אחר מודול (א' ואז ב'). אסור לעבור שלב בלי אישור מפורש. ==================================================  מודול א' - תחקיר אבטחת טפסים ומעקבים ==================================================  שאל אותי:
+1. לאן נשלחים הלידים מ-Server Action (מייל, Webhook ל-Zapier/CRM)?
+2. איזה סוג הגנת ספאם להטמיע (Turnstile של Cloudflare או reCAPTCHA v3)?
+3. אילו קודי מעקב (Analytics/Pixels) נדרשים? מה הדומיין הסופי?  המתן לתשובותי, ולאחר מכן תכנן את ארכיטקטורת האבטחה ל-API. המתן לאישורי. ==================================================  מודול ב' - פיתוח הגנות, SEO והשקה (Execution)  ==================================================  רק לאחר אישורי למודול א':
+1. קודד את קובץ ה-Server Action לטופס: כלול ולידציית Zod מחמירה בשרת, סניטציה לטקסט החופשי, אימות ה-Token של ה-CAPTCHA מול ה-API החיצוני, ושליחה מאובטחת ל-CRM (ללא שרשור סודות ציבוריים).
+2. קודד את ה-layout.tsx כך שיכיל את התגית `&lt;meta name="format-detection" content="telephone=no"&gt;` ואת הגדרות ה-Metadata (Open Graph, Twitter).
+3. קודד את הטמעת ה-GA4/Pixel באמצעות `next/third-parties` נטען מאוחר (strategy="afterInteractive" או Worker).
+4. ספק לי צ'קליסט השקה מהיר (חיבור דומיין, SSL, בדיקת טופס מובייל).</pre></div>
+    <div class="script full"><div class="script-head"><span class="name">⧉ shita-64-nchyth-4-msyrh-kmpyynym-vrytyynr-avptymyztzyh</span><span class="where">📍 Cursor Agent · או Claude</span><button class="copy" type="button">העתק</button></div>
+<p class="script-tag"><span class="tag opt">בונוס · לניסיון</span> · טקסט מלא מהספר, בלי קיצור</p>
+<pre># סקריפט 4 (Landing Page) - מסירת מכונת לידים והכנה לקמפיין הנחיית-על (Mission Directive):
+1. מטרה: הלקוח צריך להבין איך לקבל את הלידים, ולהבין שהעבודה שלנו לא הסתיימה – עכשיו מודדים ומשפרים.
+2. פסיכולוגיית ריטיינר: דף נחיתה חייב A/B Testing, ניתוח הקלטות (Clarity) ותחזוקת שרת מהירה. זה הריטיינר שלנו.
+3. אבטחה בסיסית: הלקוח חייב להבין ממי להתעלם (הודעות ספאם) ואיך לשמור על הלידים שלו. כלל הפעלה: שואלים במודול א', מחכים, ומייצרים תוצרים במודול ב'. ==================================================  מודול א' - תחקיר השקת קמפיין  ================================================== שאל אותי:
+1. לאן מגיעים הלידים בפועל (מייל, גיליון, CRM) ומי בודק אותם?
+2. מהו סכום הריטיינר החודשי (SLA) לאירוח, אופטימיזציה של CRO וניתוח מפות חום?  המתן לתשובותי. ==================================================  מודול ב' - חבילת מסירה וריטיינר  ==================================================  לאחר שאענה, צור את התוצרים הבאים:
+1. הודעת 'המסירה' (Welcome Message): ברכה על עליית הדף לאוויר, הסבר קצר (2 משפטים) על איך בודקים את הלידים, והנחיה לעשות "טסט ליד" ראשון בעצמו.
+2. ערכת מדיה (Ad Copy): 2 פוסטים שיווקיים או טקסטים למודעות גוגל/פייסבוק שמושכים לדף הנחיתה, מבוססים על הכאב וההצעה שלקחנו בשלב האפיון.
+3. הצעת הריטיינר (CRO SLA Pitch): הודעה לשליחה בעוד שבוע. מסבירה ש"דף נחיתה זה אורגניזם חי", ומציעה את חבילת הניטור (Clarity, מהירות, שינויי טקסט קטנים להעלאת המרות).
+4. Case Study Skeleton: תבנית להכנה לפגישת האופטימיזציה בעוד חודש (מדדים: עלות לליד, יחס המרה, זמן שהייה).</pre></div>
+    <div class="script full"><div class="script-head"><span class="name">⧉ shita-65-nchyth-5-mbkr-hmrvt-tpsym-vabtcht-lydym</span><span class="where">📍 Cursor Agent · או Claude</span><button class="copy" type="button">העתק</button></div>
+<p class="script-tag"><span class="tag opt">בונוס · לניסיון</span> · טקסט מלא מהספר, בלי קיצור</p>
+<pre># סקריפט 5 (Landing Page) - ביקורת קפדנית של יחסי המרה (CRO), אבטחת טפסים ו-SEO הנחיית-על (Mission Directive) - חלה על כל המודולים בסקריפט:
+1. מטרה: דף נחיתה חייב להמיר מבקרים ללידים באחוזים גבוהים, לטעון מהר כטיל, ולהיות מוגן לחלוטין מספאם ובוטים מבלי לפגוע בחיכוך של משתמש אמיתי.
+2. פסיכולוגיה צרכנית ואמת: ללא שעוני עצר מזויפים או ספירות לאחור פיקטיביות. כל טענת דחיפות מבוססת אמת.
+3. מובייל-פירסט מחמיר: כפתור הנעה לפעולה (Sticky CTA) חייב להיות זמין תמיד במובייל במרחק אגודל, מבלי לכסות תוכן קריטי או את כפתור הוואטסאפ הצף.
+4. אבטחת צד שרת: טופס הלידים אינו מסתמך רק על ולידציית צד לקוח; הוא חייב לעבור דרך Server Action מאובטח עם Zod ו-CAPTCHA. כלל הפעלה: עובדים מודול אחר מודול. דוח הסטטוס מופק בפורמט הקבוע (✅ / ⚠️ / ❌ עם ראיה ותיקון נדרש). ==================================================  מודול א' - ארכיטקטורת CRO ופסיכולוגיית משתמש ==================================================  2.1 מבנה מודל AIDA מושלם: בדיקת ה-Wireframe והקוד. ה-Hero Section תופס את תשומת הלב מעל הקיפול עם כותרת כאב ותת-כותרת הצעה; מיד אחריו מופיעים סמני אמון והוכחה חברתית; בהמשך יתרונות תועלתיים, אקורדיון FAQ שמפרק התנגדויות, ו-Final CTA תחתון. אין מקטעים מיותרים או כפולים.  2.2 מיקרו-קופי תואם התנהגות: מתחת לכל כפתור CTA מופיעה שורת הרגעה קטנה וברורה (למשל: "ללא התחייבות", "הפרטים שלך נשארים מאובטחים"). כפתורים ניטרליים מגדרית ("להשארת פרטים", "לקבלת הצעה").  2.3 מובייל UX ומיקום אלמנטים: כפתור ה-Sticky CTA במובייל מוגדר נכון (z-index, padding תחתון למניעת הסתרת טקסט על ידי המקלדת או שולי המסך), וכפתור הוואטסאפ הצף אינו חוסם את כפתורי ההמרה המרכזיים.  2.4 היעדר חסימות והטעיות (חוק 8): אין פופ-אפ קופץ ב-10 השניות הראשונות לגלישה שמבריח את המשתמש. Exit-Intent מוצג לכל היותר פעם אחת ויחידה במצב נטישה. ==================================================  מודול ב' - אבטחת טפסים, ביצועים וטראקינג (AppSec &amp; CRO Tech)  ==================================================  2.5 ולידציית קלט קפדנית בשרת (Zod): קוד ה-Server Action של טופס הלידים מאמת את כל השדות מחדש בצד השרת באמצעות Zod (הגבלת אורך שם, פורמט טלפון ישראלי תקין, מייל חוקי). שגיאות מוצגות בצורה ידידותית בעברית RTL.  2.6 הגנה מפני ספאם ובוטים (Bot Protection): שילוב מנגנון הגנה (כמו Cloudflare Turnstile או reCAPTCHA v3 נסתר) לצד שדה Honeypot פנימי שמכשיל אוטומטית סורקי ספאם רשתיים.  2.7 אופטימיזציית טעינה ומעקבים (Performance &amp; Tracking): הטמעת GA4 ו-Meta Pixel מתבצעת בצורה שלא פוגעת בציון ה-LCP (שימוש בטעינה אסינכרונית מתקדמת, ללא חסימת ה-Main Thread). 2.8 תגיות מטא ושיתוף (Open Graph &amp; SEO): קיומן המלא של תגיות OG (כותרת, תיאור, תמונת שיתוף ייעודית באיכות גבוהה) כדי שכל שיתוף של דף הנחיתה בוואטסאפ או ברשתות ייראה מושלם ומקצועי.  2.9 סכמות נתונים מובנות (Structured Data): הזרקת סכמת JSON-LD מתאימה (כגון LocalBusiness, Offer או FAQPage) המאומתת בהצלחה בכלי הבדיקה של גוגל.</pre></div>
+
+    <h3>▲ משימה</h3>
+    <ul class="task" data-key="st10">
+      <li><input type="checkbox" id="t10a"><label for="t10a">להריץ את הסקריפט על הדף משלב 9</label></li>
+      <li><input type="checkbox" id="t10b"><label for="t10b">לכתוב ליד כל סקציה את השאלה שהיא עונה עליה</label></li>
+    </ul>
+    <div class="box green"><p class="label">✓ Done when</p><p>הדף מסודר לפי המבנה, ויש <bdi>CTA</bdi> אחד שחוזר לפחות 3 פעמים לאורך העמוד.</p></div>
+    <div class="mcq" data-quiz="st10"></div>
+  </article>
+</main>
+<div id="toast" class="toast" aria-live="polite"></div>
+<script src="/academy/book/book-quiz.js" defer></script>
+</body>
+</html>

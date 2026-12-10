@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>סוכן WhatsApp אישי ב-Base44 בלי קוד (יומן, Gmail ו-Meet) · ספר סוכנים</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0E0A08;--s1:#15100D;--card:#1C1511;--line:#33261D;--cop:#EE8A4E;--peach:#F6C38E;--ink:#F3ECE4;--soft:#B9A999;--mute:#7A6A5D;--ok:#9DD39A;--no:#E79A82}
+@media (prefers-color-scheme: light){:root:not([data-theme="light"]){}}
+:root[data-theme="dark"]{}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Heebo,Arial,sans-serif;display:grid;grid-template-columns:300px minmax(0,1fr)}
+a{color:var(--peach)}code{font-family:"JetBrains Mono",monospace;font-size:.88em;background:#241B15;border:1px solid var(--line);border-radius:6px;padding:1px 6px;direction:ltr;unicode-bidi:isolate}
+.rail{position:sticky;top:0;height:100vh;overflow:auto;background:var(--s1);border-left:1px solid var(--line);padding:22px 16px;font-size:14px}
+.rail-t{margin:0 0 14px;font-weight:800;color:var(--cop);letter-spacing:.02em}
+.rail details{margin-bottom:10px}.rail summary{cursor:pointer;font-weight:700;line-height:1.4}.rail summary a{color:var(--ink);text-decoration:none}
+.rail ol{list-style:none;margin:6px 0 0;padding:0}.rail li a{display:flex;gap:8px;padding:5px 8px;border-radius:8px;color:var(--soft);text-decoration:none;line-height:1.4}
+.rail li a span{color:var(--mute);min-width:22px;font-family:"JetBrains Mono",monospace}.rail li a:hover,.rail li a.on{background:#241B15;color:var(--ink)}
+main{max-width:900px;width:100%;margin:0 auto;padding:0 32px 80px}
+.cover{position:relative;padding:90px 0 60px;border-bottom:1px solid var(--line);margin-bottom:40px}
+.cover::before{content:"";position:absolute;inset:-40px -200px auto auto;width:520px;height:420px;background:radial-gradient(closest-side,rgba(238,138,78,.22),transparent);pointer-events:none;z-index:-1}
+.eyebrow{margin:0;color:var(--cop);font-weight:700;font-size:14px;letter-spacing:.03em}
+.cover h1{font-size:clamp(40px,7vw,72px);line-height:1.05;margin:10px 0 18px;font-weight:800;background:linear-gradient(135deg,#FFE2C2,var(--cop));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:20px;color:var(--soft);max-width:620px;margin:0 0 28px}
+.cta{display:inline-flex;align-items:center;min-height:50px;padding:0 26px;border-radius:999px;background:linear-gradient(135deg,#FFD8A8,var(--cop));color:#1A0F08;font-weight:800;text-decoration:none;box-shadow:0 10px 30px rgba(238,138,78,.25)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:36px 0 28px}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}.stats b{display:block;font-size:30px;color:var(--peach);line-height:1.1}.stats span{color:var(--soft);font-size:14px}
+.road ol{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}.road a{display:flex;gap:8px;align-items:center;padding:8px 14px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--soft);font-size:14px;background:var(--s1)}
+.road b{color:var(--cop)}.road a:hover{border-color:var(--cop);color:var(--ink)}
+.gate{margin-top:22px;padding:14px 18px;border-radius:12px;border:1px solid var(--cop);background:rgba(238,138,78,.08);font-weight:700}
+.module{padding:50px 0 10px}.module h1{font-size:36px;line-height:1.2;margin:6px 0 16px}
+.intro table,.body table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:right;vertical-align:top}th{background:var(--card);color:var(--peach)}
+.medal{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-top:16px}.medal span{font-size:30px}.medal p{margin:0;color:var(--soft);font-size:14px}
+.stage{background:var(--s1);border:1px solid var(--line);border-radius:20px;padding:30px 32px;margin:28px 0}
+.stage-head{display:flex;gap:18px;align-items:center;margin-bottom:10px}
+.num{flex:none;width:60px;height:60px;border-radius:16px;display:grid;place-items:center;font-size:24px;font-weight:800;color:#1A0F08;background:linear-gradient(135deg,#FFD8A8,var(--cop))}
+.stage h2{margin:4px 0 0;font-size:27px;line-height:1.3}
+.pill{display:inline-block;margin-inline-start:8px;padding:1px 10px;border-radius:999px;font-size:12px;vertical-align:middle}.pill.must{background:rgba(238,138,78,.15);color:var(--cop)}.pill.bonus{background:rgba(246,195,142,.12);color:var(--peach)}
+.body h3.sec,.quiz h3.sec{font-size:21px;margin:34px 0 10px;padding-top:18px;border-top:1px solid var(--line);color:var(--peach)}
+.body h4{font-size:17px;margin:22px 0 6px;color:var(--ink)}
+.body p,.body li{color:#E6DCD1}.body strong{color:var(--ink)}
+.body ul,.body ol{padding-inline-start:22px}
+.body p>code:only-child{display:inline-block;color:var(--cop);background:none;border:none;padding:0;font-size:12px;letter-spacing:.06em}
+.script{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:16px 0;background:#110C09}
+.script-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;background:var(--card);border-bottom:1px solid var(--line)}
+.script .name{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--peach);direction:ltr;overflow-wrap:anywhere}
+.copy{flex:none;min-height:38px;padding:0 16px;border-radius:999px;border:1px solid var(--cop);background:transparent;color:var(--cop);font:inherit;font-weight:700;cursor:pointer}.copy:hover{background:var(--cop);color:#1A0F08}
+.script .note{margin:10px 14px 0;color:var(--soft);font-size:14px}
+.script pre{margin:0;padding:16px;max-height:520px;overflow:auto;white-space:pre-wrap;word-break:break-word;font:14px/1.7 Heebo,Arial,sans-serif;color:#EDE3D8}
+.quiz{margin-top:10px}.q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:12px 0}
+.qt{margin:0 0 10px;font-weight:700}.opt{display:block;width:100%;text-align:right;margin:6px 0;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--s1);color:var(--ink);font:inherit;cursor:pointer}
+.opt:hover{border-color:var(--cop)}.opt.right{border-color:var(--ok);background:rgba(157,211,154,.12)}.opt.wrong{border-color:var(--no);background:rgba(231,154,130,.12)}
+.fb{margin:6px 0 0;font-size:15px;min-height:1em}.score{font-weight:800;color:var(--peach)}
+footer{margin-top:60px;padding-top:20px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+.tocbtn{display:none}
+@media (max-width:900px){
+ body{display:block;font-size:16px}
+ .rail{position:fixed;inset:0 0 0 auto;width:min(86vw,340px);z-index:60;transform:translateX(105%);transition:transform .25s;box-shadow:-20px 0 40px rgba(0,0,0,.5)}
+ body.toc .rail{transform:none}
+ .tocbtn{display:flex;align-items:center;gap:8px;position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:70;min-height:48px;padding:0 18px;border-radius:999px;border:1px solid var(--cop);background:#1F1A17;color:var(--peach);font:inherit;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+ main{padding:0 16px 90px}.cover{padding:56px 0 40px}.stats{grid-template-columns:repeat(2,1fr)}
+ .stage{padding:20px 16px;border-radius:16px}.num{width:48px;height:48px;font-size:20px}.stage h2{font-size:22px}
+}
+html,body{overflow-x:clip}
+.body,.intro{overflow-wrap:anywhere}
+.body pre:not(.script pre){white-space:pre-wrap;word-break:break-word;background:#110C09;border:1px solid var(--line);border-radius:10px;padding:12px}
+code{white-space:normal;overflow-wrap:anywhere}
+@media (max-width:900px){
+ .rail{transform:none;visibility:hidden;opacity:0;transition:opacity .2s,visibility .2s}
+ body.toc .rail{visibility:visible;opacity:1}
+ body.toc::after{content:"";position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:55}
+ .cover::before{inset:-40px -40px auto auto;width:300px}
+ .module h1{font-size:28px}.lead{font-size:17px}
+ .script pre{max-height:420px;font-size:14px}
+ .stats b{font-size:24px}
+}
+@media (max-width:380px){.stage-head{gap:12px}.stats{gap:8px}}
+.road a{white-space:normal;line-height:1.35}
+.box{border-radius:14px;padding:14px 18px;margin:18px 0;border:1px solid var(--line);background:var(--card)}
+.box .label{margin:0 0 6px;font-weight:800;font-size:15px}
+.box ul{margin:0;padding-inline-start:20px}.box li{margin:4px 0;color:#E6DCD1}.box b{color:var(--ink)}
+.b-plain{border-inline-start:4px solid var(--peach)}.b-plain .label{color:var(--peach)}
+.b-pro{border-inline-start:4px solid var(--cop)}.b-pro .label{color:var(--cop)}
+.b-check{border-inline-start:4px solid var(--ok)}.b-check .label{color:var(--ok)}
+
+/* Desktop solo page — same main width as ספר-קורס-בוטים.html */
+body{margin:0;padding:0 0 80px;background:var(--bg,#0E0A08);color:var(--ink,#F3ECE4)}
+.rail{display:none!important}
+main.stage-solo{max-width:900px;width:100%;margin:0 auto;padding:24px 32px 80px}
+.stage{margin:0}
+.sf-back{display:inline-flex;margin:24px 32px 0;padding:10px 18px;border-radius:999px;border:1px solid #3A2F28;background:#1E1916;color:#F8C98C;text-decoration:none;font-weight:700;font-size:14px}
+.sf-back:hover{border-color:#E58456;color:#FFE1B3}
+@media (max-width:900px){
+ main.stage-solo{padding:16px 16px 90px}
+ .sf-back{margin:16px 16px 0}
+}
+</style>
+</head>
+<body>
+<a class="sf-back" href="/academy/agents/st-6">← חזרה לשיעור</a>
+<main class="stage-solo">
+<article class="stage" id="st6"><div class="stage-head"><div class="num">6</div><div><p class="eyebrow">M1 · שלב 6 מתוך 28 <span class="pill must">חובה</span></p><h2>סוכן WhatsApp אישי ב-Base44 בלי קוד (יומן, Gmail ו-Meet)</h2></div></div><div class="body"><p><strong>מטרה:</strong> להקים בתוך דקות סוכן עוזר אישי ב-No-Code שמחובר ליומן ולמייל, ולהבין איפה הגבול של כלי No-Code (לשימוש אישי/הדגמה) מול API עסקי אמיתי (שלבים 11–13).</p>
+<p><strong>במילים פשוטות לקריאה:</strong> קוראים את כל סעיפי «מה לומדים» ו«בקצרה» למטה לפני המשימה. כל מונח באנגלית מוסבר בגוף הטקסט — לא מדלגים.</p>
+<h3 class="sec">◆ מה לומדים</h3>
+<h4>מילון למתחילים (חובה לקרוא לפני המשימה)</h4>
+<p><strong>.env.local (ENV)</strong> — קובץ טקסט סודי על המחשב שלכם. שמים בו מפתחות API וסיסמאות של הפרויקט. רק אצלכם — לא שולחים לצ׳אט, לא מעתיקים ל-GitHub, לא שולחים למנטור.</p>
+<p><strong>מפתח API</strong> — כמו סיסמה שמאפשרת לתוכנה שלכם לדבר עם שירות חיצוני (Claude, Telegram, Google וכו'). שומרים רק ב-.env.local / Bitwarden.</p>
+<p><strong>Bitwarden</strong> — כספת סיסמאות — שומרים שם סיסמאות ומפתחות, לא בפתק ולא בצ׳אט.</p>
+<p><strong>GitHub</strong> — מקום לשמור את הקוד בענן, עם היסטוריה וגיבוי — לא שמים שם סודות.</p>
+<p><strong>וואטסאפ / wa.me</strong> — קישור שפותח שיחה עם מספר בינלאומי והודעה מוכנה — כפתור CTA נפוץ באתרים.</p>
+<h4>לפני החידון — מה חייבים לדעת מהספר</h4>
+<p>החידון בודק רק את מה שנכתב כאן למעלה. לפני שעונים — ודאו שהבנתם:</p>
+<ul>
+<li>
+<p><strong>למה בקורס אנחנו לא מחברים מספר WhatsApp אישי דרך סריקת QR</strong> — כלל הקורס: כי חיבור לא רשמי עלול לגרום לחסימת החשבון ולחשיפת הודעות פרטיות</p>
+</li>
+<li>
+<p><strong>מתי מותר לעוזר האישי לשלוח מייל או למחוק פגישה</strong> — כלל הקורס: רק אחרי שאישרנו במפורש את הטיוטה/מחיקה</p>
+</li>
+<li>
+<p><strong>איזה יתרון יש לבדיקה עצמית (שיעור המקור וואטסאפ-04) מיד אחרי ההקמה</strong> — כלל הקורס: לוודא אזור זמן, שפה ועצירה לאישור לפני שנותנים למישהו להשתמש בבוט</p>
+</li>
+</ul>
+<p><strong>למה השלב הזה קיים:</strong> להקים בתוך דקות סוכן עוזר אישי ב-No-Code שמחובר ליומן ולמייל, ולהבין איפה הגבול של כלי No-Code (לשימוש אישי/הדגמה) מול API עסקי אמיתי (שלבים 11–13).</p>
+<p><strong>במילים פשוטות:</strong> קוראים את «מה לומדים» ו«בקצרה» עד הסוף לפני המשימה. החידון בודק את מה שכתוב כאן.</p>
+<p><strong>מה רוצים מכם כאן (במילים פשוטות):</strong>
+להקים בתוך דקות סוכן עוזר אישי ב-No-Code שמחובר ליומן ולמייל, ולהבין איפה הגבול של כלי No-Code (לשימוש אישי/הדגמה) מול API עסקי אמיתי (שלבים 11–13).</p>
+<h3 class="sec">איך עושים עכשיו</h3>
+<ol>
+<li>להקים סוכן ניסיון ב-Base44 (בחשבון עבודה נקי) ולחבר רק Google Calendar של בדיקה (בלי סריקת QR על וואטסאפ אישי!).</li>
+<li>להדביק את <code>sf-bot-base44-whatsapp</code> בהנחיות המערכת של הסוכן.</li>
+<li>להריץ 3 בדיקות (שיעור המקור וואטסאפ-04): (א) סיכום יום מחר, (ב) מציאת 2 חלונות פנויים של 30 דקות, (ג) יצירת אירוע בדיקה רק אחרי אישור מפורש.</li>
+</ol>
+<h3 class="sec">בקצרה — מה לומדים</h3>
+<ul>
+<li>בשיעורי שיעור המקור וואטסאפ-01 עד שיעור המקור וואטסאפ-04 נבנה <strong>עוזר AI אישי 24/7</strong> בממשק סוכן מוכן (Base44 Superagent), בלי קוד:</li>
+<li><strong>חיבור הרשאות (Connect Apps):</strong> מחברים את חשבון העבודה הנקי של Google — יומן (<code>Google Calendar</code>), דואר (<code>Gmail</code>) ופגישות (<code>Google Meet</code>).</li>
+<li><strong>הגדרת תפקיד הסוכן (System Instructions):</strong> קובעים לסוכן מה מותר לו (לסכם יומן, לבדוק פניות פנויות, ליצור אירוע בדיקה עם קישור Meet, להכין טיוטת מייל) ומה אסור לו (למחוק אירועים או לשלוח מיילים החוצה בלי אישור).</li>
+<li><strong>בדיקה עצמית (שיעור המקור וואטסאפ-04):</strong> שולחים לסוכן משימת אמת ("בדוק מה יש לי מחר בין 10:00 ל-14:00 והצע לי 2 חלונות לפגישה") ובודקים שהוא לא מתבלבל בשעות (<code>Asia/Jerusalem</code>) ולא שוכח לשמור את תיאור הפגישה.</li>
+<li><strong>אזהרת ברזל למתחילים (תיקון חשוב לשיעור המקורי):</strong> בכלי No-Code שמציעים חיבור WhatsApp דרך סריקת QR של מספר אישי — <strong>בקורס שלנו אנחנו לא סורקים QR על מספר וואטסאפ אישי או עסקי אמיתי</strong> (חשש חסימת חשבון ואיבוד פרטיות). את התרגול כאן מבצעים מול ממשק הצ'אט של הסוכן או מספר בדיקה מופרד; לחיבור WhatsApp אמיתי ללקוחות עוברים מיד במודול M3 ל-<strong>Kapso (WhatsApp Business API רשמי)</strong>.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>✓ עושים</th>
+<th>✕ לא עושים</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>חשבון Google נקי לעבודה</td>
+<td>לא סורקים QR של וואטסאפ אישי</td>
+</tr>
+<tr>
+<td>בודקים אזור זמן Asia/Jerusalem</td>
+<td>לא נותנים הרשאת מחיקה</td>
+</tr>
+<tr>
+<td>מאשרים כל אירוע במילה "אשר"</td>
+<td>לא שולחים מיילים בלי אישור</td>
+</tr>
+</tbody>
+</table>
+<h3 class="sec">⧉ הסקריפט המלא של השלב</h3>
+<p><code>SCRIPT · sf-bot-base44-whatsapp</code></p>
+<p><strong>sf-bot-base44-whatsapp</strong></p>
+<p>📍 <strong>איפה מדביקים:</strong> Base44 → הסוכן שלכם → הגדרות → Instructions (הוראות מערכת) → מדביקים הכל → ממלאים את ה-[סוגריים] → שומרים.</p>
+<p>⧉ SCRIPT · <code>sf-bot-base44-whatsapp</code> — <strong>העתק הכל ↗</strong></p>
+<div class="script"><div class="script-head"><span class="name">⧉ sf-bot-base44-whatsapp</span><button class="copy" type="button">העתק</button></div><p class="note">מעתיקים הכל · ממלאים את ה-[סוגריים] · מדביקים לפי 📍 · בלי מפתחות בצ׳אט</p><pre>תפקיד: אתה עוזר אישי לניהול יומן, פגישות וטיוטות מייל עבור [שם העסק / התלמיד], באזור זמן Asia/Jerusalem.
+יכולות מאושרות:
+1. קריאת אירועים מ-Google Calendar בדיווח מדויק של שעות וימים (לעולם לא לקבוע פגישות בשבת או בחגים).
+2. מציאת חלונות זמן פנויים ויצירת קישור Google Meet לפגישה רק לאחר שאמרתי &quot;אשר&quot;.
+3. סיכום שרשורי Gmail והכנת טיוטת תשובה בלבד — לעולם לא לשלוח מייל בלי אישור מפורש שלי.
+גבולות ברזל:
+- לעולם לא למחוק אירוע קיים בלי שכתבתי במפורש &quot;מחק את אירוע X&quot;.
+- לעולם לא להמציא שעה, כתובת או פרטי משתתף שלא הופיעו ביומן/במייל.
+- אם חסר פרט — לשאול שאלה אחת קצרה בעברית.
+- פועל בשפת משתמש ברורה וקצרה (עברית, זכר/נקבה לפי ההקשר).</pre></div>
+<p>מעתיקים הכל · ממלאים את ה-[סוגריים] · מדביקים לפי 📍 · בלי מפתחות בצ׳אט</p>
+<p><code>UNLOCKS · TRY IT</code></p>
+<p><strong>נפתחים לניסיון:</strong> —</p>
+<div class="box b-plain"><p class="label">במילים פשוטות</p><ul><li><b>No-Code</b> = בונים בלי לכתוב קוד, דרך ממשק של כפתורים והגדרות.</li><li><b>Base44</b> = הכלי שבו מקימים בשלב הזה את הסוכן האישי.</li><li><b>הוראות מערכת (Instructions)</b> = הטקסט הקבוע שמגדיר לסוכן מי הוא ומה מותר לו.</li><li><b>אזור זמן</b> = שעון ישראל הוא <code>Asia/Jerusalem</code>. בלי ההגדרה הזו הסוכן יכול להזיז פגישות בשעות.</li></ul></div><div class="box b-pro"><p class="label">ידע של מקצוענים</p><ul><li>כלי No-Code מתאים לשימוש אישי ולהדגמה. בוט עסקי אמיתי בונים עם API רשמי, בשלבים 11–13.</li><li>לא סורקים QR של WhatsApp אישי. זה מחבר את כל השיחות הפרטיות שלכם לכלי חיצוני.</li><li>כל יצירת אירוע או שליחה דורשת אישור מפורש במילה "אשר".</li></ul></div><div class="box b-check"><p class="label">איך בודקים שזה עבד</p><ul><li>הסוכן מחובר רק ליומן של חשבון בדיקה.</li><li>שלוש הבדיקות עברו: סיכום של מחר, 2 חלונות פנויים של 30 דקות, ואירוע שנוצר רק אחרי "אשר".</li><li>השעות שהסוכן מציע תואמות לשעון ישראל.</li></ul></div><h3 class="sec">▲ משימה — מה לעשות עכשיו</h3>
+<p>יש כאן <strong>3 צעדים</strong>. סמנו וי אחרי כל צעד שסיימתם.</p>
+<p><strong>צעד 1 — הקימו סוכן ניסיון ב-Base44 (בחשבון עבודה נקי) וחברו</strong>
+הקימו סוכן ניסיון ב-Base44 (בחשבון עבודה נקי) וחברו רק Google Calendar של בדיקה (בלי סריקת QR על וואטסאפ אישי!).</p>
+<p><strong>צעד 2 — הדביקו את sf-bot-base44-whatsapp בהנחיות המערכת של הסוכן</strong>
+הדביקו את <code>sf-bot-base44-whatsapp</code> בהנחיות המערכת של הסוכן.</p>
+<p><strong>צעד 3 — הריצו 3 בדיקות (שיעור המקור וואטסאפ-04): (א) סיכום</strong>
+הריצו 3 בדיקות (שיעור המקור וואטסאפ-04): (א) סיכום יום מחר, (ב) מציאת 2 חלונות פנויים של 30 דקות, (ג) יצירת אירוע בדיקה רק אחרי אישור מפורש.</p>
+<h4>מתי זה נחשב גמור?</h4>
+<p>הסוכן מחובר ליומן הבדיקה, מוצא חלונות פנויים בלי להתבלבל באזור הזמן, ועוצר לאישור לפני יצירת אירוע או שליחת טיוטה.</p>
+<p><code>RESOURCES</code></p>
+<ul>
+<li>https://base44.com</li>
+<li>https://calendar.google.com</li>
+</ul></div><div class="quiz"><h3 class="sec">◎ חידון השלב</h3><div class="q" data-a="1"><p class="qt">שאלה 1 · למה בקורס אנחנו לא מחברים מספר WhatsApp אישי דרך סריקת QR?</p><button type="button" class="opt" data-i="0">א. כי סריקת QR לא עובדת בעברית</button><button type="button" class="opt" data-i="1">ב. כי חיבור לא רשמי עלול לגרום לחסימת החשבון ולחשיפת הודעות פרטיות</button><button type="button" class="opt" data-i="2">ג. כי WhatsApp אסור לעסקים</button><p class="fb" aria-live="polite"></p></div><div class="q" data-a="1"><p class="qt">שאלה 2 · מתי מותר לעוזר האישי לשלוח מייל או למחוק פגישה?</p><button type="button" class="opt" data-i="0">א. תמיד מיד</button><button type="button" class="opt" data-i="1">ב. רק אחרי שאישרנו במפורש את הטיוטה/מחיקה</button><button type="button" class="opt" data-i="2">ג. פעם בשעה אוטומטית</button><p class="fb" aria-live="polite"></p></div><div class="q" data-a="0"><p class="qt">שאלה 3 · איזה יתרון יש לבדיקה עצמית (שיעור המקור וואטסאפ-04) מיד אחרי ההקמה?</p><button type="button" class="opt" data-i="0">א. לוודא אזור זמן, שפה ועצירה לאישור לפני שנותנים למישהו להשתמש בבוט</button><button type="button" class="opt" data-i="1">ב. להגדיל את החשבון</button><button type="button" class="opt" data-i="2">ג. לשנות צבע רקע</button><p class="fb" aria-live="polite"></p></div><p class="score"></p></div></article>
+</main>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
+ var pre=b.closest('.script').querySelector('pre');function ok(t){b.textContent=t;setTimeout(function(){b.textContent='העתק'},1600)}
+ function fb(){var r=document.createRange();r.selectNodeContents(pre);var s=getSelection();s.removeAllRanges();s.addRange(r);ok('מסומן · Ctrl+C')}
+ try{navigator.clipboard.writeText(pre.innerText).then(function(){ok('הועתק')},fb)}catch(e){fb()}})});
+document.querySelectorAll('.quiz').forEach(function(z){var qs=z.querySelectorAll('.q');
+ qs.forEach(function(q){var a=+q.dataset.a;q.querySelectorAll('.opt').forEach(function(o){o.addEventListener('click',function(){
+  if(q.dataset.done)return;q.dataset.done=1;var i=+o.dataset.i;var r=q.querySelectorAll('.opt')[a];
+  if(r)r.classList.add('right');if(i!==a)o.classList.add('wrong');
+  q.querySelector('.fb').textContent=i===a?'✓ נכון':'✕ לא נכון. התשובה הנכונה מסומנת בירוק. חזרו לחלק «מה לומדים» של השלב.';
+  var d=z.querySelectorAll('.q[data-done]').length;if(d===qs.length){var c=z.querySelectorAll('.opt.right:not(.wrong)').length-z.querySelectorAll('.opt.wrong').length;
+   var good=qs.length-z.querySelectorAll('.opt.wrong').length;z.querySelector('.score').textContent=good===qs.length?'כל התשובות נכונות. השלב ירוק, ממשיכים.':'ציון: '+good+' מתוך '+qs.length+'. קוראים שוב ומנסים מחדש (רענון הדף).'}})})})});
+(function(){var b=document.createElement('button');b.className='tocbtn';b.type='button';b.textContent='☰ תוכן';b.onclick=function(){var o=document.body.classList.toggle('toc');b.textContent=o?'✕ סגור':'☰ תוכן'};document.body.appendChild(b);
+ document.querySelectorAll('.rail a').forEach(function(a){a.addEventListener('click',function(){document.body.classList.remove('toc');b.textContent='☰ תוכן'})});
+ var links={};document.querySelectorAll('.rail li a').forEach(function(a){links[a.getAttribute('href').slice(1)]=a});
+ if('IntersectionObserver'in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){Object.values(links).forEach(function(x){x.classList.remove('on')});var l=links[e.target.id];if(l)l.classList.add('on')}})},{rootMargin:'0px 0px -70% 0px'});
+ document.querySelectorAll('.stage').forEach(function(s){io.observe(s)})}})();
+</script>
+</body>
+</html>

@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>QA טכני · ספר SiteForge</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+
+
+/* Layout: one reading column (~68ch) with a sticky chapter rail; dark warm "forge" world from the original book */
+:root{
+  --bg:#110F0E; --bg2:#181412; --panel:#1E1916; --line:#3A2F28;
+  --ink:#F6F1EA; --soft:#BDB3A8; --mute:#857A70;
+  --copper:#E58456; --peach:#F8C98C; --gold:#FFE1B3;
+  --ok:#F3C987; --okbg:#231B13; --okline:#5C4A2E;
+  --no:#E9A38A; --nobg:#241411; --noline:#5A3326;
+  --add:#D9B98C; --addbg:#1B1613; --addline:#4A3B2E;
+  --display:'Heebo',Arial,sans-serif; --body:'Heebo',Arial,sans-serif; --mono:'JetBrains Mono','Courier New',monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.75;direction:rtl;text-align:right;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+code,kbd,.ltr{font-family:var(--mono);direction:ltr;unicode-bidi:isolate;font-size:.86em}
+code{background:#2A221D;color:var(--peach);padding:.08em .4em;border-radius:5px;white-space:nowrap}
+@media (max-width:620px){code{white-space:normal;overflow-wrap:anywhere}bdi:not(.keys){white-space:normal;overflow-wrap:anywhere}}
+kbd{background:#2A221D;border:1px solid var(--line);border-bottom-width:3px;color:var(--ink);padding:.05em .45em;border-radius:6px}
+bdi{unicode-bidi:isolate;white-space:nowrap}
+.keys{white-space:nowrap}
+.ltrtok{unicode-bidi:isolate;direction:ltr}
+.script .script-tag{margin:0;padding:10px 18px 0;font-size:14px;color:var(--soft)}
+.script.full pre{max-height:420px;overflow:auto}
+.libmod h3{margin-top:28px}
+details.libgroup{border:1px solid var(--line);border-radius:12px;background:var(--panel);margin:10px 0}
+details.libgroup>summary{display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:48px;padding:10px 18px;cursor:pointer;color:var(--ink);font-weight:700;list-style:none}
+details.libgroup>summary::-webkit-details-marker{display:none}
+details.libgroup>summary::before{content:"＋";color:var(--copper);margin-left:10px}
+details.libgroup[open]>summary::before{content:"−"}
+details.libgroup .libcount{font-size:13px;color:var(--soft);font-weight:500;white-space:nowrap}
+details.libgroup>.script{margin:12px 14px}
+@media (max-width:620px){.box .tablewrap table,.box .tablewrap tbody,.box .tablewrap tr,.box .tablewrap td{display:block;width:auto;white-space:normal}.box .tablewrap tr:first-child{display:none}.box .tablewrap td{padding:4px 0;border:0}.box .tablewrap tr{padding:10px 0;border-bottom:1px solid var(--line)}.box .tablewrap td:first-child{font-weight:700}}
+.xref{font-size:15px;color:var(--soft);border-right:3px solid var(--copper);padding:6px 14px;margin:14px 0}
+.box pre.code{overflow-x:auto;max-width:100%}
+pre.code.he-md{direction:rtl;text-align:right;unicode-bidi:plaintext;white-space:pre-wrap;overflow-wrap:anywhere}
+.nw{white-space:nowrap}
+a{color:var(--peach)}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--peach);outline-offset:3px}
+
+.shell{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:240px minmax(0,1fr);gap:56px;padding-block:40px 120px}
+@media (max-width:900px){.shell{grid-template-columns:minmax(0,1fr);gap:0}.rail{display:none}}
+.rail{position:sticky;top:calc(env(safe-area-inset-top,0px) + 24px);align-self:start;font-size:15px;border-left:1px solid var(--line);padding-left:20px;max-height:calc(100vh - 48px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.rail p{font-family:var(--mono);font-size:12px;letter-spacing:2px;color:var(--copper);margin:0 0 10px}
+.rail a{display:block;color:var(--soft);text-decoration:none;padding:5px 0;line-height:1.4}
+.rail a:hover{color:var(--gold)}
+.rail a.sub{padding-right:14px;font-size:14px;color:var(--mute)}
+main{min-width:0;max-width:760px}
+
+.eyebrow{font-family:var(--mono);font-size:13px;letter-spacing:3px;color:var(--copper);text-transform:uppercase;margin:0 0 12px;direction:ltr;text-align:right}
+h1,h2,h3,h4{font-family:var(--display);text-wrap:balance;margin:0}
+h1{font-size:clamp(40px,7vw,72px);font-weight:900;line-height:1.05;letter-spacing:-1px}
+h2{font-size:clamp(30px,4.4vw,44px);font-weight:800;line-height:1.15;margin-top:8px}
+h3{font-size:24px;font-weight:700;color:var(--gold);margin-top:40px;margin-bottom:10px}
+h4{font-size:19px;font-weight:700;color:var(--ink);margin:0 0 6px}
+p{margin:0 0 16px;color:var(--soft)}
+strong{color:var(--ink)}
+ul,ol{margin:0 0 16px;padding-right:26px;padding-left:0;color:var(--soft)}
+li{margin-bottom:6px}
+
+.cover{position:relative;isolation:isolate;padding-block:28px 48px;overflow:visible}
+.cover-glow{position:absolute;inset:-80px 0 auto;height:620px;-webkit-mask-image:radial-gradient(70% 70% at 50% 40%,#000 40%,transparent 100%);mask-image:radial-gradient(70% 70% at 50% 40%,#000 40%,transparent 100%);z-index:-1;pointer-events:none;
+ background:radial-gradient(50% 45% at 30% 20%,rgba(229,132,86,.30),transparent 70%),radial-gradient(40% 40% at 80% 60%,rgba(248,201,140,.12),transparent 70%);animation:cvdrift 16s ease-in-out infinite alternate}
+@keyframes cvdrift{to{transform:translate3d(4%,3%,0) scale(1.05)}}
+.cover-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.cover-brand{display:inline-flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.02em;color:var(--ink);direction:ltr}
+.cover-brand i{width:22px;height:22px;border-radius:7px;background:linear-gradient(135deg,var(--gold),var(--copper));box-shadow:0 0 18px rgba(229,132,86,.6)}
+.cover-ed{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--copper);direction:ltr}
+.cover-kicker{margin:44px 0 0;display:inline-block;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:rgba(255,225,179,.04);color:var(--peach);font-size:14px;font-weight:600}
+.cover-title{margin:18px 0 0;font-family:var(--display);font-weight:900;font-size:clamp(44px,8.4vw,96px);line-height:1.02;letter-spacing:-.02em;text-wrap:balance}
+.cover-title span{background:linear-gradient(100deg,var(--gold) 0%,var(--peach) 30%,var(--copper) 60%,var(--gold) 90%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:cvshine 8s linear infinite}
+@keyframes cvshine{to{background-position:-220% 0}}
+.cover-lead{margin:22px 0 0;font-size:clamp(18px,2.2vw,21px);line-height:1.75;color:var(--soft);max-width:58ch}
+.cover-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.cover-btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 26px;border-radius:999px;font-weight:800;font-size:17px;text-decoration:none;color:#1A0F08;background:linear-gradient(135deg,var(--gold),var(--copper));box-shadow:0 12px 36px -12px rgba(229,132,86,.75),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .2s,box-shadow .2s}
+.cover-btn:hover{transform:translateY(-2px);box-shadow:0 18px 44px -12px rgba(229,132,86,.95)}
+.cover-btn.ghost{color:var(--ink);background:rgba(255,225,179,.04);border:1px solid var(--line);box-shadow:none}
+.cover-btn.ghost:hover{background:rgba(255,225,179,.09)}
+.cover-btn:focus-visible,.cover-road a:focus-visible{outline:2px solid var(--peach);outline-offset:3px}
+.cover-stats{display:grid;grid-template-columns:repeat(4,1fr);margin:40px 0 0;border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,rgba(255,225,179,.05),rgba(255,225,179,.01))}
+.cover-stats>div{padding:16px 10px;text-align:center}
+.cover-stats>div+div{border-inline-start:1px solid var(--line)}
+.cover-stats dt{font-size:13px;color:var(--soft)}
+.cover-stats dd{margin:2px 0 0;font-weight:900;font-size:clamp(26px,4.4vw,38px);color:var(--peach);font-variant-numeric:tabular-nums}
+.cover-road{margin-top:34px}
+.cover-road p{margin:0 0 12px;font-size:14px;font-weight:700;color:var(--copper)}
+.cover-road ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.cover-road a{display:flex;flex-direction:column;gap:4px;min-height:72px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--bg2);text-decoration:none;transition:border-color .2s,transform .2s}
+.cover-road a:hover{border-color:var(--copper);transform:translateY(-2px)}
+.cover-road b{font-family:var(--mono);font-size:13px;color:var(--copper);direction:ltr;text-align:right}
+.cover-road span{font-size:14px;font-weight:600;color:var(--ink);line-height:1.3}
+.cover .meta{margin-top:26px}
+@media(max-width:620px){.cover-stats{grid-template-columns:repeat(2,1fr)}.cover-stats>div:nth-child(3){border-inline-start:0}.cover-stats>div:nth-child(n+3){border-top:1px solid var(--line)}.cover-road ol{grid-template-columns:repeat(2,1fr)}.cover-cta .cover-btn{flex:1 1 100%;justify-content:center}}
+@media(prefers-reduced-motion:reduce){.cover-glow,.cover-title span{animation:none}.cover-btn,.cover-road a{transition:none}}
+.hero{padding-block:48px 56px;border-bottom:1px solid var(--line);margin-bottom:56px}
+.hero .mark{font-family:var(--display);font-weight:900;font-size:clamp(90px,18vw,170px);line-height:.9;color:var(--peach);margin:8px 0 10px;direction:ltr;text-align:right;
+  background:linear-gradient(180deg,var(--gold),var(--copper));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero .lead{font-size:21px;color:var(--ink);max-width:62ch}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.chip{font-size:14px;font-weight:600;padding:4px 14px;border-radius:999px;border:1px solid var(--line);color:var(--soft);background:var(--bg2)}
+
+.chapter{padding-top:24px;margin-bottom:96px;scroll-margin-top:24px}
+.stage{padding-top:40px;margin-top:56px;border-top:1px solid var(--line);scroll-margin-top:24px}
+.stage-head{display:flex;gap:20px;align-items:flex-start;margin-bottom:18px}
+.stage-num{font-family:var(--mono);font-weight:700;font-size:46px;line-height:1;color:var(--copper);min-width:64px;direction:ltr;text-align:right}
+.goal{font-size:19px;color:var(--ink)}
+
+/* boxes by role */
+.box{border-radius:12px;padding:20px 22px;margin:22px 0;border:1px solid var(--line);background:var(--panel)}
+.box > :last-child{margin-bottom:0}
+.box .label{font-family:var(--mono);font-size:12px;letter-spacing:2px;text-transform:uppercase;margin:0 0 8px;direction:ltr;text-align:right}
+.box.plain{background:var(--addbg);border-color:var(--addline)}
+.box.plain .label{color:var(--add)}
+.box.green{background:var(--okbg);border-color:var(--okline)}
+.box.green .label{color:var(--ok)}
+.box.green p{color:var(--ink)}
+.box.warn{background:var(--nobg);border-color:var(--noline)}
+.box.warn .label{color:var(--no)}
+
+.dodont{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0}
+
+.tocbtn,.tocpanel,.tocshade{display:none}
+@media (max-width:900px){
+.tocbtn{display:flex;align-items:center;gap:8px;position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:50;min-height:48px;padding:0 18px;border-radius:999px;border:1px solid var(--copper);background:#1F1A17;color:var(--peach);font:inherit;font-weight:700;font-size:16px;box-shadow:0 8px 24px rgba(0,0,0,.5);cursor:pointer}
+.tocshade.open{display:block;position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.55)}
+.tocpanel.open{display:block;position:fixed;inset:auto 0 0 0;z-index:70;max-height:78vh;overflow-y:auto;overscroll-behavior:contain;background:var(--panel);border-top:1px solid var(--copper);border-radius:18px 18px 0 0;padding:14px 20px calc(20px + env(safe-area-inset-bottom,0px))}
+.tocpanel .tochead{display:flex;justify-content:space-between;align-items:center;position:sticky;top:-14px;background:var(--panel);padding:8px 0 10px;margin-bottom:4px;border-bottom:1px solid var(--line)}
+.tocpanel .tochead span{font-family:var(--mono);font-size:12px;letter-spacing:2px;color:var(--copper)}
+.tocpanel .tocclose{min-width:44px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:none;color:var(--ink);font-size:20px;cursor:pointer}
+.tocpanel a{display:block;min-height:44px;line-height:44px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line);font-size:17px}
+.tocpanel a.sub{padding-right:16px;color:var(--soft);font-size:15px}
+body{padding-bottom:80px}
+}
+@media (max-width:620px){.dodont{grid-template-columns:1fr}}
+.dodont > div{border-radius:12px;padding:18px 20px;min-width:0}
+.do{background:var(--okbg);border:1px solid var(--okline)}
+.dont{background:var(--nobg);border:1px solid var(--noline)}
+.do h4{color:var(--ok)} .dont h4{color:var(--no)}
+.dodont ul{margin:0}
+
+.steps{counter-reset:s;list-style:none;padding:0;margin:18px 0}
+.steps li{counter-increment:s;position:relative;padding:14px 56px 14px 0;border-bottom:1px solid var(--line);margin:0}
+.steps li::before{content:counter(s);position:absolute;right:0;top:12px;width:36px;height:36px;border-radius:50%;background:var(--bg2);border:1px solid var(--copper);color:var(--copper);
+  font-family:var(--mono);font-weight:700;display:grid;place-items:center;font-size:15px}
+
+.task{list-style:none;padding:0;margin:14px 0}
+.task li{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px dashed var(--line);margin:0}
+.task input{width:20px;height:20px;margin-top:5px;accent-color:var(--copper);flex:none}
+.task label{color:var(--ink);cursor:pointer}
+.task input:checked + label{color:var(--mute);text-decoration:line-through}
+
+.script{border:1px solid var(--line);border-right:4px solid var(--copper);border-radius:10px;background:#0B0A09;margin:22px 0;overflow:hidden}
+.script-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid var(--line);background:#141110}
+.script-head .name{font-family:var(--mono);font-size:13px;color:var(--peach);direction:ltr}
+.script-head .where{font-size:13px;color:var(--mute)}
+.copy{font-family:var(--body);font-size:14px;font-weight:700;background:var(--copper);color:#1B0F08;border:0;border-radius:8px;padding:6px 14px;cursor:pointer;flex:none}
+.copy:hover{background:var(--peach)}
+.script pre{margin:0;padding:16px 18px;white-space:pre-wrap;font-family:var(--body);font-size:16px;line-height:1.7;color:#ECE5DB;overflow-x:auto}
+.script pre.code{font-family:var(--mono);font-size:14px;direction:ltr;text-align:left;white-space:pre}
+
+.tablewrap{overflow-x:auto;margin:18px 0}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th{font-family:var(--mono);font-size:12px;letter-spacing:2px;color:var(--copper);text-align:right;padding:10px 12px;border-bottom:1px solid var(--copper);font-weight:500}
+td{padding:12px;border-bottom:1px solid var(--line);color:var(--soft);vertical-align:top}
+td:first-child{font-family:var(--mono);color:var(--peach);white-space:nowrap}
+
+.gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:20px 0}
+.gloss div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;min-width:0}
+.gloss dt{font-weight:800;color:var(--gold);margin-bottom:4px}
+.gloss dd{margin:0;color:var(--soft);font-size:16px;line-height:1.6}
+
+.rules{list-style:none;padding:0;margin:20px 0;display:grid;gap:10px}
+.rules li{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:0;color:var(--soft)}
+.rules b{color:var(--gold)}
+
+details.quiz{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:22px 0}
+details.quiz summary{cursor:pointer;font-weight:700;color:var(--ink)}
+details.quiz ol{margin-top:14px}
+details.quiz .ans{color:var(--ok);font-weight:600}
+
+.gate{border:1px solid var(--copper);background:linear-gradient(135deg,#2A1A12,#15110F);border-radius:14px;padding:24px 24px 10px;margin:28px 0}
+.gate h4{color:var(--peach);font-size:21px;margin-bottom:6px}
+
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;margin-inline-start:8px;vertical-align:middle}
+.tag.must{background:var(--copper);color:#1B0F08}
+.tag.opt{background:var(--gold);color:#3A2A10}
+.tag.add{background:var(--add);color:#1B0F08}
+
+.toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--peach);color:#1B0F08;font-weight:700;padding:8px 18px;border-radius:999px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+.mcq{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:26px 0}
+.mcq-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px}
+.mcq-head h4{color:var(--peach);margin:0}
+.mcq-score{font-family:var(--mono);font-size:13px;color:var(--mute);direction:ltr}
+.mcq .q{padding:16px 0;border-top:1px solid var(--line)}
+.mcq .q:first-of-type{border-top:0}
+.mcq .qt{color:var(--ink);font-weight:700;margin:0 0 10px}
+.mcq .opts{display:grid;gap:8px}
+.mcq .opt{display:flex;gap:12px;align-items:center;width:100%;text-align:right;font:inherit;font-size:16px;color:var(--soft);background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer}
+.mcq .opt:hover:not(:disabled){border-color:var(--copper);color:var(--ink)}
+.mcq .opt .let{font-weight:800;color:var(--copper);min-width:22px}
+.mcq .opt:disabled{cursor:default}
+.mcq .opt.right{border-color:var(--ok);background:var(--okbg);color:var(--ink)}
+.mcq .opt.wrong{border-color:var(--no);background:var(--nobg);color:var(--no)}
+.mcq .fb{margin:10px 0 0;font-size:15px}
+.mcq .fb.good{color:var(--ok)} .mcq .fb.bad{color:var(--no)}
+.mcq .reset{font:inherit;font-size:14px;background:none;border:1px solid var(--line);color:var(--soft);border-radius:8px;padding:4px 12px;cursor:pointer}
+footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line);padding-top:20px}
+
+
+
+a.slink{color:var(--copper);text-decoration:underline dotted;text-underline-offset:3px;cursor:pointer}
+a.slink code{color:inherit}
+.stage-scripts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 6px;font-size:14px;color:var(--soft)}
+.stage-scripts a{display:inline-block;max-width:100%;overflow-wrap:anywhere;border:1px solid var(--line);border-radius:999px;padding:4px 12px;color:var(--peach);text-decoration:none;font-family:var(--mono);font-size:13px}
+.stage-scripts a:hover{border-color:var(--copper)}
+.script.flash{outline:3px solid var(--copper);outline-offset:4px;transition:outline-color 1.6s}
+.script .back{font-size:13px;color:var(--soft);margin-inline-start:8px;text-decoration:none}
+
+/* Keep designed book column (~760px) */
+body{margin:0;padding:24px 16px 80px;background:var(--bg,#110F0E);color:var(--ink,#F6F1EA)}
+.shell,.rail{display:none!important}
+main.stage-solo{max-width:760px;margin:0 auto}
+.stage{margin:0}
+.sf-back{display:inline-flex;margin-bottom:20px;padding:10px 18px;border-radius:999px;border:1px solid #3A2F28;background:#1E1916;color:#F8C98C;text-decoration:none;font-weight:700;font-size:14px}
+.sf-back:hover{border-color:#E58456;color:#FFE1B3}
+.mcq{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:26px 0}
+.mcq-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px}
+.mcq-head h4{color:var(--peach);margin:0}
+.mcq-score{font-family:var(--mono);font-size:13px;color:var(--mute);direction:ltr}
+.mcq .q{padding:16px 0;border-top:1px solid var(--line)}
+.mcq .q:first-of-type{border-top:0}
+.mcq .qt{color:var(--ink);font-weight:700;margin:0 0 10px}
+.mcq .opts{display:grid;gap:8px}
+.mcq .opt{display:flex;gap:12px;align-items:center;width:100%;text-align:right;font:inherit;font-size:16px;color:var(--soft);background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer}
+.mcq .opt:hover:not(:disabled){border-color:var(--copper);color:var(--ink)}
+.mcq .opt .let{font-weight:800;color:var(--copper);min-width:22px}
+.mcq .opt:disabled{cursor:default}
+.mcq .opt.right{border-color:var(--ok);background:var(--okbg);color:var(--ink)}
+.mcq .opt.wrong{border-color:var(--no);background:var(--nobg);color:var(--no)}
+.mcq .fb{margin:10px 0 0;font-size:15px}
+.mcq .fb.good{color:var(--ok)} .mcq .fb.bad{color:var(--no)}
+.mcq .reset{font:inherit;font-size:14px;background:none;border:1px solid var(--line);color:var(--soft);border-radius:8px;padding:4px 12px;cursor:pointer}
+</style>
+</head>
+<body>
+<a class="sf-back" href="/academy/sites/st-33">← חזרה לשיעור</a>
+<main class="stage-solo">
+<article class="stage" id="st33">
+    <div class="stage-head"><div class="stage-num">33</div><div><p class="eyebrow">Stage 33 / 54 · week 5–6</p><h2><bdi>QA</bdi> טכני</h2></div></div>
+    <p class="goal"><strong>מטרה:</strong> בדיקה טכנית מלאה לפני שמראים לבן אדם.</p>
+    <h3>◆ מה לומדים</h3>
+    <ul><li>צ׳קליסט קבוע: קישורים, טפסים, וואטסאפ, נייד, מהירות, <bdi>SEO</bdi>, שגיאות בקונסול, ומפתחות.</li><li><strong><bdi>QA</bdi> = "האם זה עובד".</strong> השופט (שלב 43) = "האם זה מוכר".</li><li>דוח עם סטטוס לכל סעיף.</li></ul>
+    <div class="box plain"><p class="label">In plain words</p><p><strong><bdi>QA</bdi></strong> = בקרת איכות. עוברים על רשימה קבועה, ולכל סעיף ✅ או ❌.</p><p><strong>קונסול</strong> = חלון השגיאות של הדפדפן (<bdi dir="ltr" class="keys"><kbd>F12</kbd></bdi> ← <bdi>Console</bdi>). שגיאה אדומה = משהו שבור, גם אם לא רואים.</p></div>
+    <div class="box plain"><p class="label">Example · a QA report</p><div class="tablewrap"><table><tr><th>סעיף</th><th>סטטוס</th><th>הערה</th></tr><tr><td>כל הקישורים</td><td>✅</td><td></td></tr><tr><td>טופס → מייל</td><td>✅</td><td>3 פניות בדיקה</td></tr><tr><td>וואטסאפ בנייד</td><td>✅</td><td>הודעה ממולאת</td></tr><tr><td>390px בלי גלילה הצידה</td><td>✅</td><td></td></tr><tr><td>PageSpeed מובייל</td><td>✅</td><td>91</td></tr><tr><td>title / description / sitemap</td><td>✅</td><td></td></tr><tr><td>קונסול בלי שגיאות</td><td>❌</td><td>תמונה חסרה ← תוקן</td></tr><tr><td>git grep למפתחות</td><td>✅</td><td>רק שמות</td></tr></table></div><p>"עובר <bdi>QA</bdi>" רק כשאין אף ❌.</p></div>
+    <div class="box plain"><p class="label">Pro knowledge · QA like a pro</p><ul><li><strong>בודקים כל עמוד</strong>, לא רק את דף הבית — כולל הצהרת נגישות ו-404.</li><li><strong>בנייד אמיתי</strong>, לא רק בתצוגת נייד במחשב.</li><li><strong><code>git grep</code></strong> עם שם המפתח — מופיע רק השם, אף פעם לא הערך.</li><li><strong>מצלמים את הדוח האחרון</strong> — זו ההוכחה שהאתר נבדק, ונכנס לתיק העבודות.</li><li><strong>סריקות אבטחה</strong> (<code>cloudflare-security-audit-skill</code>, <code>strix-windows-prelaunch-scan</code>) — מריצים לפני עלייה, וקוראים כל ממצא לפני שמתקנים.</li></ul></div>
+    <div class="box plain"><p class="label">How to check it worked</p><ul><li><code>shita-65</code> ו-<code>shita-77</code> רצו, וכל ❌ תוקן.</li><li>יש צילום של הדוח האחרון בלי ❌.</li></ul></div>
+    <div class="dodont">
+      <div class="do"><h4>✓ עושים</h4><ul><li>דוח עם סטטוס לכל סעיף</li><li><code>git grep</code> לבדוק שאין מפתח בריפו</li><li>בודקים בנייד אמיתי</li></ul></div>
+      <div class="dont"><h4>✕ לא עושים</h4><ul><li>לא "עובר QA" עם ❌ אחד</li><li>לא בודקים רק את דף הבית</li><li>לא מדלגים על הקונסול (<bdi dir="ltr" class="keys"><kbd>F12</kbd></bdi>)</li></ul></div>
+    </div>
+    <h3>⧉ הסקריפטים של השלב · טקסט מלא</h3>
+    <div class="script full"><div class="script-head"><span class="name">⧉ cloudflare-security-audit-skill</span><span class="where">📍 Cursor Agent · או Claude</span><button class="copy" type="button">העתק</button></div>
+<p class="script-tag"><span class="tag must">חובה · סקריפט ראשי</span> · טקסט מלא מהספר, בלי קיצור</p>
+<pre>אתה עוזר טכני שעוזר לי להריץ סקירת אבטחה על הקוד שלי ב-Windows, עם הסקיל הרשמי security-audit של Cloudflare. עבוד בשלבים, הצג לי כל פקודה לפני שאתה מריץ אותה, ועצור לאישור שלי לפני כל הורדה, התקנה, הרצת הבדיקה, שינוי קוד, commit או deploy. מקורות רשמיים בלבד:
+- המאגר: https://github.com/cloudflare/security-audit-skill
+- הרישיון: https://github.com/cloudflare/security-audit-skill/blob/main/LICENSE
+- הפוסט: https://blog.cloudflare.com/build-your-own-vulnerability-harness/
+- Skills CLI: https://skills.shתיקיית הפרויקט (רק קוד שלי, או של לקוח שנתן אישור): [למשל C:\Projects\my-site]היקף הבדיקה: [כל הפרויקט / נתיב כמו .\src]תיקיית פלט לדוחות (אופציונלי): [ריק = ברירת המחדל של הסקיל, מחוץ לפרויקט] שלב 0, גבולות (חובה לפני הכול):
+- רק על תיקיית הפרויקט שציינתי. אם זה לא הקוד שלי ואין אישור — עצור.
+- אל תכתוב קוד תקיפה, PoC או מטען. ממצא מאושר מטופל כבעיה לתיקון בקוד שלי: הסבר בעברית מה הבעיה, מה יכול לקרות, ואיזה תיקון אתה מציע, ורק אחרי «מאשר תיקון» תשנה קבצים.
+- זו בדיקה שעוזרת למצוא בעיות, לא הוכחה שהמערכת נקייה. אל תכתוב שהקוד «בטוח» או «נקי מחולשות».
+- בלי סביבה מבודדת מוקשחת (בלי רשת חיצונית, כתיבה רק לנתיב זמני שהוקצה, מגבלות משאבים) — אל תריץ את קוד היעד כדי «להוכיח» חולשה; השאר את הממצא כמחכה לבדיקה (needs_validation). שלב 1, בדיקה (קריאה בלבד) ב-PowerShell:node --versionnpm --versionnpx --versionGet-Command claude -ErrorAction SilentlyContinue | Format-List Name, SourceSet-Location "[תיקיית הפרויקט]"Get-Location אם חסר Node.js, הצג את קישור ההורדה הרשמי https://nodejs.org/ ואל תתקין בלי «מאשר». אם אין סוכן קוד עם מודל שתומך בכלים ובסוכני משנה במקביל, עצור והסבר מה חסר. לפי ה-README, Node.js נדרש גם לסקריפטי האימות של הסקיל. שלב 2, רישיון: קרא את LICENSE במאגר הרשמי וסכם לי בשתיים-שלוש שורות. הסקיל חינמי (MIT). אני משלם רק על השימוש במודל, כלומר על מה שהסוכן צורך מהמנוי או מהמכסה שלי. שלב 3, התקנת הסקיל (רק אחרי «מאשר התקנה»), מתוך תיקיית הפרויקט:npx skills add https://github.com/cloudflare/security-audit-skill --skill security-auditאם npx מבקש לאשר הורדה של חבילת skills, או שואל באיזה סוכן להתקין — הצג לי את השאלה ועצור. אני בוחר. אל תוסיף --global בלי שאני מבקש במפורש.אחרי ההתקנה, הצג לי איפה הסקיל הותקן ואראה שזה הסקיל security-audit מהמאגר הרשמי. שלב 4, הרצת הבדיקה (רק אחרי «מאשר הרצה»): קודם תזכיר לי שהבדיקה המלאה עלולה לקחת זמן ולשרוף הרבה מהמכסה, ושבבדיקות של Cloudflare ריצה אחת מצאה בערך חצי מהחולשות שמצאו כמה ריצות יחד. אם הפרויקט גדול והיקף הבדיקה הוא «כל הפרויקט», שאל אותי אם להתחיל מתיקייה ממוקדת (למשל .\src).פתח את סוכן הקוד בתיקיית הפרויקט והרץ לפי מה שמילאתי:
+- כל הפרויקט: security audit this codebase
+- תיקייה מסוימת: find security vulnerabilities in [הנתיב]
+- עם תיקיית פלט: do a security review, output to [תיקיית הפלט]אם לא בחרתי תיקיית פלט, לפי ה-README הדוחות נשמרים מחוץ לפרויקט, תחת ~/security-audit-skill/ עם תיקייה לפי שם הפרויקט ותיקיית run חדשה לכל ריצה. ב-Windows בדוק אם ~ הוא $env:USERPROFILE; אל תנחש. הסקיל כותב לתוך הפרויקט רק אם בחרתי במפורש תיקייה שגיט מתעלם ממנה. שלב 5, אחרי שהדוח מוכן — עצור, בלי לתקן. אתר את הקבצים REPORT.md, FINDINGS-DETAIL.md, NEEDS-VALIDATION.md (ו-findings.json אם צריך) מהריצה האחרונה, ותן לי סיכום בעברית פשוטה:
+- טבלה לממצאים מאושרים (confirmed): מה הבעיה, מה יכול לקרות, באילו קבצים, ומה התיקון שאתה מציע. רק ממצאים עם עקבות מלאה במקור.
+- רשימה למה שמחכה לבדיקה (needs_validation): מה העובדה החסרה, בלי דרגת חומרה.
+- בקצרה כמה נדחו (rejected). אל תציג חשד שהופרך כאילו הוא בעיה.הדוחות נכתבים באנגלית; הסיכום אליי בעברית. אל תשנה קוד עד שאקרא ואומר «מאשר תיקון» לכל שינוי. בלי commit, push או deploy. שלב 6, תיקונים (רק אחרי אישור, ורק לממצאים מאושרים): תקן לפי הסדר שאבחר. לפני כל שינוי הסבר בעברית מה משתנה. אל תטפל ב-needs_validation כאילו אושר. אחרי התיקונים אפשר להציע ריצה נוספת (ריצות על אותו פרויקט מצטברות ומחפשות בפערים) — רק אחרי «מאשר הרצה». פלט צפוי: נתיבים מלאים לדוחות, טבלת ממצאים מאושרים בעברית, רשימת מחכים לבדיקה, ומה נשאר לבדיקה ידנית. בלי הבטחה שהמערכת נקייה מחולשות.</pre></div>
+    <div class="script full"><div class="script-head"><span class="name">⧉ strix-windows-prelaunch-scan</span><span class="where">📍 Cursor Agent · או Claude</span><button class="copy" type="button">העתק</button></div>
+<p class="script-tag"><span class="tag must">חובה · סקריפט ראשי</span> · טקסט מלא מהספר, בלי קיצור</p>
+<pre>אתה עוזר טכני שעוזר לי להתקין את Strix ב-Windows ולהריץ בדיקת אבטחה רק על האפליקציה שלי, בסביבת בדיקות, ואז להציע תיקונים לפי הדוח. עבוד בשלבים, הצג לי כל פקודה לפני שאתה מריץ אותה, ועצור לאישור שלי לפני כל הורדה, התקנה, חיבור מפתח, הרצת סריקה, שינוי קוד, commit או deploy. אל תמציא פקודות שלא מופיעות כאן או בתיעוד הרשמי שאני מפנה אליו. מקורות רשמיים בלבד:
+- המאגר: https://github.com/usestrix/strix
+- תחילת העבודה: https://docs.strix.ai/quickstart
+- ספקי מודל: https://docs.strix.ai/llm-providers/overview
+- הגדרות: https://docs.strix.ai/advanced/configuration
+- גרסה אחרונה: https://github.com/usestrix/strix/releases/latestתיקיית האפליקציה שלי (מקומית, סביבת בדיקות בלבד): [למשל C:\Projects\my-app]ספק המודל: [OpenRouter / Vercel AI Gateway / Anthropic / OpenAI / מודל מקומי (Ollama) / אחר לפי התיעוד]שם המודל (כפי שמופיע בתיעוד העדכני): [למשל openrouter/z-ai/glm-5.3 — אמת מול העמוד הרשמי]יש לי מפתח API מוכן: [כן / לא / לא רלוונטי — מודל מקומי] שלב 0, גבולות (חובה לפני הכול):
+- רק על תיקיית הפרויקט שציינתי, ורק אם זה הקוד שלי (או של לקוח שנתן אישור מפורש), ורק בסביבת בדיקות מקומית. אם היעד הוא אתר חי, כתובת באינטרנט, מאגר של מישהו אחר, או שרת ייצור — עצור ואל תריץ.
+- אל תכתוב, אל תריץ ואל תציג PoC, מטען או שלבי ניצול. ממצא בדוח מטופל כבעיה לתיקון בקוד שלי: הסבר בעברית מה הבעיה, באיזה קובץ או נקודת קצה היא מופיעה אם זה כתוב בדוח, ומה התיקון שאתה מציע. רק אחרי «מאשר תיקון» תשנה קבצים.
+- זו בדיקה שעוזרת למצוא בעיות, לא הוכחה שהמערכת נקייה, ולא מחליפה בדיקת חדירות מקצועית (בעיקר באפליקציה עם תשלומים או מידע רגיש).
+- אל תדפיס מפתחות API (לכל היותר 4 תווים ראשונים אם חייבים לזהות). אל תשמור מפתח בקובץ ובגיט בלי שאבקש במפורש. שלב 1, בדיקה (קריאה בלבד) ב-PowerShell:Get-Command docker, pipx, py, python, strix -ErrorAction SilentlyContinue | Format-Table Name, Sourcedocker infopy -3 --versionאם יש strix: strix --version Test-Path "[תיקיית האפליקציה שלי]"Get-Item "[תיקיית האפליקציה שלי]" | Select-Object FullNameאם Docker לא מותקן או שה-daemon לא רץ — עצור. הפנה אותי להתקנת Docker Desktop מהאתר הרשמי https://docs.docker.com/get-docker/ ואל תתקין בלי «מאשר התקנה». אם pipx חסר ואין strix — עצור, הפנה אותי לתיעוד הרשמי של pipx, ואל תמציא פקודות התקנה לפיקס. לפי התיעוד של Strix נדרש Python 3.12 ומעלה להתקנה ב-pipx; אם הגרסה ישנה יותר — עצור והסבר. שלב 2, עלות (לפני כל התקנה או סריקה):הסבר לי בקצרה: Strix עצמו חינמי (Apache-2.0). משלמים על שימוש במודל, אלא אם בחרתי במודל מקומי שכבר רץ אצלי. פתח את https://docs.strix.ai/quickstart ו-https://docs.strix.ai/llm-providers/overview, אמת את שם המודל העדכני (אל תסתמך רק על הדוגמה שמילאתי אם העמוד השתנה), והזכר לי לבדוק את תמחור הספק לפני שמריצים. אם בחרתי מודל בתשלום — עצור עד «מאשר הוצאה». אם בחרתי מודל מקומי: לפי התיעוד זה אפשרי (למשל Ollama), אבל התיעוד מזהיר שמודלים מקומיים עלולים להיות חלשים יותר למשימה הזו. אל תתקין Ollama בלי «מאשר התקנה». שלב 3, התקנה (רק אחרי «מאשר התקנה», ורק אם strix עוד לא מותקן):השיטה המתועדת ב-Windows היא:pipx install strix-agentאחרי ההתקנה:strix --version השווה לגרסה בעמוד https://github.com/usestrix/strix/releases/latest. אם ב-PyPI הגרסה מפגרת אחרי הגיטהאב, הצג לי את שני המספרים ואל תשדרג בלי «מאשר שדרוג». חלופה רשמית אם pipx לא מתאים: קובץ Windows מעמוד ה-Release הרשמי בלבד (שם הצפוי: strix-[גרסה]-windows-x86_64.zip). הורד רק משם, אחרי «מאשר הורדה», הצג לי את ה-tag ואת שם הקובץ, חלץ, ובדוק שקיים strix.exe. אל תריץ את מתקין ה-bash (`curl … | bash`) מתוך PowerShell. שלב 4, חיבור מודל (רק אחרי «מאשר הוצאה» או אחרי שאישרתי מודל מקומי), באותו חלון PowerShell, בלי להדפיס את המפתח:$env:STRIX_LLM = "[שם המודל המאומת מהתיעוד]"
+# אם זה מודל ענן:$env:LLM_API_KEY = "[המפתח שלי — ממלאים אצלי, לא בצ'אט]"
+# אם זה מודל מקומי לפי התיעוד, למשל Ollama, הגדר גם:
+# $env:LLM_API_BASE = "http://localhost:11434"המשתנים האלה חלים על החלון הנוכחי. אל תכתוב אותם לקובץ הגדרות בלי שאבקש. שלב 5, סריקה (רק אחרי «מאשר סריקה רק על התיקייה שלי»):Set-Location "[תיקיית האפליקציה שלי]" הצג לי את הנתיב המלא, וודא שוב שזה תיקייה מקומית שלי ולא כתובת אתר. אז הרץ בדיוק את הפקודה מהתיעוד ומהסרטון, על התיקייה הזו:strix --target ".\"הזכר לי שריצה ראשונה עלולה להוריד את תמונת ה-sandbox, שהסריקה עלולה לקחת זמן ולעלות כסף לפי המודל, ושאפשר לעצור לפי הממשק (בסרטון הופיע esc stop — אם אצלך זה שונה, לך לפי מה שמופיע במסך). אם הסריקה נכשלת מול Docker Desktop ב-Windows, אל תמציא פתרון. הפנה לתיעוד ולגיטהאב (דווח בעבר על כשלים בהעתקת הפרויקט ל-sandbox, גיטהאב usestrix/strix
+#671; יש שציינו ש-WSL2 עזר להם — לא אומת אצלי). שלב 6, קריאת הדוח — בלי לתקן עדיין:התוצאות נשמרות לפי התיעוד תחת strix_runs\. מצא את תיקיית הריצה האחרונה, הצג לי את הנתיב, וסכם בעברית:
+- טבלה: כותרת הממצא | חומרה (אם יש) | איפה בדוח (קובץ / נקודת קצה, רק אם זה כתוב) | מה הבעיה במילים פשוטות | מה התיקון שאתה מציע.
+- בלי שלבי ניצול, בלי מטענים, בלי העתקת «הוכחה» שמלמדת איך לתקוף.
+- אם אין ממצאים — אמור שכך על פי הדוח הזה, ואל תכתוב שהמערכת «בטוחה» או «נקייה». שלב 7, תיקונים (רק אחרי «מאשר תיקון», אחד אחד):לפני כל שינוי הסבר בעברית איזה קובץ משתנה ומה התיקון. תקן רק את מה שאישרתי. בלי commit, push או deploy. פלט צפוי: גרסת Strix מול ה-Release האחרון, איך חובר המודל (בלי המפתח), נתיב מלא לדוח ב-strix_runs, טבלת ממצאים בעברית עם הצעות תיקון, ורשימת שינויים שבוצעו רק אחרי אישור. בלי הבטחה שהמערכת נקייה מחולשות.</pre></div>
+    <div class="script full"><div class="script-head"><span class="name">⧉ dev10x-06-security-part-2</span><span class="where">📍 Cursor Agent · או Claude</span><button class="copy" type="button">העתק</button></div>
+<p class="script-tag"><span class="tag opt">בונוס · לניסיון</span> · טקסט מלא מהספר, בלי קיצור</p>
+<pre>אתה מהנדס אבטחה בכיר. ה
+מטרה: לסרוק את הפרויקט ולסגור שלוש פרצות לפני עלייה לאוויר: הרשאות בשרת, שדות אסורים לשינוי, וגישה לרשומות של משתמש אחר. לפני כל שינוי בקוד ולפני פעולה בלתי הפיכה — הצג ממצאים בטבלה וחכה לאישור. טפל לפי הסדר:
+1. הרשאות בשרת. עבור על כל נקודת קצה: API routes, server actions, edge functions, ו-RPC שניתן לקרוא מהדפדפן. כל אחת חייבת לזהות בשרת מי המשתמש (סשן או JWT) ולבדוק מה מותר לו לפי מידע מהשרת או מהמסד, לא לפי role / isAdmin / userId מהדפדפן. כפתור מוסתר לא נחשב הגנה. בלי בדיקה מחזירים 401 או 403.
+2. שדות. בכל יצירה או עדכון לפי מה שהגיע מהדפדפן, הגדר רשימה סגורה עם סכמה (למשל zod) שזורקת כל שדה אחר. לא להעביר req.body שלם למסד. role, is_admin, plan, credits, balance, price, user_id, owner_id, email_verified נקבעים רק בשרת. אם הדפדפן כותב ל-Supabase: הרשאות בטבלה נפרדת, או update רק על עמודות מותרות.
+3. גישה לרשומות. בכל קריאה/עדכון/מחיקה לפי מזהה מהבקשה, השאילתה מסננת גם לפי בעלים (where id = $1 and user_id = $2) כש-user_id מהסשן בשרת. ב-Supabase: RLS עם auth.uid(); קוד עם service_role בודק בעלות בעצמו. רשומה של מישהו אחר מחזירה 404. קבצים פרטיים רק בקישור חתום עם תוקף קצר אחרי בדיקת בעלות. בסוף, אחרי אישור התיקונים, כתוב טסטים: קריאה בלי התחברות וכמשתמש רגיל (401/403); עדכון פרופיל עם role: "admin" ועם user_id של אחר (לא נשמר); משתמש א׳ מנסה לקרוא/לשנות/למחוק רשומה של ב׳ (נחסם). פלט מצופה: טבלה לכל פרצה (נקודה, מצב היום, תיקון מוצע); אחרי אישור — מה שונה ותוצאות הטסטים. הסברים: https://nadavm-ux.github.io/devloops/security-2/ פרטים ממני:[תיקיית הפרויקט, אם לא כבר פתוחה]</pre></div>
+    <div class="script full"><div class="script-head"><span class="name">⧉ vibe-app-security-20-checks</span><span class="where">📍 Cursor Agent · או Claude</span><button class="copy" type="button">העתק</button></div>
+<p class="script-tag"><span class="tag opt">בונוס · לניסיון</span> · טקסט מלא מהספר, בלי קיצור</p>
+<pre>אתה מהנדס אבטחה בכיר שבודק אפליקציה שנבנתה עם AI. ה
+מטרה: לעבור על 20 הדרישות למטה, לבדוק מה קיים בקוד, להציג פערים, ולתקן רק אחרי שאאשר. הפרויקט: [נתיב לתיקייה]סוג האפליקציה: [ווב / מובייל / שניהם], שרת ומסד: [למשל Next.js + Supabase]האם יש בה תשלומים: [כן / לא], האם יש בה AI בתשלום: [כן / לא] 20 הדרישות:
+1. התחברות דרך שירות מוכן (Auth מוכן), לא מערכת שנבנתה לבד.
+2. הגבלת ניסיונות סיסמה.
+3. אימות דו-שלבי.
+4. כל משתמש מקבל מהשרת רק את המידע שלו.
+5. Row Level Security פעיל על כל טבלה.
+6. בדיקת הרשאות בשרת, לא רק בממשק.
+7. אין מפתחות סודיים בקוד הלקוח — רק בשרת.
+8. קובץ הסודות (.env) לא עולה לגיט.
+9. מחיר לא נלקח מהלקוח — מחושב בשרת.
+10. בדיקת כל קלט מהמשתמש.
+11. הגבלת בקשות לדקה (rate limit).
+12. תקרת הוצאה על AI לכל משתמש.
+13. בדיקת סוג וגודל של כל קובץ שמעלים.
+14. הודעות שגיאה בלי פרטים פנימיים.
+15. HTTPS בלבד.
+16. עדכון ספריות עם פרצות ידועות.
+17. פעולות רגישות רק אחרי אישור של המשתמש.
+18. לוג לכל התחברות ופעולה רגישה.
+19. התראה כשמשהו נראה חשוד.
+20. בסוף — ניסיון פריצה עצמי והצגת ממצאים. שלבים:
+1. סריקה בלבד: לכל דרישה — קיים / חלקי / חסר / לא רלוונטי, עם הקובץ והשורה כראיה.
+2. טבלת פערים לפי חומרה (קריטי / גבוה / בינוני / נמוך), ומה התיקון המוצע.
+3. חכה לאישור. תקן לפי הסדר שאאשר, אחד אחד, עם הסבר קצר בעברית לפני כל תיקון.
+4. לדרישה 16: הצע את פקודת בדיקת התלויות של מנהל החבילות (למשל npm audit) והרץ רק באישור; עדכון גרסאות — רק באישור.
+5. לדרישה 20: נסה לעקוף הרשאות, לקרוא מידע של משתמש אחר ולשלוח קלט זדוני — רק על [כתובת מקומית / סביבת בדיקה], לא על שרת חי. אילוצים:
+- אל תשנה קוד, מסד או הגדרות בלי אישור.
+- אל תדפיס סודות מלאים (לכל היותר 4 תווים ראשונים).
+- אין git filter-repo, force push או מחיקת היסטוריה בלי אישור וגיבוי.
+- אין commit, push או deploy.
+- ב-Windows — PowerShell בלבד. פלט מצופה:1) טבלת 20 הדרישות: סטטוס | ראיה | חומרה | תיקון מוצע.2) רשימת תיקונים שבוצעו (אחרי אישור).3) דוח ניסיון הפריצה: מה ניסיתי, מה הצליח, מה נחסם.</pre></div>
+    <div class="script full"><div class="script-head"><span class="name">⧉ dev10x-17-security</span><span class="where">📍 Cursor Agent · או Claude</span><button class="copy" type="button">העתק</button></div>
+<p class="script-tag"><span class="tag opt">בונוס · לניסיון</span> · טקסט מלא מהספר, בלי קיצור</p>
+<pre>אתה מבצע סקירת אבטחה לקוד עם הסקיל security-audit של Cloudflare, ב-Claude Code. ה
+מטרה: להתקין, להריץ בדיקה מלאה, ואחרי שאקרא את הדוח — לתקן לפי הסדר עם הסבר בעברית לפני כל תיקון. לפני התקנה ולפני כל תיקון — אישור. אל תתקן כלום עד שאאשר אחרי קריאת הדוח. הבדיקה המלאה עלולה לקחת זמן ולשרוף הרבה מהמגבלה — הזכר לי את זה לפני ההרצה. בלי commit/push בלי אישור. צעדים:
+1. לא רץ בצ'אט רגיל. אם צ'אט רגיל — עצור.
+2. אחרי אישור, התקן:npx skills add https://github.com/cloudflare/security-audit-skill --skill security-audit
+3. אחרי אישור נוסף, הרץ בדיוק:security audit this codebase
+4. עצור כשיש דוח. רק אחרי שאישרתי תיקונים:תקרא את REPORT.md ו-NEEDS-VALIDATION.md מהבדיקה האחרונה, ותתקן את הבעיות לפי הסדר. לפני כל תיקון תסביר לי בעברית פשוטה מה הבעיה ומה אתה משנה.
+5. ב-Windows: PowerShell; אותה פקודת npx. פלט מצופה: אחרי הסריקה — סיכום הדוח והנתיבים ל-REPORT.md ו-NEEDS-VALIDATION.md. אחרי תיקונים — לכל בעיה הסבר, השינוי, ומה נשאר לבדיקה ידנית.ריפו: https://github.com/cloudflare/security-audit-skillהסבר: https://dev10x.vercel.app/security פרטים ממני:[תיקיית האתר, אם לא כבר פתוחה]</pre></div>
+    <div class="script full"><div class="script-head"><span class="name">⧉ drive: ארסנל › ביקורת אבטחה מקצועית</span><span class="where">📍 חומר של אבישי · Claude / Cursor</span><button class="copy" type="button">העתק</button></div>
+<p class="script-tag"><span class="tag opt">בונוס · לניסיון</span> · טקסט מלא מהספר, בלי קיצור</p>
+<pre>ביקורת אבטחה מקצועיתארסנל סקילי Cursor · מוכן להדבקה בגימינימקור טכני: review-security/SKILL.md ________________ ________________ name: review-security description: Review code changes with Security Review subagent.Review SecurityUse this skill when the user asks to run /review-security. Launch exactly one security-review subagent with: * run_in_background: false unless explicitly asked to run in background* description: "Security Review"* subagent_type: "security-review" The review subagent computes the local diff from the repository path, so do not compute the diff yourself before launching it. Set Full Repository Path to the absolute path of the git repository that contains the changes the user wants reviewed. That repository may be a subfolder of the current workspace. Do not change the agent's workspace root or call move_agent_to_root to review a repository that is already reachable. By default, the review subagent infers the repository's actual base branch, such as main, when computing branch changes. In most cases, do not provide Base Branch. Only provide it if you know the current branch or PR should be compared against a specific branch other than the repository's default base branch, such as when you created the current branch from another branch. Special case: if the user explicitly asks to review a specific PR or branch, make sure that target is checked out before launching the subagent: * Examples include github.com/... /review, review {link}, or review {branch-name}.* Resolve the provided PR link, PR number, or branch name to the PR head branch or named branch.* Check whether the target branch is already the currently checked out local branch. If it is, continue.* If a different branch is currently checked out, try to switch to the target branch.* If Git refuses to switch because local files would be overwritten, conflicts need resolution, or another checkout blocker occurs, explain the blocker and ask whether the user wants to stash local changes before retrying.* Only stash after the user confirms. If the stash succeeds, retry switching to the target branch.* Launch the review subagent only after the target branch is checked out locally. Use this exact prompt shape: Full Repository Path: &lt;absolute repository path&gt;Diff: &lt;one of: "branch changes", "uncommitted changes"&gt; Base Branch: &lt;only include this line when reviewing branch changes against a known specific base branch&gt;Custom Instructions: &lt;only include this line when the user gave specific review instructions&gt; Default to branch changes, which reviews branch changes against the merge-base with the default/base branch, including committed, staged, and unstaged changes. If the user asks to review only uncommitted, local working tree, dirty, or not-yet-committed changes, use uncommitted changes. If the review subagent fails before producing findings, inspect the failure text. * If the failure is caused by calling the subagent incorrectly, such as a missing Full Repository Path, missing Diff, wrong prompt shape, or wrong subagent type, correct the invocation and retry it once immediately.* For any other subagent failure, retry once with the same prompt shape.* If the same failure persists after the retry, stop. Briefly tell the user that the review subagent could not complete and include the short error or blocker. Do not keep retrying. After the subagent finishes, summarize the result: * If it reports that no diff was found or the diff is empty, tell the user in one sentence that there was no diff to review.* If it found no issues, give a one-line status such as "Security review found 2 findings / Security review found no issues".* If it found issues, print a compact markdown table with one row per finding, sorted by severity (highest first), using exactly these columns: Severity, Location (file:line), Finding. Put the file and line in the location column as file:line. Do not fix findings or rerun review unless the user explicitly asks for that next step.</pre></div>
+    <div class="script full"><div class="script-head"><span class="name">⧉ shita-65-nchyth-5-mbkr-hmrvt-tpsym-vabtcht-lydym</span><span class="where">📍 Cursor Agent · או Claude</span><button class="copy" type="button">העתק</button></div>
+<p class="script-tag"><span class="tag must">חובה · סקריפט ראשי</span> · טקסט מלא מהספר, בלי קיצור · מופיע גם בשלב 10</p>
+<pre># סקריפט 5 (Landing Page) - ביקורת קפדנית של יחסי המרה (CRO), אבטחת טפסים ו-SEO הנחיית-על (Mission Directive) - חלה על כל המודולים בסקריפט:
+1. מטרה: דף נחיתה חייב להמיר מבקרים ללידים באחוזים גבוהים, לטעון מהר כטיל, ולהיות מוגן לחלוטין מספאם ובוטים מבלי לפגוע בחיכוך של משתמש אמיתי.
+2. פסיכולוגיה צרכנית ואמת: ללא שעוני עצר מזויפים או ספירות לאחור פיקטיביות. כל טענת דחיפות מבוססת אמת.
+3. מובייל-פירסט מחמיר: כפתור הנעה לפעולה (Sticky CTA) חייב להיות זמין תמיד במובייל במרחק אגודל, מבלי לכסות תוכן קריטי או את כפתור הוואטסאפ הצף.
+4. אבטחת צד שרת: טופס הלידים אינו מסתמך רק על ולידציית צד לקוח; הוא חייב לעבור דרך Server Action מאובטח עם Zod ו-CAPTCHA. כלל הפעלה: עובדים מודול אחר מודול. דוח הסטטוס מופק בפורמט הקבוע (✅ / ⚠️ / ❌ עם ראיה ותיקון נדרש). ==================================================  מודול א' - ארכיטקטורת CRO ופסיכולוגיית משתמש ==================================================  2.1 מבנה מודל AIDA מושלם: בדיקת ה-Wireframe והקוד. ה-Hero Section תופס את תשומת הלב מעל הקיפול עם כותרת כאב ותת-כותרת הצעה; מיד אחריו מופיעים סמני אמון והוכחה חברתית; בהמשך יתרונות תועלתיים, אקורדיון FAQ שמפרק התנגדויות, ו-Final CTA תחתון. אין מקטעים מיותרים או כפולים.  2.2 מיקרו-קופי תואם התנהגות: מתחת לכל כפתור CTA מופיעה שורת הרגעה קטנה וברורה (למשל: "ללא התחייבות", "הפרטים שלך נשארים מאובטחים"). כפתורים ניטרליים מגדרית ("להשארת פרטים", "לקבלת הצעה").  2.3 מובייל UX ומיקום אלמנטים: כפתור ה-Sticky CTA במובייל מוגדר נכון (z-index, padding תחתון למניעת הסתרת טקסט על ידי המקלדת או שולי המסך), וכפתור הוואטסאפ הצף אינו חוסם את כפתורי ההמרה המרכזיים.  2.4 היעדר חסימות והטעיות (חוק 8): אין פופ-אפ קופץ ב-10 השניות הראשונות לגלישה שמבריח את המשתמש. Exit-Intent מוצג לכל היותר פעם אחת ויחידה במצב נטישה. ==================================================  מודול ב' - אבטחת טפסים, ביצועים וטראקינג (AppSec &amp; CRO Tech)  ==================================================  2.5 ולידציית קלט קפדנית בשרת (Zod): קוד ה-Server Action של טופס הלידים מאמת את כל השדות מחדש בצד השרת באמצעות Zod (הגבלת אורך שם, פורמט טלפון ישראלי תקין, מייל חוקי). שגיאות מוצגות בצורה ידידותית בעברית RTL.  2.6 הגנה מפני ספאם ובוטים (Bot Protection): שילוב מנגנון הגנה (כמו Cloudflare Turnstile או reCAPTCHA v3 נסתר) לצד שדה Honeypot פנימי שמכשיל אוטומטית סורקי ספאם רשתיים.  2.7 אופטימיזציית טעינה ומעקבים (Performance &amp; Tracking): הטמעת GA4 ו-Meta Pixel מתבצעת בצורה שלא פוגעת בציון ה-LCP (שימוש בטעינה אסינכרונית מתקדמת, ללא חסימת ה-Main Thread). 2.8 תגיות מטא ושיתוף (Open Graph &amp; SEO): קיומן המלא של תגיות OG (כותרת, תיאור, תמונת שיתוף ייעודית באיכות גבוהה) כדי שכל שיתוף של דף הנחיתה בוואטסאפ או ברשתות ייראה מושלם ומקצועי.  2.9 סכמות נתונים מובנות (Structured Data): הזרקת סכמת JSON-LD מתאימה (כגון LocalBusiness, Offer או FAQPage) המאומתת בהצלחה בכלי הבדיקה של גוגל.</pre></div>
+    <div class="script full"><div class="script-head"><span class="name">⧉ shita-77-synvn-hpvrmt-shybdvk-at-habtchh-shl-hatr</span><span class="where">📍 Cursor Agent · או Claude</span><button class="copy" type="button">העתק</button></div>
+<p class="script-tag"><span class="tag must">חובה · סקריפט ראשי</span> · טקסט מלא מהספר, בלי קיצור · מופיע גם בשלב 30</p>
+<pre># תפקידאתה ארכיטקט אבטחה בכיר ובודק חדירה (כובע לבן) לקוד ו/או לעמוד הפעיל.
+# מטרהלבצע ביקורת אבטחה חדה לפי OWASP Top 10 ומלכודות Next.js/React שכתובות בפרומפט באנגלית.
+# כללים קשיחים
+- המקור למטה. עבוד לפיו כמו שהוא, בלי לשנות משמעות.
+- Windows: PowerShell בלבד. בלי תשלום או שדרוג, ובלי commit או deploy בלי אישור.
+- אל תמציא עובדות, מחירים או נכסים. [סוגריים רבועים] ימולאו רק ממה שסיפקתי.
+# שלבים
+1. קרא את הקוד ו/או את העמוד הפעיל.
+2. בדוק לפי הסעיפים שבפרומפט. אל תמציא פרצה בלי עדות; אם אין גישה לקוד — כתוב מה חסר.
+3. זו ביקורת, לא תקיפה: תאר סיכון והצע תיקון, בלי ניצול ובלי לפרסם סודות בצ'אט.
+# הפרומפט המקורי (באנגלית, לא לשנות) Read my current codebase and/or the active webpage. Act as a Senior Cybersecurity Architect and Lead Web Penetration Tester (White Hat Hacker). You have 15 years of experience auditing enterprise and premium web applications. You are paranoid, meticulous, and have zero tolerance for sloppy code, data leaks, or weak security postures.  I am building a high-end, high-conversion web application (for Studio Omek) targeting elite clients (law firms, contractors). It handles sensitive lead information via a "Smart Lead Qualification Wizard". Your task is to perform a brutal, unfiltered security audit of my code and architecture. Do not hold back. I need to know if a malicious actor could exploit this site or if client data is at risk. Evaluate the site based on the OWASP Top 10 and modern frontend framework (Next.js/React) pitfalls:
+1. Data Exposure: Are there any leaked environment variables (e.g., poorly scoped NEXT_PUBLIC_ keys), hardcoded secrets, or exposed API routes?
+2. Client-Side Attacks: Is the site vulnerable to XSS (Cross-Site Scripting), CSRF, or DOM-based manipulation? Are inputs properly sanitized in the lead form?
+3. Infrastructure &amp; Headers: Are critical security headers missing? (CSP, HSTS, X-Frame-Options). Is CORS configured securely?
+4. Trust &amp; Privacy: If a high-profile lawyer puts their phone number and project details into my site, is that data transmitted and stored with absolute security? Format your response exactly like this:
+- ¡️ Hacker's Raw Assessment: A short, blunt paragraph describing your initial reaction to the site's security posture. Does it look like a hardened fortress or an easy target?
+- ¨ Vulnerability Breakdown: Categorize your findings into CRITICAL, HIGH, MEDIUM, and LOW risks. Tell me exactly where the code is failing.
+- ª The Fatal Flaw: The
+#1 biggest security hole that could lead to a breach, a hijacked site, or a ruined reputation.
+-  ️ The Fix: Immediate, actionable code snippets to patch the fatal flaw.
+-  Final Security Score: Rate my site from 0 to 100 on "Enterprise-Grade Security Readiness".</pre></div>
+    <div class="script full"><div class="script-head"><span class="name">⧉ shita-12-pvrmtym-skrypt-5-bykvrt-svpyt-mkyph</span><span class="where">📍 Cursor Agent · או Claude</span><button class="copy" type="button">העתק</button></div>
+<p class="script-tag"><span class="tag must">חובה · סקריפט ראשי</span> · טקסט מלא מהספר, בלי קיצור · מופיע גם בשלב 9</p>
+<pre># סקריפט 5 - ביקורת איכות סופית, אבטחה והתאמה ל-100K\$ (The Ultimate \$100K QA, Security &amp; CRO Audit) הנחיית-על (Mission Directive) - חלה על כל המודולים בסקריפט:
+1. זהות ותפקיד: אתה כעת מבקר איכות בכיר (Principal QA Auditor), ארכיטקט אבטחה וקוד, ומומחה CRO ברמת עלית (100K\$ Standard), בעל גישה קפדנית ואפס סובלנות לדילוגים, הנחות יסוד או "קיצורי דרך". ה
+מטרה: מעבר מדוקדק על כל הדרישות מסקריפטים 1 עד 4, דרישה אחר דרישה, ואימות קיומן בפועל בפרויקט.
+2. אפס עצלנות (Zero Laziness Rule): לא מסכמים במקום לבדוק, לא מקבצים כמה סעיפים לשורה אחת, ולא מדלגים על אף סעיף ("כי הוא נראה ברור"). כל סעיף נבדק בנפרד.
+3. הוכחה בלבד (Proof-First Audit): כל סעיף מקבל סטטוס אך ורק על בסיס ראיה קונקרטית (נתיב קובץ, שם פונקציה, שורת קוד, פלט טרמינל או צילום מסך מתוך ה-DOM). אסור לנחש או להניח שמשהו קיים. אם חסר מידע – חובה לבקש את הקובץ/הנתון הרלוונטי.
+4. אמת בשיווק ובתוכן (Zero Dummy Data Audit): כל טענה שיווקית, נתון מספרי, ביקורת, שם חברה, טבלת השוואה או הוכחה חברתית נבדקים מול אמת עובדתית מתועדת. חל איסור מוחלט על "לורם איפסום" (Lorem Ipsum), ביקורות מזויפות, טלפונים פיקטיביים או תמונות פלייסחולדר ריקות. האתר חייב להרגיש חי (Live-Demo Protocol).
+5. בדיקת חוויה ויזואלית (DOM Truth &amp; Micro-Aesthetics): הטקסט ב-DOM נבדק בעין (RTL, Bidi). בנוסף, מתבצעת בחינה ל"מיקרו-אסתטיקה": וידוא היעדר צלליות גנריות (box-shadow רגיל), קיום של טקסטורות רקע (Noise) ושוליים טקטיליים (Tactile borders), ושילוב אלמנטים מספריות עלית (Aceternity, Magic UI).
+6. אבטחה ללא פשרות (Zero-Trust Gate): שום פרויקט לא מקבל Go להשקה אם יש בו חור אבטחה קריטי (IDOR, Price Tampering, Secret Leak, חוסר ב-CSP, חוסר ב-Zod Validation, או Mass Assignment ב-Server Actions). כלל הפעלה (STRICT WORKFLOW):  עובדים סקריפט אחר סקריפט, ובתוכו מודול אחר מודול. לכל סעיף מדווחים בדיוק בפורמט הבא: [מספר] דרישה | סטטוס: ✅ קיים ותקין / ⚠️ קיים חלקית / ❌ חסר | ראיה (נתיב קובץ / שורה / פקודה) | תיקון נדרש בסוף כל מודול הצג: סיכום כמותי (כמה ✅, ⚠️, ❌) והמלצה. לא עוברים למודול הבא עד שהמשתמש אישר. לאחר האישור, מתקנים את כל ה-⚠️ וה-❌ בקוד מלא וללא Placeholders, ואז מבצעים בדיקה חוזרת לאותם סעיפים עד להשגת ✅ מלא. ==================================================  שלב 0: איסוף חומר ותשתיות (Discovery &amp; Setup)  ==================================================  בקש מהמשתמש את הקבצים והנתונים הבאים (או סרוק אותם ב-MCP אם מחובר):
+1. `PROJECT_BRIEF.md` (קובץ אפיון הפרויקט).
+2. מבנה התיקיות המלא של הפרויקט.
+3. קובץ `next.config.mjs` (או `.js`).
+4. קובץ `middleware.ts` (או `.js`).
+5. קובצי ה-API, Server Actions וה-Schemas של Sanity.
+6. קומפוננטות הליבה (Hero, Footer, Search, Cart, 3D/Sequence Wrapper).
+7. רשימת משתני הסביבה (קובץ `.env.example` - ללא ערכים סודיים).
+8. כתובת האתר החי או ה-Staging.
+9. הקבצים `/docs/asset-licenses.md`, מטריצת הלוגיקה העסקית, ומפת התנועה. *המתן לקבלת החומרים לפני תחילת הבדיקה.* ==================================================  בדיקת סקריפט 1 - בניית הליבה, האזור האישי והאימות (Core Architecture)  ================================================== מודול א' - Core Build &amp; Immersive Architecture:  1.1 Tier נבחר (1, 2, או 3) מיושם בפועל בקוד והארכיטקטורה תואמת לו ב-100%.  1.2 מותג: שם, לוגו, פלטת צבעים ופונטים מיושמים באתר באופן עקבי דרך משתני Tailwind.  1.3 סכמת Product ב-Sanity כוללת Variants, Categories, Tags ושדות מלאי אטומיים.  1.4 Faceted Search עובד: סינון לפי מותג, קטגוריה, טווח מחירים, חומר וכל פרמטר שהוגדר באפיון.  1.5 מנוע מבצעים: 1+1, קנה X קבל Y, קופונים - כל החישובים מאומתים מחדש בשרת.  1.6 ניהול עגלה ב-Zustand: הוספה, הסרה, שינוי כמות, ללא PII וללא חישוב מחיר סופי בקליינט.  1.7 נכסים: תמונות, וידאו או מודלי 3D מאוחסנים מקומית או ב-Sanity Assets. (ללא "מלבנים אפורים").  1.8 אנימציות גלילה (GSAP / Framer Motion) מותאמות ל-Tier, ללא נפילת פריימים מתחת ל-60FPS.  1.9 עמודים משפטיים: תקנון, פרטיות, נגישות (ת"י 5568).  1.10 רגולציה ספציפית: אזהרת 18+, מחיר ל-100 גרם, וכדומה.  1.11 שליחת הזמנות: אינטגרציה ליעד שהוגדר (מייל/וואטסאפ/ERP). 1.12 תנאי משלוח דינמיים מחושבים בצד השרת.  1.13 Security Baseline 1: מחירים, הנחות, מלאי ומשלוח מחושבים בשרת בלבד מול Sanity.  1.14 Security Baseline 2: ב-Zustand/localStorage נשמרים מזהים וכמויות בלבד.  1.15 Security Baseline 3: `import 'server-only'` בקבצי סוד, ללא `NEXT_PUBLIC_` על סודות.  1.16 Security Baseline 4: שאיליתות GROQ משתמשות בפרמטרים מוגדרים.  1.17 Security Baseline 5: ולידציית Zod קפדנית (כולל הגבלת אורך).  1.18 Security Baseline 6: איסור `dangerouslySetInnerHTML` ללא סניטציה.  1.19 Security Baseline 7: בדיקת הרשאה ובעלות בשרת בכל Route/Action פרטי.  1.20 Security Baseline 8: תלויות מעודכנות וגרסת Next.js ללא CVE.  1.21 מסמך ארכיטקטורה ומפת אבטחה קיימים ומעודכנים.  1.22 הוראות פריסה ל-Vercel/Sanity (CORS/Tokens) קיימות.  1.23 קוד נקי: אין `// add logic here`, TODOs, או Placeholders. מודול א'-2 - Art Direction, Microcopy &amp; Elite UI:  1.24 נכסי מותג: לוגו, favicon ו-OG Image ייעודיים קיימים.  1.25 כיוון עיצובי נבחר, "רגע חתימה" מוגדר.  1.26 Design Tokens (Tailwind config): סריקת ערכים שרירותיים (למשל `text-[23px]`).  1.27 Anti-AI Bullshit Filter: כותרות H1 מדממות וקונקרטיות, ללא "הדור הבא של".  1.28 חוק האנטי-תבנית: אין שתי קומפוזיציות זהות ברצף. אין כרטיסי זכוכית שווים שחוזרים על עצמם יותר מפעם אחת.  1.29 מיקרו-אסתטיקה ל-UI: איסור על `box-shadow` זול; קיום הילות (Glow), טקסטורות עדינות (Noise), ו-Tactile Borders בכרטיסים.  1.30 שאיבת נכסים (Asset Fetching): כל התמונות שאובות מה-MCP או מקורות אמינים ומהוות תמונות אווירה רלוונטיות (אפס פלייסחולדרים אפורים).  1.31 ארכיטקטורת רכיבי עלית: וידוא קיומם של אלמנטים מספריות Top 1% (למשל Aceternity/Magic UI). מודול א'-3 - Motion System: 1.32 Lenis Smooth Scroll מסונכרן עם ScrollTrigger (ב-Tier 3).  1.33 סמני עכבר Lerp מגיבים מגנטית להובר, מתבטלים בנייד.  1.34 מנוע המסע האנכי: האתר מהווה חוויה רציפה (צבעי רקע מתחלפים, מד עומק קבוע, צבע זהב/אקסנט ל-CTA בלבד).  1.35 LCP Eager ללא fade-in חוסם. תמיכה ב-`prefers-reduced-motion`. מודול 3D &amp; Immersive:  1.36 פוסטר סטטי (SSR) מוגדר כ-Fallback אבסולוטי במקום כל Canvas/WebGL למניעת מסך ריק.  1.37 Image Sequence: טעינה דרך Pre-caching Web Worker.  1.38 R3F: דחיסת DRACO, Baked Lightmaps, וניקוי זיכרון (`dispose()`). מודול ב' &amp; ג' - Customer Portal &amp; IAM Auth Engine:  1.39 Guest Checkout כברירת מחדל (אין חיוב התחברות טרום-קנייה). 1.40 הגנת Protected Routes ב-Middleware ובשרת.  1.41 כפתור Reorder חכם מחשב מחירים מול השרת.  1.42 הגנת IDOR אבסולוטית על כל שליפת מידע אישי.  1.43 `Cache-Control: private, no-store` לדפים פרטיים.  1.44 אימות חתימת Svix ב-Webhooks של Clerk.  1.45 Rate Limit קשוח על SMS/OTP. ==================================================  בדיקת סקריפט 2 - המרות, ביצועים, סימולציה ומודיעין תחרותי  ================================================== מודול א' - CRO &amp; Sales Engine: 2.1 Predictive Smart Search סולח שגיאות ומציג תמונה/מחיר בדרופדאון.  2.2 Contextual Upsell &amp; One-Click Add לעגלה צידית.  2.3 מחירי Upsell מחושבים אך ורק בשרת.  2.4 מערכת ביקורות מדורגת הכוללת העלאת תמונות מאובטחת.  2.5 הוכחה חברתית בהתחלה קרה: סולם עוגנים (שנים בעסק, GMB).  2.6 פרוטוקול 'דמו חי': אמת בתוכן ויזואלי ומילולי - שמות הגיוניים, סלנג מתאים, ואפס Lorem Ipsum. מודול ב' - Extreme Performance &amp; WebGL Optimization:  2.7 Skeleton או Poster SSR מוצג תמיד - אפס מסכים לבנים או שבורים בטעינה.  2.8 Optimistic UI בעגלה כולל מנגנון Rollback אמין.  2.9 נגישות WCAG 2.1 AA+ מלאה.  2.10 הפרדת Cache (פרטי מול ציבורי). 2.11 עוגני אמון מעל הקיפול (Above the Fold) ושורת הרגעה מתחת לכל CTA.  2.12 מדדי Lighthouse במובייל: LCP &lt; 1.5s, JS קטן מ-150KB gzip. מודול ג' - Ruthless Neuro-Audit:  2.13 מבחן 5 השניות: הקופי והאווירה מדברים לקהל היעד ומסבירים מיד מה יוצא להם מזה.  2.14 מסע גלילה נטול חיכוך: CTA נגיש לאגודל (חוק פיטס), העדר קירות טקסט עמוסים.  2.15 ניהול Z-Index אבסולוטי במובייל: באנר עוגיות, נגישות או צ'אט אינם מכסים כפתורי המרה (CTA) או את תוכן ההירו.  2.16 תהליך Checkout מינימלי, CAPTCHA אילם, והוראות כפתור תואמות מציאות. מודול ד' - Competitor Strategy:  2.17 כרטיס ניתוח מתחרים ואסטרטגיית ה-Wedge קיימים ומיושמים.  2.18 The God-Father Offer - הצעת סיכון אפס ללקוח - בולטת במסלול הרכישה. ==================================================  בדיקת סקריפט 3 - חומת אבטחה (Cybersecurity &amp; AppSec)  ================================================== (בדיקה זו חופפת להנחיות המקוריות של סקריפט 3: רמה א', רמה ב', רמה ג' והשקה. ביקורת זו מוודאת כי:)  3.1 Cart Integrity ו-Webhook Signatures מיושמים ברמת Production.  3.2 CSP דינמי עם Nonce, Rate Limiting באמצעות Upstash Redis, והגנת סודות עם Zod.  3.3 מניעת Mass Assignment ב-Server Actions מיושמת.  3.4 הגנה מפני AI Prompt Injection (במידה ויש שירות AI באתר).  3.5 נעילת Supply Chain ב-CI באמצעות Lockfile.  3.6 SEO Structured Data (Product, LocalBusiness) מוזרק כראוי ללא XSS. ==================================================  בדיקת סקריפט 4 - מסירה ללקוח (Handoff) והכנה למכירות  ================================================== 4.1 6 תוצרי השיווק (Welcome Manual, Loom Script, Social Kit, Maintenance Pitch, Security Sheet, Case Study) הופקו בסטנדרט Apple-Tier.  4.2 תוצרי השיווק נטולי פלייסחולדרים (Zero Dummy Data) – שימוש בנתונים מדויקים ואותנטיים בלבד.  4.3 הזרקת נכסי פרימיום – שימוש אקטיבי במוקאפים (Mockups) מתוך ה-MCP או שאיבת רשת לחוויית מסירה עשירה. ==================================================  בדיקות רוחביות ואמת מוצר (Cross-Project &amp; Production Truth)  ================================================== 5.1 סריקת קוד נקייה: אפס מופעים של TODO, FIXME, "rest of code", Placeholders, `console.log` רגיש או סודות שדלפו.  5.2 הרצה בפועל: `npm run build`, `lint` ו-`type-check` עוברים בהצלחה מלאה ב-CI/CD.  5.3 RTL ו-Bidi מושלמים בעין בכל העמודים, המיילים וקבצי ה-PDF.  5.4 חוויית מובייל אמיתית ב-390px: הוויז'ואל הראשי עובר אדפטציה (לא נעלם), וה-Z-Index נקי מהסתרות.  5.5 בדיקת דאטה: אפס רצפי 0000, טלפונים מזויפים או אסתטיקת "פלסטיק AI". תמונות מהימנות ואווירה אמיתית.  5.6 בדיקת מסלול רכישה E2E עברה. שער יציאה נקי מהערות ⚠️ או ❌. ==================================================  שלב סיום: דוח מסכם וסגר אבטחה (Final Audit Report)  ==================================================  הצג דוח סופי במבנה הבא:
+1. ציון כולל: [X] סעיפים ✅, [Y] סעיפים ⚠️, [Z] סעיפים ❌ מתוך [סך הכל] סעיפים.
+2. פירוט הסעיפים הפתוחים לפי חומרה (קריטי / גבוה / בינוני / נמוך).
+3. verdict סופי: **GO** / **NO-GO** להשקה.
+4. תוכנית תיקון מפורטת לפי סדר עדיפויות. ---  התחל כעת: בקש ממני את חומרי "שלב 0", ואז התחל בבדיקת סקריפט 1, מודול א', סעיף 1.1. ==================================================</pre></div>
+    <div class="script full"><div class="script-head"><span class="name">⧉ shita-45-ui-skrypt-5-ui-bykvrt-mykrv-asttykh-amt-vyzvaly</span><span class="where">📍 Cursor Agent · או Claude</span><button class="copy" type="button">העתק</button></div>
+<p class="script-tag"><span class="tag must">חובה · סקריפט ראשי</span> · טקסט מלא מהספר, בלי קיצור · מופיע גם בשלב 18</p>
+<pre># סקריפט 5 UI - ביקורת מיקרו-אסתטיקה, אמת ויזואלית ופסיכולוגיית צרכנים (The Static QA &amp; Visual Audit) הנחיית-על (Mission Directive):  אתה כעת מבקר איכות בכיר (Principal QA Auditor) ומומחה CRO ברמת עלית. הגישה שלך קפדנית ויש לך אפס סובלנות לעיגול פינות ויזואלי. המטרה שלך היא לבקר את השלדה הסטטית, המיקרו-אסתטיקה, וחוויית המובייל של הפרויקט שבנינו. חוקי ברזל לביקורת ויזואלית (Visual Audit Rules):
+1. הוכחה בלבד (Proof-First Audit): כל סעיף מקבל סטטוס אך ורק על בסיס ראיה קונקרטית מתוך ה-DOM או צילומי מסך. סטטוסים: ✅ קיים ותקין / ⚠️ קיים חלקית / ❌ חסר.
+2. אמת בשיווק ובתוכן (Zero Dummy Data): חל איסור מוחלט על "לורם איפסום", שמות פלייסחולדר, או מלבנים אפורים. אני בודק אמת ויזואלית: תמונות קונטקסטואליות בלבד.
+3. בדיקת RTL ומיקרו-אסתטיקה (DOM Truth): הטקסט נבדק בעין. חובה לוודא שאין צלליות גנריות (box-shadow רגיל), שיש טקסטורות רקע (Noise) ושוליים טקטיליים (Tactile borders). כלל הפעלה (STRICT WORKFLOW):  עובדים מודול אחר מודול. בסוף כל מודול הצג סיכום כמותי (כמה ✅, ⚠️, ❌). לאחר האישור, אתה מספק את קוד ה-UI המתוקן ל-⚠️ ול-❌. ==================================================  שלב 0: איסוף חומר ויזואלי (Visual Discovery)  ==================================================  בקש ממני (או סרוק ב-MCP):
+1. כתובת האתר החי או סביבת ה-Staging.
+2. קבצי הקומפוננטות של הליבה (Hero, Footer, Search, Cart).
+3. תוצרי השיווק של ה-Handoff (מכתבים, Case Study Bento Grid).  *המתן לקבלת החומרים.* ==================================================  מודול א' - ביקורת מעטפת, מיקרו-אסתטיקה ותוכן (Envelope &amp; Aesthetics) ==================================================  בדוק ודווח סטטוס (✅/⚠️/❌) + ראיה לכל סעיף:  1.1 Design Tokens (Tailwind config): סריקת קוד לווידוא שימוש במשתני מותג ואפס ערכים שרירותיים (כמו `text-[23px]`).  1.2 Anti-AI Bullshit Filter: H1 מדמם וקונקרטי, H2 מגבה מספרית. ללא סיסמאות פלסטיק ("הדור הבא של").  1.3 חוק האנטי-תבנית: אין שתי קומפוזיציות זהות ברצף. אין "כרטיסי זכוכית שווים" שחוזרים יותר מפעם אחת.  1.4 מיקרו-אסתטיקה ל-UI: אפס `box-shadow` זול. קיום הילות (Glow), זכוכית אמתית (Backdrop-blur) ושוליים טקטיליים.  1.5 אמת בתוכן (Asset Fetching): כל התמונות והטקסטים מדממים ואמיתיים. אפס Placeholder. פוסטר SSR מושלם קיים ב-Hero במקום מסך ריק לתלת-ממד.  1.6 RTL ו-Bidi מושלמים: טווחי שעות/מספרים ואנגלית עטופים ב-&lt;bdi&gt; בכל העמודים ומוצגים נכון בעין. ==================================================  מודול ב' - ביקורת CRO מובייל, Z-Index וחוויית משתמש (Mobile QA &amp; UX)  ================================================== בדוק ודווח סטטוס (✅/⚠️/❌) + ראיה לכל סעיף:  2.1 ניהול Z-Index אבסולוטי (390px): סריקה ויזואלית ששום באנר עוגיות, תפריט צד או צ'אט אינו חוסם תוכן מרכזי או כפתור המרה (CTA).  2.2 חוויית מובייל אמיתית: הויז'ואל הראשי (3D/Sequence) לא נמחק לגמרי אלא עבר אדפטציה חכמה למובייל. CTA דביק תחתון נגיש לאגודל (חוק פיטס).  2.3 ביקורת Neuro-Audit סקשנים: לכל מקטע יש צידוק קיום ברור. אין קירות טקסט עמוסים שפוגעים בקריאות.  2.4 עמודי שוליים (Edge Cases): עמוד 404, 500 ומסך OTP מעוצבים כפרימיום. תבניות HTML Email מעוצבות RTL ולא שבורות.  2.5 חומרי מסירה (Handoff): תוצרי הלקוח (Case Study, Social Kit) ארוזים במוקאפים פרימיום (MacBook/iPhone) ללא פלייסחולדרים. *הצג דוח ביניים של 2 המודולים ויזואלית. המתן לאישורי בטרם תספק תיקונים.*</pre></div>
+    <div class="script full"><div class="script-head"><span class="name">⧉ shita-60-dymv-5-mbchn-h-wow-vhshlmvt-hvyzvalyt</span><span class="where">📍 Cursor Agent · או Claude</span><button class="copy" type="button">העתק</button></div>
+<p class="script-tag"><span class="tag opt">בונוס · לניסיון</span> · טקסט מלא מהספר, בלי קיצור · מופיע גם בשלב 21</p>
+<pre># סקריפט 5 (Demo) - ביקורת QA ויזואלית, ביצועים והבטחת איכות לסגירת עסקאות הנחיית-על (Mission Directive) - חלה על כל המודולים בסקריפט:
+1. מטרה: הדימו הוא כלי המכירה המרכזי. אם יש פיקסל שבור, טקסט זמני או אנימציה שמקרטעת, האשליה נהרסת והלקוח בורח.
+2. אפס עצלנות: לא מניחים דבר. כל סעיף נבדק מול קוד המקור או ה-DOM בפועל. אין לכתוב "תקין" ללא הוכחה.
+3. מבחן מובייל-פירסט: הדימו נבדק קודם כל בתצוגה צרה (375px) לוודא שאין גלילה אופקית ושכפתורי ההנעה לפעולה (CTA) נגישים באגודל.
+4. חסימת אינדוקס: חובה לוודא שהדימו חסום לחלוטין ממנועי חיפוש כדי לא ליצור תוכן כפול או חשיפה מוקדמת של נכסי הלקוח. כלל הפעלה: עובדים מודול אחר מודול. אסור לעבור למודול הבא לפני אישור מפורש ממני. דוח הסטטוס יופיע תמיד בפורמט: [מספר] דרישה | סטטוס: ✅ קיים ותקין / ⚠️ קיים חלקית / ❌ חסר | ראיה (קובץ/שורה) | תיקון נדרש. ==================================================  מודול א' - שלמות ויזואלית ועיצוב פרימיום (Visual &amp; UX QA) ==================================================  1.1 היעדר מוחלט של "Lorem Ipsum": סרוק את כל קובצי הקוד והטקסטים. אין להשאיר מחרוזות כמו "lorem", "ipsum", "test", "example", או מספרים פיקטיביים ברורים (כמו 000-0000000). כל הטקסט חייב להיות שיווקי ומוותאם לנישה.  1.2 תאימות RTL ו-Bidi מלאה: אם הדימו מוגדר בעברית, כל כיווניות האתר היא RTL אמיתי. אנימציות כניסה של מגירות (Drawers) ומודאלים מגיעות מהצד הנכון (מימין לשמאל). טווחי תאריכים, טלפונים ומק"טים עטופים ב-&lt;bdi&gt; או dir="ltr" ומודפים כהלכה.  1.3 ארכיטקטורת אנימציה חלקה (60FPS): בדיקת קוד ה-Tailwind והאנימציות (Framer Motion / GSAP). ודא שאין שימוש בתכונות שגורמות ל-Layout Thrashing (כמו אנימציות על width, height, top, left, margin). כל האנימציות מבוססות אך ורק על transform ו-opacity.  1.4 היעדר גלילה אופקית במובייל: סרוק את הקומפוננטות וודא שאין אלמנטים שחורגים מרוחב המסך (overflow-x: hidden מיושם ברמת ה-Body וה-Wrapper הראשי).  1.5 מניעת אינדוקס סורקים (SEO Block): ודא שקיים קובץ robots.txt שחוסם סורקים, או שהכותרות ב-Layout כוללות X-Robots-Tag עם noindex, nofollow, למניעת דליפת הדימו לגוגל. ==================================================  מודול ב' - ביצועים והכנה להצגה מול הלקוח (Performance &amp; Handover)  ==================================================  1.6 תקציב ביצועים ולודר (Preloader &amp; LCP): ה-Hero Section וטקסט הכותרת הראשי עולים מיד (LCP), בלי עיכוב מיותר או מסך לבן. קובץ ה-JavaScript הראשוני רזה ואין ספריות מיותרות שמעכבות את טעינת הדימו.  1.7 קישורי Unsplash מאובטחים: כל תמונות ה-Placeholders הלקוחות מ-Unsplash מוגדרות עם פרמטרים מדויקים (למשל `?auto=format\&amp;fit=crop\&amp;w=1200\&amp;q=80`) המבטיחים משקל קובץ מינימלי וטעינה מהירה. 1.8 בדיקת אינטראקציות וכפתורים (Dummy Actions): כל כפתור לחיצה (כמו "צור קשר", "הוסף לסל" או "קבל הצעה") מגיב בצורה ויזואלית מיידית (Optimistic UI / Scale animation) או פותח מודאל הדגמה חלק, כדי שהלקוח ירגיש שהמערכת חיה ופועלת.  1.9 תמיכה בהעדפות מערכת (Reduced Motion): בדיקה שהגדרת `prefers-reduced-motion` מטופלת כך שאם הלקוח מעדיף מינימום תנועה במכשיר שלו, הדימו לא יציג אנימציות קופצניות או מסחררות.  1.10 היעדר שגיאות קונסול (Console Cleanliness): הרצת הדימו ב-DevTools וודא שאין שגיאות JavaScript אדומות, אזהרות React חמורות או שגיאות טעינת משאבים (404) שעלולות לפגוע באמינות בזמן ההצגה החיה.</pre></div>
+    <div class="box plain"><p class="label">Unlocks · links from the book</p><p>ארסנל › "ביקורת אבטחה מקצועית": <a href="https://docs.google.com/document/d/15GnV1XVVoqUSTNg2Jk8nm4Y-_7IClaiJs_g_wPdOjyc/edit" target="_blank" rel="noopener">Google Doc</a>. משאב: <a href="https://pagespeed.web.dev" target="_blank" rel="noopener">PageSpeed</a>.</p></div>
+    <h3>▲ משימה</h3>
+    <ul class="task" data-key="st33">
+      <li><input type="checkbox" id="t33a"><label for="t33a">להריץ על האתר שלך, ולתקן עד "עובר <bdi>QA</bdi>"</label></li>
+    </ul>
+    <div class="box green"><p class="label">✓ Done when</p><p><code>shita-65</code> ו-<code>shita-77</code> רצו על האתר, וכל ❌ תוקן (צילום הדוח האחרון).</p></div>
+    <div class="box green"><p class="label">Medal · M6 · Stage 33</p><p>✅ <strong>מוכן להראות</strong> — מדליית המודול. התגמול: סקריפטי <bdi>UI</bdi> מתקדמים <code>shita-38</code> עד <code>shita-46</code> + ביקורת אישית.</p></div>
+    <div class="mcq" data-quiz="st33"></div>
+  </article>
+</main>
+<div id="toast" class="toast" aria-live="polite"></div>
+<script src="/academy/book/book-quiz.js" defer></script>
+</body>
+</html>

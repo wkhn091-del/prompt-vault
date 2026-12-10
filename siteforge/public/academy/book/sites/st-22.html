@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Git ו-GitHub: שמירת גרסאות בענן · ספר SiteForge</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+
+
+/* Layout: one reading column (~68ch) with a sticky chapter rail; dark warm "forge" world from the original book */
+:root{
+  --bg:#110F0E; --bg2:#181412; --panel:#1E1916; --line:#3A2F28;
+  --ink:#F6F1EA; --soft:#BDB3A8; --mute:#857A70;
+  --copper:#E58456; --peach:#F8C98C; --gold:#FFE1B3;
+  --ok:#F3C987; --okbg:#231B13; --okline:#5C4A2E;
+  --no:#E9A38A; --nobg:#241411; --noline:#5A3326;
+  --add:#D9B98C; --addbg:#1B1613; --addline:#4A3B2E;
+  --display:'Heebo',Arial,sans-serif; --body:'Heebo',Arial,sans-serif; --mono:'JetBrains Mono','Courier New',monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.75;direction:rtl;text-align:right;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+code,kbd,.ltr{font-family:var(--mono);direction:ltr;unicode-bidi:isolate;font-size:.86em}
+code{background:#2A221D;color:var(--peach);padding:.08em .4em;border-radius:5px;white-space:nowrap}
+@media (max-width:620px){code{white-space:normal;overflow-wrap:anywhere}bdi:not(.keys){white-space:normal;overflow-wrap:anywhere}}
+kbd{background:#2A221D;border:1px solid var(--line);border-bottom-width:3px;color:var(--ink);padding:.05em .45em;border-radius:6px}
+bdi{unicode-bidi:isolate;white-space:nowrap}
+.keys{white-space:nowrap}
+.ltrtok{unicode-bidi:isolate;direction:ltr}
+.script .script-tag{margin:0;padding:10px 18px 0;font-size:14px;color:var(--soft)}
+.script.full pre{max-height:420px;overflow:auto}
+.libmod h3{margin-top:28px}
+details.libgroup{border:1px solid var(--line);border-radius:12px;background:var(--panel);margin:10px 0}
+details.libgroup>summary{display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:48px;padding:10px 18px;cursor:pointer;color:var(--ink);font-weight:700;list-style:none}
+details.libgroup>summary::-webkit-details-marker{display:none}
+details.libgroup>summary::before{content:"＋";color:var(--copper);margin-left:10px}
+details.libgroup[open]>summary::before{content:"−"}
+details.libgroup .libcount{font-size:13px;color:var(--soft);font-weight:500;white-space:nowrap}
+details.libgroup>.script{margin:12px 14px}
+@media (max-width:620px){.box .tablewrap table,.box .tablewrap tbody,.box .tablewrap tr,.box .tablewrap td{display:block;width:auto;white-space:normal}.box .tablewrap tr:first-child{display:none}.box .tablewrap td{padding:4px 0;border:0}.box .tablewrap tr{padding:10px 0;border-bottom:1px solid var(--line)}.box .tablewrap td:first-child{font-weight:700}}
+.xref{font-size:15px;color:var(--soft);border-right:3px solid var(--copper);padding:6px 14px;margin:14px 0}
+.box pre.code{overflow-x:auto;max-width:100%}
+pre.code.he-md{direction:rtl;text-align:right;unicode-bidi:plaintext;white-space:pre-wrap;overflow-wrap:anywhere}
+.nw{white-space:nowrap}
+a{color:var(--peach)}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--peach);outline-offset:3px}
+
+.shell{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:240px minmax(0,1fr);gap:56px;padding-block:40px 120px}
+@media (max-width:900px){.shell{grid-template-columns:minmax(0,1fr);gap:0}.rail{display:none}}
+.rail{position:sticky;top:calc(env(safe-area-inset-top,0px) + 24px);align-self:start;font-size:15px;border-left:1px solid var(--line);padding-left:20px;max-height:calc(100vh - 48px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.rail p{font-family:var(--mono);font-size:12px;letter-spacing:2px;color:var(--copper);margin:0 0 10px}
+.rail a{display:block;color:var(--soft);text-decoration:none;padding:5px 0;line-height:1.4}
+.rail a:hover{color:var(--gold)}
+.rail a.sub{padding-right:14px;font-size:14px;color:var(--mute)}
+main{min-width:0;max-width:760px}
+
+.eyebrow{font-family:var(--mono);font-size:13px;letter-spacing:3px;color:var(--copper);text-transform:uppercase;margin:0 0 12px;direction:ltr;text-align:right}
+h1,h2,h3,h4{font-family:var(--display);text-wrap:balance;margin:0}
+h1{font-size:clamp(40px,7vw,72px);font-weight:900;line-height:1.05;letter-spacing:-1px}
+h2{font-size:clamp(30px,4.4vw,44px);font-weight:800;line-height:1.15;margin-top:8px}
+h3{font-size:24px;font-weight:700;color:var(--gold);margin-top:40px;margin-bottom:10px}
+h4{font-size:19px;font-weight:700;color:var(--ink);margin:0 0 6px}
+p{margin:0 0 16px;color:var(--soft)}
+strong{color:var(--ink)}
+ul,ol{margin:0 0 16px;padding-right:26px;padding-left:0;color:var(--soft)}
+li{margin-bottom:6px}
+
+.cover{position:relative;isolation:isolate;padding-block:28px 48px;overflow:visible}
+.cover-glow{position:absolute;inset:-80px 0 auto;height:620px;-webkit-mask-image:radial-gradient(70% 70% at 50% 40%,#000 40%,transparent 100%);mask-image:radial-gradient(70% 70% at 50% 40%,#000 40%,transparent 100%);z-index:-1;pointer-events:none;
+ background:radial-gradient(50% 45% at 30% 20%,rgba(229,132,86,.30),transparent 70%),radial-gradient(40% 40% at 80% 60%,rgba(248,201,140,.12),transparent 70%);animation:cvdrift 16s ease-in-out infinite alternate}
+@keyframes cvdrift{to{transform:translate3d(4%,3%,0) scale(1.05)}}
+.cover-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.cover-brand{display:inline-flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.02em;color:var(--ink);direction:ltr}
+.cover-brand i{width:22px;height:22px;border-radius:7px;background:linear-gradient(135deg,var(--gold),var(--copper));box-shadow:0 0 18px rgba(229,132,86,.6)}
+.cover-ed{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--copper);direction:ltr}
+.cover-kicker{margin:44px 0 0;display:inline-block;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:rgba(255,225,179,.04);color:var(--peach);font-size:14px;font-weight:600}
+.cover-title{margin:18px 0 0;font-family:var(--display);font-weight:900;font-size:clamp(44px,8.4vw,96px);line-height:1.02;letter-spacing:-.02em;text-wrap:balance}
+.cover-title span{background:linear-gradient(100deg,var(--gold) 0%,var(--peach) 30%,var(--copper) 60%,var(--gold) 90%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:cvshine 8s linear infinite}
+@keyframes cvshine{to{background-position:-220% 0}}
+.cover-lead{margin:22px 0 0;font-size:clamp(18px,2.2vw,21px);line-height:1.75;color:var(--soft);max-width:58ch}
+.cover-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.cover-btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 26px;border-radius:999px;font-weight:800;font-size:17px;text-decoration:none;color:#1A0F08;background:linear-gradient(135deg,var(--gold),var(--copper));box-shadow:0 12px 36px -12px rgba(229,132,86,.75),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .2s,box-shadow .2s}
+.cover-btn:hover{transform:translateY(-2px);box-shadow:0 18px 44px -12px rgba(229,132,86,.95)}
+.cover-btn.ghost{color:var(--ink);background:rgba(255,225,179,.04);border:1px solid var(--line);box-shadow:none}
+.cover-btn.ghost:hover{background:rgba(255,225,179,.09)}
+.cover-btn:focus-visible,.cover-road a:focus-visible{outline:2px solid var(--peach);outline-offset:3px}
+.cover-stats{display:grid;grid-template-columns:repeat(4,1fr);margin:40px 0 0;border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,rgba(255,225,179,.05),rgba(255,225,179,.01))}
+.cover-stats>div{padding:16px 10px;text-align:center}
+.cover-stats>div+div{border-inline-start:1px solid var(--line)}
+.cover-stats dt{font-size:13px;color:var(--soft)}
+.cover-stats dd{margin:2px 0 0;font-weight:900;font-size:clamp(26px,4.4vw,38px);color:var(--peach);font-variant-numeric:tabular-nums}
+.cover-road{margin-top:34px}
+.cover-road p{margin:0 0 12px;font-size:14px;font-weight:700;color:var(--copper)}
+.cover-road ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.cover-road a{display:flex;flex-direction:column;gap:4px;min-height:72px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--bg2);text-decoration:none;transition:border-color .2s,transform .2s}
+.cover-road a:hover{border-color:var(--copper);transform:translateY(-2px)}
+.cover-road b{font-family:var(--mono);font-size:13px;color:var(--copper);direction:ltr;text-align:right}
+.cover-road span{font-size:14px;font-weight:600;color:var(--ink);line-height:1.3}
+.cover .meta{margin-top:26px}
+@media(max-width:620px){.cover-stats{grid-template-columns:repeat(2,1fr)}.cover-stats>div:nth-child(3){border-inline-start:0}.cover-stats>div:nth-child(n+3){border-top:1px solid var(--line)}.cover-road ol{grid-template-columns:repeat(2,1fr)}.cover-cta .cover-btn{flex:1 1 100%;justify-content:center}}
+@media(prefers-reduced-motion:reduce){.cover-glow,.cover-title span{animation:none}.cover-btn,.cover-road a{transition:none}}
+.hero{padding-block:48px 56px;border-bottom:1px solid var(--line);margin-bottom:56px}
+.hero .mark{font-family:var(--display);font-weight:900;font-size:clamp(90px,18vw,170px);line-height:.9;color:var(--peach);margin:8px 0 10px;direction:ltr;text-align:right;
+  background:linear-gradient(180deg,var(--gold),var(--copper));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero .lead{font-size:21px;color:var(--ink);max-width:62ch}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.chip{font-size:14px;font-weight:600;padding:4px 14px;border-radius:999px;border:1px solid var(--line);color:var(--soft);background:var(--bg2)}
+
+.chapter{padding-top:24px;margin-bottom:96px;scroll-margin-top:24px}
+.stage{padding-top:40px;margin-top:56px;border-top:1px solid var(--line);scroll-margin-top:24px}
+.stage-head{display:flex;gap:20px;align-items:flex-start;margin-bottom:18px}
+.stage-num{font-family:var(--mono);font-weight:700;font-size:46px;line-height:1;color:var(--copper);min-width:64px;direction:ltr;text-align:right}
+.goal{font-size:19px;color:var(--ink)}
+
+/* boxes by role */
+.box{border-radius:12px;padding:20px 22px;margin:22px 0;border:1px solid var(--line);background:var(--panel)}
+.box > :last-child{margin-bottom:0}
+.box .label{font-family:var(--mono);font-size:12px;letter-spacing:2px;text-transform:uppercase;margin:0 0 8px;direction:ltr;text-align:right}
+.box.plain{background:var(--addbg);border-color:var(--addline)}
+.box.plain .label{color:var(--add)}
+.box.green{background:var(--okbg);border-color:var(--okline)}
+.box.green .label{color:var(--ok)}
+.box.green p{color:var(--ink)}
+.box.warn{background:var(--nobg);border-color:var(--noline)}
+.box.warn .label{color:var(--no)}
+
+.dodont{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0}
+
+.tocbtn,.tocpanel,.tocshade{display:none}
+@media (max-width:900px){
+.tocbtn{display:flex;align-items:center;gap:8px;position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:50;min-height:48px;padding:0 18px;border-radius:999px;border:1px solid var(--copper);background:#1F1A17;color:var(--peach);font:inherit;font-weight:700;font-size:16px;box-shadow:0 8px 24px rgba(0,0,0,.5);cursor:pointer}
+.tocshade.open{display:block;position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.55)}
+.tocpanel.open{display:block;position:fixed;inset:auto 0 0 0;z-index:70;max-height:78vh;overflow-y:auto;overscroll-behavior:contain;background:var(--panel);border-top:1px solid var(--copper);border-radius:18px 18px 0 0;padding:14px 20px calc(20px + env(safe-area-inset-bottom,0px))}
+.tocpanel .tochead{display:flex;justify-content:space-between;align-items:center;position:sticky;top:-14px;background:var(--panel);padding:8px 0 10px;margin-bottom:4px;border-bottom:1px solid var(--line)}
+.tocpanel .tochead span{font-family:var(--mono);font-size:12px;letter-spacing:2px;color:var(--copper)}
+.tocpanel .tocclose{min-width:44px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:none;color:var(--ink);font-size:20px;cursor:pointer}
+.tocpanel a{display:block;min-height:44px;line-height:44px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line);font-size:17px}
+.tocpanel a.sub{padding-right:16px;color:var(--soft);font-size:15px}
+body{padding-bottom:80px}
+}
+@media (max-width:620px){.dodont{grid-template-columns:1fr}}
+.dodont > div{border-radius:12px;padding:18px 20px;min-width:0}
+.do{background:var(--okbg);border:1px solid var(--okline)}
+.dont{background:var(--nobg);border:1px solid var(--noline)}
+.do h4{color:var(--ok)} .dont h4{color:var(--no)}
+.dodont ul{margin:0}
+
+.steps{counter-reset:s;list-style:none;padding:0;margin:18px 0}
+.steps li{counter-increment:s;position:relative;padding:14px 56px 14px 0;border-bottom:1px solid var(--line);margin:0}
+.steps li::before{content:counter(s);position:absolute;right:0;top:12px;width:36px;height:36px;border-radius:50%;background:var(--bg2);border:1px solid var(--copper);color:var(--copper);
+  font-family:var(--mono);font-weight:700;display:grid;place-items:center;font-size:15px}
+
+.task{list-style:none;padding:0;margin:14px 0}
+.task li{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px dashed var(--line);margin:0}
+.task input{width:20px;height:20px;margin-top:5px;accent-color:var(--copper);flex:none}
+.task label{color:var(--ink);cursor:pointer}
+.task input:checked + label{color:var(--mute);text-decoration:line-through}
+
+.script{border:1px solid var(--line);border-right:4px solid var(--copper);border-radius:10px;background:#0B0A09;margin:22px 0;overflow:hidden}
+.script-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid var(--line);background:#141110}
+.script-head .name{font-family:var(--mono);font-size:13px;color:var(--peach);direction:ltr}
+.script-head .where{font-size:13px;color:var(--mute)}
+.copy{font-family:var(--body);font-size:14px;font-weight:700;background:var(--copper);color:#1B0F08;border:0;border-radius:8px;padding:6px 14px;cursor:pointer;flex:none}
+.copy:hover{background:var(--peach)}
+.script pre{margin:0;padding:16px 18px;white-space:pre-wrap;font-family:var(--body);font-size:16px;line-height:1.7;color:#ECE5DB;overflow-x:auto}
+.script pre.code{font-family:var(--mono);font-size:14px;direction:ltr;text-align:left;white-space:pre}
+
+.tablewrap{overflow-x:auto;margin:18px 0}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th{font-family:var(--mono);font-size:12px;letter-spacing:2px;color:var(--copper);text-align:right;padding:10px 12px;border-bottom:1px solid var(--copper);font-weight:500}
+td{padding:12px;border-bottom:1px solid var(--line);color:var(--soft);vertical-align:top}
+td:first-child{font-family:var(--mono);color:var(--peach);white-space:nowrap}
+
+.gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:20px 0}
+.gloss div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;min-width:0}
+.gloss dt{font-weight:800;color:var(--gold);margin-bottom:4px}
+.gloss dd{margin:0;color:var(--soft);font-size:16px;line-height:1.6}
+
+.rules{list-style:none;padding:0;margin:20px 0;display:grid;gap:10px}
+.rules li{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:0;color:var(--soft)}
+.rules b{color:var(--gold)}
+
+details.quiz{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:22px 0}
+details.quiz summary{cursor:pointer;font-weight:700;color:var(--ink)}
+details.quiz ol{margin-top:14px}
+details.quiz .ans{color:var(--ok);font-weight:600}
+
+.gate{border:1px solid var(--copper);background:linear-gradient(135deg,#2A1A12,#15110F);border-radius:14px;padding:24px 24px 10px;margin:28px 0}
+.gate h4{color:var(--peach);font-size:21px;margin-bottom:6px}
+
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;margin-inline-start:8px;vertical-align:middle}
+.tag.must{background:var(--copper);color:#1B0F08}
+.tag.opt{background:var(--gold);color:#3A2A10}
+.tag.add{background:var(--add);color:#1B0F08}
+
+.toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--peach);color:#1B0F08;font-weight:700;padding:8px 18px;border-radius:999px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+.mcq{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:26px 0}
+.mcq-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px}
+.mcq-head h4{color:var(--peach);margin:0}
+.mcq-score{font-family:var(--mono);font-size:13px;color:var(--mute);direction:ltr}
+.mcq .q{padding:16px 0;border-top:1px solid var(--line)}
+.mcq .q:first-of-type{border-top:0}
+.mcq .qt{color:var(--ink);font-weight:700;margin:0 0 10px}
+.mcq .opts{display:grid;gap:8px}
+.mcq .opt{display:flex;gap:12px;align-items:center;width:100%;text-align:right;font:inherit;font-size:16px;color:var(--soft);background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer}
+.mcq .opt:hover:not(:disabled){border-color:var(--copper);color:var(--ink)}
+.mcq .opt .let{font-weight:800;color:var(--copper);min-width:22px}
+.mcq .opt:disabled{cursor:default}
+.mcq .opt.right{border-color:var(--ok);background:var(--okbg);color:var(--ink)}
+.mcq .opt.wrong{border-color:var(--no);background:var(--nobg);color:var(--no)}
+.mcq .fb{margin:10px 0 0;font-size:15px}
+.mcq .fb.good{color:var(--ok)} .mcq .fb.bad{color:var(--no)}
+.mcq .reset{font:inherit;font-size:14px;background:none;border:1px solid var(--line);color:var(--soft);border-radius:8px;padding:4px 12px;cursor:pointer}
+footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line);padding-top:20px}
+
+
+
+a.slink{color:var(--copper);text-decoration:underline dotted;text-underline-offset:3px;cursor:pointer}
+a.slink code{color:inherit}
+.stage-scripts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 6px;font-size:14px;color:var(--soft)}
+.stage-scripts a{display:inline-block;max-width:100%;overflow-wrap:anywhere;border:1px solid var(--line);border-radius:999px;padding:4px 12px;color:var(--peach);text-decoration:none;font-family:var(--mono);font-size:13px}
+.stage-scripts a:hover{border-color:var(--copper)}
+.script.flash{outline:3px solid var(--copper);outline-offset:4px;transition:outline-color 1.6s}
+.script .back{font-size:13px;color:var(--soft);margin-inline-start:8px;text-decoration:none}
+
+/* Keep designed book column (~760px) */
+body{margin:0;padding:24px 16px 80px;background:var(--bg,#110F0E);color:var(--ink,#F6F1EA)}
+.shell,.rail{display:none!important}
+main.stage-solo{max-width:760px;margin:0 auto}
+.stage{margin:0}
+.sf-back{display:inline-flex;margin-bottom:20px;padding:10px 18px;border-radius:999px;border:1px solid #3A2F28;background:#1E1916;color:#F8C98C;text-decoration:none;font-weight:700;font-size:14px}
+.sf-back:hover{border-color:#E58456;color:#FFE1B3}
+.mcq{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:26px 0}
+.mcq-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px}
+.mcq-head h4{color:var(--peach);margin:0}
+.mcq-score{font-family:var(--mono);font-size:13px;color:var(--mute);direction:ltr}
+.mcq .q{padding:16px 0;border-top:1px solid var(--line)}
+.mcq .q:first-of-type{border-top:0}
+.mcq .qt{color:var(--ink);font-weight:700;margin:0 0 10px}
+.mcq .opts{display:grid;gap:8px}
+.mcq .opt{display:flex;gap:12px;align-items:center;width:100%;text-align:right;font:inherit;font-size:16px;color:var(--soft);background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer}
+.mcq .opt:hover:not(:disabled){border-color:var(--copper);color:var(--ink)}
+.mcq .opt .let{font-weight:800;color:var(--copper);min-width:22px}
+.mcq .opt:disabled{cursor:default}
+.mcq .opt.right{border-color:var(--ok);background:var(--okbg);color:var(--ink)}
+.mcq .opt.wrong{border-color:var(--no);background:var(--nobg);color:var(--no)}
+.mcq .fb{margin:10px 0 0;font-size:15px}
+.mcq .fb.good{color:var(--ok)} .mcq .fb.bad{color:var(--no)}
+.mcq .reset{font:inherit;font-size:14px;background:none;border:1px solid var(--line);color:var(--soft);border-radius:8px;padding:4px 12px;cursor:pointer}
+</style>
+</head>
+<body>
+<a class="sf-back" href="/academy/sites/st-22">← חזרה לשיעור</a>
+<main class="stage-solo">
+<article class="stage" id="st22">
+    <div class="stage-head"><div class="stage-num">22</div><div><p class="eyebrow">Stage 22 / 54 · week 4–5</p><h2><bdi>Git</bdi> ו-<bdi>GitHub</bdi>: שמירת גרסאות בענן</h2></div></div>
+    <p class="goal"><strong>מטרה:</strong> הקוד שמור בענן, עם היסטוריה מסודרת, בריפו פרטי — במקום גיבויים ידניים של תיקיות.</p>
+    <h3>◆ מה לומדים</h3>
+    <ul><li>עד עכשיו העבודה הייתה מקומית, עם גיבויים ידניים של התיקייה. עכשיו עוברים לגיבוי ענן מקצועי.</li><li><strong><bdi>Git</bdi></strong> = מערכת שמירת הגרסאות על המחשב. <strong><bdi>GitHub</bdi></strong> = האתר ששומר את הגרסאות בענן.</li><li><strong><bdi>commit</bdi></strong> = נקודת שמירה מקומית עם תיאור. <strong><bdi>push</bdi></strong> = שליחת נקודות השמירה לענן.</li><li>כל ריפו של פרויקט או לקוח <strong>פרטי (<bdi>Private</bdi>)</strong>, עם <code>.gitignore</code> שמשאיר בחוץ סודות (<code>.env*</code>, <code>node_modules</code>, <code>.next</code>).</li></ul>
+    <div class="box plain"><p class="label">In plain words</p><p><strong>ריפו (<bdi>repository</bdi>)</strong> = תיקיית הפרויקט + כל ההיסטוריה שלה.</p><p><strong><bdi>commit</bdi></strong> = כמו "שמור בשם" עם תאריך והערה, שאפשר תמיד לחזור אליו.</p><p><strong><code>.gitignore</code></strong> = רשימת "אל תעלה את זה". מה שכתוב בה לא נכנס לריפו.</p></div>
+    <div class="box plain"><p class="label">Setup 22.1 · how to run sf-github-push</p><p>הסקריפט פותח (אם צריך) חשבון <bdi>GitHub</bdi> עם <bdi>2FA</bdi>, מגדיר שם ומייל ב-<bdi>Git</bdi>, בודק <code>.gitignore</code>, מתקין <bdi>GitHub CLI</bdi>, מתחבר בדפדפן ומעלה לריפו פרטי.</p><ol><li>פותחים את <bdi>Cursor</bdi> בתיקיית הפרויקט.</li><li>צ׳אט חדש במצב <strong><bdi>Agent</bdi></strong>.</li><li>מדביקים את <code>sf-github-push</code> כמו שהוא, וממלאים את ה-<code>[סוגריים]</code>.</li><li>מאשרים כל פקודה רק אחרי שקראת את ההסבר שלה.</li></ol></div>
+    <div class="box plain"><p class="label">Common errors and fixes</p><div class="tablewrap"><table><tr><th>✕ התקלה</th><th>✓ התיקון</th></tr><tr><td><code>gh is not recognized</code></td><td>סוגרים ופותחים מחדש את <bdi>Cursor</bdi> אחרי <code>winget install GitHub.cli</code></td></tr><tr><td><code>Author identity unknown</code></td><td>מריצים את שתי שורות <code>git config --global</code> מהסקריפט עם השם והמייל שלך</td></tr><tr><td><code>remote origin already exists</code></td><td>מבקשים מ-<bdi>Cursor</bdi> להראות <code>git remote -v</code> ולהסביר לפני כל שינוי</td></tr><tr><td><code>.env</code> נכנס ל-<bdi>commit</bdi></td><td>עוצרים. מבטלים את המפתח בשירות ויוצרים חדש, ומבקשים עזרה מהמנטור לניקוי ההיסטוריה</td></tr></table></div></div>
+    <div class="box plain"><p class="label">Pro knowledge · good habits</p><ul><li><strong>הודעת <bdi>commit</bdi> טובה</strong> אומרת מה השתנה: "שינוי כותרת ה-Hero" ולא "עדכון".</li><li><strong><bdi>commit</bdi> קטן ותכוף</strong> עדיף על אחד ענק בסוף היום — קל לחזור לנקודה מדויקת.</li><li><strong><bdi>2FA</bdi> חובה:</strong> מי שנכנס לחשבון <bdi>GitHub</bdi> שלך יכול לשנות את האתר של הלקוח.</li><li><strong>לפני <bdi>push</bdi> ראשון:</strong> <code>git status</code> — אם רואים <code>.env</code> ברשימה, עוצרים.</li><li><strong>טוקן <bdi>GitHub</bdi> הוא סיסמה.</strong> ההתחברות נעשית בדפדפן, לא בהדבקה בצ׳אט.</li></ul></div>
+    <div class="box plain"><p class="label">How to check it worked</p><ul><li><code>gh auth status</code> מראה שאתה מחובר.</li><li>הריפו נפתח בדפדפן עם התגית <bdi>Private</bdi>.</li><li><code>git log --oneline</code> מראה לפחות 2 <bdi>commits</bdi>, ואין <code>.env</code> בריפו.</li></ul></div>
+    <div class="dodont">
+      <div class="do"><h4>✓ עושים</h4><ul><li>ריפו פרטי לכל פרויקט ולקוח</li><li><code>.gitignore</code> עם <code>.env*</code>, <code>node_modules</code>, <code>.next</code></li><li>הודעת <bdi>commit</bdi> שמסבירה מה השתנה</li></ul></div>
+      <div class="dont"><h4>✕ לא עושים</h4><ul><li>לא ריפו ציבורי לפרויקט של לקוח</li><li>לא <bdi>push</bdi> של קובץ <code>.env</code></li><li>לא מדביקים טוקן <bdi>GitHub</bdi> בצ׳אט</li></ul></div>
+    </div>
+    <h3>⧉ הסקריפטים של השלב · טקסט מלא</h3>
+    <div class="script full"><div class="script-head"><span class="name">⧉ drive: ארסנל סקילי Cursor › יצירת ריפו חדש ב-Cursor</span><span class="where">📍 חומר של אבישי · Claude / Cursor</span><button class="copy" type="button">העתק</button></div>
+<p class="script-tag"><span class="tag must">חובה · סקריפט ראשי</span> · טקסט מלא מהספר, בלי קיצור</p>
+<pre>יצירת ריפו חדש ב־Cursorארסנל סקילי Cursor · מוכן להדבקה בגימינימקור טכני: new-repo/SKILL.md ________________ ________________ name: new-repo description: &gt;- Create a Cursor-hosted repo for the current project and push it. Use when a project has no git remote yet and the user asks to create a repo on Cursor, push the project to Cursor, or set up a Cursor-hosted remote; installs and signs in the origin CLI when needed. disabled-environments: * cloud ________________ new-repo — create a repo for this project and push itIf the user seems unfamiliar with git, keep the vocabulary plain (the share skill is this same flow in novice framing) — the mechanics below are identical either way. This skill creates Cursor-hosted repos. If the user explicitly asks for a different host, follow that request without using this skill.
+1. Inspect the workspace first (always)git rev-parse --is-inside-work-tree 2&gt;/dev/nullgit remote -v * A remote already exists → this project already has a repo. Say which remote, offer to commit/push instead, and stop. Never create a second repo for a project that has one, and never change existing remotes.* Not a git repository yet → you will git init in step 2. Default to a repo named after the project folder (lowercase, dashes; strip characters other than letters, digits, and dashes). Ask about the name only when it is genuinely ambiguous.
+2. Prepare the projectBefore staging anything, list what would be committed (git status --porcelain or git ls-files -o --exclude-standard) and make sure .gitignore covers dependency directories and secrets (.env*, key and credential files). If anything that looks like a secret would be staged, ask before including it — never stage-and-push blind. git init -b main
+# only if not already a repogit add -A &amp;&amp; git commit -m "Initial commit"
+# only if nothing committed
+3. Create and push the Cursor-hosted repoIf origin is missing, unauthenticated, or outdated, first invoke the origin skill (synced at ~/.cursor/skills-cursor/origin/SKILL.md) for install + sign-in, then: origin repo create &lt;name&gt;git remote add origin &lt;clone URL printed by create&gt; git push -u origin main origin repo create &lt;name&gt; needs no org prefix — the CLI resolves the account's namespace. If the name is taken, pick a close variant (suffix a word, not a number soup) and retry once; if it fails again, ask the user. On a namespace or access error, follow the origin skill's recovery table. Report the repo's page: https://cursor.com/codebase/&lt;org&gt;/&lt;name&gt; (the &lt;org&gt;/&lt;name&gt; is printed by origin repo create).Hard limits* Never create a repo when the project already has a remote.* Never delete repos, and never change existing remotes.* Cursor-hosted repos are not public — access is managed from the repo page, not from this skill, so do not promise public visibility.</pre></div>
+    <div class="script full"><div class="script-head"><span class="name">⧉ drive: ארסנל סקילי Cursor › שמירה ושיתוף פרויקט</span><span class="where">📍 חומר של אבישי · Claude / Cursor</span><button class="copy" type="button">העתק</button></div>
+<p class="script-tag"><span class="tag must">חובה · סקריפט ראשי</span> · טקסט מלא מהספר, בלי קיצור</p>
+<pre>שמירה ושיתוף פרויקטארסנל סקילי Cursor · מוכן להדבקה בגימינימקור טכני: share/SKILL.md ________________ ________________ name: share description: &gt;- Save, back up, or share the current project on Cursor — creates a repo (a saved, versioned copy that isn't public) even for users who have never used git, handling all setup automatically. Use when the user asks to save, back up, publish, or share their project on Cursor, or how to not lose it. disabled-environments: * cloud ________________ share — save this project somewhere safeThe user may not know what git, a repo, or a remote is. Keep every message in plain language: the project gets an online copy that isn't public which they can restore, sync, or share later. Say "save"/"back up", not "push to remote". (A git-fluent user gets the same flow without the framing — this is the new-repo skill's flow in novice vocabulary.)
+1. Look before you speakgit rev-parse --is-inside-work-tree 2&gt;/dev/nullgit remote -v * A remote already exists → the project is already backed up there. Offer to save the latest changes to it (commit + push) and stop. Do not create a second copy or touch the existing remote.* No git at all → fine; you will set it up silently in step 3.
+2. One-line explanationTell the user, in one line, what you are about to do: "I'll put this project in a repo — a saved, versioned copy you can restore or share later. It won't be public." This skill saves the project in a Cursor-hosted repo. If the user explicitly asks for a different host, follow that request without using this skill. Default to a repo named after the project folder (lowercase, dashes).
+3. Set up and saveBefore staging anything, list what would be committed (git status --porcelain or git ls-files -o --exclude-standard) and make sure .gitignore covers dependency directories and secrets (.env*, key and credential files). If anything that looks like a secret would be staged, ask before including it — never stage-and-push blind. git init -b main
+# only if not already a repogit add -A &amp;&amp; git commit -m "Initial commit"
+# only if nothing committed If origin is missing, unauthenticated, or outdated, first invoke the origin skill (synced at ~/.cursor/skills-cursor/origin/SKILL.md) — tell the user "setting up Cursor's repo tool first; you'll see each step" (the sign-in opens their browser; that part is theirs). Then: origin repo create &lt;name&gt;git remote add origin &lt;clone URL printed by create&gt;git push -u origin main If origin repo create fails because the account has no namespace or no access, nothing is lost — follow the origin skill's recovery table (in plain language: "your team's admin has to switch this on").
+4. Close the loop in their vocabularyReport where it is saved — https://cursor.com/codebase/&lt;org&gt;/&lt;name&gt; (from the create output) — and that it is not public. If the account is part of a team, say plainly that teammates can also see repos in the team's space; access is managed from the repo page. End with: they can ask you to save again anytime after making changes.If the goal was to show someoneA saved copy is never visible to the general public. Who can already see it depends on the account: on a personal account it is just the user; on a team, teammates in the team's space can see it too. For anyone beyond that, point them at the repo page (the URL above) to manage who has access — this skill cannot change that, so never promise the link alone will work for others.Hard limits * Never create a repo when the project already has a remote.* Never delete repos, and never change existing remotes.* Never promise public visibility or link-sharing; access is managed from the repo page.* No git jargon in user-facing text.</pre></div>
+    <div class="script full"><div class="script-head"><span class="name">⧉ sf-github-push</span><span class="where">📍 Cursor Agent · או Claude</span><button class="copy" type="button">העתק</button></div>
+<p class="script-tag"><span class="tag must">חובה · השלמה חדשה</span> · טקסט מלא מהספר, בלי קיצור</p>
+<pre>תפקיד: אתה מפתח בכיר שמלמד Git למתחיל, ב-Windows.
+מטרה: לפתוח חיבור GitHub ולהעלות את הפרויקט הזה לריפו פרטי חדש ב-GitHub.
+שלבים:
+1. אם עדיין אין חשבון GitHub — תוביל אותי לפתוח חשבון ב-github.com עם 2FA.
+2. בדוק ש-git מותקן, והגדר שם ומייל:   git config --global user.name "[שם]"   git config --global user.email "[המייל של GitHub]"
+3. בדוק ש-.gitignore כולל .env*, node_modules ו-.next. אם חסר, תוסיף.
+4. התקן את GitHub CLI אם חסר: winget install GitHub.cli. אחר כך gh auth login, ותגיד לי מה לבחור בכל שאלה (GitHub.com, HTTPS, התחברות בדפדפן).
+5. צור ריפו פרטי והעלה:   git init ; git add . ; git commit -m "first version"   gh repo create [שם-הריפו] --private --source=. --push
+6. תן לי את הקישור לריפו, ותסביר מה זה commit ומה זה push במשפט אחד.
+אילוצים:
+- ריפו פרטי בלבד.
+- אם יש קובץ .env או מפתח בקוד, תעצור ותזהיר אותי לפני push.</pre></div>
+    <div class="script full"><div class="script-head"><span class="name">⧉ dev10x-04-four-plugins</span><span class="where">📍 Cursor Agent · או Claude</span><button class="copy" type="button">העתק</button></div>
+<p class="script-tag"><span class="tag opt">בונוס · לניסיון</span> · טקסט מלא מהספר, בלי קיצור</p>
+<pre>אתה מגדיר סביבת Claude Code לבנייה, בדיקה והעלאה. ה
+מטרה: להתקין ארבעה פלאגינים חינמיים, ורק אחרי אישור נוסף לבנות את האפליקציה שאבקש. לפני כל התקנה ולפני כל deploy — הצג תוכנית וחכה לאישור. אל תעלה לאוויר בלי שאכתוב במפורש לאשר העלאה. צעדים:
+1. ודא שזה Claude Code. אם לא — עצור.
+2. אחרי אישור, התקן אחד-אחד ובדוק הצלחה:/plugin install supabase@claude-plugins-official/plugin install vercel@claude-plugins-official/plugin marketplace add https://github.com/Yeachan-Heo/oh-my-claudecode/plugin install oh-my-claudecode/omc-setup /plugin install chrome-devtools-mcp@claude-plugins-official
+3. הזכר לי לפתוח שיחה חדשה אחרי ההתקנה.
+4. רק אם ביקשתי לבנות עכשיו: בנה את האפליקציה לפי [תיאור האפליקציה]. דוגמה מהריל (החלף למה שמסרתי): תבנה לי אפליקציה לסידור שמירות
+5. אל תריץ deploy my app עד שאישור מפורש. אילוצים: אל תמציא פקודות התקנה אחרות. ריפוזיטוריים: https://github.com/supabase-community/supabase-mcp | https://github.com/vercel/vercel-plugin | https://github.com/Yeachan-Heo/oh-my-claudecode | https://github.com/ChromeDevTools/chrome-devtools-mcpב-Windows השתמש באותן פקודות תוסף. בלי מחיקת קבצים, בלי commit. פלט מצופה: טבלת OK/FAIL לכל פלאגין; מה נשאר לעשות ידנית; אם נבנתה אפליקציה — איך להריץ מקומית, בלי קישור ייצור אלא אם אישרתי deploy. פרטים ממני:[תיאור האפליקציה, או «רק התקנה»]</pre></div>
+    <div class="box plain"><p class="label">Unlocks · links from the book</p><p><a href="https://docs.google.com/presentation/d/18LPpR4NVtDdCp8Yp_8r1qIvL-vHvBkIMKE4KI76pXOE/edit" target="_blank" rel="noopener">המצגת של M4</a> · משאבים: <a href="https://github.com" target="_blank" rel="noopener">github.com</a> · <a href="https://docs.github.com/en/get-started/start-your-journey/about-github-and-git" target="_blank" rel="noopener">About GitHub and Git</a> · <a href="https://cli.github.com" target="_blank" rel="noopener">GitHub CLI</a>.</p></div>
+    <h3>▲ משימה</h3>
+    <ul class="task" data-key="st22">
+      <li><input type="checkbox" id="t22a"><label for="t22a">להריץ את הסקריפט ולהעלות את פרויקט דף הנחיתה לריפו פרטי ב-<bdi>GitHub</bdi></label></li>
+      <li><input type="checkbox" id="t22b"><label for="t22b">לפתוח את הריפו בדפדפן ולוודא שהוא <bdi>Private</bdi></label></li>
+      <li><input type="checkbox" id="t22c"><label for="t22c">לשנות כותרת קטנה, ולבקש מ-<bdi>Cursor</bdi>: "בצע commit ו-push עם הודעה מתאימה"</label></li>
+    </ul>
+    <div class="box green"><p class="label">✓ Done when</p><p>ריפו פרטי ב-<bdi>GitHub</bdi> עם 2 <bdi>commits</bdi> לפחות, ובלי שום קובץ סוד בתוכו.</p></div>
+    <div class="mcq" data-quiz="st22"></div>
+  </article>
+</main>
+<div id="toast" class="toast" aria-live="polite"></div>
+<script src="/academy/book/book-quiz.js" defer></script>
+</body>
+</html>

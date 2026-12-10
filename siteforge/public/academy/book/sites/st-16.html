@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>קופי (טקסטים) שמוכר וטיהור מ"ריח AI" · ספר SiteForge</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+
+
+/* Layout: one reading column (~68ch) with a sticky chapter rail; dark warm "forge" world from the original book */
+:root{
+  --bg:#110F0E; --bg2:#181412; --panel:#1E1916; --line:#3A2F28;
+  --ink:#F6F1EA; --soft:#BDB3A8; --mute:#857A70;
+  --copper:#E58456; --peach:#F8C98C; --gold:#FFE1B3;
+  --ok:#F3C987; --okbg:#231B13; --okline:#5C4A2E;
+  --no:#E9A38A; --nobg:#241411; --noline:#5A3326;
+  --add:#D9B98C; --addbg:#1B1613; --addline:#4A3B2E;
+  --display:'Heebo',Arial,sans-serif; --body:'Heebo',Arial,sans-serif; --mono:'JetBrains Mono','Courier New',monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.75;direction:rtl;text-align:right;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+code,kbd,.ltr{font-family:var(--mono);direction:ltr;unicode-bidi:isolate;font-size:.86em}
+code{background:#2A221D;color:var(--peach);padding:.08em .4em;border-radius:5px;white-space:nowrap}
+@media (max-width:620px){code{white-space:normal;overflow-wrap:anywhere}bdi:not(.keys){white-space:normal;overflow-wrap:anywhere}}
+kbd{background:#2A221D;border:1px solid var(--line);border-bottom-width:3px;color:var(--ink);padding:.05em .45em;border-radius:6px}
+bdi{unicode-bidi:isolate;white-space:nowrap}
+.keys{white-space:nowrap}
+.ltrtok{unicode-bidi:isolate;direction:ltr}
+.script .script-tag{margin:0;padding:10px 18px 0;font-size:14px;color:var(--soft)}
+.script.full pre{max-height:420px;overflow:auto}
+.libmod h3{margin-top:28px}
+details.libgroup{border:1px solid var(--line);border-radius:12px;background:var(--panel);margin:10px 0}
+details.libgroup>summary{display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:48px;padding:10px 18px;cursor:pointer;color:var(--ink);font-weight:700;list-style:none}
+details.libgroup>summary::-webkit-details-marker{display:none}
+details.libgroup>summary::before{content:"＋";color:var(--copper);margin-left:10px}
+details.libgroup[open]>summary::before{content:"−"}
+details.libgroup .libcount{font-size:13px;color:var(--soft);font-weight:500;white-space:nowrap}
+details.libgroup>.script{margin:12px 14px}
+@media (max-width:620px){.box .tablewrap table,.box .tablewrap tbody,.box .tablewrap tr,.box .tablewrap td{display:block;width:auto;white-space:normal}.box .tablewrap tr:first-child{display:none}.box .tablewrap td{padding:4px 0;border:0}.box .tablewrap tr{padding:10px 0;border-bottom:1px solid var(--line)}.box .tablewrap td:first-child{font-weight:700}}
+.xref{font-size:15px;color:var(--soft);border-right:3px solid var(--copper);padding:6px 14px;margin:14px 0}
+.box pre.code{overflow-x:auto;max-width:100%}
+pre.code.he-md{direction:rtl;text-align:right;unicode-bidi:plaintext;white-space:pre-wrap;overflow-wrap:anywhere}
+.nw{white-space:nowrap}
+a{color:var(--peach)}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--peach);outline-offset:3px}
+
+.shell{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:240px minmax(0,1fr);gap:56px;padding-block:40px 120px}
+@media (max-width:900px){.shell{grid-template-columns:minmax(0,1fr);gap:0}.rail{display:none}}
+.rail{position:sticky;top:calc(env(safe-area-inset-top,0px) + 24px);align-self:start;font-size:15px;border-left:1px solid var(--line);padding-left:20px;max-height:calc(100vh - 48px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.rail p{font-family:var(--mono);font-size:12px;letter-spacing:2px;color:var(--copper);margin:0 0 10px}
+.rail a{display:block;color:var(--soft);text-decoration:none;padding:5px 0;line-height:1.4}
+.rail a:hover{color:var(--gold)}
+.rail a.sub{padding-right:14px;font-size:14px;color:var(--mute)}
+main{min-width:0;max-width:760px}
+
+.eyebrow{font-family:var(--mono);font-size:13px;letter-spacing:3px;color:var(--copper);text-transform:uppercase;margin:0 0 12px;direction:ltr;text-align:right}
+h1,h2,h3,h4{font-family:var(--display);text-wrap:balance;margin:0}
+h1{font-size:clamp(40px,7vw,72px);font-weight:900;line-height:1.05;letter-spacing:-1px}
+h2{font-size:clamp(30px,4.4vw,44px);font-weight:800;line-height:1.15;margin-top:8px}
+h3{font-size:24px;font-weight:700;color:var(--gold);margin-top:40px;margin-bottom:10px}
+h4{font-size:19px;font-weight:700;color:var(--ink);margin:0 0 6px}
+p{margin:0 0 16px;color:var(--soft)}
+strong{color:var(--ink)}
+ul,ol{margin:0 0 16px;padding-right:26px;padding-left:0;color:var(--soft)}
+li{margin-bottom:6px}
+
+.cover{position:relative;isolation:isolate;padding-block:28px 48px;overflow:visible}
+.cover-glow{position:absolute;inset:-80px 0 auto;height:620px;-webkit-mask-image:radial-gradient(70% 70% at 50% 40%,#000 40%,transparent 100%);mask-image:radial-gradient(70% 70% at 50% 40%,#000 40%,transparent 100%);z-index:-1;pointer-events:none;
+ background:radial-gradient(50% 45% at 30% 20%,rgba(229,132,86,.30),transparent 70%),radial-gradient(40% 40% at 80% 60%,rgba(248,201,140,.12),transparent 70%);animation:cvdrift 16s ease-in-out infinite alternate}
+@keyframes cvdrift{to{transform:translate3d(4%,3%,0) scale(1.05)}}
+.cover-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.cover-brand{display:inline-flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.02em;color:var(--ink);direction:ltr}
+.cover-brand i{width:22px;height:22px;border-radius:7px;background:linear-gradient(135deg,var(--gold),var(--copper));box-shadow:0 0 18px rgba(229,132,86,.6)}
+.cover-ed{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--copper);direction:ltr}
+.cover-kicker{margin:44px 0 0;display:inline-block;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:rgba(255,225,179,.04);color:var(--peach);font-size:14px;font-weight:600}
+.cover-title{margin:18px 0 0;font-family:var(--display);font-weight:900;font-size:clamp(44px,8.4vw,96px);line-height:1.02;letter-spacing:-.02em;text-wrap:balance}
+.cover-title span{background:linear-gradient(100deg,var(--gold) 0%,var(--peach) 30%,var(--copper) 60%,var(--gold) 90%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:cvshine 8s linear infinite}
+@keyframes cvshine{to{background-position:-220% 0}}
+.cover-lead{margin:22px 0 0;font-size:clamp(18px,2.2vw,21px);line-height:1.75;color:var(--soft);max-width:58ch}
+.cover-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.cover-btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 26px;border-radius:999px;font-weight:800;font-size:17px;text-decoration:none;color:#1A0F08;background:linear-gradient(135deg,var(--gold),var(--copper));box-shadow:0 12px 36px -12px rgba(229,132,86,.75),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .2s,box-shadow .2s}
+.cover-btn:hover{transform:translateY(-2px);box-shadow:0 18px 44px -12px rgba(229,132,86,.95)}
+.cover-btn.ghost{color:var(--ink);background:rgba(255,225,179,.04);border:1px solid var(--line);box-shadow:none}
+.cover-btn.ghost:hover{background:rgba(255,225,179,.09)}
+.cover-btn:focus-visible,.cover-road a:focus-visible{outline:2px solid var(--peach);outline-offset:3px}
+.cover-stats{display:grid;grid-template-columns:repeat(4,1fr);margin:40px 0 0;border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,rgba(255,225,179,.05),rgba(255,225,179,.01))}
+.cover-stats>div{padding:16px 10px;text-align:center}
+.cover-stats>div+div{border-inline-start:1px solid var(--line)}
+.cover-stats dt{font-size:13px;color:var(--soft)}
+.cover-stats dd{margin:2px 0 0;font-weight:900;font-size:clamp(26px,4.4vw,38px);color:var(--peach);font-variant-numeric:tabular-nums}
+.cover-road{margin-top:34px}
+.cover-road p{margin:0 0 12px;font-size:14px;font-weight:700;color:var(--copper)}
+.cover-road ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.cover-road a{display:flex;flex-direction:column;gap:4px;min-height:72px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--bg2);text-decoration:none;transition:border-color .2s,transform .2s}
+.cover-road a:hover{border-color:var(--copper);transform:translateY(-2px)}
+.cover-road b{font-family:var(--mono);font-size:13px;color:var(--copper);direction:ltr;text-align:right}
+.cover-road span{font-size:14px;font-weight:600;color:var(--ink);line-height:1.3}
+.cover .meta{margin-top:26px}
+@media(max-width:620px){.cover-stats{grid-template-columns:repeat(2,1fr)}.cover-stats>div:nth-child(3){border-inline-start:0}.cover-stats>div:nth-child(n+3){border-top:1px solid var(--line)}.cover-road ol{grid-template-columns:repeat(2,1fr)}.cover-cta .cover-btn{flex:1 1 100%;justify-content:center}}
+@media(prefers-reduced-motion:reduce){.cover-glow,.cover-title span{animation:none}.cover-btn,.cover-road a{transition:none}}
+.hero{padding-block:48px 56px;border-bottom:1px solid var(--line);margin-bottom:56px}
+.hero .mark{font-family:var(--display);font-weight:900;font-size:clamp(90px,18vw,170px);line-height:.9;color:var(--peach);margin:8px 0 10px;direction:ltr;text-align:right;
+  background:linear-gradient(180deg,var(--gold),var(--copper));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero .lead{font-size:21px;color:var(--ink);max-width:62ch}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.chip{font-size:14px;font-weight:600;padding:4px 14px;border-radius:999px;border:1px solid var(--line);color:var(--soft);background:var(--bg2)}
+
+.chapter{padding-top:24px;margin-bottom:96px;scroll-margin-top:24px}
+.stage{padding-top:40px;margin-top:56px;border-top:1px solid var(--line);scroll-margin-top:24px}
+.stage-head{display:flex;gap:20px;align-items:flex-start;margin-bottom:18px}
+.stage-num{font-family:var(--mono);font-weight:700;font-size:46px;line-height:1;color:var(--copper);min-width:64px;direction:ltr;text-align:right}
+.goal{font-size:19px;color:var(--ink)}
+
+/* boxes by role */
+.box{border-radius:12px;padding:20px 22px;margin:22px 0;border:1px solid var(--line);background:var(--panel)}
+.box > :last-child{margin-bottom:0}
+.box .label{font-family:var(--mono);font-size:12px;letter-spacing:2px;text-transform:uppercase;margin:0 0 8px;direction:ltr;text-align:right}
+.box.plain{background:var(--addbg);border-color:var(--addline)}
+.box.plain .label{color:var(--add)}
+.box.green{background:var(--okbg);border-color:var(--okline)}
+.box.green .label{color:var(--ok)}
+.box.green p{color:var(--ink)}
+.box.warn{background:var(--nobg);border-color:var(--noline)}
+.box.warn .label{color:var(--no)}
+
+.dodont{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0}
+
+.tocbtn,.tocpanel,.tocshade{display:none}
+@media (max-width:900px){
+.tocbtn{display:flex;align-items:center;gap:8px;position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:50;min-height:48px;padding:0 18px;border-radius:999px;border:1px solid var(--copper);background:#1F1A17;color:var(--peach);font:inherit;font-weight:700;font-size:16px;box-shadow:0 8px 24px rgba(0,0,0,.5);cursor:pointer}
+.tocshade.open{display:block;position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.55)}
+.tocpanel.open{display:block;position:fixed;inset:auto 0 0 0;z-index:70;max-height:78vh;overflow-y:auto;overscroll-behavior:contain;background:var(--panel);border-top:1px solid var(--copper);border-radius:18px 18px 0 0;padding:14px 20px calc(20px + env(safe-area-inset-bottom,0px))}
+.tocpanel .tochead{display:flex;justify-content:space-between;align-items:center;position:sticky;top:-14px;background:var(--panel);padding:8px 0 10px;margin-bottom:4px;border-bottom:1px solid var(--line)}
+.tocpanel .tochead span{font-family:var(--mono);font-size:12px;letter-spacing:2px;color:var(--copper)}
+.tocpanel .tocclose{min-width:44px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:none;color:var(--ink);font-size:20px;cursor:pointer}
+.tocpanel a{display:block;min-height:44px;line-height:44px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line);font-size:17px}
+.tocpanel a.sub{padding-right:16px;color:var(--soft);font-size:15px}
+body{padding-bottom:80px}
+}
+@media (max-width:620px){.dodont{grid-template-columns:1fr}}
+.dodont > div{border-radius:12px;padding:18px 20px;min-width:0}
+.do{background:var(--okbg);border:1px solid var(--okline)}
+.dont{background:var(--nobg);border:1px solid var(--noline)}
+.do h4{color:var(--ok)} .dont h4{color:var(--no)}
+.dodont ul{margin:0}
+
+.steps{counter-reset:s;list-style:none;padding:0;margin:18px 0}
+.steps li{counter-increment:s;position:relative;padding:14px 56px 14px 0;border-bottom:1px solid var(--line);margin:0}
+.steps li::before{content:counter(s);position:absolute;right:0;top:12px;width:36px;height:36px;border-radius:50%;background:var(--bg2);border:1px solid var(--copper);color:var(--copper);
+  font-family:var(--mono);font-weight:700;display:grid;place-items:center;font-size:15px}
+
+.task{list-style:none;padding:0;margin:14px 0}
+.task li{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px dashed var(--line);margin:0}
+.task input{width:20px;height:20px;margin-top:5px;accent-color:var(--copper);flex:none}
+.task label{color:var(--ink);cursor:pointer}
+.task input:checked + label{color:var(--mute);text-decoration:line-through}
+
+.script{border:1px solid var(--line);border-right:4px solid var(--copper);border-radius:10px;background:#0B0A09;margin:22px 0;overflow:hidden}
+.script-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid var(--line);background:#141110}
+.script-head .name{font-family:var(--mono);font-size:13px;color:var(--peach);direction:ltr}
+.script-head .where{font-size:13px;color:var(--mute)}
+.copy{font-family:var(--body);font-size:14px;font-weight:700;background:var(--copper);color:#1B0F08;border:0;border-radius:8px;padding:6px 14px;cursor:pointer;flex:none}
+.copy:hover{background:var(--peach)}
+.script pre{margin:0;padding:16px 18px;white-space:pre-wrap;font-family:var(--body);font-size:16px;line-height:1.7;color:#ECE5DB;overflow-x:auto}
+.script pre.code{font-family:var(--mono);font-size:14px;direction:ltr;text-align:left;white-space:pre}
+
+.tablewrap{overflow-x:auto;margin:18px 0}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th{font-family:var(--mono);font-size:12px;letter-spacing:2px;color:var(--copper);text-align:right;padding:10px 12px;border-bottom:1px solid var(--copper);font-weight:500}
+td{padding:12px;border-bottom:1px solid var(--line);color:var(--soft);vertical-align:top}
+td:first-child{font-family:var(--mono);color:var(--peach);white-space:nowrap}
+
+.gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:20px 0}
+.gloss div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;min-width:0}
+.gloss dt{font-weight:800;color:var(--gold);margin-bottom:4px}
+.gloss dd{margin:0;color:var(--soft);font-size:16px;line-height:1.6}
+
+.rules{list-style:none;padding:0;margin:20px 0;display:grid;gap:10px}
+.rules li{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:0;color:var(--soft)}
+.rules b{color:var(--gold)}
+
+details.quiz{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:22px 0}
+details.quiz summary{cursor:pointer;font-weight:700;color:var(--ink)}
+details.quiz ol{margin-top:14px}
+details.quiz .ans{color:var(--ok);font-weight:600}
+
+.gate{border:1px solid var(--copper);background:linear-gradient(135deg,#2A1A12,#15110F);border-radius:14px;padding:24px 24px 10px;margin:28px 0}
+.gate h4{color:var(--peach);font-size:21px;margin-bottom:6px}
+
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;margin-inline-start:8px;vertical-align:middle}
+.tag.must{background:var(--copper);color:#1B0F08}
+.tag.opt{background:var(--gold);color:#3A2A10}
+.tag.add{background:var(--add);color:#1B0F08}
+
+.toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--peach);color:#1B0F08;font-weight:700;padding:8px 18px;border-radius:999px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+.mcq{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:26px 0}
+.mcq-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px}
+.mcq-head h4{color:var(--peach);margin:0}
+.mcq-score{font-family:var(--mono);font-size:13px;color:var(--mute);direction:ltr}
+.mcq .q{padding:16px 0;border-top:1px solid var(--line)}
+.mcq .q:first-of-type{border-top:0}
+.mcq .qt{color:var(--ink);font-weight:700;margin:0 0 10px}
+.mcq .opts{display:grid;gap:8px}
+.mcq .opt{display:flex;gap:12px;align-items:center;width:100%;text-align:right;font:inherit;font-size:16px;color:var(--soft);background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer}
+.mcq .opt:hover:not(:disabled){border-color:var(--copper);color:var(--ink)}
+.mcq .opt .let{font-weight:800;color:var(--copper);min-width:22px}
+.mcq .opt:disabled{cursor:default}
+.mcq .opt.right{border-color:var(--ok);background:var(--okbg);color:var(--ink)}
+.mcq .opt.wrong{border-color:var(--no);background:var(--nobg);color:var(--no)}
+.mcq .fb{margin:10px 0 0;font-size:15px}
+.mcq .fb.good{color:var(--ok)} .mcq .fb.bad{color:var(--no)}
+.mcq .reset{font:inherit;font-size:14px;background:none;border:1px solid var(--line);color:var(--soft);border-radius:8px;padding:4px 12px;cursor:pointer}
+footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line);padding-top:20px}
+
+
+
+a.slink{color:var(--copper);text-decoration:underline dotted;text-underline-offset:3px;cursor:pointer}
+a.slink code{color:inherit}
+.stage-scripts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 6px;font-size:14px;color:var(--soft)}
+.stage-scripts a{display:inline-block;max-width:100%;overflow-wrap:anywhere;border:1px solid var(--line);border-radius:999px;padding:4px 12px;color:var(--peach);text-decoration:none;font-family:var(--mono);font-size:13px}
+.stage-scripts a:hover{border-color:var(--copper)}
+.script.flash{outline:3px solid var(--copper);outline-offset:4px;transition:outline-color 1.6s}
+.script .back{font-size:13px;color:var(--soft);margin-inline-start:8px;text-decoration:none}
+
+/* Keep designed book column (~760px) */
+body{margin:0;padding:24px 16px 80px;background:var(--bg,#110F0E);color:var(--ink,#F6F1EA)}
+.shell,.rail{display:none!important}
+main.stage-solo{max-width:760px;margin:0 auto}
+.stage{margin:0}
+.sf-back{display:inline-flex;margin-bottom:20px;padding:10px 18px;border-radius:999px;border:1px solid #3A2F28;background:#1E1916;color:#F8C98C;text-decoration:none;font-weight:700;font-size:14px}
+.sf-back:hover{border-color:#E58456;color:#FFE1B3}
+.mcq{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:26px 0}
+.mcq-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px}
+.mcq-head h4{color:var(--peach);margin:0}
+.mcq-score{font-family:var(--mono);font-size:13px;color:var(--mute);direction:ltr}
+.mcq .q{padding:16px 0;border-top:1px solid var(--line)}
+.mcq .q:first-of-type{border-top:0}
+.mcq .qt{color:var(--ink);font-weight:700;margin:0 0 10px}
+.mcq .opts{display:grid;gap:8px}
+.mcq .opt{display:flex;gap:12px;align-items:center;width:100%;text-align:right;font:inherit;font-size:16px;color:var(--soft);background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer}
+.mcq .opt:hover:not(:disabled){border-color:var(--copper);color:var(--ink)}
+.mcq .opt .let{font-weight:800;color:var(--copper);min-width:22px}
+.mcq .opt:disabled{cursor:default}
+.mcq .opt.right{border-color:var(--ok);background:var(--okbg);color:var(--ink)}
+.mcq .opt.wrong{border-color:var(--no);background:var(--nobg);color:var(--no)}
+.mcq .fb{margin:10px 0 0;font-size:15px}
+.mcq .fb.good{color:var(--ok)} .mcq .fb.bad{color:var(--no)}
+.mcq .reset{font:inherit;font-size:14px;background:none;border:1px solid var(--line);color:var(--soft);border-radius:8px;padding:4px 12px;cursor:pointer}
+</style>
+</head>
+<body>
+<a class="sf-back" href="/academy/sites/st-16">← חזרה לשיעור</a>
+<main class="stage-solo">
+<article class="stage" id="st16">
+    <div class="stage-head"><div class="stage-num">16</div><div><p class="eyebrow">Stage 16 / 54 · week 3–4</p><h2>קופי (טקסטים) שמוכר וטיהור מ"ריח <bdi>AI</bdi>"</h2></div></div>
+    <p class="goal"><strong>מטרה:</strong> טקסטים קצרים, ברורים, בעברית טבעית.</p>
+    <h3>◆ מה לומדים</h3>
+    <ul><li><strong>כותרת = תוצאה ללקוח</strong>, לא שם העסק.</li><li><strong>מיקרו-קופי:</strong> טקסט הכפתור, הודעות טופס, ושאלות נפוצות.</li><li>איך מורידים "ריח של <bdi>AI</bdi>" מטקסט ("פתרונות מקיפים", "בעידן הדיגיטלי" וכד׳).</li></ul>
+    <div class="box plain"><p class="label">In plain words · before and after</p><div class="tablewrap"><table><tr><th>ריח AI</th><th>אנושי</th></tr><tr><td>"פתרונות מיזוג מקיפים בעידן המודרני"</td><td>"מזגן מקרר שוב — עוד היום"</td></tr><tr><td>"שלח"</td><td>"שלחו לי הודעה בוואטסאפ"</td></tr><tr><td>"חוויה ייחודית ובלתי נשכחת"</td><td>"טכנאי מגיע תוך 3 שעות" (רק אם נכון)</td></tr></table></div></div>
+    <div class="box plain"><p class="label">Pro knowledge · words that smell like AI</p><ul><li><strong>רשימה שחורה:</strong> "פתרונות מקיפים", "בעידן הדיגיטלי", "חוויה ייחודית", "לקחת לשלב הבא", "מהפכני", "סינרגיה", "אנו גאים להציג".</li><li><strong>מבנה שמסגיר:</strong> שלוש תכונות ברצף עם פסיקים, משפט שמתחיל ב"לא רק... אלא גם", ומקפים ארוכים בכל משפט.</li><li><strong>מספרים ספציפיים מנצחים תארים:</strong> "15 שנה בקריות" חזק מ"ניסיון רב" — אבל רק אם הלקוח אמר.</li><li><strong>פונים לגולש:</strong> "תקבלו", "תדעו" — לא "אנו מציעים".</li><li><strong>שפה ניטרלית מגדרית בכפתורים:</strong> "להשארת פרטים", "שלחו הודעה" — מתאים לכולם.</li></ul></div>
+    <div class="box plain"><p class="label">How to check it worked</p><ul><li>סופרים מילים בכותרת — 8 או פחות.</li><li>מחפשים בדף (<bdi dir="ltr" class="keys"><kbd>Ctrl</kbd>+<kbd>F</kbd></bdi>) את מילות הרשימה השחורה — אפס תוצאות.</li><li>קוראים את כל הדף בקול. משפט שמביך להגיד — מתקנים.</li></ul></div>
+    <div class="dodont">
+      <div class="do"><h4>✓ עושים</h4><ul><li>כותרת עד 8 מילים, על התוצאה ללקוח</li><li>כפתור שאומר מה יקרה ("שלחו לי הודעה")</li><li>משפטים קצרים</li></ul></div>
+      <div class="dont"><h4>✕ לא עושים</h4><ul><li>לא שם העסק ככותרת</li><li>לא "פתרונות מקיפים" ו"חוויה ייחודית"</li><li>לא מבטיחים מה שהעסק לא אמר</li></ul></div>
+    </div>
+    <h3>⧉ הסקריפטים של השלב · טקסט מלא</h3>
+    <div class="script full"><div class="script-head"><span class="name">⧉ shita-46-ui-skrypt-6-ui-copy-gylyvtynt-hkvpy-tyhvr-h-a</span><span class="where">📍 Cursor Agent · או Claude</span><button class="copy" type="button">העתק</button></div>
+<p class="script-tag"><span class="tag must">חובה · סקריפט ראשי</span> · טקסט מלא מהספר, בלי קיצור</p>
+<pre># סקריפט 6 UI &amp; Copy - גיליוטינת הקופי, טיהור ה-AI והמיקרו-אסתטיקה (The Elite Copy &amp; Visual Audit) הנחיית-על (Master Directive):  פעל כ"סינדיקט ביקורת רשת לעילית" וכ"קופי-צ'יף קטלני" (Cut-throat Copy Chief). אנחנו בונים אתרי High-Ticket לקהל פרימיום (10K-20K ש"ח ומעלה). הביקורת הזו נוקשה, שלב אחר שלב. נתח אך ורק את השלב הנוכחי, ספק ביקורת אכזרית, והמתן לאישורי ("READY FOR PHASE 2"). ==================================================  PHASE 1: גיליוטינת ההירו ואופטימיזציית המרות (The Hero Guillotine &amp; 7-Figure CRO)  ==================================================  ההירו נועד לסגור עסקאות, לא לספר סיפורים. בדוק באכזריות:
+- ה-Hook (פיתיון H1): האם פתרון מדמם או הצהרה גנרית?
+- חוק ספירת המילים (The Guillotine): H1 מקסימום 5-8 מילים. H2 מקסימום 15-20 מילים. חרוג - חתוך בלי רחמים.
+- מבחן ה"אז מה?": קטול טקסט שמרוכז בעצמו ושכתב אותו לתועלת הלקוח.
+- עוגן אמון מיקרוסקופי (Micro-Trust) וטיפול בהתנגדויות.
+- זיהוי דליפות המרה (Conversion Leaks) ופקטור ה-Scroll-Stop.
+- טיהור דאטה מזויף (Zero Dummy Data): חיסול טקסט לורם איפסום או שמות פיקטיביים.
+- Z-Index Mobile Guillotine: האם באנר עוגיות / נגישות מכסים את ה-CTA ב-390px? תוצר Phase 1: בדיקת בטן אכזרית, רשימת דליפות המרה, ספירת מילים נוקשה, ו-3 וריאציות משוכתבות ומדממות ל-H1/Sub-H1.  *המתן לאישורי לפני מעבר ל-Phase 2.* ==================================================  PHASE 2: טיהור ה-AI, פיזיקה ויזואלית וטיפוגרפיה (The Anti-AI Purge &amp; Apple-Tier Aesthetics)  ==================================================  לקוחות פרימיום מזוהים שפת AI ועיצוב זול. בדוק באכזריות:
+- הרשימה השחורה לטיהור AI: פסול מילות באזז כמו "הדור הבא של...", "לשדרג את...", "פתרונות חכמים", "חוויה חלקה", וכו'.
+- מבחן האנושיות: שכתב כל טקסט רובוטי לדיבור ישיר של מומחה יקר.
+- פיזיקה ויזואלית וטוקנים: חיסול `box-shadow` זול, דרישת צלליות מגע רב-שכבתיות, זכוכית חלבית (backdrop-filters) והילות רכות (Glow).
+- היררכיה טיפוגרפית: ריווח שלילי `-0.02em` לכותרות, תאימות RTL מלאה (Logical Properties ו-&lt;bdi&gt;).
+- IxD &amp; Motion: מעבר ל-`cubic-bezier` פרימיום (Spring).
+- רכיבי עלית ושאיבת נכסים: דרישת קומפוננטות מ-Aceternity/Magic UI ושאיבת תמונות אמיתיות דרך MCP (אפס מלבנים אפורים). תוצר Phase 2: דו"ח "טיהור AI" קטלני עם שכתוב מלא לאנושיות, טוקני CSS מדויקים, ודרישות קומפוננטות עלית.  *המתן לאישורי (המשך לפעול לפי חוק השלב היחיד).*</pre></div>
+    <div class="script full"><div class="script-head"><span class="name">⧉ michael-danilov-01-humanizer-claude-watermark</span><span class="where">📍 Cursor Agent · או Claude</span><button class="copy" type="button">העתק</button></div>
+<p class="script-tag"><span class="tag opt">בונוס · לניסיון</span> · טקסט מלא מהספר, בלי קיצור</p>
+<pre>אתה מומחה Claude ו-Claude Code ב-Windows. ה
+מטרה: להתקין אצלי את הסקיל Humanizer מהמאגר הציבורי, לבדוק שהוא עובד, ולשכתב טקסט שנשמע כמו AI כך שיישמע כמו אדם — בלי לשנות עובדות. אל תתקין, אל תעלה קבצים, אל תמחק ואל תשנה הגדרות או קבצים בלי «מאשר». אם פקודה נכשלת, הצג את השגיאה והצע תיקון לפי התיעוד הרשמי, בלי לנחש. גבולות חובה (להזכיר לי בתחילת העבודה ובסופה):
+- Humanizer לא נועד לעקוף גלאי AI. לפי ה-README הרשמי, גלאים עדיין מסמנים את רוב הטקסטים שלו.
+- הוא לא מסיר את חותמת הטקסט הסמויה של Anthropic (סימון סטטיסטי בבחירת מילים, בלי תווים נסתרים). אם השכתוב נעשה ב-Claude, הפלט עדיין טקסט של Claude ויכול לשאת חותמת חדשה.
+- אל תשתמש בזה כדי להגיש עבודת AI כאילו כתבתי אותה בעצמי, במקום שחלה חובת גילוי (לימודים, לקוח, מסמך רשמי).
+- כל נוסח סופי אני קורא לפני פרסום. אל תפרסם, אל תשלח ואל תשמור על קובץ קיים בלי «מאשר». מקורות רשמיים (קרא אותם לפני התקנה, ואל תמציא פקודות אחרות):
+- הסקיל: https://github.com/blader/humanizer (MIT)
+- README (התקנה ושימוש): https://github.com/blader/humanizer/blob/main/README.md
+- בסיס התבניות: https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing
+- תוספים ב-Claude Code: https://code.claude.com/docs/en/plugins/install
+- חותמת Anthropic: https://www.anthropic.com/news/claude-text-watermark
+- איך Claude מסמן תוכן: https://support.claude.com/en/articles/16266773-how-claude-marks-ai-generated-content איפה להתקין עכשיו: [Claude.ai / Claude Code / שניהם]תיקיית עבודה (ל-Claude Code, אם רלוונטי): [למשל C:\Projects\my-site]הטקסט לשיכתוב (אחרי ההתקנה והבדיקה): [הדבק כאן את הטקסט]דוגמת כתיבה שלי להתאמת קול (רשות, 2–3 פסקאות שכתבתי בעצמי): [אין / הדבק כאן]שפת הפלט המבוקשת: [עברית מדוברת / אנגלית / כמו המקור] שלב 0, הכנה (קריאה בלבד), ב-PowerShell:Get-Date
+# אם בחרתי Claude Code:claude --versionGet-Command claude | Format-List Name, Source
+# אם Source של claude מסתיים ב-.ps1, מכאן ואילך הרץ claude.cmd במקום claude.node --versionnpm --version
+# גיבוי קל לפני כל שינוי, בלי לדרוס גיבוי קיים:New-Item -ItemType Directory -Force -Path "$env:USERPROFILE\Desktop\skills-backup" | Out-Null$bak = Get-Date -Format yyyyMMdd-HHmmCopy-Item "$env:USERPROFILE\.claude.json" "$env:USERPROFILE\Desktop\skills-backup\claude.json.bak-$bak" -ErrorAction SilentlyContinueif (Test-Path "$env:USERPROFILE\.claude") { Copy-Item "$env:USERPROFILE\.claude" "$env:USERPROFILE\Desktop\skills-backup\claude-dir.bak-$bak" -Recurse -ErrorAction SilentlyContinue }אם בחרתי Claude Code: בתוך Claude Code הצג מה כבר מותקן (למשל /plugin או claude plugin list, לפי מה שנתמך אצלי). תן לי טבלה: כלי | מותקן כבר? | מה חסר. אל תתקין עדיין. שלב 1, Claude.ai או Claude Desktop — רק אם בחרתי את זה, ורק אחרי «מאשר העלאת סקיל»:
+1. הורד את ה-ZIP הרשמי של המאגר (Code → Download ZIP) מ-https://github.com/blader/humanizer, או ב-PowerShell לתיקיית ההורדות:   Invoke-WebRequest -Uri "https://github.com/blader/humanizer/archive/refs/heads/main.zip" -OutFile "$env:USERPROFILE\Downloads\humanizer-main.zip"   אל תשנה את תוכן ה-ZIP ואל תעלה קובץ ממקור אחר.
+2. היכנס ל-https://claude.ai/settings (או להגדרות הסקילים ב-Claude Desktop).
+3. Add → Upload skill, והעלה את קובץ ה-ZIP. בסרטון זה נראה כ-humanizer.zip; אם הורדת מגיטהאב השם עשוי להיות humanizer-main.zip — זה בסדר כל עוד זה ה-ZIP הרשמי.
+4. אם ההעלאה נדחית (למשל כי SKILL.md לא בשרש הקובץ), עצור, הצג את הודעת השגיאה, ואל תמציא מבנה ZIP חדש בלי «מאשר תיקון לפי התיעוד».
+5. ודא שהסקיל Humanizer מופיע ברשימת הסקילים. אל תפעיל אותו על הטקסט שלי בשלב הזה. שלב 2, Claude Code — רק אם בחרתי את זה, ורק אחרי «מאשר Humanizer ב-Claude Code»:השיטה הרשמית שב-README, בתוך Claude Code (נדרשת גרסה 2.1.142 ומעלה): /plugin marketplace add blader/humanizer/plugin install humanizer@humanizerאם Claude Code ישן מ-2.1.142 והתוסף נכשל, רק אחרי «מאשר npx»:npx skills add blader/humanizer --global --agent claude-code(אם אני רוצה התקנה רק בפרויקט הנוכחי ולא גלובלית, השמט את --global.)בסרטון מוצג גם שמדביקים ב-Claude Code את השורה הבאה והוא מתקין לבד:github.com/blader/humanizerאפשר לנסות את זה אם אישרתי, אבל אם זה נכשל או לא מוכר — חזור לשיטה הרשמית למעלה, בלי להמציא פקודות.אחרי ההתקנה: ודא שהסקיל זמין (למשל שהפקודה /humanizer מופיעה). אל תריץ אותו על קבצים שלי בלי «מאשר». שלב 3, בדיקה ראשונה — בשיחה חדשה, בלי לכתוב לקובץ:הפעל /humanizer על הפסקה הבאה בלבד, בלי לשנות עובדות: "I'm thrilled to announce that our new dashboard is finally here! It's not just a feature, it's a whole new way to work. Let that sink in."החזר: (א) הניסוח הסופי, (ב) רשימת הסימנים שתוקנו, לפי מספרי התבניות ב-README אם אפשר, (ג) אישור קצר שלא שינית עובדות. אם בדיקת הדוגמה נכשלה, עצור. שלב 4, השיכתוב שלי — רק אחרי «מאשר שיכתוב לטקסט שלי»:הפעל /humanizer על הטקסט שמילאתי למעלה.אם צירפתי דוגמת כתיבה, השתמש בה להתאמת קצב, בחירת מילים, פיסוק וניסוח אופייני — בלי להעתיק ממנה משפטים, ובלי להמציא עובדות שלא היו בטקסט המקורי.אם שפת הפלט היא עברית, כתוב עברית מדוברת וטבעית, גם אם רשימת 26 התבניות באנגלית.אל תיגע בקבצים, בקוד, בנתונים או בקישורים. אם הטקסט יושב בקובץ, הצג קודם את הנוסח המוצע, ואל תשמור במקום הקובץ הקיים בלי «מאשר שמירה». פלט צפוי, בטבלה:
+- התקנה: איפה הותקן (Claude.ai / Claude Code / שניהם), איך (העלאת ZIP / תוסף / npx / הדבקת לינק), האם /humanizer זמין, ומה דולג כי לא אושר.
+- בדיקת הדוגמה: נוסח סופי + סימנים שתוקנו.
+- השיכתוב שלי (רק אם אושר): נוסח סופי, רשימת סימנים, מה לא שונה כי זו הייתה עובדה, והתאמת קול (כן/לא).
+- תזכורת קצרה: גלאי AI אינם היעד; חותמת Anthropic לא הוסרה; לקרוא לפני פרסום.
+- אם משהו נכשל: השגיאה המדויקת, והצעד הרשמי הבא — בלי ניחוש.</pre></div>
+    <div class="script full"><div class="script-head"><span class="name">⧉ sagiv-grant-01-five-claude-skills</span><span class="where">📍 Cursor Agent · או Claude</span><button class="copy" type="button">העתק</button></div>
+<p class="script-tag"><span class="tag opt">בונוס · לניסיון</span> · טקסט מלא מהספר, בלי קיצור</p>
+<pre>אתה מומחה Claude Code ב-Windows. ה
+מטרה: להתקין אצלי חמישה סקילים ולבדוק שכל אחד עובד. אל תתקין, אל תמחק ואל תשנה הגדרות בלי «מאשר». אם פקודה נכשלת, הצג את השגיאה והצע תיקון לפי התיעוד הרשמי, בלי לנחש. מקורות רשמיים (בדוק אותם לפני התקנה):
+- Humanizer: https://github.com/blader/humanizer (MIT)
+- Create Skill / skill-creator: https://github.com/anthropics/skills/tree/main/skills/skill-creator (Apache-2.0)
+- Grill Me: https://github.com/mattpocock/skills (MIT) — צריך גם את grilling
+- Caveman: https://github.com/JuliusBrussee/caveman (Apache-2.0) — מתקינים רק את הסקיל, לא את ה-CLI המלא
+- Marketing Skills: https://github.com/coreyhaines31/marketingskills (MIT) — רק אם זה המאגר שאתה מזהה; אם יש לי מדריך אחר, תעבוד לפיותיעוד התקנת תוספים: https://code.claude.com/docs/en/plugins/installויקיפדיה (בסיס ל-Humanizer): https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing תיקיית הפרויקט: [למשל C:\Projects\my-site] מה להתקין עכשיו: [הכול / רק אלה: …]יש לי מדריך התקנה אחר (למשל מה ששגיב שלח בפרטי): [אין / כן, והנה הטקסט או הנתיב] שלב 0, הכנה (קריאה בלבד), ב-PowerShell:Set-Location "[תיקיית הפרויקט]"claude --versionnode --versionnpm --versionGet-Command claude | Format-List Name, Sourceאם Source של claude מסתיים ב-.ps1, מכאן ואילך הרץ claude.cmd במקום claude.גבה לפני כל שינוי:New-Item -ItemType Directory -Force -Path "$env:USERPROFILE\Desktop\skills-backup" | Out-Null $bak = Get-Date -Format yyyyMMdd-HHmmCopy-Item "$env:USERPROFILE\.claude.json" "$env:USERPROFILE\Desktop\skills-backup\claude.json.bak-$bak" -ErrorAction SilentlyContinueif (Test-Path "$env:USERPROFILE\.claude") { Copy-Item "$env:USERPROFILE\.claude" "$env:USERPROFILE\Desktop\skills-backup\claude-dir.bak-$bak" -Recurse -ErrorAction SilentlyContinue }בתוך Claude Code הצג מה כבר מותקן (למשל /plugin או claude plugin list, לפי מה שנתמך אצלי). תן לי טבלה: סקיל או תוסף | מותקן כבר? | מה חסר. אל תתקין עדיין. שלב 1, Humanizer — רק אחרי «מאשר Humanizer»:בתוך Claude Code:/plugin marketplace add blader/humanizer/plugin install humanizer@humanizerאם Claude Code ישן מ-2.1.142 והתוסף נכשל, רק אחרי «מאשר npx»:npx skills add blader/humanizer --global --agent claude-codeבדיקה, בשיחה חדשה: הפעל /humanizer על הפסקה הבאה, בלי לשנות עובדות ובלי לכתוב לקובץ: "I'm thrilled to announce that our new dashboard is finally here! It's not just a feature, it's a whole new way to work. Let that sink in."החזר את הניסוח הסופי ואת רשימת הסימנים שתוקנו. אל תריץ Humanizer על קבצים שלי בלי «מאשר». תזכיר לי שגלאי AI אינם היעד, ושעליי לקרוא כל נוסח לפני פרסום. שלב 2, Create Skill (skill-creator) — רק אחרי «מאשר skill-creator»:נסה קודם, בתוך Claude Code:/plugin install skill-creator@claude-plugins-officialאם מופיע שאין marketplace, לפי התיעוד:/plugin marketplace add anthropics/claude-plugins-officialואז נסה שוב את ההתקנה. אם Claude Code עצמו מציע שם marketplace אחר (למשל anthropic-plugin-directory) או עדכון קטלוג — לך לפי ההודעה שלו, לא לפי ניחוש.חלופה, רק אם התוסף הבודד נכשל ורק אחרי «מאשר העתקה»:העתק רק את התיקייה skill-creator מתוך https://github.com/anthropics/skills אל "$env:USERPROFILE\.claude\skills\skill-creator". אל תתקין את כל חבילת example-skills בלי אישור נפרד, כי יש בה עוד סקילים שלא ביקשתי.בדיקה: «עם skill-creator, תכנן סקיל קצר בשם meeting-summary שמקבל נקודות מפגישה ומוציא סיכום עם החלטות, בעלים ותאריך. אל תכתוב קבצים עדיין — קודם תראי לי את המבנה ואת הטיוטה של SKILL.md». רק אחרי «מאשר כתיבה» תיצור את התיקייה בפרויקט, לא במקום אחר. שלב 3, Grill Me — רק אחרי «מאשר Grill Me»:ב-PowerShell, רק את שני הסקילים האלה (לא את כל האוסף של Matt Pocock, אלא אם אישרתי במפורש):npx skills@latest add mattpocock/skills --skill grill-me --skill grilling -a claude-codeאם ה-CLI מבקש בחירה אינטראקטיבית, בחר רק grill-me ו-grilling. אם --skill לא נתמך בגרסה שלי, עצור והצג את האפשרות הרשמית להתקין את כל התוסף:claude plugin install mattpocock-skills@claude-plugins-officialואל תריץ אותה בלי «מאשר את כל האוסף».בדיקה, בשיחה חדשה: הפעל /grill-me על הרעיון: [תאר כאן רעיון אחד, למשל דף נחיתה למספרה מקומית]. שיציג שאלות ממספרות, עם המלצה לכל שאלה, ושיחכה לתשובות שלי. אל יתחיל לבנות קוד או לכתוב קבצים עד שאאשר שאנחנו מבינים אותו דבר. שלב 4, Caveman — רק אחרי «מאשר Caveman (סקיל בלבד)»:npx skills add JuliusBrussee/caveman -gחלופה בתוך Claude Code: /plugin marketplace add JuliusBrussee/caveman/plugin install caveman@cavemanאל תריץ npx @caveman-ai/cli, אל תריץ install.ps1, ואל תתקין פרוקסי שמשנה סוכנים אחרים במחשב, אלא אם ביקשתי במפורש. זה מעבר למה שבסרטון.בדיקה: הפעל /caveman ושאל «למה קומפוננטת React מרונדרת מחדש כשמעבירים אובייקט inline כ-prop, ומה התיקון?». ודא שהקוד והפקודות נשארים מדויקים, ורק הניסוח מתקצר. כבה עם «stop caveman» אחרי הבדיקה, אלא אם ביקשתי להשאיר.לגבי החיסכון: אל תבטיח 75%. לפי המאגר עצמו, מול «Answer concisely» החיסכון של /caveman הוא כ-3% בטוקני פלט בדוגמה של 10 שאלות; /ultracave כ-35%. במשימות סוכן, JetBrains מדדו כ-8.5% בטוקני פלט כשהסקיל הופעל בכוח. אצלך תמדוד לפי /context או לפי שימוש, ותגיד שזה תלוי במשימה. שלב 5, Marketing Skills — רק אחרי «מאשר Marketing Skills»:קודם הצג רשימה, בלי להתקין:npx skills add coreyhaines31/marketingskills --listאם אישרתי «הכול»:npx skills add coreyhaines31/marketingskills -a claude-codeאם אישרתי רק חלק, למשל: npx skills add coreyhaines31/marketingskills --skill product-marketing copywriting emails ads seo-audit -a claude-codeחלופת תוסף, רק באישור:/plugin marketplace add coreyhaines31/marketingskills/plugin install marketing-skillsאזהרות לשיווק: הסקילים כתובים באנגלית — לבקש פלט בעברית מדוברת ולעבור עליו לפני פרסום. יש באוסף שותפים מסחריים מוצהרים; אל תמליץ על כלי בתשלום בלי לציין את זה, ואל תתחבר לחשבונות פרסום או אנליטיקה בלי «מאשר חיבור», ובלי מפתחות בצ'אט. התחל תמיד מקריאה בלבד.בדיקה ראשונה: «עם product-marketing, תשאל אותי מה חסר כדי לבנות קובץ הקשר על העסק שלי: [שם העסק], [מה הוא מוכר], [למי]. אל תמציא עובדות, ואל תכתוב קובץ עד «מאשר כתיבה».» פלט צפוי: טבלת לפני/אחרי (סקיל | מותקן? | איך הותקן | תוצאת הבדיקה | הערות), מה גובה, מה דולג כי לא אושר, ומה נשאר לבדוק אצלי.</pre></div>
+    <div class="script full"><div class="script-head"><span class="name">⧉ ck-21-business-prompt-bank-50</span><span class="where">📍 Cursor Agent · או Claude</span><button class="copy" type="button">העתק</button></div>
+<p class="script-tag"><span class="tag opt">בונוס · לניסיון</span> · טקסט מלא מהספר, בלי קיצור</p>
+<pre># בנק פרומפטים לעסק: שיווק, מכירות, תוכן, שירות ואסטרטגיה נוסחת פרומפט אחת + חמש קטגוריות עם בקשות קצרות ומדויקות שאפשר להפעיל כבר עכשיו.
+## מה זה עושהמבנה לכתיבת פרומפט טוב (תפקיד, הקשר, משימה, פורמט, מגבלות) ובנק בקשות מסודר לפי תחום. כאן מוצגת מדגם מייצג מכל קטגוריה בניסוח שלנו.
+## מה צריך
+- [חינם] ChatGPT או כל צ'אט AI (החינמי מספיק)
+## שלבים
+1. פותחים כל בקשה במשפט הקשר: מה העסק, מי הקהל, מה הטון.
+2. בוחרים בקשה מהקטגוריה המתאימה.
+3. מגדירים פורמט ואורך מדויקים.
+4. שומרים את הבקשות שעבדו בקובץ אחד.
+## הפרומפטים (להעתקה)
+### הנוסחה```אתה [תפקיד]. העסק שלי: [תיאור קצר]. הקהל: [...]. המשימה: [...]. פורמט: [רשימה/טבלה/פסקה, אורך]. מגבלות: [טון, מילים אסורות, שפה].```
+### שיווק – לוח רעיונות ```תן 30 רעיונות לפוסטים לחודש, מחולקים לחמישה נושאים קבועים. לכל רעיון כותרת ושני משפטי תקציר.```
+### שיווק – טקסט למודעה```כתוב 5 גרסאות לטקסט ראשי של מודעה (90–120 מילים): פתיחה שעובדת גם לבד ב-125 התווים הראשונים, שלוש נקודות תועלת וקריאה לפעולה.```
+### שיווק – כותרת לדף נחיתה```תן 7 כותרות לדף נחיתה במבנה: תוצאה + זמן + למי. עד 8 מילים כל אחת. ```
+### מכירות – 'יקר לי'```כתוב שלוש תשובות להתנגדות 'יקר לי' לפי מצב: (1) עוד לא ראה את התמורה, (2) באמת אין כרגע תקציב, (3) נלחץ ברגע ההחלטה. אף אחת מהן לא מציעה הנחה.```
+### מכירות – מייל המשך```כתוב מייל המשך אחרי שיחה: שלוש נקודות מרכזיות, מתי יגיעו הפרטים, ושאלה אחת שמזמינה תשובה.```
+### מכירות – לקוח שנעלם```כתוב פנייה מחודשת ללקוח שהפסיק לענות, עד 100 מילים, בלי התנצלות ובלי האשמה, עם ערך חדש.```
+### תוכן – מאמר SEO```כתוב מאמר של 1,200–1,500 מילים: H1, מבוא של 100 מילים, 5–6 כותרות משנה, סיכום עם קריאה לפעולה ושאלות נפוצות.```
+### תוכן – ניוזלטר``` כתוב ניוזלטר של 250–300 מילים עם פתיחה אישית, שלוש נקודות וקריאה לפעולה. שורת נושא עד 50 תווים.```
+### שירות – לקוח לא מרוצה```כתוב תשובה ללקוח לא מרוצה: הכרה כנה בבעיה, בלי תירוצים, פתרון מוצע וצעד מוגדר. בלי להתרפס.```
+### שירות – בקשת המלצה```נסח פנייה ללקוח מרוצה שמבקשת עדות קצרה, ומכוונת אותו בארבע שאלות: עם מה הגיע, מה עשינו ביחד, מה השתנה אצלו, ולמי הוא היה מפנה אותנו.```
+### אסטרטגיה – פרסונה```צייר לי דמות לקוח טיפוסית: תן לה שם וגיל, תאר במה היא עובדת, ממה היא חוששת ומה היא רוצה, באילו פלטפורמות היא מבלה, ומה הטריגר שגורם לה לשלוף אשראי.```
+## טיפים
+- הטעות הנפוצה: בקשה בלי הקשר על העסק.
+- לבקש כמה גרסאות ולבחור – לא לקבל את הראשונה.
+- לא להעתיק ללקוח טקסט בלי עריכה אנושית.
+## איך סטודיו עומק משתמש בזה לגזור מהבנק תבניות קבועות לטקסטים של אתרי לקוחות ולהצעות מחיר של הסטודיו.</pre></div>
+    <h3>▲ משימה</h3>
+    <ul class="task" data-key="st16">
+      <li><input type="checkbox" id="t16a"><label for="t16a">לכתוב מחדש כותרת, תת-כותרת, 3 יתרונות ו-3 שאלות</label></li>
+      <li><input type="checkbox" id="t16b"><label for="t16b">לקרוא בקול. מה שלא נשמע כמו בן אדם — מתקנים</label></li>
+    </ul>
+    <div class="box green"><p class="label">✓ Done when</p><p>כותרת של עד 8 מילים, ואין בדף מילים של <bdi>AI</bdi> גנרי.</p></div>
+    <div class="mcq" data-quiz="st16"></div>
+  </article>
+</main>
+<div id="toast" class="toast" aria-live="polite"></div>
+<script src="/academy/book/book-quiz.js" defer></script>
+</body>
+</html>

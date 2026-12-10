@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>אנימציה רגועה · ספר SiteForge</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+
+
+/* Layout: one reading column (~68ch) with a sticky chapter rail; dark warm "forge" world from the original book */
+:root{
+  --bg:#110F0E; --bg2:#181412; --panel:#1E1916; --line:#3A2F28;
+  --ink:#F6F1EA; --soft:#BDB3A8; --mute:#857A70;
+  --copper:#E58456; --peach:#F8C98C; --gold:#FFE1B3;
+  --ok:#F3C987; --okbg:#231B13; --okline:#5C4A2E;
+  --no:#E9A38A; --nobg:#241411; --noline:#5A3326;
+  --add:#D9B98C; --addbg:#1B1613; --addline:#4A3B2E;
+  --display:'Heebo',Arial,sans-serif; --body:'Heebo',Arial,sans-serif; --mono:'JetBrains Mono','Courier New',monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.75;direction:rtl;text-align:right;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+code,kbd,.ltr{font-family:var(--mono);direction:ltr;unicode-bidi:isolate;font-size:.86em}
+code{background:#2A221D;color:var(--peach);padding:.08em .4em;border-radius:5px;white-space:nowrap}
+@media (max-width:620px){code{white-space:normal;overflow-wrap:anywhere}bdi:not(.keys){white-space:normal;overflow-wrap:anywhere}}
+kbd{background:#2A221D;border:1px solid var(--line);border-bottom-width:3px;color:var(--ink);padding:.05em .45em;border-radius:6px}
+bdi{unicode-bidi:isolate;white-space:nowrap}
+.keys{white-space:nowrap}
+.ltrtok{unicode-bidi:isolate;direction:ltr}
+.script .script-tag{margin:0;padding:10px 18px 0;font-size:14px;color:var(--soft)}
+.script.full pre{max-height:420px;overflow:auto}
+.libmod h3{margin-top:28px}
+details.libgroup{border:1px solid var(--line);border-radius:12px;background:var(--panel);margin:10px 0}
+details.libgroup>summary{display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:48px;padding:10px 18px;cursor:pointer;color:var(--ink);font-weight:700;list-style:none}
+details.libgroup>summary::-webkit-details-marker{display:none}
+details.libgroup>summary::before{content:"＋";color:var(--copper);margin-left:10px}
+details.libgroup[open]>summary::before{content:"−"}
+details.libgroup .libcount{font-size:13px;color:var(--soft);font-weight:500;white-space:nowrap}
+details.libgroup>.script{margin:12px 14px}
+@media (max-width:620px){.box .tablewrap table,.box .tablewrap tbody,.box .tablewrap tr,.box .tablewrap td{display:block;width:auto;white-space:normal}.box .tablewrap tr:first-child{display:none}.box .tablewrap td{padding:4px 0;border:0}.box .tablewrap tr{padding:10px 0;border-bottom:1px solid var(--line)}.box .tablewrap td:first-child{font-weight:700}}
+.xref{font-size:15px;color:var(--soft);border-right:3px solid var(--copper);padding:6px 14px;margin:14px 0}
+.box pre.code{overflow-x:auto;max-width:100%}
+pre.code.he-md{direction:rtl;text-align:right;unicode-bidi:plaintext;white-space:pre-wrap;overflow-wrap:anywhere}
+.nw{white-space:nowrap}
+a{color:var(--peach)}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--peach);outline-offset:3px}
+
+.shell{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:240px minmax(0,1fr);gap:56px;padding-block:40px 120px}
+@media (max-width:900px){.shell{grid-template-columns:minmax(0,1fr);gap:0}.rail{display:none}}
+.rail{position:sticky;top:calc(env(safe-area-inset-top,0px) + 24px);align-self:start;font-size:15px;border-left:1px solid var(--line);padding-left:20px;max-height:calc(100vh - 48px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.rail p{font-family:var(--mono);font-size:12px;letter-spacing:2px;color:var(--copper);margin:0 0 10px}
+.rail a{display:block;color:var(--soft);text-decoration:none;padding:5px 0;line-height:1.4}
+.rail a:hover{color:var(--gold)}
+.rail a.sub{padding-right:14px;font-size:14px;color:var(--mute)}
+main{min-width:0;max-width:760px}
+
+.eyebrow{font-family:var(--mono);font-size:13px;letter-spacing:3px;color:var(--copper);text-transform:uppercase;margin:0 0 12px;direction:ltr;text-align:right}
+h1,h2,h3,h4{font-family:var(--display);text-wrap:balance;margin:0}
+h1{font-size:clamp(40px,7vw,72px);font-weight:900;line-height:1.05;letter-spacing:-1px}
+h2{font-size:clamp(30px,4.4vw,44px);font-weight:800;line-height:1.15;margin-top:8px}
+h3{font-size:24px;font-weight:700;color:var(--gold);margin-top:40px;margin-bottom:10px}
+h4{font-size:19px;font-weight:700;color:var(--ink);margin:0 0 6px}
+p{margin:0 0 16px;color:var(--soft)}
+strong{color:var(--ink)}
+ul,ol{margin:0 0 16px;padding-right:26px;padding-left:0;color:var(--soft)}
+li{margin-bottom:6px}
+
+.cover{position:relative;isolation:isolate;padding-block:28px 48px;overflow:visible}
+.cover-glow{position:absolute;inset:-80px 0 auto;height:620px;-webkit-mask-image:radial-gradient(70% 70% at 50% 40%,#000 40%,transparent 100%);mask-image:radial-gradient(70% 70% at 50% 40%,#000 40%,transparent 100%);z-index:-1;pointer-events:none;
+ background:radial-gradient(50% 45% at 30% 20%,rgba(229,132,86,.30),transparent 70%),radial-gradient(40% 40% at 80% 60%,rgba(248,201,140,.12),transparent 70%);animation:cvdrift 16s ease-in-out infinite alternate}
+@keyframes cvdrift{to{transform:translate3d(4%,3%,0) scale(1.05)}}
+.cover-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.cover-brand{display:inline-flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.02em;color:var(--ink);direction:ltr}
+.cover-brand i{width:22px;height:22px;border-radius:7px;background:linear-gradient(135deg,var(--gold),var(--copper));box-shadow:0 0 18px rgba(229,132,86,.6)}
+.cover-ed{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--copper);direction:ltr}
+.cover-kicker{margin:44px 0 0;display:inline-block;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:rgba(255,225,179,.04);color:var(--peach);font-size:14px;font-weight:600}
+.cover-title{margin:18px 0 0;font-family:var(--display);font-weight:900;font-size:clamp(44px,8.4vw,96px);line-height:1.02;letter-spacing:-.02em;text-wrap:balance}
+.cover-title span{background:linear-gradient(100deg,var(--gold) 0%,var(--peach) 30%,var(--copper) 60%,var(--gold) 90%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:cvshine 8s linear infinite}
+@keyframes cvshine{to{background-position:-220% 0}}
+.cover-lead{margin:22px 0 0;font-size:clamp(18px,2.2vw,21px);line-height:1.75;color:var(--soft);max-width:58ch}
+.cover-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.cover-btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 26px;border-radius:999px;font-weight:800;font-size:17px;text-decoration:none;color:#1A0F08;background:linear-gradient(135deg,var(--gold),var(--copper));box-shadow:0 12px 36px -12px rgba(229,132,86,.75),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .2s,box-shadow .2s}
+.cover-btn:hover{transform:translateY(-2px);box-shadow:0 18px 44px -12px rgba(229,132,86,.95)}
+.cover-btn.ghost{color:var(--ink);background:rgba(255,225,179,.04);border:1px solid var(--line);box-shadow:none}
+.cover-btn.ghost:hover{background:rgba(255,225,179,.09)}
+.cover-btn:focus-visible,.cover-road a:focus-visible{outline:2px solid var(--peach);outline-offset:3px}
+.cover-stats{display:grid;grid-template-columns:repeat(4,1fr);margin:40px 0 0;border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,rgba(255,225,179,.05),rgba(255,225,179,.01))}
+.cover-stats>div{padding:16px 10px;text-align:center}
+.cover-stats>div+div{border-inline-start:1px solid var(--line)}
+.cover-stats dt{font-size:13px;color:var(--soft)}
+.cover-stats dd{margin:2px 0 0;font-weight:900;font-size:clamp(26px,4.4vw,38px);color:var(--peach);font-variant-numeric:tabular-nums}
+.cover-road{margin-top:34px}
+.cover-road p{margin:0 0 12px;font-size:14px;font-weight:700;color:var(--copper)}
+.cover-road ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.cover-road a{display:flex;flex-direction:column;gap:4px;min-height:72px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--bg2);text-decoration:none;transition:border-color .2s,transform .2s}
+.cover-road a:hover{border-color:var(--copper);transform:translateY(-2px)}
+.cover-road b{font-family:var(--mono);font-size:13px;color:var(--copper);direction:ltr;text-align:right}
+.cover-road span{font-size:14px;font-weight:600;color:var(--ink);line-height:1.3}
+.cover .meta{margin-top:26px}
+@media(max-width:620px){.cover-stats{grid-template-columns:repeat(2,1fr)}.cover-stats>div:nth-child(3){border-inline-start:0}.cover-stats>div:nth-child(n+3){border-top:1px solid var(--line)}.cover-road ol{grid-template-columns:repeat(2,1fr)}.cover-cta .cover-btn{flex:1 1 100%;justify-content:center}}
+@media(prefers-reduced-motion:reduce){.cover-glow,.cover-title span{animation:none}.cover-btn,.cover-road a{transition:none}}
+.hero{padding-block:48px 56px;border-bottom:1px solid var(--line);margin-bottom:56px}
+.hero .mark{font-family:var(--display);font-weight:900;font-size:clamp(90px,18vw,170px);line-height:.9;color:var(--peach);margin:8px 0 10px;direction:ltr;text-align:right;
+  background:linear-gradient(180deg,var(--gold),var(--copper));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero .lead{font-size:21px;color:var(--ink);max-width:62ch}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.chip{font-size:14px;font-weight:600;padding:4px 14px;border-radius:999px;border:1px solid var(--line);color:var(--soft);background:var(--bg2)}
+
+.chapter{padding-top:24px;margin-bottom:96px;scroll-margin-top:24px}
+.stage{padding-top:40px;margin-top:56px;border-top:1px solid var(--line);scroll-margin-top:24px}
+.stage-head{display:flex;gap:20px;align-items:flex-start;margin-bottom:18px}
+.stage-num{font-family:var(--mono);font-weight:700;font-size:46px;line-height:1;color:var(--copper);min-width:64px;direction:ltr;text-align:right}
+.goal{font-size:19px;color:var(--ink)}
+
+/* boxes by role */
+.box{border-radius:12px;padding:20px 22px;margin:22px 0;border:1px solid var(--line);background:var(--panel)}
+.box > :last-child{margin-bottom:0}
+.box .label{font-family:var(--mono);font-size:12px;letter-spacing:2px;text-transform:uppercase;margin:0 0 8px;direction:ltr;text-align:right}
+.box.plain{background:var(--addbg);border-color:var(--addline)}
+.box.plain .label{color:var(--add)}
+.box.green{background:var(--okbg);border-color:var(--okline)}
+.box.green .label{color:var(--ok)}
+.box.green p{color:var(--ink)}
+.box.warn{background:var(--nobg);border-color:var(--noline)}
+.box.warn .label{color:var(--no)}
+
+.dodont{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0}
+
+.tocbtn,.tocpanel,.tocshade{display:none}
+@media (max-width:900px){
+.tocbtn{display:flex;align-items:center;gap:8px;position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:50;min-height:48px;padding:0 18px;border-radius:999px;border:1px solid var(--copper);background:#1F1A17;color:var(--peach);font:inherit;font-weight:700;font-size:16px;box-shadow:0 8px 24px rgba(0,0,0,.5);cursor:pointer}
+.tocshade.open{display:block;position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.55)}
+.tocpanel.open{display:block;position:fixed;inset:auto 0 0 0;z-index:70;max-height:78vh;overflow-y:auto;overscroll-behavior:contain;background:var(--panel);border-top:1px solid var(--copper);border-radius:18px 18px 0 0;padding:14px 20px calc(20px + env(safe-area-inset-bottom,0px))}
+.tocpanel .tochead{display:flex;justify-content:space-between;align-items:center;position:sticky;top:-14px;background:var(--panel);padding:8px 0 10px;margin-bottom:4px;border-bottom:1px solid var(--line)}
+.tocpanel .tochead span{font-family:var(--mono);font-size:12px;letter-spacing:2px;color:var(--copper)}
+.tocpanel .tocclose{min-width:44px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:none;color:var(--ink);font-size:20px;cursor:pointer}
+.tocpanel a{display:block;min-height:44px;line-height:44px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line);font-size:17px}
+.tocpanel a.sub{padding-right:16px;color:var(--soft);font-size:15px}
+body{padding-bottom:80px}
+}
+@media (max-width:620px){.dodont{grid-template-columns:1fr}}
+.dodont > div{border-radius:12px;padding:18px 20px;min-width:0}
+.do{background:var(--okbg);border:1px solid var(--okline)}
+.dont{background:var(--nobg);border:1px solid var(--noline)}
+.do h4{color:var(--ok)} .dont h4{color:var(--no)}
+.dodont ul{margin:0}
+
+.steps{counter-reset:s;list-style:none;padding:0;margin:18px 0}
+.steps li{counter-increment:s;position:relative;padding:14px 56px 14px 0;border-bottom:1px solid var(--line);margin:0}
+.steps li::before{content:counter(s);position:absolute;right:0;top:12px;width:36px;height:36px;border-radius:50%;background:var(--bg2);border:1px solid var(--copper);color:var(--copper);
+  font-family:var(--mono);font-weight:700;display:grid;place-items:center;font-size:15px}
+
+.task{list-style:none;padding:0;margin:14px 0}
+.task li{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px dashed var(--line);margin:0}
+.task input{width:20px;height:20px;margin-top:5px;accent-color:var(--copper);flex:none}
+.task label{color:var(--ink);cursor:pointer}
+.task input:checked + label{color:var(--mute);text-decoration:line-through}
+
+.script{border:1px solid var(--line);border-right:4px solid var(--copper);border-radius:10px;background:#0B0A09;margin:22px 0;overflow:hidden}
+.script-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid var(--line);background:#141110}
+.script-head .name{font-family:var(--mono);font-size:13px;color:var(--peach);direction:ltr}
+.script-head .where{font-size:13px;color:var(--mute)}
+.copy{font-family:var(--body);font-size:14px;font-weight:700;background:var(--copper);color:#1B0F08;border:0;border-radius:8px;padding:6px 14px;cursor:pointer;flex:none}
+.copy:hover{background:var(--peach)}
+.script pre{margin:0;padding:16px 18px;white-space:pre-wrap;font-family:var(--body);font-size:16px;line-height:1.7;color:#ECE5DB;overflow-x:auto}
+.script pre.code{font-family:var(--mono);font-size:14px;direction:ltr;text-align:left;white-space:pre}
+
+.tablewrap{overflow-x:auto;margin:18px 0}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th{font-family:var(--mono);font-size:12px;letter-spacing:2px;color:var(--copper);text-align:right;padding:10px 12px;border-bottom:1px solid var(--copper);font-weight:500}
+td{padding:12px;border-bottom:1px solid var(--line);color:var(--soft);vertical-align:top}
+td:first-child{font-family:var(--mono);color:var(--peach);white-space:nowrap}
+
+.gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:20px 0}
+.gloss div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;min-width:0}
+.gloss dt{font-weight:800;color:var(--gold);margin-bottom:4px}
+.gloss dd{margin:0;color:var(--soft);font-size:16px;line-height:1.6}
+
+.rules{list-style:none;padding:0;margin:20px 0;display:grid;gap:10px}
+.rules li{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:0;color:var(--soft)}
+.rules b{color:var(--gold)}
+
+details.quiz{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:22px 0}
+details.quiz summary{cursor:pointer;font-weight:700;color:var(--ink)}
+details.quiz ol{margin-top:14px}
+details.quiz .ans{color:var(--ok);font-weight:600}
+
+.gate{border:1px solid var(--copper);background:linear-gradient(135deg,#2A1A12,#15110F);border-radius:14px;padding:24px 24px 10px;margin:28px 0}
+.gate h4{color:var(--peach);font-size:21px;margin-bottom:6px}
+
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;margin-inline-start:8px;vertical-align:middle}
+.tag.must{background:var(--copper);color:#1B0F08}
+.tag.opt{background:var(--gold);color:#3A2A10}
+.tag.add{background:var(--add);color:#1B0F08}
+
+.toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--peach);color:#1B0F08;font-weight:700;padding:8px 18px;border-radius:999px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+.mcq{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:26px 0}
+.mcq-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px}
+.mcq-head h4{color:var(--peach);margin:0}
+.mcq-score{font-family:var(--mono);font-size:13px;color:var(--mute);direction:ltr}
+.mcq .q{padding:16px 0;border-top:1px solid var(--line)}
+.mcq .q:first-of-type{border-top:0}
+.mcq .qt{color:var(--ink);font-weight:700;margin:0 0 10px}
+.mcq .opts{display:grid;gap:8px}
+.mcq .opt{display:flex;gap:12px;align-items:center;width:100%;text-align:right;font:inherit;font-size:16px;color:var(--soft);background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer}
+.mcq .opt:hover:not(:disabled){border-color:var(--copper);color:var(--ink)}
+.mcq .opt .let{font-weight:800;color:var(--copper);min-width:22px}
+.mcq .opt:disabled{cursor:default}
+.mcq .opt.right{border-color:var(--ok);background:var(--okbg);color:var(--ink)}
+.mcq .opt.wrong{border-color:var(--no);background:var(--nobg);color:var(--no)}
+.mcq .fb{margin:10px 0 0;font-size:15px}
+.mcq .fb.good{color:var(--ok)} .mcq .fb.bad{color:var(--no)}
+.mcq .reset{font:inherit;font-size:14px;background:none;border:1px solid var(--line);color:var(--soft);border-radius:8px;padding:4px 12px;cursor:pointer}
+footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line);padding-top:20px}
+
+
+
+a.slink{color:var(--copper);text-decoration:underline dotted;text-underline-offset:3px;cursor:pointer}
+a.slink code{color:inherit}
+.stage-scripts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 6px;font-size:14px;color:var(--soft)}
+.stage-scripts a{display:inline-block;max-width:100%;overflow-wrap:anywhere;border:1px solid var(--line);border-radius:999px;padding:4px 12px;color:var(--peach);text-decoration:none;font-family:var(--mono);font-size:13px}
+.stage-scripts a:hover{border-color:var(--copper)}
+.script.flash{outline:3px solid var(--copper);outline-offset:4px;transition:outline-color 1.6s}
+.script .back{font-size:13px;color:var(--soft);margin-inline-start:8px;text-decoration:none}
+
+/* Keep designed book column (~760px) */
+body{margin:0;padding:24px 16px 80px;background:var(--bg,#110F0E);color:var(--ink,#F6F1EA)}
+.shell,.rail{display:none!important}
+main.stage-solo{max-width:760px;margin:0 auto}
+.stage{margin:0}
+.sf-back{display:inline-flex;margin-bottom:20px;padding:10px 18px;border-radius:999px;border:1px solid #3A2F28;background:#1E1916;color:#F8C98C;text-decoration:none;font-weight:700;font-size:14px}
+.sf-back:hover{border-color:#E58456;color:#FFE1B3}
+.mcq{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:26px 0}
+.mcq-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px}
+.mcq-head h4{color:var(--peach);margin:0}
+.mcq-score{font-family:var(--mono);font-size:13px;color:var(--mute);direction:ltr}
+.mcq .q{padding:16px 0;border-top:1px solid var(--line)}
+.mcq .q:first-of-type{border-top:0}
+.mcq .qt{color:var(--ink);font-weight:700;margin:0 0 10px}
+.mcq .opts{display:grid;gap:8px}
+.mcq .opt{display:flex;gap:12px;align-items:center;width:100%;text-align:right;font:inherit;font-size:16px;color:var(--soft);background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer}
+.mcq .opt:hover:not(:disabled){border-color:var(--copper);color:var(--ink)}
+.mcq .opt .let{font-weight:800;color:var(--copper);min-width:22px}
+.mcq .opt:disabled{cursor:default}
+.mcq .opt.right{border-color:var(--ok);background:var(--okbg);color:var(--ink)}
+.mcq .opt.wrong{border-color:var(--no);background:var(--nobg);color:var(--no)}
+.mcq .fb{margin:10px 0 0;font-size:15px}
+.mcq .fb.good{color:var(--ok)} .mcq .fb.bad{color:var(--no)}
+.mcq .reset{font:inherit;font-size:14px;background:none;border:1px solid var(--line);color:var(--soft);border-radius:8px;padding:4px 12px;cursor:pointer}
+</style>
+</head>
+<body>
+<a class="sf-back" href="/academy/sites/st-19">← חזרה לשיעור</a>
+<main class="stage-solo">
+<article class="stage" id="st19">
+    <div class="stage-head"><div class="stage-num">19</div><div><p class="eyebrow">Stage 19 / 54 · week 3–4</p><h2>אנימציה רגועה</h2></div></div>
+    <p class="goal"><strong>מטרה:</strong> תנועה שמרגישה יוקרתית ולא מסיחה.</p>
+    <h3>◆ מה לומדים</h3>
+    <ul><li><strong>הסטנדרט של אבישי:</strong> עלייה של <bdi>16px</bdi>, השהיה מדורגת (<bdi>stagger</bdi>) של <bdi>60ms</bdi>, <code>scale 0.97</code> בלחיצה.</li><li><code>prefers-reduced-motion</code> = מכבדים מי שלא רוצה תנועה.</li><li>פחות זה יותר. אנימציה שמאטה את האתר היא באג.</li></ul>
+    <div class="box plain"><p class="label">In plain words</p><p><strong>עלייה של <bdi>16px</bdi></strong> = האלמנט מופיע מעט מלמטה ועולה למקומו.</p><p><strong><bdi>stagger</bdi></strong> = כשיש כמה כרטיסים, כל אחד מופיע <bdi>60ms</bdi> אחרי הקודם — כמו דומינו עדין.</p><p><strong><code>scale 0.97</code></strong> = הכפתור "נלחץ" קצת פנימה כשלוחצים עליו.</p><p><strong><code>prefers-reduced-motion</code></strong> = הגדרה במחשב או בטלפון של אנשים שתנועה מפריעה להם. האתר צריך לכבד אותה.</p></div>
+    <div class="box plain"><p class="label">How to turn on reduced motion for testing</p><ol><li>בכרום: <bdi dir="ltr" class="keys"><kbd>F12</kbd></bdi> ← <bdi dir="ltr" class="keys"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd></bdi>.</li><li>מקלידים <bdi>Rendering</bdi> ובוחרים <bdi>Show Rendering</bdi>.</li><li>ב-<bdi>Emulate CSS media feature prefers-reduced-motion</bdi> בוחרים <bdi>reduce</bdi>.</li><li>מרעננים — האנימציות צריכות להיעלם או להיות מינימליות.</li></ol></div>
+    <div class="box plain"><p class="label">Pro knowledge · motion that feels expensive</p><ul><li><strong>אותו קצב בכל האתר:</strong> אותם משכים ואותו <bdi>easing</bdi> — אחרת זה מרגיש מבולגן.</li><li><strong>מופיע פעם אחת:</strong> אלמנט שכבר הופיע לא מונפש שוב כשגוללים חזרה למעלה.</li><li><strong>אנימציה לא מסתירה תוכן:</strong> אם <bdi>JavaScript</bdi> נכשל, הטקסט עדיין צריך להיראות.</li><li><strong>תנועה ≠ כבדות:</strong> וידאו של כמה מגה כדי "שיזוז משהו" מאט את הטעינה בנייד.</li></ul></div>
+    <div class="box plain"><p class="label">How to check it worked</p><ul><li>3 סקציות מופיעות בתנועה עדינה בגלילה.</li><li>עם <bdi>reduce</bdi> פעיל — התנועה נעלמת.</li><li>הדף נטען מהר כמו קודם.</li></ul></div>
+    <div class="dodont">
+      <div class="do"><h4>✓ עושים</h4><ul><li>אותו קצב בכל האתר</li><li><code>prefers-reduced-motion</code> תמיד</li><li>פחות זה יותר</li></ul></div>
+      <div class="dont"><h4>✕ לא עושים</h4><ul><li>לא אנימציה שמסתירה את הכפתור</li><li>לא וידאו כבד רק בשביל תנועה</li><li>לא תנועה שונה בכל סקציה</li></ul></div>
+    </div>
+    <h3>⧉ הסקריפטים של השלב · טקסט מלא</h3>
+    <div class="script full"><div class="script-head"><span class="name">⧉ shita-18-anymtzyh-hvpah-chlkh-bglylh</span><span class="where">📍 Cursor Agent · או Claude</span><button class="copy" type="button">העתק</button></div>
+<p class="script-tag"><span class="tag must">חובה · סקריפט ראשי</span> · טקסט מלא מהספר, בלי קיצור</p>
+<pre># תפקידאתה מפתח Front-end ב-Next.js או React. מטמיע את הרכיב למטה בלי לשנות את הקוד.
+# מטרהלהוסיף את `ScrollFadeUp` — הופעה חלקה בגלילה (whileInView) — לקובץ לקוח בסקשן שאציין, עם ה-props שבחתימה.
+# כללים קשיחים
+- המקור למטה. עבוד לפיו כמו שהוא, בלי לשנות משמעות.
+- Windows: PowerShell בלבד. בלי תשלום או שדרוג, ובלי commit או deploy בלי אישור.
+- אל תמציא עובדות, מחירים או נכסים. [סוגריים רבועים] ימולאו רק ממה שסיפקתי.
+- רכיב לקוח: נשאר `'use client'`. חבילה רק אחרי אישור, ורק אם חסרה: framer-motion.
+- prefers-reduced-motion: הפשט אנימציה בלי לשנות את גוף הקוד שסופק, אלא אם ביקשתי.
+# איפה לשים
+- פרויקט: [תיקיית הפרויקט]
+- קובץ: [נתיב, ברירת מחדל components/ScrollFadeUp.tsx]
+- מיקום: [סקשן — עטיפה סביב בלוק תוכן בסקשן שאציין]
+- תוכן: [הילדים לעטיפה, ו-delay אם רצונתי]
+# שלבים
+1. ודא שיש package.json של Next.js או React; אחרת עצור.
+2. אם חסרה חבילה, הצג, חכה לאישור, ואז ב-PowerShell מתוך [תיקיית הפרויקט]: `
+npm install framer-motion`
+3. צור `ScrollFadeUp.tsx`, הדבק את הקוד כמו שהוא, וייבא לסקשן שציינתי.
+4. אם ביקשתי, הרץ `npm run dev`. בלי deploy.
+# הקוד המקורי (לא לשנות) ```tsx'use client';import { motion } from 'framer-motion';  import { ReactNode } from 'react'; export default function ScrollFadeUp({ children, delay = 0 }: { children: ReactNode, delay?: number }) {    return (      &lt;motion.div        initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }}        viewport={{ once: true, margin: "-50px" }}        transition={{ duration: 0.7, ease: "easeOut", delay }}      &gt;        {children}      &lt;/motion.div&gt;    );  }```</pre></div>
+    <div class="script full"><div class="script-head"><span class="name">⧉ shita-17-anymtzyh-chshypt-tkst-prymyvm</span><span class="where">📍 Cursor Agent · או Claude</span><button class="copy" type="button">העתק</button></div>
+<p class="script-tag"><span class="tag opt">בונוס · לניסיון</span> · טקסט מלא מהספר, בלי קיצור</p>
+<pre># תפקידאתה מפתח Front-end ב-Next.js או React. מטמיע את הרכיב למטה בלי לשנות את הקוד.
+# מטרהלהוסיף את `PremiumTextReveal` — חשיפת טקסט פרימיום מילה-מילה עם stagger — לקובץ לקוח בסקשן שאציין, עם ה-props שבחתימה.
+# כללים קשיחים
+- המקור למטה. עבוד לפיו כמו שהוא, בלי לשנות משמעות.
+- Windows: PowerShell בלבד. בלי תשלום או שדרוג, ובלי commit או deploy בלי אישור.
+- אל תמציא עובדות, מחירים או נכסים. [סוגריים רבועים] ימולאו רק ממה שסיפקתי.
+- רכיב לקוח: נשאר `'use client'`. חבילה רק אחרי אישור, ורק אם חסרה: framer-motion.
+- prefers-reduced-motion: הפשט אנימציה בלי לשנות את גוף הקוד שסופק, אלא אם ביקשתי.
+- הרכיב מפצל לפי רווח. בעברית מעבירים משפט שלם ב-prop, בלי לפצל לאותיות.
+# איפה לשים
+- פרויקט: [תיקיית הפרויקט]
+- קובץ: [נתיב, ברירת מחדל components/PremiumTextReveal.tsx]
+- מיקום: [סקשן — כותרת או בלוק טקסט בסקשן שאציין]
+- תוכן: [הטקסט ל-prop בשם text]
+# שלבים
+1. ודא שיש package.json של Next.js או React; אחרת עצור.
+2. אם חסרה חבילה, הצג, חכה לאישור, ואז ב-PowerShell מתוך [תיקיית הפרויקט]: `
+npm install framer-motion`
+3. צור `PremiumTextReveal.tsx`, הדבק את הקוד כמו שהוא, וייבא לסקשן שציינתי.
+4. אם ביקשתי, הרץ `npm run dev`. בלי deploy.
+# הקוד המקורי (לא לשנות) ```tsx'use client';import { motion } from 'framer-motion'; export default function PremiumTextReveal({ text }: { text: string }) {    const words = text.split(' ');    const container = {      hidden: { opacity: 0 }, visible: { opacity: 1, transition: { staggerChildren: 0.1, delayChildren: 0.2 } },    };    const child = {      visible: { opacity: 1, y: 0, transition: { type: 'spring', damping: 12, stiffness: 100 } },      hidden: { opacity: 0, y: 50 },    };   return (      &lt;motion.div variants={container} initial="hidden" animate="visible" className="flex flex-wrap gap-2 overflow-hidden"&gt;        {words.map((word, index) =&gt; (          &lt;motion.span variants={child} key={index} className="inline-block"&gt;{word}&lt;/motion.span&gt;        ))} &lt;/motion.div&gt;    );  }```</pre></div>
+    <div class="script full"><div class="script-head"><span class="name">⧉ shita-19-anymtzyh-mrchp-am-msk-taynh-3d</span><span class="where">📍 Cursor Agent · או Claude</span><button class="copy" type="button">העתק</button></div>
+<p class="script-tag"><span class="tag opt">בונוס · לניסיון</span> · טקסט מלא מהספר, בלי קיצור</p>
+<pre># תפקידאתה מפתח Front-end ב-Next.js או React. מטמיע את הרכיב למטה בלי לשנות את הקוד.
+# מטרהלהוסיף את `Floating3DModel` — מודל תלת-ממד מרחף עם מסך טעינה ב-R3F (torusKnot כמציין מקום עד GLB) — לקובץ לקוח בסקשן שאציין, עם ה-props שבחתימה.
+# כללים קשיחים
+- המקור למטה. עבוד לפיו כמו שהוא, בלי לשנות משמעות.
+- Windows: PowerShell בלבד. בלי תשלום או שדרוג, ובלי commit או deploy בלי אישור.
+- אל תמציא עובדות, מחירים או נכסים. [סוגריים רבועים] ימולאו רק ממה שסיפקתי.
+- רכיב לקוח: נשאר `'use client'`. חבילה רק אחרי אישור, ורק אם חסרה: @react-three/fiber, @react-three/drei.
+- prefers-reduced-motion: הפשט אנימציה בלי לשנות את גוף הקוד שסופק, אלא אם ביקשתי.
+- בקוד כתוב להחליף בעתיד ל-GLB. אל תמציא מודל או כתובת שלא סיפקתי.
+# איפה לשים
+- פרויקט: [תיקיית הפרויקט]
+- קובץ: [נתיב, ברירת מחדל components/Floating3DModel.tsx]
+- מיקום: [סקשן — בלוק ויזואלי בסקשן שאציין]
+- תוכן: [קובץ GLB אם יש, אחרת המציין שבקוד]
+# שלבים
+1. ודא שיש package.json של Next.js או React; אחרת עצור.
+2. אם חסרה חבילה, הצג, חכה לאישור, ואז ב-PowerShell מתוך [תיקיית הפרויקט]: `
+npm install @react-three/fiber @react-three/drei`
+3. צור `Floating3DModel.tsx`, הדבק את הקוד כמו שהוא, וייבא לסקשן שציינתי.
+4. אם ביקשתי, הרץ `npm run dev`. בלי deploy.
+# הקוד המקורי (לא לשנות) ```tsx'use client';import { Canvas } from '@react-three/fiber';  import { OrbitControls, Float, Html, useProgress } from '@react-three/drei';  import { Suspense } from 'react'; function Loader() {    const { progress } = useProgress(); return &lt;Html center&gt;&lt;div className="text-xl font-bold"&gt;טוען... {progress.toFixed(0)}%&lt;/div&gt;&lt;/Html&gt;;  } export default function Floating3DModel() {    return (      &lt;div className="h-[500px] w-full bg-transparent cursor-grab active:cursor-grabbing"&gt;        &lt;Canvas camera={{ position: [0, 0, 6] }}&gt;          &lt;ambientLight intensity={0.8} /&gt;          &lt;Suspense fallback={&lt;Loader /&gt;}&gt;            &lt;Float speed={2} rotationIntensity={1} floatIntensity={2}&gt;              {/* כאן תכניס את מודל ה-GLB שלך בעתיד */}              &lt;mesh&gt;&lt;torusKnotGeometry args={[1, 0.3, 100, 16]} /&gt;&lt;meshStandardMaterial color="
+#E91E63" /&gt;&lt;/mesh&gt; &lt;/Float&gt;          &lt;/Suspense&gt;          &lt;OrbitControls enableZoom={false} /&gt;        &lt;/Canvas&gt;      &lt;/div&gt;    );  }```</pre></div>
+    <div class="script full"><div class="script-head"><span class="name">⧉ shita-20-anymtzyh-kptvr-mgnty</span><span class="where">📍 Cursor Agent · או Claude</span><button class="copy" type="button">העתק</button></div>
+<p class="script-tag"><span class="tag opt">בונוס · לניסיון</span> · טקסט מלא מהספר, בלי קיצור</p>
+<pre># תפקידאתה מפתח Front-end ב-Next.js או React. מטמיע את הרכיב למטה בלי לשנות את הקוד.
+# מטרהלהוסיף את `MagneticButton` — כפתור מגנטי שנמשך אחרי העכבר — לקובץ לקוח בסקשן שאציין, עם ה-props שבחתימה.
+# כללים קשיחים
+- המקור למטה. עבוד לפיו כמו שהוא, בלי לשנות משמעות.
+- Windows: PowerShell בלבד. בלי תשלום או שדרוג, ובלי commit או deploy בלי אישור.
+- אל תמציא עובדות, מחירים או נכסים. [סוגריים רבועים] ימולאו רק ממה שסיפקתי.
+- רכיב לקוח: נשאר `'use client'`. חבילה רק אחרי אישור, ורק אם חסרה: framer-motion.
+- prefers-reduced-motion: הפשט אנימציה בלי לשנות את גוף הקוד שסופק, אלא אם ביקשתי.
+# איפה לשים
+- פרויקט: [תיקיית הפרויקט]
+- קובץ: [נתיב, ברירת מחדל components/MagneticButton.tsx]
+- מיקום: [סקשן — כפתור פעולה בסקשן שאציין]
+- תוכן: [הילדים (תוכן הכפתור)]
+# שלבים
+1. ודא שיש package.json של Next.js או React; אחרת עצור.
+2. אם חסרה חבילה, הצג, חכה לאישור, ואז ב-PowerShell מתוך [תיקיית הפרויקט]: `
+npm install framer-motion`
+3. צור `MagneticButton.tsx`, הדבק את הקוד כמו שהוא, וייבא לסקשן שציינתי.
+4. אם ביקשתי, הרץ `npm run dev`. בלי deploy.
+# הקוד המקורי (לא לשנות) ```tsx'use client';import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';  import { MouseEvent, ReactNode, useRef } from 'react'; export default function MagneticButton({ children }: { children: ReactNode }) {    const ref = useRef&lt;HTMLDivElement&gt;(null);    const x = useMotionValue(0);    const y = useMotionValue(0); const mouseXSpring = useSpring(x, { stiffness: 150, damping: 15, mass: 0.1 });    const mouseYSpring = useSpring(y, { stiffness: 150, damping: 15, mass: 0.1 });   const handleMouseMove = (e: MouseEvent&lt;HTMLDivElement&gt;) =&gt; {      if (!ref.current) return;      const { height, width, left, top } = ref.current.getBoundingClientRect();      const middleX = e.clientX - (left + width / 2);      const middleY = e.clientY - (top + height / 2);      x.set(middleX * 0.3); // עוצמת המגנט      y.set(middleY * 0.3);    }; const handleMouseLeave = () =&gt; { x.set(0); y.set(0); };   return (      &lt;motion.div ref={ref} onMouseMove={handleMouseMove} onMouseLeave={handleMouseLeave} style={{ x: mouseXSpring, y: mouseYSpring }} className="inline-block cursor-pointer"&gt;        {children}      &lt;/motion.div&gt;    );  }```</pre></div>
+    <div class="script full"><div class="script-head"><span class="name">⧉ shita-21-anymtzyh-apkt-prlks-ltmvnvt</span><span class="where">📍 Cursor Agent · או Claude</span><button class="copy" type="button">העתק</button></div>
+<p class="script-tag"><span class="tag opt">בונוס · לניסיון</span> · טקסט מלא מהספר, בלי קיצור</p>
+<pre># תפקידאתה מפתח Front-end ב-Next.js או React. מטמיע את הרכיב למטה בלי לשנות את הקוד.
+# מטרהלהוסיף את `ParallaxImage` — פרלקס לתמונה בגלילה — לקובץ לקוח בסקשן שאציין, עם ה-props שבחתימה.
+# כללים קשיחים
+- המקור למטה. עבוד לפיו כמו שהוא, בלי לשנות משמעות.
+- Windows: PowerShell בלבד. בלי תשלום או שדרוג, ובלי commit או deploy בלי אישור.
+- אל תמציא עובדות, מחירים או נכסים. [סוגריים רבועים] ימולאו רק ממה שסיפקתי.
+- רכיב לקוח: נשאר `'use client'`. חבילה רק אחרי אישור, ורק אם חסרה: framer-motion.
+- prefers-reduced-motion: הפשט אנימציה בלי לשנות את גוף הקוד שסופק, אלא אם ביקשתי.
+- אל תמציא כתובת תמונה. רק קובץ או נתיב שסיפקתי.
+# איפה לשים
+- פרויקט: [תיקיית הפרויקט]
+- קובץ: [נתיב, ברירת מחדל components/ParallaxImage.tsx]
+- מיקום: [סקשן — תמונה רחבה בסקשן שאציין]
+- תוכן: [src ו-alt של התמונה]
+# שלבים
+1. ודא שיש package.json של Next.js או React; אחרת עצור.
+2. אם חסרה חבילה, הצג, חכה לאישור, ואז ב-PowerShell מתוך [תיקיית הפרויקט]: `
+npm install framer-motion`
+3. צור `ParallaxImage.tsx`, הדבק את הקוד כמו שהוא, וייבא לסקשן שציינתי.
+4. אם ביקשתי, הרץ `npm run dev`. בלי deploy.
+# הקוד המקורי (לא לשנות) ```tsx'use client';import { motion, useScroll, useTransform } from 'framer-motion';  import { useRef } from 'react'; export default function ParallaxImage({ src, alt }: { src: string, alt: string }) {    const ref = useRef(null);    const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] }); const y = useTransform(scrollYProgress, [0, 1], ["-15%", "15%"]); // טווח התזוזה   return (      &lt;div ref={ref} className="overflow-hidden w-full h-[400px] relative rounded-2xl"&gt;        &lt;motion.img style={{ y }} src={src} alt={alt} className="absolute inset-0 w-full h-[130%] object-cover" /&gt;      &lt;/div&gt;    );  }```</pre></div>
+    <div class="script full"><div class="script-head"><span class="name">⧉ shita-22-anymtzyh-shvrt-tkst-rtzh-aynsvpyt</span><span class="where">📍 Cursor Agent · או Claude</span><button class="copy" type="button">העתק</button></div>
+<p class="script-tag"><span class="tag opt">בונוס · לניסיון</span> · טקסט מלא מהספר, בלי קיצור</p>
+<pre># תפקידאתה מפתח Front-end ב-Next.js או React. מטמיע את הרכיב למטה בלי לשנות את הקוד.
+# מטרהלהוסיף את `InfiniteMarquee` — שורת טקסט רצה בלופ אינסופי — לקובץ לקוח בסקשן שאציין, עם ה-props שבחתימה.
+# כללים קשיחים
+- המקור למטה. עבוד לפיו כמו שהוא, בלי לשנות משמעות.
+- Windows: PowerShell בלבד. בלי תשלום או שדרוג, ובלי commit או deploy בלי אישור.
+- אל תמציא עובדות, מחירים או נכסים. [סוגריים רבועים] ימולאו רק ממה שסיפקתי.
+- רכיב לקוח: נשאר `'use client'`. חבילה רק אחרי אישור, ורק אם חסרה: framer-motion.
+- prefers-reduced-motion: הפשט אנימציה בלי לשנות את גוף הקוד שסופק, אלא אם ביקשתי.
+- בקוד יש uppercase ותנועה על ציר X. אם הטקסט בעברית, השאר אותו ב-prop.
+# איפה לשים
+- פרויקט: [תיקיית הפרויקט]
+- קובץ: [נתיב, ברירת מחדל components/InfiniteMarquee.tsx]
+- מיקום: [סקשן — פס או סקשן שאציין]
+- תוכן: [הטקסט ל-prop בשם text]
+# שלבים
+1. ודא שיש package.json של Next.js או React; אחרת עצור.
+2. אם חסרה חבילה, הצג, חכה לאישור, ואז ב-PowerShell מתוך [תיקיית הפרויקט]: `
+npm install framer-motion`
+3. צור `InfiniteMarquee.tsx`, הדבק את הקוד כמו שהוא, וייבא לסקשן שציינתי.
+4. אם ביקשתי, הרץ `npm run dev`. בלי deploy.
+# הקוד המקורי (לא לשנות) ```tsx'use client';import { motion } from 'framer-motion'; export default function InfiniteMarquee({ text }: { text: string }) {    return (      &lt;div className="overflow-hidden whitespace-nowrap bg-black py-4 flex w-full"&gt;        &lt;motion.div animate={{ x: [0, -1000] }}           transition={{ repeat: Infinity, ease: "linear", duration: 10 }}          className="text-white text-4xl font-bold uppercase shrink-0 px-4"        &gt;          {text} • {text} • {text} • {text} • {text}        &lt;/motion.div&gt;      &lt;/div&gt;    );  }```</pre></div>
+    <div class="script full"><div class="script-head"><span class="name">⧉ shita-23-anymtzyh-krtys-akbr-tlt-mmdy</span><span class="where">📍 Cursor Agent · או Claude</span><button class="copy" type="button">העתק</button></div>
+<p class="script-tag"><span class="tag opt">בונוס · לניסיון</span> · טקסט מלא מהספר, בלי קיצור</p>
+<pre># תפקידאתה מפתח Front-end ב-Next.js או React. מטמיע את הרכיב למטה בלי לשנות את הקוד.
+# מטרהלהוסיף את `TiltCard` — כרטיס שנוטה בתלת-ממד לפי העכבר — לקובץ לקוח בסקשן שאציין, עם ה-props שבחתימה.
+# כללים קשיחים
+- המקור למטה. עבוד לפיו כמו שהוא, בלי לשנות משמעות.
+- Windows: PowerShell בלבד. בלי תשלום או שדרוג, ובלי commit או deploy בלי אישור.
+- אל תמציא עובדות, מחירים או נכסים. [סוגריים רבועים] ימולאו רק ממה שסיפקתי.
+- רכיב לקוח: נשאר `'use client'`. חבילה רק אחרי אישור, ורק אם חסרה: framer-motion.
+- prefers-reduced-motion: הפשט אנימציה בלי לשנות את גוף הקוד שסופק, אלא אם ביקשתי.
+# איפה לשים
+- פרויקט: [תיקיית הפרויקט]
+- קובץ: [נתיב, ברירת מחדל components/TiltCard.tsx]
+- מיקום: [סקשן — כרטיס בסקשן שאציין]
+- תוכן: [הילדים (תוכן הכרטיס)]
+# שלבים
+1. ודא שיש package.json של Next.js או React; אחרת עצור.
+2. אם חסרה חבילה, הצג, חכה לאישור, ואז ב-PowerShell מתוך [תיקיית הפרויקט]: `
+npm install framer-motion`
+3. צור `TiltCard.tsx`, הדבק את הקוד כמו שהוא, וייבא לסקשן שציינתי.
+4. אם ביקשתי, הרץ `npm run dev`. בלי deploy.
+# הקוד המקורי (לא לשנות) ```tsx'use client';import { motion, useMotionValue, useTransform } from 'framer-motion';  import { MouseEvent, ReactNode } from 'react'; export default function TiltCard({ children }: { children: ReactNode }) {    const x = useMotionValue(200);    const y = useMotionValue(200); const rotateX = useTransform(y, [0, 400], [10, -10]);    const rotateY = useTransform(x, [0, 400], [-10, 10]);   function handleMouse(event: MouseEvent&lt;HTMLDivElement&gt;) {      const rect = event.currentTarget.getBoundingClientRect();      x.set(event.clientX - rect.left);      y.set(event.clientY - rect.top);    }   function handleMouseLeave() {      x.set(200); y.set(200); // איפוס למרכז    } return (      &lt;motion.div        onMouseMove={handleMouse} onMouseLeave={handleMouseLeave}        style={{ rotateX, rotateY, perspective: 1000 }}        className="w-full max-w-sm rounded-xl border border-gray-200 shadow-xl bg-white p-8 transition-shadow hover:shadow-2xl"      &gt;        {children}      &lt;/motion.div&gt;    );  }```</pre></div>
+    <div class="script full"><div class="script-head"><span class="name">⧉ shita-24-anymtzyh-chshypt-glryh-mdvrgt</span><span class="where">📍 Cursor Agent · או Claude</span><button class="copy" type="button">העתק</button></div>
+<p class="script-tag"><span class="tag opt">בונוס · לניסיון</span> · טקסט מלא מהספר, בלי קיצור</p>
+<pre># תפקידאתה מפתח Front-end ב-Next.js או React. מטמיע את הרכיב למטה בלי לשנות את הקוד.
+# מטרהלהוסיף את `StaggeredGallery` — חשיפת גלריה מדורגת ב-spring כשנכנסת לחלון — לקובץ לקוח בסקשן שאציין, עם ה-props שבחתימה.
+# כללים קשיחים
+- המקור למטה. עבוד לפיו כמו שהוא, בלי לשנות משמעות.
+- Windows: PowerShell בלבד. בלי תשלום או שדרוג, ובלי commit או deploy בלי אישור.
+- אל תמציא עובדות, מחירים או נכסים. [סוגריים רבועים] ימולאו רק ממה שסיפקתי.
+- רכיב לקוח: נשאר `'use client'`. חבילה רק אחרי אישור, ורק אם חסרה: framer-motion.
+- prefers-reduced-motion: הפשט אנימציה בלי לשנות את גוף הקוד שסופק, אלא אם ביקשתי.
+- אל תמציא תמונות. רק נתיבים שסיפקתי.
+# איפה לשים
+- פרויקט: [תיקיית הפרויקט]
+- קובץ: [נתיב, ברירת מחדל components/StaggeredGallery.tsx]
+- מיקום: [סקשן — גלריה בסקשן שאציין]
+- תוכן: [מערך נתיבי תמונות ב-prop בשם images]
+# שלבים
+1. ודא שיש package.json של Next.js או React; אחרת עצור.
+2. אם חסרה חבילה, הצג, חכה לאישור, ואז ב-PowerShell מתוך [תיקיית הפרויקט]: `
+npm install framer-motion`
+3. צור `StaggeredGallery.tsx`, הדבק את הקוד כמו שהוא, וייבא לסקשן שציינתי.
+4. אם ביקשתי, הרץ `npm run dev`. בלי deploy.
+# הקוד המקורי (לא לשנות) ```tsx'use client';import { motion } from 'framer-motion'; const container = { hidden: { opacity: 0 }, show: { opacity: 1, transition: { staggerChildren: 0.1 } } };  const item = { hidden: { opacity: 0, scale: 0.8 }, show: { opacity: 1, scale: 1, transition: { type: "spring" } } }; export default function StaggeredGallery({ images }: { images: string[] }) { return (      &lt;motion.div variants={container} initial="hidden" whileInView="show" viewport={{ once: true }} className="grid grid-cols-2 md:grid-cols-3 gap-4"&gt;        {images.map((src, i) =&gt; (          &lt;motion.img key={i} variants={item} src={src} className="w-full h-48 object-cover rounded-lg" /&gt;        ))}      &lt;/motion.div&gt;    );  }```</pre></div>
+    <div class="script full"><div class="script-head"><span class="name">⧉ shita-25-anymtzyh-smn-akbr-mvtam-ayshyt</span><span class="where">📍 Cursor Agent · או Claude</span><button class="copy" type="button">העתק</button></div>
+<p class="script-tag"><span class="tag opt">בונוס · לניסיון</span> · טקסט מלא מהספר, בלי קיצור</p>
+<pre># תפקידאתה מפתח Front-end ב-Next.js או React. מטמיע את הרכיב למטה בלי לשנות את הקוד.
+# מטרהלהוסיף את `CustomCursor` — סמן עכבר מותאם אישית שעוקב עם spring — לקובץ לקוח בסקשן שאציין, עם ה-props שבחתימה.
+# כללים קשיחים
+- המקור למטה. עבוד לפיו כמו שהוא, בלי לשנות משמעות.
+- Windows: PowerShell בלבד. בלי תשלום או שדרוג, ובלי commit או deploy בלי אישור.
+- אל תמציא עובדות, מחירים או נכסים. [סוגריים רבועים] ימולאו רק ממה שסיפקתי.
+- רכיב לקוח: נשאר `'use client'`. חבילה רק אחרי אישור, ורק אם חסרה: framer-motion.
+- prefers-reduced-motion: הפשט אנימציה בלי לשנות את גוף הקוד שסופק, אלא אם ביקשתי.
+# איפה לשים
+- פרויקט: [תיקיית הפרויקט]
+- קובץ: [נתיב, ברירת מחדל components/CustomCursor.tsx]
+- מיקום: [סקשן — ב-layout או בשורש העמוד]
+- תוכן: [אין props בקוד]
+# שלבים
+1. ודא שיש package.json של Next.js או React; אחרת עצור.
+2. אם חסרה חבילה, הצג, חכה לאישור, ואז ב-PowerShell מתוך [תיקיית הפרויקט]: `
+npm install framer-motion`
+3. צור `CustomCursor.tsx`, הדבק את הקוד כמו שהוא, וייבא לסקשן שציינתי.
+4. אם ביקשתי, הרץ `npm run dev`. בלי deploy.
+5. הרכיב fixed לשכבת עמוד. ייבא ב-layout, ואל תכפיל סמן במובייל אם לא ביקשתי.
+# הקוד המקורי (לא לשנות) ```tsx'use client';import { motion, useSpring } from 'framer-motion';  import { useEffect, useState } from 'react'; export default function CustomCursor() {    const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });    const springConfig = { damping: 25, stiffness: 300, mass: 0.5 }; const cursorX = useSpring(mousePosition.x, springConfig);    const cursorY = useSpring(mousePosition.y, springConfig);   useEffect(() =&gt; {      const updateMousePosition = (e: globalThis.MouseEvent) =&gt; setMousePosition({ x: e.clientX, y: e.clientY });      window.addEventListener('mousemove', updateMousePosition);      return () =&gt; window.removeEventListener('mousemove', updateMousePosition);    }, []);   return (      &lt;motion.div        className="fixed top-0 left-0 w-8 h-8 rounded-full border-2 border-black pointer-events-none z-50 mix-blend-difference" style={{ x: cursorX, y: cursorY, translateX: '-50%', translateY: '-50%' }}      /&gt;    );  }```</pre></div>
+    <div class="script full"><div class="script-head"><span class="name">⧉ shita-26-anymtzyh-mabr-amvd-vylvn</span><span class="where">📍 Cursor Agent · או Claude</span><button class="copy" type="button">העתק</button></div>
+<p class="script-tag"><span class="tag opt">בונוס · לניסיון</span> · טקסט מלא מהספר, בלי קיצור</p>
+<pre># תפקידאתה מפתח Front-end ב-Next.js או React. מטמיע את הרכיב למטה בלי לשנות את הקוד.
+# מטרהלהוסיף את `PageTransition` — מעבר עמוד בסגנון וילון שחור עם initial/animate/exit — לקובץ לקוח בסקשן שאציין, עם ה-props שבחתימה.
+# כללים קשיחים
+- המקור למטה. עבוד לפיו כמו שהוא, בלי לשנות משמעות.
+- Windows: PowerShell בלבד. בלי תשלום או שדרוג, ובלי commit או deploy בלי אישור.
+- אל תמציא עובדות, מחירים או נכסים. [סוגריים רבועים] ימולאו רק ממה שסיפקתי.
+- רכיב לקוח: נשאר `'use client'`. חבילה רק אחרי אישור, ורק אם חסרה: framer-motion.
+- prefers-reduced-motion: הפשט אנימציה בלי לשנות את גוף הקוד שסופק, אלא אם ביקשתי.
+- בקוד יש exit. כדי שירוץ, עטוף מבחוץ ב-AnimatePresence, בלי לשנות את הקוד שסופק.
+# איפה לשים
+- פרויקט: [תיקיית הפרויקט]
+- קובץ: [נתיב, ברירת מחדל components/PageTransition.tsx]
+- מיקום: [סקשן — עטיפה סביב תוכן העמוד או ה-layout]
+- תוכן: [הילדים (תוכן העמוד)]
+# שלבים
+1. ודא שיש package.json של Next.js או React; אחרת עצור.
+2. אם חסרה חבילה, הצג, חכה לאישור, ואז ב-PowerShell מתוך [תיקיית הפרויקט]: `
+npm install framer-motion`
+3. צור `PageTransition.tsx`, הדבק את הקוד כמו שהוא, וייבא לסקשן שציינתי.
+4. אם ביקשתי, הרץ `npm run dev`. בלי deploy.
+# הקוד המקורי (לא לשנות) ```tsx'use client';import { motion } from 'framer-motion';  import { ReactNode } from 'react'; export default function PageTransition({ children }: { children: ReactNode }) {    return (      &lt;&gt; &lt;motion.div          className="fixed inset-0 z-50 bg-black pointer-events-none origin-bottom"          initial={{ scaleY: 1 }}          animate={{ scaleY: 0 }}          exit={{ scaleY: 1 }}          transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}        /&gt;        {children}      &lt;/&gt;    );  }```</pre></div>
+    <div class="script full"><div class="script-head"><span class="name">⧉ prompt-motion-hebrew-animations</span><span class="where">📍 Cursor Agent · או Claude</span><button class="copy" type="button">העתק</button></div>
+<p class="script-tag"><span class="tag opt">בונוס · לניסיון</span> · טקסט מלא מהספר, בלי קיצור · מופיע גם בשלב 12</p>
+<pre>אתה עוזר לי לבחור אנימציה מוכנה מ-Prompt Motion ולהתאים אותה לעברית ולמוצר שלי. ה
+מטרה: לבחור מהגלריה החינמית, להתאים פרומפט, ולא לכתוב קוד עד שאישרתי את האנימציה. אני רוצה לבנות אנימציה לפי גלריה חינמית: https://prompt-motion.com(כתבה שמסבירה את הכלי: https://eladamrani.ai/blog/prompt-motion-claude-animation-prompts/) עבוד לפי הסדר:
+1. תן לי לבחור קטגוריה (Product UI, Phone, Charts / Diagrams, Kinetic type, או אחרת) וחכה שאבחר אנימציה, או הצע 3 מתאימות ל[סוג הסצנה: למשל כותרת Hero / דמו אתר / מסך טלפון / גרף] ואני אאשר אחת.
+2. אחרי האישור, העתק את הפרומפט המלא מהדף (לחצן ההעתקה / Show all). שמור קרדיט ליוצר ואת קישור הדף.
+3. התאם את הפרומפט אליי:   - מוצר, טקסט וצבעים: [למלא]   - הטקסט בעברית, כיוון מימין לשמאל, פונט Heebo מ-Google Fonts   - כניסות מימין, אנימציה לפי מילים (לא לפרק עברית לאותיות), ולבדוק משפט מעורב עברית/אנגלית שהסדר לא מתהפך
+4. אם צריך קובץ וידאו לרשתות, תגיד לי מה עוד צריך לייצוא. אל תמציא שהגלריה עצמה מייצאת קובץ מוכן. שים לב:
+- האנימציות בגלריה נוצרו ב-Claude Opus 5.5. במודל אחר התוצאה יכולה לצאת שונה — תשווה לסרטון לפני שמתקנים הרבה.
+- הגלריה חינמית; השימוש ב-Claude עצמו לפי המנוי.
+- הפרומפטים שייכים ליוצרים. אם משתמשים כמעט כמו שהם, תשאיר קרדיט. אל תכתוב קוד עד שאישרתי את האנימציה שנבחרה. אילוצים:
+- הגלריה: https://prompt-motion.com — אל תמציא אנימציה שלא נמצאת שם אם אתה יכול לפתוח את האתר; אם לא, בקש שאבחר ואדביק פרומפט.
+- אל תכתוב קוד עד שאישרתי את האנימציה שנבחרה.
+- בלי commit או deploy. פלט מצופה: האנימציה שנבחרה (שם/קישור); הפרומפט המותאם לעברית RTL, למוצר ולצבעים; לפני קוד — המתן לאישור. פרטים ממני:[המוצר / המסר][צבעים ומיתוג][סוג האנימציה הרצוי, אם יש]</pre></div>
+    <div class="box plain"><p class="label">Unlocks · links from the book</p><p>חבילת האנימציה <code>shita-17</code> עד <code>shita-26</code> (הטקסט המלא — למעלה). הספר מקשר גם ל"אנימציה·7", "אנימציות לאתרים" ו-<code>motion-kit.zip</code>. ⭐ <strong>בונוס B3</strong> נפתח אחרי השלב הזה: אנימציות ואפקטים. לא חובה, לא חוסם — מקסימום בוסטר אחד בשבוע. משאבים: <a href="https://motion.dev" target="_blank" rel="noopener">motion.dev</a> · <a href="https://gsap.com" target="_blank" rel="noopener">GSAP</a> · <a href="https://lottiefiles.com" target="_blank" rel="noopener">LottieFiles</a>.</p></div>
+    <h3>▲ משימה</h3>
+    <ul class="task" data-key="st19">
+      <li><input type="checkbox" id="t19a"><label for="t19a">להוסיף הופעה בגלילה ל-3 סקציות, ולבדוק עם <code>reduced-motion</code> פעיל</label></li>
+    </ul>
+    <div class="box green"><p class="label">✓ Done when</p><p>האנימציות עובדות, ו-<code>reduced-motion</code> מבטל אותן.</p></div>
+    <div class="mcq" data-quiz="st19"></div>
+  </article>
+</main>
+<div id="toast" class="toast" aria-live="polite"></div>
+<script src="/academy/book/book-quiz.js" defer></script>
+</body>
+</html>

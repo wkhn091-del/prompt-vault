@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>אתר המותג שלי (וגם תיק העבודות) · ספר SiteForge</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+
+
+/* Layout: one reading column (~68ch) with a sticky chapter rail; dark warm "forge" world from the original book */
+:root{
+  --bg:#110F0E; --bg2:#181412; --panel:#1E1916; --line:#3A2F28;
+  --ink:#F6F1EA; --soft:#BDB3A8; --mute:#857A70;
+  --copper:#E58456; --peach:#F8C98C; --gold:#FFE1B3;
+  --ok:#F3C987; --okbg:#231B13; --okline:#5C4A2E;
+  --no:#E9A38A; --nobg:#241411; --noline:#5A3326;
+  --add:#D9B98C; --addbg:#1B1613; --addline:#4A3B2E;
+  --display:'Heebo',Arial,sans-serif; --body:'Heebo',Arial,sans-serif; --mono:'JetBrains Mono','Courier New',monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.75;direction:rtl;text-align:right;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+code,kbd,.ltr{font-family:var(--mono);direction:ltr;unicode-bidi:isolate;font-size:.86em}
+code{background:#2A221D;color:var(--peach);padding:.08em .4em;border-radius:5px;white-space:nowrap}
+@media (max-width:620px){code{white-space:normal;overflow-wrap:anywhere}bdi:not(.keys){white-space:normal;overflow-wrap:anywhere}}
+kbd{background:#2A221D;border:1px solid var(--line);border-bottom-width:3px;color:var(--ink);padding:.05em .45em;border-radius:6px}
+bdi{unicode-bidi:isolate;white-space:nowrap}
+.keys{white-space:nowrap}
+.ltrtok{unicode-bidi:isolate;direction:ltr}
+.script .script-tag{margin:0;padding:10px 18px 0;font-size:14px;color:var(--soft)}
+.script.full pre{max-height:420px;overflow:auto}
+.libmod h3{margin-top:28px}
+details.libgroup{border:1px solid var(--line);border-radius:12px;background:var(--panel);margin:10px 0}
+details.libgroup>summary{display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:48px;padding:10px 18px;cursor:pointer;color:var(--ink);font-weight:700;list-style:none}
+details.libgroup>summary::-webkit-details-marker{display:none}
+details.libgroup>summary::before{content:"＋";color:var(--copper);margin-left:10px}
+details.libgroup[open]>summary::before{content:"−"}
+details.libgroup .libcount{font-size:13px;color:var(--soft);font-weight:500;white-space:nowrap}
+details.libgroup>.script{margin:12px 14px}
+@media (max-width:620px){.box .tablewrap table,.box .tablewrap tbody,.box .tablewrap tr,.box .tablewrap td{display:block;width:auto;white-space:normal}.box .tablewrap tr:first-child{display:none}.box .tablewrap td{padding:4px 0;border:0}.box .tablewrap tr{padding:10px 0;border-bottom:1px solid var(--line)}.box .tablewrap td:first-child{font-weight:700}}
+.xref{font-size:15px;color:var(--soft);border-right:3px solid var(--copper);padding:6px 14px;margin:14px 0}
+.box pre.code{overflow-x:auto;max-width:100%}
+pre.code.he-md{direction:rtl;text-align:right;unicode-bidi:plaintext;white-space:pre-wrap;overflow-wrap:anywhere}
+.nw{white-space:nowrap}
+a{color:var(--peach)}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--peach);outline-offset:3px}
+
+.shell{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:240px minmax(0,1fr);gap:56px;padding-block:40px 120px}
+@media (max-width:900px){.shell{grid-template-columns:minmax(0,1fr);gap:0}.rail{display:none}}
+.rail{position:sticky;top:calc(env(safe-area-inset-top,0px) + 24px);align-self:start;font-size:15px;border-left:1px solid var(--line);padding-left:20px;max-height:calc(100vh - 48px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.rail p{font-family:var(--mono);font-size:12px;letter-spacing:2px;color:var(--copper);margin:0 0 10px}
+.rail a{display:block;color:var(--soft);text-decoration:none;padding:5px 0;line-height:1.4}
+.rail a:hover{color:var(--gold)}
+.rail a.sub{padding-right:14px;font-size:14px;color:var(--mute)}
+main{min-width:0;max-width:760px}
+
+.eyebrow{font-family:var(--mono);font-size:13px;letter-spacing:3px;color:var(--copper);text-transform:uppercase;margin:0 0 12px;direction:ltr;text-align:right}
+h1,h2,h3,h4{font-family:var(--display);text-wrap:balance;margin:0}
+h1{font-size:clamp(40px,7vw,72px);font-weight:900;line-height:1.05;letter-spacing:-1px}
+h2{font-size:clamp(30px,4.4vw,44px);font-weight:800;line-height:1.15;margin-top:8px}
+h3{font-size:24px;font-weight:700;color:var(--gold);margin-top:40px;margin-bottom:10px}
+h4{font-size:19px;font-weight:700;color:var(--ink);margin:0 0 6px}
+p{margin:0 0 16px;color:var(--soft)}
+strong{color:var(--ink)}
+ul,ol{margin:0 0 16px;padding-right:26px;padding-left:0;color:var(--soft)}
+li{margin-bottom:6px}
+
+.cover{position:relative;isolation:isolate;padding-block:28px 48px;overflow:visible}
+.cover-glow{position:absolute;inset:-80px 0 auto;height:620px;-webkit-mask-image:radial-gradient(70% 70% at 50% 40%,#000 40%,transparent 100%);mask-image:radial-gradient(70% 70% at 50% 40%,#000 40%,transparent 100%);z-index:-1;pointer-events:none;
+ background:radial-gradient(50% 45% at 30% 20%,rgba(229,132,86,.30),transparent 70%),radial-gradient(40% 40% at 80% 60%,rgba(248,201,140,.12),transparent 70%);animation:cvdrift 16s ease-in-out infinite alternate}
+@keyframes cvdrift{to{transform:translate3d(4%,3%,0) scale(1.05)}}
+.cover-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.cover-brand{display:inline-flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.02em;color:var(--ink);direction:ltr}
+.cover-brand i{width:22px;height:22px;border-radius:7px;background:linear-gradient(135deg,var(--gold),var(--copper));box-shadow:0 0 18px rgba(229,132,86,.6)}
+.cover-ed{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--copper);direction:ltr}
+.cover-kicker{margin:44px 0 0;display:inline-block;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:rgba(255,225,179,.04);color:var(--peach);font-size:14px;font-weight:600}
+.cover-title{margin:18px 0 0;font-family:var(--display);font-weight:900;font-size:clamp(44px,8.4vw,96px);line-height:1.02;letter-spacing:-.02em;text-wrap:balance}
+.cover-title span{background:linear-gradient(100deg,var(--gold) 0%,var(--peach) 30%,var(--copper) 60%,var(--gold) 90%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:cvshine 8s linear infinite}
+@keyframes cvshine{to{background-position:-220% 0}}
+.cover-lead{margin:22px 0 0;font-size:clamp(18px,2.2vw,21px);line-height:1.75;color:var(--soft);max-width:58ch}
+.cover-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.cover-btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 26px;border-radius:999px;font-weight:800;font-size:17px;text-decoration:none;color:#1A0F08;background:linear-gradient(135deg,var(--gold),var(--copper));box-shadow:0 12px 36px -12px rgba(229,132,86,.75),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .2s,box-shadow .2s}
+.cover-btn:hover{transform:translateY(-2px);box-shadow:0 18px 44px -12px rgba(229,132,86,.95)}
+.cover-btn.ghost{color:var(--ink);background:rgba(255,225,179,.04);border:1px solid var(--line);box-shadow:none}
+.cover-btn.ghost:hover{background:rgba(255,225,179,.09)}
+.cover-btn:focus-visible,.cover-road a:focus-visible{outline:2px solid var(--peach);outline-offset:3px}
+.cover-stats{display:grid;grid-template-columns:repeat(4,1fr);margin:40px 0 0;border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,rgba(255,225,179,.05),rgba(255,225,179,.01))}
+.cover-stats>div{padding:16px 10px;text-align:center}
+.cover-stats>div+div{border-inline-start:1px solid var(--line)}
+.cover-stats dt{font-size:13px;color:var(--soft)}
+.cover-stats dd{margin:2px 0 0;font-weight:900;font-size:clamp(26px,4.4vw,38px);color:var(--peach);font-variant-numeric:tabular-nums}
+.cover-road{margin-top:34px}
+.cover-road p{margin:0 0 12px;font-size:14px;font-weight:700;color:var(--copper)}
+.cover-road ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.cover-road a{display:flex;flex-direction:column;gap:4px;min-height:72px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--bg2);text-decoration:none;transition:border-color .2s,transform .2s}
+.cover-road a:hover{border-color:var(--copper);transform:translateY(-2px)}
+.cover-road b{font-family:var(--mono);font-size:13px;color:var(--copper);direction:ltr;text-align:right}
+.cover-road span{font-size:14px;font-weight:600;color:var(--ink);line-height:1.3}
+.cover .meta{margin-top:26px}
+@media(max-width:620px){.cover-stats{grid-template-columns:repeat(2,1fr)}.cover-stats>div:nth-child(3){border-inline-start:0}.cover-stats>div:nth-child(n+3){border-top:1px solid var(--line)}.cover-road ol{grid-template-columns:repeat(2,1fr)}.cover-cta .cover-btn{flex:1 1 100%;justify-content:center}}
+@media(prefers-reduced-motion:reduce){.cover-glow,.cover-title span{animation:none}.cover-btn,.cover-road a{transition:none}}
+.hero{padding-block:48px 56px;border-bottom:1px solid var(--line);margin-bottom:56px}
+.hero .mark{font-family:var(--display);font-weight:900;font-size:clamp(90px,18vw,170px);line-height:.9;color:var(--peach);margin:8px 0 10px;direction:ltr;text-align:right;
+  background:linear-gradient(180deg,var(--gold),var(--copper));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero .lead{font-size:21px;color:var(--ink);max-width:62ch}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.chip{font-size:14px;font-weight:600;padding:4px 14px;border-radius:999px;border:1px solid var(--line);color:var(--soft);background:var(--bg2)}
+
+.chapter{padding-top:24px;margin-bottom:96px;scroll-margin-top:24px}
+.stage{padding-top:40px;margin-top:56px;border-top:1px solid var(--line);scroll-margin-top:24px}
+.stage-head{display:flex;gap:20px;align-items:flex-start;margin-bottom:18px}
+.stage-num{font-family:var(--mono);font-weight:700;font-size:46px;line-height:1;color:var(--copper);min-width:64px;direction:ltr;text-align:right}
+.goal{font-size:19px;color:var(--ink)}
+
+/* boxes by role */
+.box{border-radius:12px;padding:20px 22px;margin:22px 0;border:1px solid var(--line);background:var(--panel)}
+.box > :last-child{margin-bottom:0}
+.box .label{font-family:var(--mono);font-size:12px;letter-spacing:2px;text-transform:uppercase;margin:0 0 8px;direction:ltr;text-align:right}
+.box.plain{background:var(--addbg);border-color:var(--addline)}
+.box.plain .label{color:var(--add)}
+.box.green{background:var(--okbg);border-color:var(--okline)}
+.box.green .label{color:var(--ok)}
+.box.green p{color:var(--ink)}
+.box.warn{background:var(--nobg);border-color:var(--noline)}
+.box.warn .label{color:var(--no)}
+
+.dodont{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0}
+
+.tocbtn,.tocpanel,.tocshade{display:none}
+@media (max-width:900px){
+.tocbtn{display:flex;align-items:center;gap:8px;position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:50;min-height:48px;padding:0 18px;border-radius:999px;border:1px solid var(--copper);background:#1F1A17;color:var(--peach);font:inherit;font-weight:700;font-size:16px;box-shadow:0 8px 24px rgba(0,0,0,.5);cursor:pointer}
+.tocshade.open{display:block;position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.55)}
+.tocpanel.open{display:block;position:fixed;inset:auto 0 0 0;z-index:70;max-height:78vh;overflow-y:auto;overscroll-behavior:contain;background:var(--panel);border-top:1px solid var(--copper);border-radius:18px 18px 0 0;padding:14px 20px calc(20px + env(safe-area-inset-bottom,0px))}
+.tocpanel .tochead{display:flex;justify-content:space-between;align-items:center;position:sticky;top:-14px;background:var(--panel);padding:8px 0 10px;margin-bottom:4px;border-bottom:1px solid var(--line)}
+.tocpanel .tochead span{font-family:var(--mono);font-size:12px;letter-spacing:2px;color:var(--copper)}
+.tocpanel .tocclose{min-width:44px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:none;color:var(--ink);font-size:20px;cursor:pointer}
+.tocpanel a{display:block;min-height:44px;line-height:44px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line);font-size:17px}
+.tocpanel a.sub{padding-right:16px;color:var(--soft);font-size:15px}
+body{padding-bottom:80px}
+}
+@media (max-width:620px){.dodont{grid-template-columns:1fr}}
+.dodont > div{border-radius:12px;padding:18px 20px;min-width:0}
+.do{background:var(--okbg);border:1px solid var(--okline)}
+.dont{background:var(--nobg);border:1px solid var(--noline)}
+.do h4{color:var(--ok)} .dont h4{color:var(--no)}
+.dodont ul{margin:0}
+
+.steps{counter-reset:s;list-style:none;padding:0;margin:18px 0}
+.steps li{counter-increment:s;position:relative;padding:14px 56px 14px 0;border-bottom:1px solid var(--line);margin:0}
+.steps li::before{content:counter(s);position:absolute;right:0;top:12px;width:36px;height:36px;border-radius:50%;background:var(--bg2);border:1px solid var(--copper);color:var(--copper);
+  font-family:var(--mono);font-weight:700;display:grid;place-items:center;font-size:15px}
+
+.task{list-style:none;padding:0;margin:14px 0}
+.task li{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px dashed var(--line);margin:0}
+.task input{width:20px;height:20px;margin-top:5px;accent-color:var(--copper);flex:none}
+.task label{color:var(--ink);cursor:pointer}
+.task input:checked + label{color:var(--mute);text-decoration:line-through}
+
+.script{border:1px solid var(--line);border-right:4px solid var(--copper);border-radius:10px;background:#0B0A09;margin:22px 0;overflow:hidden}
+.script-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid var(--line);background:#141110}
+.script-head .name{font-family:var(--mono);font-size:13px;color:var(--peach);direction:ltr}
+.script-head .where{font-size:13px;color:var(--mute)}
+.copy{font-family:var(--body);font-size:14px;font-weight:700;background:var(--copper);color:#1B0F08;border:0;border-radius:8px;padding:6px 14px;cursor:pointer;flex:none}
+.copy:hover{background:var(--peach)}
+.script pre{margin:0;padding:16px 18px;white-space:pre-wrap;font-family:var(--body);font-size:16px;line-height:1.7;color:#ECE5DB;overflow-x:auto}
+.script pre.code{font-family:var(--mono);font-size:14px;direction:ltr;text-align:left;white-space:pre}
+
+.tablewrap{overflow-x:auto;margin:18px 0}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th{font-family:var(--mono);font-size:12px;letter-spacing:2px;color:var(--copper);text-align:right;padding:10px 12px;border-bottom:1px solid var(--copper);font-weight:500}
+td{padding:12px;border-bottom:1px solid var(--line);color:var(--soft);vertical-align:top}
+td:first-child{font-family:var(--mono);color:var(--peach);white-space:nowrap}
+
+.gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:20px 0}
+.gloss div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;min-width:0}
+.gloss dt{font-weight:800;color:var(--gold);margin-bottom:4px}
+.gloss dd{margin:0;color:var(--soft);font-size:16px;line-height:1.6}
+
+.rules{list-style:none;padding:0;margin:20px 0;display:grid;gap:10px}
+.rules li{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:0;color:var(--soft)}
+.rules b{color:var(--gold)}
+
+details.quiz{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:22px 0}
+details.quiz summary{cursor:pointer;font-weight:700;color:var(--ink)}
+details.quiz ol{margin-top:14px}
+details.quiz .ans{color:var(--ok);font-weight:600}
+
+.gate{border:1px solid var(--copper);background:linear-gradient(135deg,#2A1A12,#15110F);border-radius:14px;padding:24px 24px 10px;margin:28px 0}
+.gate h4{color:var(--peach);font-size:21px;margin-bottom:6px}
+
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;margin-inline-start:8px;vertical-align:middle}
+.tag.must{background:var(--copper);color:#1B0F08}
+.tag.opt{background:var(--gold);color:#3A2A10}
+.tag.add{background:var(--add);color:#1B0F08}
+
+.toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--peach);color:#1B0F08;font-weight:700;padding:8px 18px;border-radius:999px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+.mcq{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:26px 0}
+.mcq-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px}
+.mcq-head h4{color:var(--peach);margin:0}
+.mcq-score{font-family:var(--mono);font-size:13px;color:var(--mute);direction:ltr}
+.mcq .q{padding:16px 0;border-top:1px solid var(--line)}
+.mcq .q:first-of-type{border-top:0}
+.mcq .qt{color:var(--ink);font-weight:700;margin:0 0 10px}
+.mcq .opts{display:grid;gap:8px}
+.mcq .opt{display:flex;gap:12px;align-items:center;width:100%;text-align:right;font:inherit;font-size:16px;color:var(--soft);background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer}
+.mcq .opt:hover:not(:disabled){border-color:var(--copper);color:var(--ink)}
+.mcq .opt .let{font-weight:800;color:var(--copper);min-width:22px}
+.mcq .opt:disabled{cursor:default}
+.mcq .opt.right{border-color:var(--ok);background:var(--okbg);color:var(--ink)}
+.mcq .opt.wrong{border-color:var(--no);background:var(--nobg);color:var(--no)}
+.mcq .fb{margin:10px 0 0;font-size:15px}
+.mcq .fb.good{color:var(--ok)} .mcq .fb.bad{color:var(--no)}
+.mcq .reset{font:inherit;font-size:14px;background:none;border:1px solid var(--line);color:var(--soft);border-radius:8px;padding:4px 12px;cursor:pointer}
+footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line);padding-top:20px}
+
+
+
+a.slink{color:var(--copper);text-decoration:underline dotted;text-underline-offset:3px;cursor:pointer}
+a.slink code{color:inherit}
+.stage-scripts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 6px;font-size:14px;color:var(--soft)}
+.stage-scripts a{display:inline-block;max-width:100%;overflow-wrap:anywhere;border:1px solid var(--line);border-radius:999px;padding:4px 12px;color:var(--peach);text-decoration:none;font-family:var(--mono);font-size:13px}
+.stage-scripts a:hover{border-color:var(--copper)}
+.script.flash{outline:3px solid var(--copper);outline-offset:4px;transition:outline-color 1.6s}
+.script .back{font-size:13px;color:var(--soft);margin-inline-start:8px;text-decoration:none}
+
+/* Keep designed book column (~760px) */
+body{margin:0;padding:24px 16px 80px;background:var(--bg,#110F0E);color:var(--ink,#F6F1EA)}
+.shell,.rail{display:none!important}
+main.stage-solo{max-width:760px;margin:0 auto}
+.stage{margin:0}
+.sf-back{display:inline-flex;margin-bottom:20px;padding:10px 18px;border-radius:999px;border:1px solid #3A2F28;background:#1E1916;color:#F8C98C;text-decoration:none;font-weight:700;font-size:14px}
+.sf-back:hover{border-color:#E58456;color:#FFE1B3}
+.mcq{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:26px 0}
+.mcq-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px}
+.mcq-head h4{color:var(--peach);margin:0}
+.mcq-score{font-family:var(--mono);font-size:13px;color:var(--mute);direction:ltr}
+.mcq .q{padding:16px 0;border-top:1px solid var(--line)}
+.mcq .q:first-of-type{border-top:0}
+.mcq .qt{color:var(--ink);font-weight:700;margin:0 0 10px}
+.mcq .opts{display:grid;gap:8px}
+.mcq .opt{display:flex;gap:12px;align-items:center;width:100%;text-align:right;font:inherit;font-size:16px;color:var(--soft);background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer}
+.mcq .opt:hover:not(:disabled){border-color:var(--copper);color:var(--ink)}
+.mcq .opt .let{font-weight:800;color:var(--copper);min-width:22px}
+.mcq .opt:disabled{cursor:default}
+.mcq .opt.right{border-color:var(--ok);background:var(--okbg);color:var(--ink)}
+.mcq .opt.wrong{border-color:var(--no);background:var(--nobg);color:var(--no)}
+.mcq .fb{margin:10px 0 0;font-size:15px}
+.mcq .fb.good{color:var(--ok)} .mcq .fb.bad{color:var(--no)}
+.mcq .reset{font:inherit;font-size:14px;background:none;border:1px solid var(--line);color:var(--soft);border-radius:8px;padding:4px 12px;cursor:pointer}
+</style>
+</head>
+<body>
+<a class="sf-back" href="/academy/sites/st-37">← חזרה לשיעור</a>
+<main class="stage-solo">
+<article class="stage" id="st37">
+    <div class="stage-head"><div class="stage-num">37</div><div><p class="eyebrow">Stage 37 / 54 · week 6–8</p><h2>אתר המותג שלי (וגם תיק העבודות)</h2></div></div>
+    <p class="goal"><strong>מטרה:</strong> אתר אחד לעסק שלך: מי אתה, מה אתה בונה, 3 עבודות, וכפתור וואטסאפ. זה הלינק שאתה שולח אחרי כל שיחה.</p>
+    <h3>◆ מה לומדים</h3>
+    <ul><li>האתר שלך הוא הדמו הכי חשוב — עובר אותו <bdi>QA</bdi> ושופט כמו אתר של לקוח.</li><li>"לינק אחד" מנצח עשר תמונות בוואטסאפ.</li><li>דמו לעסק דמיוני מסומן "פרויקט לדוגמה". עסק אמיתי מוצג רק ברשות בכתב.</li></ul>
+    <div class="box plain"><p class="label">In plain words</p><p><strong>תצוגה מקדימה בוואטסאפ</strong> = הכרטיס עם תמונה וכותרת שמופיע כששולחים לינק. מגיע מ-<code>og:image</code> ו-<code>og:title</code> בקוד.</p><p><strong>עמוד <code>/work</code></strong> = תיק העבודות: לכל דמו — נישה, מטרה, ו"רגע החתימה".</p></div>
+    <div class="box plain"><p class="label">Pro knowledge · a portfolio that sells</p><ul><li><strong>3 טובות, לא 15:</strong> כל עבודה בנישה אחרת מראה טווח.</li><li><strong>לכל עבודה משפט תוצאה:</strong> "דף למספרה עם אשף תורים בוואטסאפ".</li><li><strong>בודקים תצוגה מקדימה:</strong> שולחים את הלינק לעצמך בוואטסאפ — יש תמונה וכותרת?</li><li><strong>פנים אמיתיות:</strong> תמונה שלך ומשפט עליך — אנשים קונים מאנשים.</li></ul></div>
+    <div class="box plain"><p class="label">How to check it worked</p><ul><li>האתר נפתח בדומיין שלך.</li><li>ב-<code>/work</code> יש 3 עבודות, כל דמיוני מסומן "פרויקט לדוגמה".</li><li>הלינק בוואטסאפ מציג תמונה וכותרת.</li></ul></div>
+    <div class="dodont">
+      <div class="do"><h4>✓ עושים</h4><ul><li>דמו לעסק דמיוני מסומן "פרויקט לדוגמה"</li><li>תצוגה מקדימה יפה בוואטסאפ</li><li>אותו <bdi>QA</bdi> כמו לאתר של לקוח</li></ul></div>
+      <div class="dont"><h4>✕ לא עושים</h4><ul><li>לא מציגים עסק אמיתי בלי רשות בכתב</li><li>לא 15 עבודות — 3 טובות</li><li>לא אתר בלי כפתור וואטסאפ</li></ul></div>
+    </div>
+    <h3>⧉ הסקריפטים של השלב · טקסט מלא</h3>
+    <div class="script full"><div class="script-head"><span class="name">⧉ laptop-dive-portfolio-hero</span><span class="where">📍 Cursor Agent · או Claude</span><button class="copy" type="button">העתק</button></div>
+<p class="script-tag"><span class="tag must">חובה · סקריפט ראשי</span> · טקסט מלא מהספר, בלי קיצור</p>
+<pre># תפקידאתה מפתח Front-end שבונה Hero קולנועי לתיק עבודות בקובץ HTML יחיד.
+# מטרהלבנות `index.html` אחד (CSS ו-JS בתוך הקובץ, בלי framework ובלי שלב בניה) שבו הגלילה מכניסה את המצלמה למסך לפטופ, והדף עצמו לא זז.
+# כללים קשיחים
+- המקור למטה. עבוד לפיו כמו שהוא, בלי לשנות משמעות.
+- Windows: PowerShell בלבד. בלי תשלום או שדרוג, ובלי commit או deploy בלי אישור.
+- אל תמציא עובדות, מחירים או נכסים. [סוגריים רבועים] ימולאו רק ממה שסיפקתי.
+- אל תמציא או תמשוך כתובות מדיה פרטיות. רק הקבצים שסיפקתי.
+# שלבים
+1. קרא את הפרומפט באנגלית ואת [קבצי המדיה ושמות המותג/העבודות].
+2. בנה לפי הכללים שם: overflow מוסתר, צלילה ללפטופ, מצב תיק עבודות, יציאה להירו.
+3. התאם למובייל (עד 820px) ול-prefers-reduced-motion, והצג איך לחבר מדיה + צילומי מסך.
+# הפרומפט המקורי (באנגלית, לא לשנות) You are a front-end implementer. Goal: build a single-file cinematic portfolio hero (index.html, inline CSS and JS, no frameworks, no build step) where scroll drives a dive into a laptop screen — the page itself does not move. Build a single-file (index.html, inline CSS and JS, no frameworks, no build step) one-screen portfolio hero. This is a method brief for a cinematic "laptop dive", not a real client site. Use placeholder assets I will provide; do not invent or fetch private media URLs. On load: a photographic hero of a person in a studio, holding a phone and an open laptop. A giant wordmark sits behind them, a handwritten specialty label sits over the wordmark, and a lanyard ID badge hangs from the top right. When the user scrolls, the page itself must NOT scroll. html, body are height: 100%; overflow: hidden. Every interaction is captured (wheel, touch, keys, clicks). A short camera-move clip plays in about 1.7s (source clip may be ~5s, playbackRate with an eased sine curve): the camera pushes into the laptop. The laptop floats out of the hand, turns square to camera and fills the view. Then the laptop screen shows a portfolio case video, framed by a punched paper ticket card, a short description and round prev/next buttons. Cases switch in place. A "my studio" control eases back out to the hero. Assets — replace with my files, do not re-host or invent URLs:
+- Hero plate, cutout, case-mode plate, badge image
+- Transition video (example specs from the original brief: 1280×720, 24fps, about 5s)
+- 3 case videos, each with a title, studio name, type and year I will give you Fonts &amp; tokens (keep these exact values unless I change them):
+- Fonts: Inter Tight 100–900, Caveat Brush 400, Anton 400
+- --green-900:
+#0b2f20, --green-800:
+#11402c, --mint:
+#cfeee0, --ink:
+#0d0f0e
+- Stage gradient:
+#0c3523 →
+#14503a →
+#9fd8bf
+- Frame: 1440×810
+- Wordmark in Inter Tight 900; handwriting label in Caveat Brush at -8deg UI:
+- Nav tags: my studio / portfolio / contacts / discuss a project
+- Ticket + description + prev/next in case mode
+- pose(mode) cover/fit; mask fades via @property
+- Entrance (WAAPI): tags spring, wordmark rise, script write-on, badge drop + sway
+- Dive / arrive / swap / back: heroOut → eased clip → caseplate; arriveCase flash + video; swapTo caseOut/in; toHero blur zoom-out reveal Mobile ≤820px, and prefers-reduced-motion: simpler layout, laptop bottom-anchored, no heavy entrances. Don't delete or overwrite other project files. Don't commit or deploy. When done, tell me how to add my asset files and show mobile + desktop screenshots. Constraints:
+- Don't invent brand facts or use private media URLs I did not provide. Use only the files I list in the placeholders.
+- Don't delete or overwrite other project files. Don't commit or deploy without my explicit approval.
+- Windows: if you run any shell commands, use PowerShell only.
+- Mobile ≤820px, and prefers-reduced-motion: simpler layout, laptop bottom-anchored, no heavy entrances. Expected output: the working index.html; how to add my asset files; mobile + desktop screenshots when done. My details:[Hero image / transition video / case videos — local file names][Brand name and case titles, if any]</pre></div>
+    <div class="script full"><div class="script-head"><span class="name">⧉ practice-ai-03-lumora-hebrew-site</span><span class="where">📍 Cursor Agent · או Claude</span><button class="copy" type="button">העתק</button></div>
+<p class="script-tag"><span class="tag must">חובה · סקריפט ראשי</span> · טקסט מלא מהספר, בלי קיצור · מופיע גם בשלב 11</p>
+<pre>אתה מפתח פרונט־אנד שבונה אתרים מונפשים. ה
+מטרה: לבנות לי את האתר שמתואר בפרומפט המצורף (Lumora), לפי כל ההוראות שבו — מבנה, גופנים, צבעים ואנימציות — אבל בעברית ולעסק שלי, בקובץ HTML אחד. לפני הכל:
+- ודא שצורף פרומפט המקור (בקלוד הוא מופיע כקובץ PASTED). השורה הראשונה שלו צריכה להיות:
+# Recreate this site as a single HTML file: Lumora — Design &amp; Engineering Studio  אם לא צורף או שזה פרומפט אחר — עצור ובקש ממני להעתיק אותו מהמדריך: https://practice-ai.co.il/guides/claude/free-website-prompts-claude
+- אם יש בפרומפט שמות של אנשים או מותגים אמיתיים — תגיד לי מה תחליף. השינויים שלי:
+1. כל הטקסטים בעברית, והאתר מימין לשמאל (dir="rtl", lang="he"). בחר מ-Google Fonts גופן עברי שמתאים לאופי של הגופן המקורי.
+2. שם העסק: [שם העסק]. מה העסק עושה: [משפט אחד על העסק].
+3. כתוב מחדש את כל התוכן לעסק שלי: כותרות, תיאורים, כפתורים ומספרים.
+4. צבע המותג: [צבע או קוד צבע] — במקום הצבע הבולט של המקור.
+5. שמות, לוגואים או תמונות של מותגים ואנשים אמיתיים — להחליף בתוכן שמתאים לעסק שלי.את כל האנימציות והאינטראקציות להשאיר כמו שהן. בסוף: קובץ HTML אחד שעובד. פרטים ממני:[שם העסק][משפט אחד על העסק][צבע המותג, למשל
+#C8622D][תמונות שלי — אצרף, או «בלי תמונות כרגע»] אילוצים:
+- אל תפרסם (Publish artifact), אל תעלה לשרת ואל תשתף קישור בלי אישור.
+- אל תשאיר תמונות, לוגואים או טקסטים של האתר המקורי בגרסה הסופית בלי לסמן אותם.
+- אל תמציא המלצות של לקוחות אמיתיים; סמן כל מספר או המלצה כ"דוגמה". פלט מצופה:1) קובץ HTML אחד שעובד.2) רשימה קצרה: מה שיניתי, ומה חייבים להחליף לפני עלייה לאוויר (תמונות מהשרת של הספרייה, מספרים והמלצות לדוגמה, חיבור הטופס).</pre></div>
+    <div class="script full"><div class="script-head"><span class="name">⧉ practice-ai-02-kimi-hebrew-site</span><span class="where">📍 Cursor Agent · או Claude</span><button class="copy" type="button">העתק</button></div>
+<p class="script-tag"><span class="tag must">חובה · סקריפט ראשי</span> · טקסט מלא מהספר, בלי קיצור · מופיע גם בשלב 11</p>
+<pre>אתה מפתח פרונט־אנד שבונה אתרים מונפשים. ה
+מטרה: לבנות לי את האתר שמתואר בפרומפט המצורף (Kimi), לפי כל ההוראות שבו — מבנה, גופנים, צבעים ואנימציות — אבל בעברית ולעסק שלי, בקובץ HTML אחד. לפני הכל:
+- ודא שצורף פרומפט המקור (בקלוד הוא מופיע כקובץ PASTED). השורה הראשונה שלו צריכה להיות:
+# Recreate this site as a single HTML file: KIMI — GRIDO1 Racing Systems / Kimi Antonelli  אם לא צורף או שזה פרומפט אחר — עצור ובקש ממני להעתיק אותו מהמדריך: https://practice-ai.co.il/guides/claude/free-website-prompts-claude
+- אם יש בפרומפט שמות של אנשים או מותגים אמיתיים — תגיד לי מה תחליף. השינויים שלי:
+1. כל הטקסטים בעברית, והאתר מימין לשמאל (dir="rtl", lang="he"). בחר מ-Google Fonts גופן עברי שמתאים לאופי של הגופן המקורי.
+2. שם העסק: [שם העסק]. מה העסק עושה: [משפט אחד על העסק].
+3. כתוב מחדש את כל התוכן לעסק שלי: כותרות, תיאורים, כפתורים ומספרים.
+4. צבע המותג: [צבע או קוד צבע] — במקום הצבע הבולט של המקור.
+5. שמות, לוגואים או תמונות של מותגים ואנשים אמיתיים — להחליף בתוכן שמתאים לעסק שלי.את כל האנימציות והאינטראקציות להשאיר כמו שהן. בסוף: קובץ HTML אחד שעובד. פרטים ממני:[שם העסק][משפט אחד על העסק][צבע המותג, למשל
+#C8622D][תמונות שלי — אצרף, או «בלי תמונות כרגע»] אילוצים:
+- אל תפרסם (Publish artifact), אל תעלה לשרת ואל תשתף קישור בלי אישור.
+- אל תשאיר תמונות, לוגואים או טקסטים של האתר המקורי בגרסה הסופית בלי לסמן אותם.
+- אל תמציא המלצות של לקוחות אמיתיים; סמן כל מספר או המלצה כ"דוגמה". פלט מצופה:1) קובץ HTML אחד שעובד.2) רשימה קצרה: מה שיניתי, ומה חייבים להחליף לפני עלייה לאוויר (תמונות מהשרת של הספרייה, מספרים והמלצות לדוגמה, חיבור הטופס).</pre></div>
+    <div class="script full"><div class="script-head"><span class="name">⧉ ck-38-brand-identity-questionnaire</span><span class="where">📍 Cursor Agent · או Claude</span><button class="copy" type="button">העתק</button></div>
+<p class="script-tag"><span class="tag opt">בונוס · לניסיון</span> · טקסט מלא מהספר, בלי קיצור · מופיע גם בשלב 14</p>
+<pre># שאלון אפיון מותג – לפני שפותחים קובץ עיצוב קהל, ערך, ייחודיות, טון ויעדים: שאלון בחמישה פרקים שמסתיים בבריף בעמוד אחד למעצב.
+## מה זה עושהשאלון מובנה (34 שאלות בחמישה פרקים) שעוברים עם לקוח חדש ביום הראשון, ואחריו הופכים את התשובות לבריף עבודה: פסקת לקוח אידיאלי, משפט מיצוב, תכונות אישיות ומילים אסורות. מסתיים בשלוש בדיקות לפני שמעבירים למעצב.
+## מה צריך
+- [חינם] שעה–שעתיים של הלקוח
+- [חינם] Claude או ChatGPT לסיכום לבריף
+## שלבים
+1. פרק 1 – קהל: מי הלקוח האידיאלי, מה כואב לו, איפה הוא נמצא (שאלות 1–7).
+2. פרק 2 – ערך: מה הלקוח באמת מקבל, לא מה אתם עושים (8–15).
+3. פרק 3 – ייחודיות: מתחרים, מה הם עושים טוב, ולמה דווקא אתם (16–22).
+4. פרק 4 – טון וקול: איך המותג מדבר ואיך לא.
+5. פרק 5 – יעדים ומדידה.
+6. מסכמים לבריף בעמוד אחד ומריצים את שלוש הבדיקות.
+## הפרומפטים (להעתקה)
+### פסקת הלקוח האידיאלי```תאר לקוח אחד אמיתי כאילו אתה מספר עליו לחבר: "יש לי לקוח אחד ש...". פסקה אחת, 50–80 מילים, בשפה שלך, על סמך התשובות לפרק הקהל. ```
+### משפט מיצוב```אני [מה אני עושה] עבור [קהל מוגדר], ועוזר להם להגיע ל[תוצאה מוחשית] בדרך [שיטה/זמן] – בשונה מ[מה שהשוק עושה בדרך כלל].```
+### מבחן הקול```כתוב שלושה משפטים על העסק כפי שיופיעו בעמוד 'אודות' וקרא אותם בקול. אם זה לא נשמע כמוך – כתוב מחדש.```
+### מהתשובות לבריף (ל-AI)```אלה התשובות שלי לשאלון המיתוג (קהל, ערך, ייחודיות, טון, יעדים): [הדבקה]. הפוך אותן לדף בריף יחיד שכולל: שם + סלוגן, פסקת קהל קצרה, משפט מיצוב, שלוש תכונות שמאפיינות את המותג ושלוש שממש לא, ורשימת מילים שהמותג לא משתמש בהן. עברית פשוטה, בלי להמציא נתונים.```
+## טיפים
+- קשה לענות על פרק הקהל? לפתוח את רשימת הלקוחות ולהסתכל על חמשת המרוצים ביותר.
+- 'אני זול יותר' זה לא בידול.
+- לא להתחיל לוגו לפני שמשפט המיצוב סגור.
+## איך סטודיו עומק משתמש בזהשאלון האפיון הקבוע של סטודיו עומק בפגישת פתיחה – גם כטופס באתר לפני שיחת היכרות.</pre></div>
+    <div class="script full"><div class="script-head"><span class="name">⧉ skillui-copy-site-design</span><span class="where">📍 Cursor Agent · או Claude</span><button class="copy" type="button">העתק</button></div>
+<p class="script-tag"><span class="tag opt">בונוס · לניסיון</span> · טקסט מלא מהספר, בלי קיצור · מופיע גם בשלב 15</p>
+<pre>אתה מפתח פרונט בכיר. ה
+מטרה: לשלוף את השפה העיצובית של אתר ולבנות לי עמוד חדש בעברית באותו סגנון, עם התוכן שלי.אני ב-Windows, תשתמש ב-PowerShell בלבד. שלב 1 – התקנה (שאל אותי לפני כל התקנה):
+- בדוק ש-Node.js 18+ מותקן (node -v). אם לא – עצור ותגיד לי להתקין מ-nodejs.org.
+- התקן: npm install -g skillui
+- התקן Playwright למצב המלא: npm install playwright ואז npx playwright install chromium
+- אחרי כל פקודה תסביר במשפט פשוט מה היא עשתה. שלב 2 – שליפה:
+- הרץ: skillui --url [כתובת האתר שאני אוהב] --mode ultra --name "[שם לפרויקט]" --out ./designs
+- ודא שנוצרו DESIGN.md, ANIMATIONS.md, INTERACTIONS.md, LAYOUT.md, COMPONENTS.md, SKILL.md ו-screens/scroll. אם חסר משהו (למשל האתר חסום) – תגיד לי מה חסר. שלב 3 – בנייה:
+- קרא את SKILL.md, DESIGN.md, כל הקבצים ב-references, והסתכל על הצילומים ב-screens/scroll.
+- בנה דף נחיתה אחד ב-index.html באותה שפה עיצובית: צבעים, פונטים, מרווחים, כפתורים, מצבי ריחוף ואנימציות גלילה.
+- התוכן שלי: [שם העסק, מה הוא מוכר, למי, ומה הפעולה שהגולש צריך לעשות].
+- dir="rtl", ובמקום פונט בלי עברית – פונט עברי חינמי מ-Google Fonts הכי קרוב אליו.
+- אסור: לוגו, תמונות או טקסטים מהאתר המקורי. שלב 4 – בדיקה:
+- פתח את העמוד בדפדפן, השווה ל-screens/scroll/scroll-000.png ופרט מה שונה, ורק אז תקן.
+- בדוק גם ברוחב טלפון (375px).
+- בלי commit ובלי deploy בלי אישור שלי. בסוף תן לי רשימה קצרה של מה נבנה ומה כדאי לשפר. --- פרומפט בונוס — הרץ רק אם ביקשתי גם לנעול את המותג שלי בכל עמוד חדש: הרץ skillui על האתר שלי: skillui --dir [נתיב לתיקיית הקוד] (או --url [כתובת האתר שלי] --mode ultra --name "[שם המותג]").העתק את התיקייה שנוצרה לפרויקט, והוסף ל-CLAUDE.md של הפרויקט:"כל עמוד חדש או שינוי עיצוב נעשה לפי התיקייה [שם]-design: קודם SKILL.md ו-DESIGN.md, ואנימציות לפי references/ANIMATIONS.md. לא ממציאים צבע, פונט או כפתור שלא מופיעים שם. אם חסר משהו – שואלים אותי."הראה לי את השינוי ב-CLAUDE.md לפני שאתה שומר.</pre></div>
+    <div class="box plain"><p class="label">Unlocks · links from the book</p><p><a href="https://docs.google.com/document/d/1H7ELf0OAhaQ62AAHRBoqf4e_apb9kI2QXmhyeTJyyhc/edit" target="_blank" rel="noopener">לינקים לתיק עבודה (איך אבישי מרכז קישורי דמו)</a> · דוגמה חיה: <a href="https://my-web-three-blue.vercel.app" target="_blank" rel="noopener">האתר של סטודיו עומק</a> · <a href="https://www.awwwards.com" target="_blank" rel="noopener">Awwwards</a>.</p></div>
+    <h3>▲ משימה</h3>
+    <ul class="task" data-key="st37">
+      <li><input type="checkbox" id="tst37a"><label for="tst37a">למלא את <code>ck-38-brand-identity-questionnaire</code> על העסק שלך: שם, קהל, משפט אחד</label></li>
+      <li><input type="checkbox" id="tst37b"><label for="tst37b">לבנות את האתר עם <code>practice-ai-03-lumora-hebrew-site</code> + <bdi>Hero</bdi> מ-<code>laptop-dive-portfolio-hero</code></label></li>
+      <li><input type="checkbox" id="tst37c"><label for="tst37c">עמוד <code>/work</code> עם 3 דמואים (נישה, מטרה, "רגע החתימה")</label></li>
+      <li><input type="checkbox" id="tst37d"><label for="tst37d">להריץ <code>shita-65</code> ו-<code>shita-77</code>, ולעלות לאוויר בדומיין שלך (שלב 26)</label></li>
+    </ul>
+    <div class="box green"><p class="label">✓ Done when</p><p>האתר שלך באוויר בדומיין, עם 3 עבודות, והלינק נפתח יפה בוואטסאפ (תצוגה מקדימה).</p></div>
+    <div class="mcq" data-quiz="st37"></div>
+  </article>
+</main>
+<div id="toast" class="toast" aria-live="polite"></div>
+<script src="/academy/book/book-quiz.js" defer></script>
+</body>
+</html>

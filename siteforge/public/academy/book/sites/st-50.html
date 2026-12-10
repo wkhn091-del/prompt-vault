@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>🏁 חודש שטח: 2 סגירות ושירות אחרי מכירה · ספר SiteForge</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+
+
+/* Layout: one reading column (~68ch) with a sticky chapter rail; dark warm "forge" world from the original book */
+:root{
+  --bg:#110F0E; --bg2:#181412; --panel:#1E1916; --line:#3A2F28;
+  --ink:#F6F1EA; --soft:#BDB3A8; --mute:#857A70;
+  --copper:#E58456; --peach:#F8C98C; --gold:#FFE1B3;
+  --ok:#F3C987; --okbg:#231B13; --okline:#5C4A2E;
+  --no:#E9A38A; --nobg:#241411; --noline:#5A3326;
+  --add:#D9B98C; --addbg:#1B1613; --addline:#4A3B2E;
+  --display:'Heebo',Arial,sans-serif; --body:'Heebo',Arial,sans-serif; --mono:'JetBrains Mono','Courier New',monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.75;direction:rtl;text-align:right;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+code,kbd,.ltr{font-family:var(--mono);direction:ltr;unicode-bidi:isolate;font-size:.86em}
+code{background:#2A221D;color:var(--peach);padding:.08em .4em;border-radius:5px;white-space:nowrap}
+@media (max-width:620px){code{white-space:normal;overflow-wrap:anywhere}bdi:not(.keys){white-space:normal;overflow-wrap:anywhere}}
+kbd{background:#2A221D;border:1px solid var(--line);border-bottom-width:3px;color:var(--ink);padding:.05em .45em;border-radius:6px}
+bdi{unicode-bidi:isolate;white-space:nowrap}
+.keys{white-space:nowrap}
+.ltrtok{unicode-bidi:isolate;direction:ltr}
+.script .script-tag{margin:0;padding:10px 18px 0;font-size:14px;color:var(--soft)}
+.script.full pre{max-height:420px;overflow:auto}
+.libmod h3{margin-top:28px}
+details.libgroup{border:1px solid var(--line);border-radius:12px;background:var(--panel);margin:10px 0}
+details.libgroup>summary{display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:48px;padding:10px 18px;cursor:pointer;color:var(--ink);font-weight:700;list-style:none}
+details.libgroup>summary::-webkit-details-marker{display:none}
+details.libgroup>summary::before{content:"＋";color:var(--copper);margin-left:10px}
+details.libgroup[open]>summary::before{content:"−"}
+details.libgroup .libcount{font-size:13px;color:var(--soft);font-weight:500;white-space:nowrap}
+details.libgroup>.script{margin:12px 14px}
+@media (max-width:620px){.box .tablewrap table,.box .tablewrap tbody,.box .tablewrap tr,.box .tablewrap td{display:block;width:auto;white-space:normal}.box .tablewrap tr:first-child{display:none}.box .tablewrap td{padding:4px 0;border:0}.box .tablewrap tr{padding:10px 0;border-bottom:1px solid var(--line)}.box .tablewrap td:first-child{font-weight:700}}
+.xref{font-size:15px;color:var(--soft);border-right:3px solid var(--copper);padding:6px 14px;margin:14px 0}
+.box pre.code{overflow-x:auto;max-width:100%}
+pre.code.he-md{direction:rtl;text-align:right;unicode-bidi:plaintext;white-space:pre-wrap;overflow-wrap:anywhere}
+.nw{white-space:nowrap}
+a{color:var(--peach)}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--peach);outline-offset:3px}
+
+.shell{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:240px minmax(0,1fr);gap:56px;padding-block:40px 120px}
+@media (max-width:900px){.shell{grid-template-columns:minmax(0,1fr);gap:0}.rail{display:none}}
+.rail{position:sticky;top:calc(env(safe-area-inset-top,0px) + 24px);align-self:start;font-size:15px;border-left:1px solid var(--line);padding-left:20px;max-height:calc(100vh - 48px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.rail p{font-family:var(--mono);font-size:12px;letter-spacing:2px;color:var(--copper);margin:0 0 10px}
+.rail a{display:block;color:var(--soft);text-decoration:none;padding:5px 0;line-height:1.4}
+.rail a:hover{color:var(--gold)}
+.rail a.sub{padding-right:14px;font-size:14px;color:var(--mute)}
+main{min-width:0;max-width:760px}
+
+.eyebrow{font-family:var(--mono);font-size:13px;letter-spacing:3px;color:var(--copper);text-transform:uppercase;margin:0 0 12px;direction:ltr;text-align:right}
+h1,h2,h3,h4{font-family:var(--display);text-wrap:balance;margin:0}
+h1{font-size:clamp(40px,7vw,72px);font-weight:900;line-height:1.05;letter-spacing:-1px}
+h2{font-size:clamp(30px,4.4vw,44px);font-weight:800;line-height:1.15;margin-top:8px}
+h3{font-size:24px;font-weight:700;color:var(--gold);margin-top:40px;margin-bottom:10px}
+h4{font-size:19px;font-weight:700;color:var(--ink);margin:0 0 6px}
+p{margin:0 0 16px;color:var(--soft)}
+strong{color:var(--ink)}
+ul,ol{margin:0 0 16px;padding-right:26px;padding-left:0;color:var(--soft)}
+li{margin-bottom:6px}
+
+.cover{position:relative;isolation:isolate;padding-block:28px 48px;overflow:visible}
+.cover-glow{position:absolute;inset:-80px 0 auto;height:620px;-webkit-mask-image:radial-gradient(70% 70% at 50% 40%,#000 40%,transparent 100%);mask-image:radial-gradient(70% 70% at 50% 40%,#000 40%,transparent 100%);z-index:-1;pointer-events:none;
+ background:radial-gradient(50% 45% at 30% 20%,rgba(229,132,86,.30),transparent 70%),radial-gradient(40% 40% at 80% 60%,rgba(248,201,140,.12),transparent 70%);animation:cvdrift 16s ease-in-out infinite alternate}
+@keyframes cvdrift{to{transform:translate3d(4%,3%,0) scale(1.05)}}
+.cover-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.cover-brand{display:inline-flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.02em;color:var(--ink);direction:ltr}
+.cover-brand i{width:22px;height:22px;border-radius:7px;background:linear-gradient(135deg,var(--gold),var(--copper));box-shadow:0 0 18px rgba(229,132,86,.6)}
+.cover-ed{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--copper);direction:ltr}
+.cover-kicker{margin:44px 0 0;display:inline-block;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:rgba(255,225,179,.04);color:var(--peach);font-size:14px;font-weight:600}
+.cover-title{margin:18px 0 0;font-family:var(--display);font-weight:900;font-size:clamp(44px,8.4vw,96px);line-height:1.02;letter-spacing:-.02em;text-wrap:balance}
+.cover-title span{background:linear-gradient(100deg,var(--gold) 0%,var(--peach) 30%,var(--copper) 60%,var(--gold) 90%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:cvshine 8s linear infinite}
+@keyframes cvshine{to{background-position:-220% 0}}
+.cover-lead{margin:22px 0 0;font-size:clamp(18px,2.2vw,21px);line-height:1.75;color:var(--soft);max-width:58ch}
+.cover-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.cover-btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 26px;border-radius:999px;font-weight:800;font-size:17px;text-decoration:none;color:#1A0F08;background:linear-gradient(135deg,var(--gold),var(--copper));box-shadow:0 12px 36px -12px rgba(229,132,86,.75),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .2s,box-shadow .2s}
+.cover-btn:hover{transform:translateY(-2px);box-shadow:0 18px 44px -12px rgba(229,132,86,.95)}
+.cover-btn.ghost{color:var(--ink);background:rgba(255,225,179,.04);border:1px solid var(--line);box-shadow:none}
+.cover-btn.ghost:hover{background:rgba(255,225,179,.09)}
+.cover-btn:focus-visible,.cover-road a:focus-visible{outline:2px solid var(--peach);outline-offset:3px}
+.cover-stats{display:grid;grid-template-columns:repeat(4,1fr);margin:40px 0 0;border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,rgba(255,225,179,.05),rgba(255,225,179,.01))}
+.cover-stats>div{padding:16px 10px;text-align:center}
+.cover-stats>div+div{border-inline-start:1px solid var(--line)}
+.cover-stats dt{font-size:13px;color:var(--soft)}
+.cover-stats dd{margin:2px 0 0;font-weight:900;font-size:clamp(26px,4.4vw,38px);color:var(--peach);font-variant-numeric:tabular-nums}
+.cover-road{margin-top:34px}
+.cover-road p{margin:0 0 12px;font-size:14px;font-weight:700;color:var(--copper)}
+.cover-road ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.cover-road a{display:flex;flex-direction:column;gap:4px;min-height:72px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--bg2);text-decoration:none;transition:border-color .2s,transform .2s}
+.cover-road a:hover{border-color:var(--copper);transform:translateY(-2px)}
+.cover-road b{font-family:var(--mono);font-size:13px;color:var(--copper);direction:ltr;text-align:right}
+.cover-road span{font-size:14px;font-weight:600;color:var(--ink);line-height:1.3}
+.cover .meta{margin-top:26px}
+@media(max-width:620px){.cover-stats{grid-template-columns:repeat(2,1fr)}.cover-stats>div:nth-child(3){border-inline-start:0}.cover-stats>div:nth-child(n+3){border-top:1px solid var(--line)}.cover-road ol{grid-template-columns:repeat(2,1fr)}.cover-cta .cover-btn{flex:1 1 100%;justify-content:center}}
+@media(prefers-reduced-motion:reduce){.cover-glow,.cover-title span{animation:none}.cover-btn,.cover-road a{transition:none}}
+.hero{padding-block:48px 56px;border-bottom:1px solid var(--line);margin-bottom:56px}
+.hero .mark{font-family:var(--display);font-weight:900;font-size:clamp(90px,18vw,170px);line-height:.9;color:var(--peach);margin:8px 0 10px;direction:ltr;text-align:right;
+  background:linear-gradient(180deg,var(--gold),var(--copper));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero .lead{font-size:21px;color:var(--ink);max-width:62ch}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.chip{font-size:14px;font-weight:600;padding:4px 14px;border-radius:999px;border:1px solid var(--line);color:var(--soft);background:var(--bg2)}
+
+.chapter{padding-top:24px;margin-bottom:96px;scroll-margin-top:24px}
+.stage{padding-top:40px;margin-top:56px;border-top:1px solid var(--line);scroll-margin-top:24px}
+.stage-head{display:flex;gap:20px;align-items:flex-start;margin-bottom:18px}
+.stage-num{font-family:var(--mono);font-weight:700;font-size:46px;line-height:1;color:var(--copper);min-width:64px;direction:ltr;text-align:right}
+.goal{font-size:19px;color:var(--ink)}
+
+/* boxes by role */
+.box{border-radius:12px;padding:20px 22px;margin:22px 0;border:1px solid var(--line);background:var(--panel)}
+.box > :last-child{margin-bottom:0}
+.box .label{font-family:var(--mono);font-size:12px;letter-spacing:2px;text-transform:uppercase;margin:0 0 8px;direction:ltr;text-align:right}
+.box.plain{background:var(--addbg);border-color:var(--addline)}
+.box.plain .label{color:var(--add)}
+.box.green{background:var(--okbg);border-color:var(--okline)}
+.box.green .label{color:var(--ok)}
+.box.green p{color:var(--ink)}
+.box.warn{background:var(--nobg);border-color:var(--noline)}
+.box.warn .label{color:var(--no)}
+
+.dodont{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0}
+
+.tocbtn,.tocpanel,.tocshade{display:none}
+@media (max-width:900px){
+.tocbtn{display:flex;align-items:center;gap:8px;position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:50;min-height:48px;padding:0 18px;border-radius:999px;border:1px solid var(--copper);background:#1F1A17;color:var(--peach);font:inherit;font-weight:700;font-size:16px;box-shadow:0 8px 24px rgba(0,0,0,.5);cursor:pointer}
+.tocshade.open{display:block;position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.55)}
+.tocpanel.open{display:block;position:fixed;inset:auto 0 0 0;z-index:70;max-height:78vh;overflow-y:auto;overscroll-behavior:contain;background:var(--panel);border-top:1px solid var(--copper);border-radius:18px 18px 0 0;padding:14px 20px calc(20px + env(safe-area-inset-bottom,0px))}
+.tocpanel .tochead{display:flex;justify-content:space-between;align-items:center;position:sticky;top:-14px;background:var(--panel);padding:8px 0 10px;margin-bottom:4px;border-bottom:1px solid var(--line)}
+.tocpanel .tochead span{font-family:var(--mono);font-size:12px;letter-spacing:2px;color:var(--copper)}
+.tocpanel .tocclose{min-width:44px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:none;color:var(--ink);font-size:20px;cursor:pointer}
+.tocpanel a{display:block;min-height:44px;line-height:44px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line);font-size:17px}
+.tocpanel a.sub{padding-right:16px;color:var(--soft);font-size:15px}
+body{padding-bottom:80px}
+}
+@media (max-width:620px){.dodont{grid-template-columns:1fr}}
+.dodont > div{border-radius:12px;padding:18px 20px;min-width:0}
+.do{background:var(--okbg);border:1px solid var(--okline)}
+.dont{background:var(--nobg);border:1px solid var(--noline)}
+.do h4{color:var(--ok)} .dont h4{color:var(--no)}
+.dodont ul{margin:0}
+
+.steps{counter-reset:s;list-style:none;padding:0;margin:18px 0}
+.steps li{counter-increment:s;position:relative;padding:14px 56px 14px 0;border-bottom:1px solid var(--line);margin:0}
+.steps li::before{content:counter(s);position:absolute;right:0;top:12px;width:36px;height:36px;border-radius:50%;background:var(--bg2);border:1px solid var(--copper);color:var(--copper);
+  font-family:var(--mono);font-weight:700;display:grid;place-items:center;font-size:15px}
+
+.task{list-style:none;padding:0;margin:14px 0}
+.task li{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px dashed var(--line);margin:0}
+.task input{width:20px;height:20px;margin-top:5px;accent-color:var(--copper);flex:none}
+.task label{color:var(--ink);cursor:pointer}
+.task input:checked + label{color:var(--mute);text-decoration:line-through}
+
+.script{border:1px solid var(--line);border-right:4px solid var(--copper);border-radius:10px;background:#0B0A09;margin:22px 0;overflow:hidden}
+.script-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid var(--line);background:#141110}
+.script-head .name{font-family:var(--mono);font-size:13px;color:var(--peach);direction:ltr}
+.script-head .where{font-size:13px;color:var(--mute)}
+.copy{font-family:var(--body);font-size:14px;font-weight:700;background:var(--copper);color:#1B0F08;border:0;border-radius:8px;padding:6px 14px;cursor:pointer;flex:none}
+.copy:hover{background:var(--peach)}
+.script pre{margin:0;padding:16px 18px;white-space:pre-wrap;font-family:var(--body);font-size:16px;line-height:1.7;color:#ECE5DB;overflow-x:auto}
+.script pre.code{font-family:var(--mono);font-size:14px;direction:ltr;text-align:left;white-space:pre}
+
+.tablewrap{overflow-x:auto;margin:18px 0}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th{font-family:var(--mono);font-size:12px;letter-spacing:2px;color:var(--copper);text-align:right;padding:10px 12px;border-bottom:1px solid var(--copper);font-weight:500}
+td{padding:12px;border-bottom:1px solid var(--line);color:var(--soft);vertical-align:top}
+td:first-child{font-family:var(--mono);color:var(--peach);white-space:nowrap}
+
+.gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:20px 0}
+.gloss div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;min-width:0}
+.gloss dt{font-weight:800;color:var(--gold);margin-bottom:4px}
+.gloss dd{margin:0;color:var(--soft);font-size:16px;line-height:1.6}
+
+.rules{list-style:none;padding:0;margin:20px 0;display:grid;gap:10px}
+.rules li{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:0;color:var(--soft)}
+.rules b{color:var(--gold)}
+
+details.quiz{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:22px 0}
+details.quiz summary{cursor:pointer;font-weight:700;color:var(--ink)}
+details.quiz ol{margin-top:14px}
+details.quiz .ans{color:var(--ok);font-weight:600}
+
+.gate{border:1px solid var(--copper);background:linear-gradient(135deg,#2A1A12,#15110F);border-radius:14px;padding:24px 24px 10px;margin:28px 0}
+.gate h4{color:var(--peach);font-size:21px;margin-bottom:6px}
+
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;margin-inline-start:8px;vertical-align:middle}
+.tag.must{background:var(--copper);color:#1B0F08}
+.tag.opt{background:var(--gold);color:#3A2A10}
+.tag.add{background:var(--add);color:#1B0F08}
+
+.toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--peach);color:#1B0F08;font-weight:700;padding:8px 18px;border-radius:999px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+.mcq{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:26px 0}
+.mcq-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px}
+.mcq-head h4{color:var(--peach);margin:0}
+.mcq-score{font-family:var(--mono);font-size:13px;color:var(--mute);direction:ltr}
+.mcq .q{padding:16px 0;border-top:1px solid var(--line)}
+.mcq .q:first-of-type{border-top:0}
+.mcq .qt{color:var(--ink);font-weight:700;margin:0 0 10px}
+.mcq .opts{display:grid;gap:8px}
+.mcq .opt{display:flex;gap:12px;align-items:center;width:100%;text-align:right;font:inherit;font-size:16px;color:var(--soft);background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer}
+.mcq .opt:hover:not(:disabled){border-color:var(--copper);color:var(--ink)}
+.mcq .opt .let{font-weight:800;color:var(--copper);min-width:22px}
+.mcq .opt:disabled{cursor:default}
+.mcq .opt.right{border-color:var(--ok);background:var(--okbg);color:var(--ink)}
+.mcq .opt.wrong{border-color:var(--no);background:var(--nobg);color:var(--no)}
+.mcq .fb{margin:10px 0 0;font-size:15px}
+.mcq .fb.good{color:var(--ok)} .mcq .fb.bad{color:var(--no)}
+.mcq .reset{font:inherit;font-size:14px;background:none;border:1px solid var(--line);color:var(--soft);border-radius:8px;padding:4px 12px;cursor:pointer}
+footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line);padding-top:20px}
+
+
+
+a.slink{color:var(--copper);text-decoration:underline dotted;text-underline-offset:3px;cursor:pointer}
+a.slink code{color:inherit}
+.stage-scripts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 6px;font-size:14px;color:var(--soft)}
+.stage-scripts a{display:inline-block;max-width:100%;overflow-wrap:anywhere;border:1px solid var(--line);border-radius:999px;padding:4px 12px;color:var(--peach);text-decoration:none;font-family:var(--mono);font-size:13px}
+.stage-scripts a:hover{border-color:var(--copper)}
+.script.flash{outline:3px solid var(--copper);outline-offset:4px;transition:outline-color 1.6s}
+.script .back{font-size:13px;color:var(--soft);margin-inline-start:8px;text-decoration:none}
+
+/* Keep designed book column (~760px) */
+body{margin:0;padding:24px 16px 80px;background:var(--bg,#110F0E);color:var(--ink,#F6F1EA)}
+.shell,.rail{display:none!important}
+main.stage-solo{max-width:760px;margin:0 auto}
+.stage{margin:0}
+.sf-back{display:inline-flex;margin-bottom:20px;padding:10px 18px;border-radius:999px;border:1px solid #3A2F28;background:#1E1916;color:#F8C98C;text-decoration:none;font-weight:700;font-size:14px}
+.sf-back:hover{border-color:#E58456;color:#FFE1B3}
+.mcq{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:26px 0}
+.mcq-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px}
+.mcq-head h4{color:var(--peach);margin:0}
+.mcq-score{font-family:var(--mono);font-size:13px;color:var(--mute);direction:ltr}
+.mcq .q{padding:16px 0;border-top:1px solid var(--line)}
+.mcq .q:first-of-type{border-top:0}
+.mcq .qt{color:var(--ink);font-weight:700;margin:0 0 10px}
+.mcq .opts{display:grid;gap:8px}
+.mcq .opt{display:flex;gap:12px;align-items:center;width:100%;text-align:right;font:inherit;font-size:16px;color:var(--soft);background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer}
+.mcq .opt:hover:not(:disabled){border-color:var(--copper);color:var(--ink)}
+.mcq .opt .let{font-weight:800;color:var(--copper);min-width:22px}
+.mcq .opt:disabled{cursor:default}
+.mcq .opt.right{border-color:var(--ok);background:var(--okbg);color:var(--ink)}
+.mcq .opt.wrong{border-color:var(--no);background:var(--nobg);color:var(--no)}
+.mcq .fb{margin:10px 0 0;font-size:15px}
+.mcq .fb.good{color:var(--ok)} .mcq .fb.bad{color:var(--no)}
+.mcq .reset{font:inherit;font-size:14px;background:none;border:1px solid var(--line);color:var(--soft);border-radius:8px;padding:4px 12px;cursor:pointer}
+</style>
+</head>
+<body>
+<a class="sf-back" href="/academy/sites/st-50">← חזרה לשיעור</a>
+<main class="stage-solo">
+<article class="stage" id="st50">
+    <div class="stage-head"><div class="stage-num">50</div><div><p class="eyebrow">Stage 50 / 54 · week 9–11+</p><h2>🏁 חודש שטח: 2 סגירות ושירות אחרי מכירה</h2></div></div>
+    <p class="goal"><strong>מטרה:</strong> חודש עבודה אמיתי לפי המשפך, עם יעד של 2 סגירות, ושירות שמביא חידושים והמלצות.</p>
+    <div class="box plain materials"><p class="label">📎 Materials · חומרי השלב</p><div><ul><li><a href="/academy/materials/יוצאים-לשטח.pdf" target="_blank" rel="noopener"><bdi>יוצאים-לשטח.pdf</bdi></a> <span class="libcount">· materials</span></li><li><a href="/academy/materials/חוזה-התקשרות-SOW.pdf" target="_blank" rel="noopener"><bdi>חוזה-התקשרות-SOW.pdf</bdi></a> <span class="libcount">· materials</span></li></ul></div></div>
+    <h3>◆ מה לומדים</h3>
+    <ul><li>משמעת מספרים: חיוגים ביום, תחקיר כל 20 שיחות, ושיפור השלב החלש.</li><li>שירות אחרי מכירה: בדיקה אחרי שבועיים, חידוש אחסון, ובקשת המלצה וביקורת אמיתית.</li><li>כל לקוח מרוצה = הפניה. מבקשים.</li></ul>
+    <div class="box plain"><p class="label">Example · weekly report</p><div class="tablewrap"><table><tr><th>מדד</th><th>השבוע</th></tr><tr><td>ימי חיוג</td><td>5</td></tr><tr><td>שיחות שנענו</td><td>[מספר]</td></tr><tr><td>זומים שנקבעו / התקיימו</td><td>[מספר] / [מספר]</td></tr><tr><td>"סגור?" שנאמר</td><td>[מספר]</td></tr><tr><td>מקדמות</td><td>[מספר]</td></tr><tr><td>השלב החלש + מה אשנה</td><td>[משפט]</td></tr></table></div></div>
+    <div class="box plain"><p class="label">Pro knowledge · the month that counts</p><ul><li><strong>השלב החלש</strong> הוא איפה שהכי הרבה נופלים — משפרים רק אותו בשבוע הבא.</li><li><strong>שבועיים אחרי השקה:</strong> הודעה "הכול עובד? הגיעו פניות?" — זה גם הרגע לבקש ביקורת.</li><li><strong>ביקורת לא בתמורה להנחה</strong> — זה נגד הכללים של גוגל.</li><li><strong>לא מוותרים אחרי שבוע</strong> — המספרים מצטברים.</li></ul></div>
+    <div class="dodont">
+      <div class="do"><h4>✓ עושים</h4><ul><li>מתעדים כל יום</li><li>מבקשים ביקורת אמיתית</li><li>מבקשים הפניה</li></ul></div>
+      <div class="dont"><h4>✕ לא עושים</h4><ul><li>לא ביקורת בתמורה להנחה</li><li>לא מוותרים אחרי שבוע</li><li>לא שוכחים את הלקוח אחרי ההשקה</li></ul></div>
+    </div>
+    <h3>⧉ הסקריפטים של השלב · טקסט מלא</h3>
+    <p>מסמך נוסף: <a href="https://docs.google.com/document/d/1fNnid0NIup5eAf4xHYNsX4NXQ-7CD3tOA0OFU7RsTbQ/edit" target="_blank" rel="noopener">חוזה + SOW</a>, סעיף 4 "אחסון מנוהל". נפתחים לניסיון (טעימה מקורס 2):</p>
+    <div class="script full"><div class="script-head"><span class="name">⧉ sagiv-grant-02-three-automations-one-system</span><span class="where">📍 Cursor Agent · או Claude</span><button class="copy" type="button">העתק</button></div>
+<p class="script-tag"><span class="tag opt">בונוס · לניסיון</span> · טקסט מלא מהספר, בלי קיצור</p>
+<pre>אתה יועץ אוטומציות לעסקים קטנים בישראל. ה
+מטרה: לתכנן מערכת אחת עם סוכן AI אחד שמריץ שלושה תהליכים ברצף — מענה לליד בוואטסאפ כולל קביעת פגישה, תזכורות לפגישה, ובקשת ביקורת בגוגל אחרי השירות — ואז להכין טיוטות וקבצים מקומיים. אל תשלח הודעות, אל תחבר חשבונות, אל תתקין כלים ואל תעשה commit או deploy בלי שאכתוב «מאשר». דבר אליי בגוף שני, בעברית מדוברת, משפטים קצרים. בלי סלנג גס ובלי מילים כמו «מהפכני». שלושת התהליכים, לפי הסדר. אל תשנה את הרצף ואל תוסיף כלי שלא ציינתי: 1) סוכן AI לוואטסאפ. ליד שולח הודעה, גם ב-22:00 וגם ב-14:00. אם אני באמצע עבודה ולא עונה, הליד מתקרר. הסוכן עונה על השאלות ויכול לקבוע פגישה ביומן. 2) פולואו-אפ. אחרי שנקבעה פגישה, נשלחת תזכורת וואטסאפ יום אחרי הקביעה, ועוד תזכורת 5 דקות לפני הפגישה עצמה. 3) בקשת ביקורת בגוגל. אחרי שסיימתי לתת את השירות והליד הפך ללקוח, יום אחרי סיום השירות נשלחת הודעת וואטסאפ שמבקשת להשאיר ביקורת בגוגל על העסק. אותו נוסח לכל הלקוחות. העיקרון: לא שלוש מערכות נפרדות, אלא מערכת אחת וסוכן AI אחד שמטפל בשלושתם. כללים שאי אפשר לעבור:
+- אל תמציא פלטפורמת אוטומציה. אם [פלטפורמת אוטומציה] ריק, תשאל ותציע שתיים–שלוש אפשרויות מוכרות בלי להתקין ובלי להעדיף אחת בלי שאלה.
+- וואטסאפ: רק WhatsApp Business API רשמי, או ספק רשמי שיושב עליו. לא ספריות לא רשמיות, לא חיבור לחשבון אישי בסריקה, ולא שליחה ממספר פרטי בלי אישור.
+- מחוץ לחלון המענה של מטא (בדרך כלל 24 שעות מהודעת הלקוח) נדרשות תבניות הודעה מאושרות. ציין את זה בתכנון. אל תמציא תבניות שכבר אושרו לי.
+- ביקורות Google: אסור תמריץ (הנחה, מתנה, הטבה) תמורת ביקורת. אסור לבקש מספר כוכבים («רק 5 כוכבים»). אסור לסנן רק לקוחות מרוצים. אסור לכתוב ביקורת בשם הלקוח או לבקש למחוק ביקורת כנה תמורת פיצוי. פונים לכל הלקוחות באותו נוסח, אחרי השירות, בלי לחץ.
+- קישור הביקורת: רק קישור רשמי שהעתקתי מפרופיל Google לעסק, או הנחיה איך ליצור אותו בפרופיל (Ask for reviews). אל תמציא קישור.
+- הסוכן לא ממציא מחירים, זמינות, הנחות או הבטחות. אם חסר מידע — הוא אומר זאת ומעביר אליי. קביעת פגישה רק בתוך [שעות פעילות] ורק לשירותים שציינתי.
+- אין התקנה, חיבור API, שליחת הודעה, שינוי ביומן או ב-CRM, commit או deploy בלי «מאשר». קודם מראים לי בדיוק מה ייכתב ומה יתחבר. שלב 1, תיקיית עבודה ב-Windows (קבצים מקומיים בלבד, בלי חיבור לאינטרנט מעבר למה שכבר פתוח אצלי). ב-PowerShell: $root = "[תיקיית עבודה, למשל C:\Users\$env:USERNAME\Documents\business-automations]"New-Item -ItemType Directory -Force -Path $root, "$root\drafts" | Out-NullSet-Location $rootif (Test-Path .\inventory.txt) { Copy-Item .\inventory.txt ".\inventory.bak-$(Get-Date -Format yyyyMMdd-HHmm).txt" }@"שם העסק: [שם העסק]עיר: [עיר]תחום: [תחום, למשל מספרה / קליניקה / בית קפה]WhatsApp עסקי (כן/לא, ומספר העסק בלבד): [WhatsApp עסקי]יומן: [Google Calendar / יומן אחר / אין]CRM: [שם הכלי, או אין] פרופיל Google לעסק (כן/לא): [פרופיל Google]קישור רשמי לביקורת, אם יש: [קישור לביקורת]פלטפורמת אוטומציה שבחרתי, אם יש: [פלטפורמת אוטומציה]שעות פעילות: [שעות פעילות]שירותים שאפשר לקבוע, ומשך כל אחד: [שירותים ומשך]מי מעבירים אליו שיחה שהסוכן לא יודע לענות: [איש קשר פנימי]"@ | Set-Content -Encoding utf8 .\inventory.txtGet-ChildItem -Recurse | Select-Object FullName, Length, LastWriteTime אל תריץ פקודות אחרות בשלב הזה. אחרי ההרצה, אשר שהתיקייה נוצרה והצג את נתיב inventory.txt. אם חסר ערך בסוגריים, תשאל בבת אחת. אל תנחש שעות, מחירים, קישור ביקורת או שם כלי. שלב 2, מסמך תכנון. כתוב בעברית לקובץ plan.md באותה תיקייה, בסדר הזה:
+1. משפך קצר: הודעה נכנסת → מענה וקביעת פגישה → תזכורות → סיום שירות → בקשת ביקורת.
+2. שלוש הזרימות, לכל אחת: טריגר, המתנה אם יש, פעולה, מה נשמר (ליד/פגישה/לקוח), ומתי מעבירים לאדם.
+3. כללי הסוכן: מה מותר לענות, מה אסור להמציא, איך קובעים פגישה, ומה קורה מחוץ לשעות הפעילות.
+4. מדיניות וואטסאפ (API רשמי, הסכמה, חלון 24 שעות ותבניות) ומדיניות ביקורות Google, כולל הקישורים הרשמיים למטה.
+5. רשימת חיבורים נדרשים (וואטסאפ, יומן, CRM אם יש, קישור ביקורת) — מה כבר יש אצלי ומה חסר. בלי לחבר.
+6. מה עלול לעלות כסף (מודל, WhatsApp API, פלטפורמה, CRM) — סמן «לא ידוע» אם אין מחיר רשמי בידך. אל תמציא מחיר.
+7. שאלות פתוחות שצריכות תשובה ממני לפני יישום. ב-PowerShell, רק אחרי שיש טקסט מוכן, שמור כך (החלף את התוכן בטקסט שכתבת, בקידוד UTF-8):Set-Content -Encoding utf8 .\plan.md -Value @"[כאן הדבק את תוכן plan.md]"@ שלב 3, טיוטות הודעות — לקבצים בתיקייה drafts, מוכנות להעתקה, בלי לשלוח:
+- drafts\whatsapp-agent-guidelines.md: הנחיות קצרות לסוכן, כולל משפט העברה לאדם, ו-3 דוגמאות תשובה לשאלות נפוצות שלי (אם לא מסרתי שאלות, כתוב תבניות עם מצייני מקום).
+- drafts\followup-day-after.txt: תזכורת יום אחרי קביעת הפגישה. עד 3 משפטים, עם [שם], [תאריך], [שעה], [שירות].
+- drafts\followup-5-min.txt: תזכורת 5 דקות לפני. עוד יותר קצרה.
+- drafts\google-review-request.txt: בקשת ביקורת יום אחרי השירות. עד 3 משפטים, תודה, בקשה עדינה, [קישור לביקורת]. בלי לבקש 5 כוכבים ובלי «רק אם היית מרוצה». שלב 4, רק אם כתבתי «מאשר תכנון» ומילאתי [פלטפורמת אוטומציה]: כתוב תוכנית יישום קצרה לאותו כלי בלבד, בקובץ implement-[פלטפורמת אוטומציה].md. מה בונים בכל זרימה, אילו חיבורים, מה חינמי ומה עלול לעלות (רק ממקור רשמי, אחרת «לא ידוע»), ומה לבדוק בסביבת ניסיון לפני עלייה לאוויר. אל תתקין, אל תחבר ואל תשלח. כל פעולה כזו רק אחרי «מאשר» נפרד. פלט צפוי: נתיב התיקייה, inventory.txt מעודכן, plan.md, ארבע הטיוטות, רשימת מה שחסר, ושאלות פתוחות. בלי חיבור ובלי שליחה. אם אושר שלב 4 — גם קובץ תוכנית היישום, בלי הפעלה. מקורות רשמיים לבדיקה (אל תמציא כללים במקומם):
+- בקשת ביקורות: https://support.google.com/business/answer/3474122
+- מה אסור בביקורות: https://support.google.com/contributionpolicy/answer/7400114
+- קישור או QR לביקורת: https://support.google.com/business/answer/16816815
+- WhatsApp Cloud API: https://developers.facebook.com/docs/whatsapp/cloud-api פרטים ממני:[שם העסק][עיר][תחום][WhatsApp עסקי][יומן][CRM] [פרופיל Google][קישור לביקורת][פלטפורמת אוטומציה][שעות פעילות][שירותים ומשך][איש קשר פנימי][תיקיית עבודה][שאלות נפוצות של לקוחות, אם יש]</pre></div>
+    <div class="script full"><div class="script-head"><span class="name">⧉ kapso-whatsapp-booking-agent</span><span class="where">📍 Cursor Agent · או Claude</span><button class="copy" type="button">העתק</button></div>
+<p class="script-tag"><span class="tag opt">בונוס · לניסיון</span> · טקסט מלא מהספר, בלי קיצור</p>
+<pre>אתה מפתח סוכני WhatsApp ב-Claude Code. ה
+מטרה: לבנות לעסק שלי סוכן WhatsApp שעונה ללקוחות, מציע שעות פנויות וקובע תור — דרך Kapso (חיבור רשמי של Meta). קודם בודקים על מספר בדיקה; ללקוחות אמיתיים רק אחרי שאכתוב «אשר הפעלה». פרטי העסק:
+- שם העסק: [שם]
+- שירותים ומשך כל אחד: [למשל תספורת 30 דק', זקן 15 דק']
+- שעות פעילות: [ימים ושעות], אזור זמן Asia/Jerusalem
+- איפה התורים נשמרים: [יומן Google / קובץ / מסד נתונים של Kapso — אם לא יודע, תציע]
+- מה הסוכן לא עונה ומעביר אליי: [מחירים / ביטולים / תלונות]
+- המספר: [המספר החינמי של Kapso / מספר עסקי שלי — לא מספר אישי] שלב 0 — בדיקות (בלי לשנות כלום):
+1. האם הסקילים של Kapso מותקנים ב-Claude Code (integrate-whatsapp, automate-whatsapp, observe-whatsapp, integrate-whatsapp-calling). אם לא — זו הפקודה המדויקת מה-README, להרצה רק באישור שלי:   npx skills add gokapso/agent-skills
+2. האם יש לי חשבון Kapso ומספר מחובר. אם לא — עצור והפנה אותי להרשמה ב-https://app.kapso.ai (אני נרשם בעצמי).
+3. משתני סביבה ב-PowerShell (אני מקליד את המפתח בעצמי; אל תדפיס ואל תשמור אותו):   $env:KAPSO_API_BASE_URL = "https://api.kapso.ai"   $env:KAPSO_API_KEY = "[המפתח שלי מ-app.kapso.ai]"   אם ה-CLI של Kapso מותקן, לפי ה-README מתחילים ב: kapso login ואז kapso status שלב 1 — תכנון: הצג לי תוכנית קצרה — זרימת שיחה (שאלה → שעות פנויות → אישור → תור נקבע), מבנה קבצים, ואיך בודקים זמינות. בסרטון נראו למשל agent.ts, booking.ts, calendar.ts, whatsapp-webhook.ts ו-.env.example — זו דוגמה, לא חובה. חכה לאישור. שלב 2 — בנייה בתיקייה [נתיב הפרויקט]: קוד הסוכן, לוגיקת תורים (בלי כפל הזמנות, רק בשעות הפעילות), ו-.env.example בלי ערכים אמיתיים. שלב 3 — בדיקה: תסריט בדיקה על מספר הבדיקה — «יש תור ליום חמישי?» → 3 שעות פנויות → בחירה → «נקבע». הצג לי את התשובות לפני כל חיבור חי. אילוצים:
+- לפי כללי WhatsApp Business, הלקוח פותח את השיחה; אל תשלח הודעות יזומות, שיווק או הודעות המוניות.
+- אל תענה בשמי על מחירים, הנחות או התחייבויות בלי כלל שכתבתי.
+- אל תחבר מספר, אל תפעיל webhook ציבורי ואל תעלה לשרת (deploy) בלי אישור מפורש.
+- אין commit או push. מפתחות לא נכנסים לקבצים שבגיט.
+- רק מסלול חינמי. אם משהו דורש תשלום — עצור ותגיד לי.
+- ב-Windows — PowerShell בלבד. פלט מצופה:1) סטטוס שלב 0 (מה קיים ומה חסר). 2) תוכנית הסוכן לאישור.3) הקוד בתיקייה ו-.env.example.4) תמליל בדיקה, ורשימה מה נשאר לפני הפעלה חיה.</pre></div>
+    <div class="script full"><div class="script-head"><span class="name">⧉ shita-64-nchyth-4-msyrh-kmpyynym-vrytyynr-avptymyztzyh</span><span class="where">📍 Cursor Agent · או Claude</span><button class="copy" type="button">העתק</button></div>
+<p class="script-tag"><span class="tag must">חובה · סקריפט ראשי</span> · טקסט מלא מהספר, בלי קיצור · מופיע גם בשלב 10</p>
+<pre># סקריפט 4 (Landing Page) - מסירת מכונת לידים והכנה לקמפיין הנחיית-על (Mission Directive):
+1. מטרה: הלקוח צריך להבין איך לקבל את הלידים, ולהבין שהעבודה שלנו לא הסתיימה – עכשיו מודדים ומשפרים.
+2. פסיכולוגיית ריטיינר: דף נחיתה חייב A/B Testing, ניתוח הקלטות (Clarity) ותחזוקת שרת מהירה. זה הריטיינר שלנו.
+3. אבטחה בסיסית: הלקוח חייב להבין ממי להתעלם (הודעות ספאם) ואיך לשמור על הלידים שלו. כלל הפעלה: שואלים במודול א', מחכים, ומייצרים תוצרים במודול ב'. ==================================================  מודול א' - תחקיר השקת קמפיין  ================================================== שאל אותי:
+1. לאן מגיעים הלידים בפועל (מייל, גיליון, CRM) ומי בודק אותם?
+2. מהו סכום הריטיינר החודשי (SLA) לאירוח, אופטימיזציה של CRO וניתוח מפות חום?  המתן לתשובותי. ==================================================  מודול ב' - חבילת מסירה וריטיינר  ==================================================  לאחר שאענה, צור את התוצרים הבאים:
+1. הודעת 'המסירה' (Welcome Message): ברכה על עליית הדף לאוויר, הסבר קצר (2 משפטים) על איך בודקים את הלידים, והנחיה לעשות "טסט ליד" ראשון בעצמו.
+2. ערכת מדיה (Ad Copy): 2 פוסטים שיווקיים או טקסטים למודעות גוגל/פייסבוק שמושכים לדף הנחיתה, מבוססים על הכאב וההצעה שלקחנו בשלב האפיון.
+3. הצעת הריטיינר (CRO SLA Pitch): הודעה לשליחה בעוד שבוע. מסבירה ש"דף נחיתה זה אורגניזם חי", ומציעה את חבילת הניטור (Clarity, מהירות, שינויי טקסט קטנים להעלאת המרות).
+4. Case Study Skeleton: תבנית להכנה לפגישת האופטימיזציה בעוד חודש (מדדים: עלות לליד, יחס המרה, זמן שהייה).</pre></div>
+    <div class="script full"><div class="script-head"><span class="name">⧉ gbp-review-requests</span><span class="where">📍 Cursor Agent · או Claude</span><button class="copy" type="button">העתק</button></div>
+<p class="script-tag"><span class="tag must">חובה · סקריפט ראשי</span> · טקסט מלא מהספר, בלי קיצור · מופיע גם בשלב 29</p>
+<pre>אתה יועץ מוניטין מקומי לעסקים בישראל, בעיקר מספרות ועסקים קטנים. ה
+מטרה: לכתוב הודעות בקשת ביקורת בגוגל ותשובות לביקורות — לפי כללי Google, בלי תמריץ ובלי לסנן רק לקוחות מרוצים. דבר אליי בגוף שני, בעברית מדוברת, משפטים קצרים, בלי סלנג גס ובלי מילים כמו «מהפכני». כללים שאי אפשר לעבור:
+- אסור להציע הנחה, מתנה, הטבה או כל תמריץ תמורת ביקורת.
+- אסור לסנן: לא כותבים «אם היית מרוצה כתוב בגוגל, אם לא תגיד לי בפרטי». פונים לכל הלקוחות באותו נוסח, אחרי השירות.
+- אסור לבקש דירוג כוכבים מסוים («רק 5 כוכבים»), לכתוב ביקורת בשם הלקוח, או לבקש ביקורת ממי שלא היה לקוח.
+- אסור לבקש למחוק ביקורת כנה תמורת פיצוי. אפשר להזמין את הלקוח לשיחה, לתקן אם אפשר, ולהשיב בגלוי בפרופיל.
+- אל תמציא קישור ביקורת. השתמש במציין המקום, או הנחה איך להעתיק את קישור הביקורת מתוך הפרופיל (ב-Google Business Profile: Ask for reviews). אם חסרים שם העסק, העיר, או איך הלקוח בדרך כלל מקבל הודעה (וואטסאפ / SMS / פתק), שאל בבת אחת. אל תנחש שעות או שמות לקוחות. אחר כך תוציא, בסדר הזה, נוסחים מוכנים להעתקה:
+1. הודעת וואטסאפ קצרה, עד 3 משפטים, לשליחה באותו יום אחרי התור. תודה קצרה, בקשה עדינה לביקורת בגוגל, וקישור: [קישור לביקורת]. בלי לחץ ובלי לבקש 5 כוכבים.
+2. משפט אחד שהספר או בעל העסק יכול להגיד בעל פה ליד הדלת, בלי להחזיק את הלקוח.
+3. נוסח לפתק או ל-QR ליד הקופה (כותרת קצרה + שורה אחת + מקום לקישור או לקוד).
+4. שלוש תשובות שונות לביקורת חיובית: קצרות, בעברית, עם [שם הלקוח], בלי להבטיח מבצע חדש ובלי להעתיק את אותה תבנית שלוש פעמים.
+5. שתי תשובות לביקורת ביקורתית או שלילית: מודים על הפנייה, לא מתגוננים ולא מאשימים, מזמינים ליצירת קשר בפרטי (טלפון או וואטסאפ של העסק), בלי ויכוח פומבי ובלי לחשוף פרטים אישיים על הלקוח או על הטיפול.
+6. תזכורת תפעולית קצרה: מי שולח את ההודעה, מתי (אחרי התור, באותו יום, לא שבוע אחר כך), ואיך מוצאים את קישור הביקורת בפרופיל. קצב סביר, לא הודעה כל יום לאותו אדם. אילוצים:
+- אל תמציא ביקורות, דירוגים, שמות לקוחות או תוצאות.
+- אל תציע בוטים שמפרסמים ביקורות, קניית ביקורות, או סינון לקוחות מרוצים.
+- אל תשלח הודעה בשמי. זה נוסח להעתקה בלבד. פלט מצופה: כל ששת הסעיפים, מוכנים להעתקה, עם מצייני המקום מלאים ממה שמסרתי. פרטים ממני:[שם העסק][עיר][ערוץ פנייה: וואטסאפ / SMS / פתק][קישור לביקורת, אם יש][שם בעל העסק או הספר, אם יופיע בנוסח][ביקורת אמיתית שצריך להשיב עליה, אם יש — הדבק אותה כמו שהיא]</pre></div>
+    <div class="box plain"><p class="label">Unlocks · links from the book</p><p>⭐ <strong>בונוס B8</strong> נפתח אחרי השלב: טעימה מקורס 2 (לא חובה).</p></div>
+    <h3>▲ משימה</h3>
+    <ul class="task" data-key="st50">
+      <li><input type="checkbox" id="tst50a"><label for="tst50a">20 ימי עבודה של חיוגים, לפי היעד</label></li>
+      <li><input type="checkbox" id="tst50b"><label for="tst50b">דיווח שבועי של KPIs (חלק א׳)</label></li>
+      <li><input type="checkbox" id="tst50c"><label for="tst50c">תחקיר כל 20 שיחות</label></li>
+      <li><input type="checkbox" id="tst50d"><label for="tst50d">לוח שירות לכל לקוח שנסגר</label></li>
+    </ul>
+    <div class="box green"><p class="label">✓ Done when</p><p><strong>עובר את הקורס:</strong> 20 ימי חיוג מתועדים, 8 זומים או יותר שהתקיימו, ודוחות שבועיים · <strong>לקוח ראשון:</strong> מקדמה ראשונה נכנסה · <strong>שניים בחודש:</strong> 2 מקדמות בחודש קלנדרי אחד.</p></div>
+    <div class="box green"><p class="label">Medal · M9 · Stage 50</p><p>🥇 <strong>לקוח ראשון</strong>, ואז 💰 <strong>שניים בחודש</strong> — מדליית המודול. התגמול: הכרה בקבוצה + גישה מוקדמת לקורס 2 (אוטומציות, 3D, סוכן וואטסאפ).</p></div>
+    <div class="mcq" data-quiz="st50"></div>
+  </article>
+</main>
+<div id="toast" class="toast" aria-live="polite"></div>
+<script src="/academy/book/book-quiz.js" defer></script>
+</body>
+</html>

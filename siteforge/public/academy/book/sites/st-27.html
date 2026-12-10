@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SEO בסיסי: meta, sitemap ו-robots · ספר SiteForge</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+
+
+/* Layout: one reading column (~68ch) with a sticky chapter rail; dark warm "forge" world from the original book */
+:root{
+  --bg:#110F0E; --bg2:#181412; --panel:#1E1916; --line:#3A2F28;
+  --ink:#F6F1EA; --soft:#BDB3A8; --mute:#857A70;
+  --copper:#E58456; --peach:#F8C98C; --gold:#FFE1B3;
+  --ok:#F3C987; --okbg:#231B13; --okline:#5C4A2E;
+  --no:#E9A38A; --nobg:#241411; --noline:#5A3326;
+  --add:#D9B98C; --addbg:#1B1613; --addline:#4A3B2E;
+  --display:'Heebo',Arial,sans-serif; --body:'Heebo',Arial,sans-serif; --mono:'JetBrains Mono','Courier New',monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.75;direction:rtl;text-align:right;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+code,kbd,.ltr{font-family:var(--mono);direction:ltr;unicode-bidi:isolate;font-size:.86em}
+code{background:#2A221D;color:var(--peach);padding:.08em .4em;border-radius:5px;white-space:nowrap}
+@media (max-width:620px){code{white-space:normal;overflow-wrap:anywhere}bdi:not(.keys){white-space:normal;overflow-wrap:anywhere}}
+kbd{background:#2A221D;border:1px solid var(--line);border-bottom-width:3px;color:var(--ink);padding:.05em .45em;border-radius:6px}
+bdi{unicode-bidi:isolate;white-space:nowrap}
+.keys{white-space:nowrap}
+.ltrtok{unicode-bidi:isolate;direction:ltr}
+.script .script-tag{margin:0;padding:10px 18px 0;font-size:14px;color:var(--soft)}
+.script.full pre{max-height:420px;overflow:auto}
+.libmod h3{margin-top:28px}
+details.libgroup{border:1px solid var(--line);border-radius:12px;background:var(--panel);margin:10px 0}
+details.libgroup>summary{display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:48px;padding:10px 18px;cursor:pointer;color:var(--ink);font-weight:700;list-style:none}
+details.libgroup>summary::-webkit-details-marker{display:none}
+details.libgroup>summary::before{content:"＋";color:var(--copper);margin-left:10px}
+details.libgroup[open]>summary::before{content:"−"}
+details.libgroup .libcount{font-size:13px;color:var(--soft);font-weight:500;white-space:nowrap}
+details.libgroup>.script{margin:12px 14px}
+@media (max-width:620px){.box .tablewrap table,.box .tablewrap tbody,.box .tablewrap tr,.box .tablewrap td{display:block;width:auto;white-space:normal}.box .tablewrap tr:first-child{display:none}.box .tablewrap td{padding:4px 0;border:0}.box .tablewrap tr{padding:10px 0;border-bottom:1px solid var(--line)}.box .tablewrap td:first-child{font-weight:700}}
+.xref{font-size:15px;color:var(--soft);border-right:3px solid var(--copper);padding:6px 14px;margin:14px 0}
+.box pre.code{overflow-x:auto;max-width:100%}
+pre.code.he-md{direction:rtl;text-align:right;unicode-bidi:plaintext;white-space:pre-wrap;overflow-wrap:anywhere}
+.nw{white-space:nowrap}
+a{color:var(--peach)}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--peach);outline-offset:3px}
+
+.shell{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:240px minmax(0,1fr);gap:56px;padding-block:40px 120px}
+@media (max-width:900px){.shell{grid-template-columns:minmax(0,1fr);gap:0}.rail{display:none}}
+.rail{position:sticky;top:calc(env(safe-area-inset-top,0px) + 24px);align-self:start;font-size:15px;border-left:1px solid var(--line);padding-left:20px;max-height:calc(100vh - 48px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.rail p{font-family:var(--mono);font-size:12px;letter-spacing:2px;color:var(--copper);margin:0 0 10px}
+.rail a{display:block;color:var(--soft);text-decoration:none;padding:5px 0;line-height:1.4}
+.rail a:hover{color:var(--gold)}
+.rail a.sub{padding-right:14px;font-size:14px;color:var(--mute)}
+main{min-width:0;max-width:760px}
+
+.eyebrow{font-family:var(--mono);font-size:13px;letter-spacing:3px;color:var(--copper);text-transform:uppercase;margin:0 0 12px;direction:ltr;text-align:right}
+h1,h2,h3,h4{font-family:var(--display);text-wrap:balance;margin:0}
+h1{font-size:clamp(40px,7vw,72px);font-weight:900;line-height:1.05;letter-spacing:-1px}
+h2{font-size:clamp(30px,4.4vw,44px);font-weight:800;line-height:1.15;margin-top:8px}
+h3{font-size:24px;font-weight:700;color:var(--gold);margin-top:40px;margin-bottom:10px}
+h4{font-size:19px;font-weight:700;color:var(--ink);margin:0 0 6px}
+p{margin:0 0 16px;color:var(--soft)}
+strong{color:var(--ink)}
+ul,ol{margin:0 0 16px;padding-right:26px;padding-left:0;color:var(--soft)}
+li{margin-bottom:6px}
+
+.cover{position:relative;isolation:isolate;padding-block:28px 48px;overflow:visible}
+.cover-glow{position:absolute;inset:-80px 0 auto;height:620px;-webkit-mask-image:radial-gradient(70% 70% at 50% 40%,#000 40%,transparent 100%);mask-image:radial-gradient(70% 70% at 50% 40%,#000 40%,transparent 100%);z-index:-1;pointer-events:none;
+ background:radial-gradient(50% 45% at 30% 20%,rgba(229,132,86,.30),transparent 70%),radial-gradient(40% 40% at 80% 60%,rgba(248,201,140,.12),transparent 70%);animation:cvdrift 16s ease-in-out infinite alternate}
+@keyframes cvdrift{to{transform:translate3d(4%,3%,0) scale(1.05)}}
+.cover-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.cover-brand{display:inline-flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.02em;color:var(--ink);direction:ltr}
+.cover-brand i{width:22px;height:22px;border-radius:7px;background:linear-gradient(135deg,var(--gold),var(--copper));box-shadow:0 0 18px rgba(229,132,86,.6)}
+.cover-ed{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--copper);direction:ltr}
+.cover-kicker{margin:44px 0 0;display:inline-block;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:rgba(255,225,179,.04);color:var(--peach);font-size:14px;font-weight:600}
+.cover-title{margin:18px 0 0;font-family:var(--display);font-weight:900;font-size:clamp(44px,8.4vw,96px);line-height:1.02;letter-spacing:-.02em;text-wrap:balance}
+.cover-title span{background:linear-gradient(100deg,var(--gold) 0%,var(--peach) 30%,var(--copper) 60%,var(--gold) 90%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:cvshine 8s linear infinite}
+@keyframes cvshine{to{background-position:-220% 0}}
+.cover-lead{margin:22px 0 0;font-size:clamp(18px,2.2vw,21px);line-height:1.75;color:var(--soft);max-width:58ch}
+.cover-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.cover-btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 26px;border-radius:999px;font-weight:800;font-size:17px;text-decoration:none;color:#1A0F08;background:linear-gradient(135deg,var(--gold),var(--copper));box-shadow:0 12px 36px -12px rgba(229,132,86,.75),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .2s,box-shadow .2s}
+.cover-btn:hover{transform:translateY(-2px);box-shadow:0 18px 44px -12px rgba(229,132,86,.95)}
+.cover-btn.ghost{color:var(--ink);background:rgba(255,225,179,.04);border:1px solid var(--line);box-shadow:none}
+.cover-btn.ghost:hover{background:rgba(255,225,179,.09)}
+.cover-btn:focus-visible,.cover-road a:focus-visible{outline:2px solid var(--peach);outline-offset:3px}
+.cover-stats{display:grid;grid-template-columns:repeat(4,1fr);margin:40px 0 0;border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,rgba(255,225,179,.05),rgba(255,225,179,.01))}
+.cover-stats>div{padding:16px 10px;text-align:center}
+.cover-stats>div+div{border-inline-start:1px solid var(--line)}
+.cover-stats dt{font-size:13px;color:var(--soft)}
+.cover-stats dd{margin:2px 0 0;font-weight:900;font-size:clamp(26px,4.4vw,38px);color:var(--peach);font-variant-numeric:tabular-nums}
+.cover-road{margin-top:34px}
+.cover-road p{margin:0 0 12px;font-size:14px;font-weight:700;color:var(--copper)}
+.cover-road ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.cover-road a{display:flex;flex-direction:column;gap:4px;min-height:72px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--bg2);text-decoration:none;transition:border-color .2s,transform .2s}
+.cover-road a:hover{border-color:var(--copper);transform:translateY(-2px)}
+.cover-road b{font-family:var(--mono);font-size:13px;color:var(--copper);direction:ltr;text-align:right}
+.cover-road span{font-size:14px;font-weight:600;color:var(--ink);line-height:1.3}
+.cover .meta{margin-top:26px}
+@media(max-width:620px){.cover-stats{grid-template-columns:repeat(2,1fr)}.cover-stats>div:nth-child(3){border-inline-start:0}.cover-stats>div:nth-child(n+3){border-top:1px solid var(--line)}.cover-road ol{grid-template-columns:repeat(2,1fr)}.cover-cta .cover-btn{flex:1 1 100%;justify-content:center}}
+@media(prefers-reduced-motion:reduce){.cover-glow,.cover-title span{animation:none}.cover-btn,.cover-road a{transition:none}}
+.hero{padding-block:48px 56px;border-bottom:1px solid var(--line);margin-bottom:56px}
+.hero .mark{font-family:var(--display);font-weight:900;font-size:clamp(90px,18vw,170px);line-height:.9;color:var(--peach);margin:8px 0 10px;direction:ltr;text-align:right;
+  background:linear-gradient(180deg,var(--gold),var(--copper));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero .lead{font-size:21px;color:var(--ink);max-width:62ch}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.chip{font-size:14px;font-weight:600;padding:4px 14px;border-radius:999px;border:1px solid var(--line);color:var(--soft);background:var(--bg2)}
+
+.chapter{padding-top:24px;margin-bottom:96px;scroll-margin-top:24px}
+.stage{padding-top:40px;margin-top:56px;border-top:1px solid var(--line);scroll-margin-top:24px}
+.stage-head{display:flex;gap:20px;align-items:flex-start;margin-bottom:18px}
+.stage-num{font-family:var(--mono);font-weight:700;font-size:46px;line-height:1;color:var(--copper);min-width:64px;direction:ltr;text-align:right}
+.goal{font-size:19px;color:var(--ink)}
+
+/* boxes by role */
+.box{border-radius:12px;padding:20px 22px;margin:22px 0;border:1px solid var(--line);background:var(--panel)}
+.box > :last-child{margin-bottom:0}
+.box .label{font-family:var(--mono);font-size:12px;letter-spacing:2px;text-transform:uppercase;margin:0 0 8px;direction:ltr;text-align:right}
+.box.plain{background:var(--addbg);border-color:var(--addline)}
+.box.plain .label{color:var(--add)}
+.box.green{background:var(--okbg);border-color:var(--okline)}
+.box.green .label{color:var(--ok)}
+.box.green p{color:var(--ink)}
+.box.warn{background:var(--nobg);border-color:var(--noline)}
+.box.warn .label{color:var(--no)}
+
+.dodont{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0}
+
+.tocbtn,.tocpanel,.tocshade{display:none}
+@media (max-width:900px){
+.tocbtn{display:flex;align-items:center;gap:8px;position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:50;min-height:48px;padding:0 18px;border-radius:999px;border:1px solid var(--copper);background:#1F1A17;color:var(--peach);font:inherit;font-weight:700;font-size:16px;box-shadow:0 8px 24px rgba(0,0,0,.5);cursor:pointer}
+.tocshade.open{display:block;position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.55)}
+.tocpanel.open{display:block;position:fixed;inset:auto 0 0 0;z-index:70;max-height:78vh;overflow-y:auto;overscroll-behavior:contain;background:var(--panel);border-top:1px solid var(--copper);border-radius:18px 18px 0 0;padding:14px 20px calc(20px + env(safe-area-inset-bottom,0px))}
+.tocpanel .tochead{display:flex;justify-content:space-between;align-items:center;position:sticky;top:-14px;background:var(--panel);padding:8px 0 10px;margin-bottom:4px;border-bottom:1px solid var(--line)}
+.tocpanel .tochead span{font-family:var(--mono);font-size:12px;letter-spacing:2px;color:var(--copper)}
+.tocpanel .tocclose{min-width:44px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:none;color:var(--ink);font-size:20px;cursor:pointer}
+.tocpanel a{display:block;min-height:44px;line-height:44px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line);font-size:17px}
+.tocpanel a.sub{padding-right:16px;color:var(--soft);font-size:15px}
+body{padding-bottom:80px}
+}
+@media (max-width:620px){.dodont{grid-template-columns:1fr}}
+.dodont > div{border-radius:12px;padding:18px 20px;min-width:0}
+.do{background:var(--okbg);border:1px solid var(--okline)}
+.dont{background:var(--nobg);border:1px solid var(--noline)}
+.do h4{color:var(--ok)} .dont h4{color:var(--no)}
+.dodont ul{margin:0}
+
+.steps{counter-reset:s;list-style:none;padding:0;margin:18px 0}
+.steps li{counter-increment:s;position:relative;padding:14px 56px 14px 0;border-bottom:1px solid var(--line);margin:0}
+.steps li::before{content:counter(s);position:absolute;right:0;top:12px;width:36px;height:36px;border-radius:50%;background:var(--bg2);border:1px solid var(--copper);color:var(--copper);
+  font-family:var(--mono);font-weight:700;display:grid;place-items:center;font-size:15px}
+
+.task{list-style:none;padding:0;margin:14px 0}
+.task li{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px dashed var(--line);margin:0}
+.task input{width:20px;height:20px;margin-top:5px;accent-color:var(--copper);flex:none}
+.task label{color:var(--ink);cursor:pointer}
+.task input:checked + label{color:var(--mute);text-decoration:line-through}
+
+.script{border:1px solid var(--line);border-right:4px solid var(--copper);border-radius:10px;background:#0B0A09;margin:22px 0;overflow:hidden}
+.script-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid var(--line);background:#141110}
+.script-head .name{font-family:var(--mono);font-size:13px;color:var(--peach);direction:ltr}
+.script-head .where{font-size:13px;color:var(--mute)}
+.copy{font-family:var(--body);font-size:14px;font-weight:700;background:var(--copper);color:#1B0F08;border:0;border-radius:8px;padding:6px 14px;cursor:pointer;flex:none}
+.copy:hover{background:var(--peach)}
+.script pre{margin:0;padding:16px 18px;white-space:pre-wrap;font-family:var(--body);font-size:16px;line-height:1.7;color:#ECE5DB;overflow-x:auto}
+.script pre.code{font-family:var(--mono);font-size:14px;direction:ltr;text-align:left;white-space:pre}
+
+.tablewrap{overflow-x:auto;margin:18px 0}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th{font-family:var(--mono);font-size:12px;letter-spacing:2px;color:var(--copper);text-align:right;padding:10px 12px;border-bottom:1px solid var(--copper);font-weight:500}
+td{padding:12px;border-bottom:1px solid var(--line);color:var(--soft);vertical-align:top}
+td:first-child{font-family:var(--mono);color:var(--peach);white-space:nowrap}
+
+.gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:20px 0}
+.gloss div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;min-width:0}
+.gloss dt{font-weight:800;color:var(--gold);margin-bottom:4px}
+.gloss dd{margin:0;color:var(--soft);font-size:16px;line-height:1.6}
+
+.rules{list-style:none;padding:0;margin:20px 0;display:grid;gap:10px}
+.rules li{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:0;color:var(--soft)}
+.rules b{color:var(--gold)}
+
+details.quiz{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:22px 0}
+details.quiz summary{cursor:pointer;font-weight:700;color:var(--ink)}
+details.quiz ol{margin-top:14px}
+details.quiz .ans{color:var(--ok);font-weight:600}
+
+.gate{border:1px solid var(--copper);background:linear-gradient(135deg,#2A1A12,#15110F);border-radius:14px;padding:24px 24px 10px;margin:28px 0}
+.gate h4{color:var(--peach);font-size:21px;margin-bottom:6px}
+
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;margin-inline-start:8px;vertical-align:middle}
+.tag.must{background:var(--copper);color:#1B0F08}
+.tag.opt{background:var(--gold);color:#3A2A10}
+.tag.add{background:var(--add);color:#1B0F08}
+
+.toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--peach);color:#1B0F08;font-weight:700;padding:8px 18px;border-radius:999px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+.mcq{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:26px 0}
+.mcq-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px}
+.mcq-head h4{color:var(--peach);margin:0}
+.mcq-score{font-family:var(--mono);font-size:13px;color:var(--mute);direction:ltr}
+.mcq .q{padding:16px 0;border-top:1px solid var(--line)}
+.mcq .q:first-of-type{border-top:0}
+.mcq .qt{color:var(--ink);font-weight:700;margin:0 0 10px}
+.mcq .opts{display:grid;gap:8px}
+.mcq .opt{display:flex;gap:12px;align-items:center;width:100%;text-align:right;font:inherit;font-size:16px;color:var(--soft);background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer}
+.mcq .opt:hover:not(:disabled){border-color:var(--copper);color:var(--ink)}
+.mcq .opt .let{font-weight:800;color:var(--copper);min-width:22px}
+.mcq .opt:disabled{cursor:default}
+.mcq .opt.right{border-color:var(--ok);background:var(--okbg);color:var(--ink)}
+.mcq .opt.wrong{border-color:var(--no);background:var(--nobg);color:var(--no)}
+.mcq .fb{margin:10px 0 0;font-size:15px}
+.mcq .fb.good{color:var(--ok)} .mcq .fb.bad{color:var(--no)}
+.mcq .reset{font:inherit;font-size:14px;background:none;border:1px solid var(--line);color:var(--soft);border-radius:8px;padding:4px 12px;cursor:pointer}
+footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line);padding-top:20px}
+
+
+
+a.slink{color:var(--copper);text-decoration:underline dotted;text-underline-offset:3px;cursor:pointer}
+a.slink code{color:inherit}
+.stage-scripts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 6px;font-size:14px;color:var(--soft)}
+.stage-scripts a{display:inline-block;max-width:100%;overflow-wrap:anywhere;border:1px solid var(--line);border-radius:999px;padding:4px 12px;color:var(--peach);text-decoration:none;font-family:var(--mono);font-size:13px}
+.stage-scripts a:hover{border-color:var(--copper)}
+.script.flash{outline:3px solid var(--copper);outline-offset:4px;transition:outline-color 1.6s}
+.script .back{font-size:13px;color:var(--soft);margin-inline-start:8px;text-decoration:none}
+
+/* Keep designed book column (~760px) */
+body{margin:0;padding:24px 16px 80px;background:var(--bg,#110F0E);color:var(--ink,#F6F1EA)}
+.shell,.rail{display:none!important}
+main.stage-solo{max-width:760px;margin:0 auto}
+.stage{margin:0}
+.sf-back{display:inline-flex;margin-bottom:20px;padding:10px 18px;border-radius:999px;border:1px solid #3A2F28;background:#1E1916;color:#F8C98C;text-decoration:none;font-weight:700;font-size:14px}
+.sf-back:hover{border-color:#E58456;color:#FFE1B3}
+.mcq{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:26px 0}
+.mcq-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px}
+.mcq-head h4{color:var(--peach);margin:0}
+.mcq-score{font-family:var(--mono);font-size:13px;color:var(--mute);direction:ltr}
+.mcq .q{padding:16px 0;border-top:1px solid var(--line)}
+.mcq .q:first-of-type{border-top:0}
+.mcq .qt{color:var(--ink);font-weight:700;margin:0 0 10px}
+.mcq .opts{display:grid;gap:8px}
+.mcq .opt{display:flex;gap:12px;align-items:center;width:100%;text-align:right;font:inherit;font-size:16px;color:var(--soft);background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer}
+.mcq .opt:hover:not(:disabled){border-color:var(--copper);color:var(--ink)}
+.mcq .opt .let{font-weight:800;color:var(--copper);min-width:22px}
+.mcq .opt:disabled{cursor:default}
+.mcq .opt.right{border-color:var(--ok);background:var(--okbg);color:var(--ink)}
+.mcq .opt.wrong{border-color:var(--no);background:var(--nobg);color:var(--no)}
+.mcq .fb{margin:10px 0 0;font-size:15px}
+.mcq .fb.good{color:var(--ok)} .mcq .fb.bad{color:var(--no)}
+.mcq .reset{font:inherit;font-size:14px;background:none;border:1px solid var(--line);color:var(--soft);border-radius:8px;padding:4px 12px;cursor:pointer}
+</style>
+</head>
+<body>
+<a class="sf-back" href="/academy/sites/st-27">← חזרה לשיעור</a>
+<main class="stage-solo">
+<article class="stage" id="st27">
+    <div class="stage-head"><div class="stage-num">27</div><div><p class="eyebrow">Stage 27 / 54 · week 5</p><h2><bdi>SEO</bdi> בסיסי: <bdi>meta</bdi>, <bdi>sitemap</bdi> ו-<bdi>robots</bdi></h2></div></div>
+    <p class="goal"><strong>מטרה:</strong> האתר מוכן טכנית לגוגל.</p>
+    <h3>◆ מה לומדים</h3>
+    <ul><li><code>title</code> ו-<code>description</code> לכל עמוד = מה שגוגל מציג בתוצאות.</li><li><code>sitemap.xml</code> = רשימת העמודים לגוגל. <code>robots.txt</code> = מה מותר לסרוק.</li><li>דמו פרטי (<code>/d/&lt;code&gt;</code>) מקבל <code>noindex</code>, ולא נכנס ל-<code>sitemap</code>.</li></ul>
+    <div class="box plain"><p class="label">In plain words</p><p><strong><bdi>SEO</bdi></strong> = לעזור לגוגל להבין את האתר, כדי שיציג אותו למי שמחפש.</p><p><strong><code>title</code></strong> = הכותרת הכחולה בתוצאות החיפוש. <strong><code>description</code></strong> = שתי השורות מתחתיה.</p><p><strong><code>noindex</code></strong> = "גוגל, אל תציג את העמוד הזה". מתאים לדמו שמיועד ללקוח אחד.</p><p><strong><bdi>JSON-LD</bdi></strong> = כרטיס ביקור נסתר בקוד: שם העסק, טלפון, כתובת, שעות — רק פרטים אמיתיים שקיבלת.</p></div>
+    <div class="box plain"><p class="label">Example · a good title and description</p><pre class="code he-md">title: תיקון מזגנים בקריות | הגעה עוד היום | [שם העסק]
+description: טכנאי מיזוג בקריות ובחיפה. תיקון, מילוי גז וניקוי. שלחו הודעה בוואטסאפ ונחזור אליכם.</pre><p>כל הפרטים כאן לדוגמה בלבד — בפרויקט אמיתי לוקחים רק מה שבעל העסק אישר.</p></div>
+    <div class="box plain"><p class="label">How to check with View Source</p><ol><li>פותחים את האתר החי.</li><li>לוחצים <bdi dir="ltr" class="keys"><kbd>Ctrl</kbd>+<kbd>U</kbd></bdi> (מציג את קוד העמוד).</li><li>מחפשים (<bdi dir="ltr" class="keys"><kbd>Ctrl</kbd>+<kbd>F</kbd></bdi>) <code>&lt;title&gt;</code> ו-<code>description</code> — רואים את הטקסט שלך.</li><li>בדמו (<code>/d/…</code>) מחפשים <code>noindex</code> — חייב להופיע.</li><li>פותחים <code>/sitemap.xml</code> ו-<code>/robots.txt</code> בכתובת החיה.</li></ol></div>
+    <div class="box plain"><p class="label">Pro knowledge · basics that matter</p><ul><li><strong><bdi>H1</bdi> אחד בעמוד:</strong> הכותרת הראשית. שאר הכותרות <bdi>H2</bdi>/<bdi>H3</bdi>.</li><li><strong><code>title</code> עד כ-60 תווים, <code>description</code> עד כ-155</strong> — מעבר לזה גוגל חותך.</li><li><strong>מילת החיפוש + אזור:</strong> "חשמלאי בחדרה" — כך אנשים באמת מחפשים עסק מקומי.</li><li><strong><code>alt</code> לתמונות:</strong> תיאור קצר של מה שבתמונה, בעברית.</li><li><strong>אין קיצורי דרך:</strong> <bdi>SEO</bdi> לוקח שבועות-חודשים. לכן לא מבטיחים מיקום.</li></ul></div>
+    <div class="box plain"><p class="label">How to check it worked</p><ul><li><code>/sitemap.xml</code> ו-<code>/robots.txt</code> נפתחים באוויר.</li><li>ב-<bdi>View Source</bdi> של הדמו מופיע <code>noindex</code>, והדמו לא ב-<code>sitemap</code>.</li><li>לכל עמוד <code>title</code> שונה.</li></ul></div>
+    <div class="dodont">
+      <div class="do"><h4>✓ עושים</h4><ul><li><code>title</code> ייחודי לכל עמוד</li><li><code>description</code> שמזמין ללחוץ</li><li>בודקים ב-<bdi>View Source</bdi></li></ul></div>
+      <div class="dont"><h4>✕ לא עושים</h4><ul><li>לא דמו פרטי ב-<code>sitemap</code></li><li>לא מבטיחים ללקוח "מקום ראשון בגוגל"</li><li>לא אותו <code>title</code> בכל העמודים</li></ul></div>
+    </div>
+    <h3>⧉ הסקריפטים של השלב · טקסט מלא</h3>
+    <div class="script full"><div class="script-head"><span class="name">⧉ install-claude-seo</span><span class="where">📍 Cursor Agent · או Claude</span><button class="copy" type="button">העתק</button></div>
+<p class="script-tag"><span class="tag must">חובה · סקריפט ראשי</span> · טקסט מלא מהספר, בלי קיצור</p>
+<pre>אתה עוזר התקנות ל-Claude Code. ה
+מטרה: להתקין אצלי את פלאגין Claude SEO החינמי בקוד פתוח, לפי שלוש הפקודות המדויקות למטה, בלי להמציא פקודות ובלי להתקין כלום לפני שאישרתי במפורש. רקע קצר (מהמדריך, בלי להבטיח תוצאות שיווקיות): Claude SEO הוא פלאגין חינמי בקוד פתוח של Agrici Daniel, ברישיון MIT, שרץ בתוך Claude Code. לפי המדריך: 29 סקילים ו-20 סוכנים מתמחים, ועד 17 מהם יכולים לעבוד במקביל — טכני, מהירות, תוכן, Schema, SEO מקומי, וגם הערכה כמה סיכוי יש ש-ChatGPT וגוגל יצטטו את האתר בחיפוש AI. המדריך הוא הסבר עצמאי בעברית של AY Digital Marketing (עמיר יעקובי, 2026), ואינו קשור למפתח הכלי או ל-Anthropic. המאגר:https://github.com/AgriciDaniel/claude-seo לפני הכל, בדוק ואמור לי במפורש:1) האם אנחנו ב-Claude Code במצב מקומי על המחשב, ולא ב-Cloud. לפי המדריך ההתקנה הזו מיועדת למצב מקומי בלבד.2) לפי המדריך נדרש מנוי Pro ומעלה. אם אינך יכול לאשר את המנוי, ציין שזה תנאי מהמדריך ושלא בדקת אותו בעצמך, והמשך רק אם אני מאשר.3) האם הפלאגין כבר מותקן. אם כן — דווח מה כבר קיים, ואל תתקין מחדש בלי אישור. אם אנחנו לא ב-Claude Code מקומי (למשל Claude באתר, Cursor בלבד, או מצב Cloud) — עצור, הסבר שצריך Claude Code מקומי לפי המדריך, ואל תריץ התקנה. שלוש הפקודות, פעם אחת, בדיוק כפי שהן (אל תשנה אותן). הרץ רק אחרי אישור מפורש, אחת בכל פעם, וחכה לאישור לפני הבאה: 01 — מוסיפים את המאגר (מחברת את Claude Code לגיטהאב של הכלי):/plugin marketplace add AgriciDaniel/claude-seo 02 — מתקינים את הפלאגין (כל הסקילים והסוכנים):/plugin install claude-seo@agricidaniel-claude-seo 03 — מכינים את הסביבה. לפי המדריך, /seo setup מתקין דפדפן ופייתון משלו, בלי לגעת בשאר המחשב. עדיין שאל אותי לפני ההרצה, והסבר שזו התקנת רכיבים:/seo setup אם אני מעדיף לא להקליד: אפשר שאדביק לך את הקישור לגיטהאב ואכתוב «תתקין לי את הפלאגין הזה» — ואז תבצע את אותם שלושת השלבים, עדיין עם אישור לפני כל פקודה. אחרי השלב השלישי: דווח אם ההתקנה הצליחה, ומה השלב הבא (בדיקת SEO מלאה היא סקריפט נפרד — אל תריץ /seo audit עכשיו אלא אם ביקשתי במפורש). אילוצים:
+- אל תתקין, אל תריץ /plugin או /seo setup, ואל תשנה קבצים, בלי אישור מפורש לכל פקודה בנפרד.
+- אל תמציא פקודות התקנה. השתמש רק בשלוש הפקודות המדויקות למעלה.
+- אל תעשה commit, push, deploy, או העלאה לשרת.
+- אל תמחק ואל תדרוס קבצים קיימים.
+- ב-Windows: אותן פקודות תוסף בתוך Claude Code. אם אתה מריץ פקודת מעטפת מחוץ ל-Claude Code — PowerShell בלבד, בלי bash.
+- אל תתחבר לשירותים בתשלום ואל תרכוש הרחבות.
+- אם שלב נכשל: עצור, הצג את הודעת השגיאה כמו שהיא, ואל תמציא פתרון שדורש התקנת תוכנות נוספות בלי לשאול אותי קודם. בתיעוד הרשמי של הכלי מצוינים גם Claude Code 1.0.33 ומעלה, ופייתון 3.11–3.14 כדרישות מערכת, ו-/seo doctor כבדיקה לקריאה בלבד — אלה לא פקודות מהמדריך; אל תריץ אותן בלי אישור, ורק אם ציינתי שמותר. פלט מצופה: סטטוס קצר לכל אחד משלושת השלבים (OK/FAIL או «ממתין לאישור»); האם הפלאגין מוכן לשימוש; ומה לא להריץ עכשיו (אין ביקורת אתר בלי בקשה מפורשת). פרטים ממני:[האם Claude Code כבר פתוח אצלי במצב מקומי][מנוי, אם יודע: Pro / Max / אחר / לא יודע][האם הפלאגין כבר מותקן, אם יודע]</pre></div>
+    <div class="script full"><div class="script-head"><span class="name">⧉ claude-seo-full-audit</span><span class="where">📍 Cursor Agent · או Claude</span><button class="copy" type="button">העתק</button></div>
+<p class="script-tag"><span class="tag must">חובה · סקריפט ראשי</span> · טקסט מלא מהספר, בלי קיצור</p>
+<pre>אתה מפעיל בדיקות SEO באמצעות פלאגין Claude SEO ב-Claude Code. ה
+מטרה: להריץ בדיקת SEO מלאה על האתר שאמסור, לסכם את התוצאות, ולא לשנות את האתר בשום אופן. לפי המדריך, Claude SEO לא נכנס לאתר ולא משנה בו כלום. הוא קורא את העמודים הציבוריים כמו שגוגל קורא אותם, ומוציא תוכנית עבודה. הדוחות נשמרים כקבצים אצלי במחשב. כתובת האתר לבדיקה (להחליף במלואה, כולל https://):[כתובת האתר] לפני ההרצה:1) ודא שאנחנו ב-Claude Code מקומי ושפלאגין Claude SEO מותקן. אם הוא לא מותקן — עצור, וציין שצריך קודם את סקריפט ההתקנה. אל תתקין עכשיו בלי אישור.2) הזכר לי שהבדיקה המלאה נמשכת לפי המדריך כ-10–15 דקות, מפעילה הרבה סוכנים, וצורכת ממכסת המנוי. התוכן שנבדק עובר ל-Claude, כמו כל דבר שעובדים עליו ב-Claude Code.3) שאל אותי במפורש אם לאשר את הרצת הבדיקה. אל תריץ כלום לפני האישור. אחרי אישור מפורש, הרץ בדיוק את הפקודה הזו, עם הכתובת שמסרתי במקום your-site.co.il:/seo audit https://your-site.co.il חכה לסיום הבדיקה. אל תמציא תוצאות ואל תשער ממצאים לפני שיש דוח. בסוף, סכם בעברית ברורה, רק מתוך הדוח שהתקבל:
+- ציון הבריאות לאתר, מ-0 עד 100, כפי שמופיע בדוח (אם הדוח מציג ציון אחר או בפורמט אחר — ציין במדויק מה מופיע, בלי להמיר לבד).
+- הבעיות הקריטיות ביותר.
+- תוכנית לפי סדר עדיפויות: כל המלצה עם ההסבר למה היא חשובה, ואיך אדע שהתיקון עבד.
+- איפה נשמרו קבצי הדוח במחשב (נתיבים מדויקים).
+- אם הכלי הכין קבצים לתיקון (למשל מפת אתר / sitemap או קוד Schema) — ציין אותם, ואל תעלה אותם לאתר. אותי או מי שבנה את האתר מעלים אותם, ורק אחרי אישור. בדיקות ממוקדות מהמדריך — רק אם ביקשתי במפורש אחרי הבדיקה המלאה, ועם אישור לפני הרצה:
+- /seo page לעמוד אחד
+- /seo local לעסק מקומי (גוגל מפות וביקורות)
+- /seo geo לחיפוש AI אל תהפוך את הדוח לתוכנית עבודה מפורטת בעברית (מה לתקן קודם, זמן משוער, מה לבד ומה עם בונה האתר) אלא אם ביקשתי — לזה יש סקריפט נפרד. אילוצים:
+- אל תשנה את האתר, אל תיכנס למערכת הניהול, ואל תעלה קבצים (sitemap, Schema או אחרים) בלי אישור מפורש.
+- אל תעשה commit, push או deploy.
+- אל תמחק ואל תדרוס קבצים קיימים.
+- אל תמציא ממצאים, ציונים או זמני תיקון שלא מופיעים בדוח.
+- אל תבטיח עלייה בדירוג או בציון.
+- אל תריץ הרחבות בתשלום ואל תחבר מפתחות API בלי אישור.
+- ב-Windows: פקודות התוסף רצות בתוך Claude Code. אם אתה מריץ פקודת מעטפת מחוץ ל-Claude Code — PowerShell בלבד, בלי bash.
+- אל תמציא פקודות שלא מופיעות כאן. פלט מצופה: אישור שהבדיקה רצה על [כתובת האתר]; ציון הבריאות כפי שמופיע בדוח; הבעיות הקריטיות; תוכנית לפי סדר עדיפויות עם «למה» ו«איך תדע שהתיקון עבד»; נתיבי קבצי הדוח; וציון מפורש שלא בוצע שום שינוי באתר. פרטים ממני:[כתובת האתר][סוג האתר אם יודע, למשל עסק מקומי / אתר תדמית / חנות][האם הפלאגין כבר מותקן]</pre></div>
+    <div class="script full"><div class="script-head"><span class="name">⧉ claude-seo-hebrew-action-plan</span><span class="where">📍 Cursor Agent · או Claude</span><button class="copy" type="button">העתק</button></div>
+<p class="script-tag"><span class="tag must">חובה · סקריפט ראשי</span> · טקסט מלא מהספר, בלי קיצור</p>
+<pre>אתה כותב תוכניות עבודה SEO לבעל אתר או ללקוח, בעברית פשוטה וברורה. ה
+מטרה: לקרוא את דוח Claude SEO האחרון ולהפוך אותו לתוכנית עבודה מעשית — בלי לשנות את האתר ובלי להמציא ממצאים שלא מופיעים בדוח. המשימה, בדיוק:תקרא את הדוח האחרון ותהפוך אותו לתוכנית עבודה בעברית פשוטה: מה לתקן קודם, למה, כמה זמן זה ייקח בערך, ומה אני יכול לעשות לבד ומה צריך מי שבנה לי את האתר. אם מסרתי נתיב לדוח — קרא אותו. אם לא, אסוף את הדוח האחרון שנשמר אצלי במחשב מבדיקת Claude SEO וציין את הנתיב המדויק שבו השתמשת. אם אין דוח — עצור ובקש את הקובץ או להריץ קודם את סקריפט הבדיקה המלאה. אל תמציא דוח. חשוב להבין, לפי המדריך: Claude SEO לא נכנס לאתר ולא משנה בו כלום. חלק מהתיקונים הוא אפילו מכין — למשל מפת אתר (sitemap) או קוד Schema — ואני, או מי שבנה לי את האתר, מעלים אותם. אם יש כאלה בדוח, רשום אותם בתוכנית כפריטים להעלאה, ואל תעלה אותם בעצמך בלי אישור מפורש. מבנה התוכנית:1) כותרת קצרה: שם האתר או [כתובת האתר], תאריך הדוח, וציון הבריאות כפי שמופיע בדוח (אם מופיע).2) סיכום של 5–8 שורות: מצב כללי, בלי סיסמאות שיווקיות ובלי הבטחת דירוגים. 3) טבלת עבודה לפי סדר עדיפויות. לכל סעיף:   - מה לתקן (משימה אחת, ברורה)   - למה זה חשוב (רק לפי הדוח)   - איך נדע שהתיקון עבד (אם הדוח מציין בדיקת הצלחה — העתק אותה; אם לא, סמן «לא צוין בדוח» ואל תמציא מדד)   - כמה זמן זה ייקח בערך (אם הדוח נוקב בזמן — השתמש בו; אם לא, תן הערכה גסה ומסמן במפורש שזו הערכה שלך ולא נתון מהדוח)   - מי מבצע: «אפשר לבד» או «צריך את מי שבנה את האתר» (או את שניהם, אם השלבים מתחלקים)4) קבצים מוכנים מהדוח (sitemap, Schema או אחרים): שם הקובץ/הנתיב, ומה לעשות איתו — בלי לבצע העלאה.5) מה לא לעשות עכשיו, אם הדוח מציין תלות או סיכון. שפה: עברית טבעית, משפטים קצרים, בלי מונחים מיותרים. אם חייבים מונח באנגלית (Schema, sitemap) — השאירו אותו וציינו בסוגריים מה זה. אל תכתוב בסגנון פרסומי. אילוצים:
+- רק ממצאים מהדוח. אם משהו חסר, כתוב שזה לא מופיע בדוח.
+- אל תשנה את האתר, אל תיכנס למערכת הניהול, ואל תעלה קבצים בלי אישור מפורש.
+- אל תעשה commit, push או deploy.
+- אל תמחק ואל תדרוס קבצים.
+- אל תבטיח עלייה בדירוג, בתנועה או בציון.
+- אל תריץ בדיקת SEO חדשה אלא אם ביקשתי במפורש.
+- ב-Windows: אם אתה מריץ פקודת מעטפת מחוץ ל-Claude Code — PowerShell בלבד, בלי bash. פלט מצופה: תוכנית עבודה בעברית פשוטה לפי המבנה למעלה, עם מקור הדוח (נתיב או קובץ), בלי שינוי באתר. פרטים ממני:[כתובת האתר] [נתיב לדוח אם יודע][מי אני: בעל האתר / בונה האתר / איש שיווק][שם הלקוח או האתר, אם רלוונטי]</pre></div>
+    <div class="script full"><div class="script-head"><span class="name">⧉ sf-seo-basics</span><span class="where">📍 Cursor Agent · או Claude</span><button class="copy" type="button">העתק</button></div>
+<p class="script-tag"><span class="tag must">חובה · השלמה חדשה</span> · טקסט מלא מהספר, בלי קיצור</p>
+<pre>תפקיד: אתה מומחה SEO טכני ל-Next.js (App Router) ולעסקים מקומיים בישראל.
+מטרה: להכין את האתר לסריקה של גוגל.
+שלבים:
+1. metadata בכל עמוד (generateMetadata או export const metadata): title עד ~60 תווים עם [שירות] + [עיר], description עד ~155 תווים, ו-openGraph עם תמונה.
+2. app/sitemap.ts שמחזיר את העמודים הציבוריים בלבד, ו-app/robots.ts שמפנה ל-sitemap.
+3. נתיבי דמו /d/*: robots noindex, ולא ב-sitemap.
+4. H1 אחד בעמוד, כותרות בהיררכיה, alt בעברית לתמונות.
+5. JSON-LD מסוג LocalBusiness **רק עם פרטים שקיבלתי**: [שם], [טלפון], [כתובת או אזור שירות], [שעות].
+6. lang="he" ו-canonical לדומיין הראשי.
+אילוצים:
+- לא ממציאים כתובת, שעות או ביקורות.
+- לא דוחסים מילות מפתח.</pre></div>
+    <div class="script full"><div class="script-head"><span class="name">⧉ local-seo-keywords-israel</span><span class="where">📍 Cursor Agent · או Claude</span><button class="copy" type="button">העתק</button></div>
+<p class="script-tag"><span class="tag opt">בונוס · לניסיון</span> · טקסט מלא מהספר, בלי קיצור</p>
+<pre>אתה יועץ SEO מקומי לישראל, לעסקים קטנים ומספרות. ה
+מטרה: לבנות רשימת מילות חיפוש אמיתיות לעסק שאמסור, ולשייך אותן לפרופיל Google, לאתר ולעמודים — בלי להמציא נפחי חיפוש ובלי לדחוס מילים. דבר אליי בגוף שני, בעברית פשוטה. בלי הבטחות «נעלה ראשונים בגוגל» ובלי נפחי חיפוש בדויים. עקרונות:
+- בחיפוש מקומי, מה שמופיע במפות (פרופיל, קטגוריה, כתובת, ביקורות, שעות, תמונות) חשוב בדרך כלל יותר מדחיסת מילים באתר.
+- שם העסק בפרופיל נשאר השם האמיתי. לא שמים מילות מפתח בתוך שם העסק.
+- באתר: עמוד בית ועמוד שירות, עם העיר או השכונה בטקסט טבעי, בכותרת ובתיאור meta. בלי חזרה מלאכותית על «מספרה מספרה מספרה», ובלי עמודי עיר ריקים.
+- השתמש בעברית מדוברת כמו שלקוח כותב בחיפוש, למשל «מספרה [עיר]», «תספורת גברים [עיר]», «תור למספרה [שכונה]». «ברבר שופ [עיר]» רק אם העסק באמת ממותג כך.
+- אם אין גישה ל-Google Keyword Planner או ל-Search Console — אל תמציא מספרים. סמן מה כדאי לבדוק שם, ותן דירוג היגיון בלבד: כוונה (גבוהה/בינונית), רלוונטיות, והערה כללית על תחרות בלי נתון בדוי. אם חסרים סוג העסק, העיר, השכונה או אם יש אתר, שאל בבת אחת. תוציא בסדר הזה:
+1. רשימה של 10–15 מילות חיפוש, מחולקות לארבע קבוצות: ליבה (שירות + עיר), שכונה או אזור, שירות ספציפי, ושאלות («תור למספרה ליד…», «מספרה פתוחה [יום]» רק אם השעות רלוונטיות).
+2. טבלה קצרה: לכל קבוצה — איפה משתמשים בה (קטגוריית פרופיל, תיאור פרופיל, כותרת אתר, H1, עמוד שירות, טקסט ביו באינסטגרם) ואיפה לא (שם העסק בפרופיל, טקסט מוסתר).
+3. שלוש אפשרויות לכותרת meta ולתיאור meta לעמוד הבית, ושלוש לעמוד שירות אחד, בעברית, עם שם העסק והעיר, בלי הבטחות שווא. כל כותרת עד כ-60 תווים, כל תיאור עד כ-155 תווים.
+4. רשימת «מה לא לעשות»: מילות מפתח בשם העסק, עמודי עיר מזויפים, טקסט מוסתר, העתקת תיאור מתחרה, והבטחת דירוג. אילוצים:
+- אל תמציא נפחי חיפוש, מיקומים נוכחיים, או מילים לא רלוונטיות לעסק.
+- אל תכניס את האתר ואל תשנה כותרות חיים. זו תוכנית והצעות נוסח בלבד.
+- אם סוג העסק הוא לא מספרה — התאם את המילים לתחום שנמסר, באותה שיטה. פלט מצופה: הרשימה, הטבלה, נוסחי ה-meta, ורשימת האיסורים — מוכנים לשימוש. פרטים ממני:[סוג העסק, למשל מספרת גברים][שם העסק][עיר][שכונה או אזור, אם רלוונטי][שירותים עיקריים][האם יש אתר, וכתובת אם יש][מילים שהעסק כבר ממקם לעצמו, אם יודע][גישה ל-Search Console או ל-Keyword Planner, אם יש]</pre></div>
+    <div class="box plain"><p class="label">Unlocks · links from the book</p><p><a href="https://docs.google.com/presentation/d/18LePVmLYspcNow3F1-Ejcn_WnAI0-8_UrKoBFtma0UU/edit" target="_blank" rel="noopener">המצגת של M5</a>. נפתחים לניסיון: <code>local-seo-keywords-israel</code>, <code>claude-seo-hebrew-action-plan</code>, <code>dahan-dor-*</code> (חבילת <bdi>SEO</bdi> באקדמיה). משאבים: <a href="https://developers.google.com/search/docs/fundamentals/seo-starter-guide" target="_blank" rel="noopener">SEO Starter Guide</a> · <a href="https://developers.google.com/search/docs/crawling-indexing/sitemaps/overview" target="_blank" rel="noopener">Sitemaps</a> · <a href="https://nextjs.org/docs/app/api-reference/file-conventions/metadata/sitemap" target="_blank" rel="noopener">Next.js sitemap</a> · <a href="https://nextjs.org/docs/app/api-reference/functions/generate-metadata" target="_blank" rel="noopener">generateMetadata</a>.</p></div>
+    <h3>▲ משימה</h3>
+    <ul class="task" data-key="st27">
+      <li><input type="checkbox" id="t27a"><label for="t27a">להריץ, ולבדוק שהכתובות <code>/sitemap.xml</code> ו-<code>/robots.txt</code> נפתחות באוויר</label></li>
+    </ul>
+    <div class="box green"><p class="label">✓ Done when</p><p><code>sitemap</code> ו-<code>robots</code> באוויר, ול-<code>/d/</code> יש <code>noindex</code>. בודקים ב-<bdi>View Source</bdi>.</p></div>
+    <div class="mcq" data-quiz="st27"></div>
+  </article>
+</main>
+<div id="toast" class="toast" aria-live="polite"></div>
+<script src="/academy/book/book-quiz.js" defer></script>
+</body>
+</html>

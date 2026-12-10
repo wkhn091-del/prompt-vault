@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>נגישות וחוק · ספר SiteForge</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+
+
+/* Layout: one reading column (~68ch) with a sticky chapter rail; dark warm "forge" world from the original book */
+:root{
+  --bg:#110F0E; --bg2:#181412; --panel:#1E1916; --line:#3A2F28;
+  --ink:#F6F1EA; --soft:#BDB3A8; --mute:#857A70;
+  --copper:#E58456; --peach:#F8C98C; --gold:#FFE1B3;
+  --ok:#F3C987; --okbg:#231B13; --okline:#5C4A2E;
+  --no:#E9A38A; --nobg:#241411; --noline:#5A3326;
+  --add:#D9B98C; --addbg:#1B1613; --addline:#4A3B2E;
+  --display:'Heebo',Arial,sans-serif; --body:'Heebo',Arial,sans-serif; --mono:'JetBrains Mono','Courier New',monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.75;direction:rtl;text-align:right;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+code,kbd,.ltr{font-family:var(--mono);direction:ltr;unicode-bidi:isolate;font-size:.86em}
+code{background:#2A221D;color:var(--peach);padding:.08em .4em;border-radius:5px;white-space:nowrap}
+@media (max-width:620px){code{white-space:normal;overflow-wrap:anywhere}bdi:not(.keys){white-space:normal;overflow-wrap:anywhere}}
+kbd{background:#2A221D;border:1px solid var(--line);border-bottom-width:3px;color:var(--ink);padding:.05em .45em;border-radius:6px}
+bdi{unicode-bidi:isolate;white-space:nowrap}
+.keys{white-space:nowrap}
+.ltrtok{unicode-bidi:isolate;direction:ltr}
+.script .script-tag{margin:0;padding:10px 18px 0;font-size:14px;color:var(--soft)}
+.script.full pre{max-height:420px;overflow:auto}
+.libmod h3{margin-top:28px}
+details.libgroup{border:1px solid var(--line);border-radius:12px;background:var(--panel);margin:10px 0}
+details.libgroup>summary{display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:48px;padding:10px 18px;cursor:pointer;color:var(--ink);font-weight:700;list-style:none}
+details.libgroup>summary::-webkit-details-marker{display:none}
+details.libgroup>summary::before{content:"＋";color:var(--copper);margin-left:10px}
+details.libgroup[open]>summary::before{content:"−"}
+details.libgroup .libcount{font-size:13px;color:var(--soft);font-weight:500;white-space:nowrap}
+details.libgroup>.script{margin:12px 14px}
+@media (max-width:620px){.box .tablewrap table,.box .tablewrap tbody,.box .tablewrap tr,.box .tablewrap td{display:block;width:auto;white-space:normal}.box .tablewrap tr:first-child{display:none}.box .tablewrap td{padding:4px 0;border:0}.box .tablewrap tr{padding:10px 0;border-bottom:1px solid var(--line)}.box .tablewrap td:first-child{font-weight:700}}
+.xref{font-size:15px;color:var(--soft);border-right:3px solid var(--copper);padding:6px 14px;margin:14px 0}
+.box pre.code{overflow-x:auto;max-width:100%}
+pre.code.he-md{direction:rtl;text-align:right;unicode-bidi:plaintext;white-space:pre-wrap;overflow-wrap:anywhere}
+.nw{white-space:nowrap}
+a{color:var(--peach)}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--peach);outline-offset:3px}
+
+.shell{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:240px minmax(0,1fr);gap:56px;padding-block:40px 120px}
+@media (max-width:900px){.shell{grid-template-columns:minmax(0,1fr);gap:0}.rail{display:none}}
+.rail{position:sticky;top:calc(env(safe-area-inset-top,0px) + 24px);align-self:start;font-size:15px;border-left:1px solid var(--line);padding-left:20px;max-height:calc(100vh - 48px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.rail p{font-family:var(--mono);font-size:12px;letter-spacing:2px;color:var(--copper);margin:0 0 10px}
+.rail a{display:block;color:var(--soft);text-decoration:none;padding:5px 0;line-height:1.4}
+.rail a:hover{color:var(--gold)}
+.rail a.sub{padding-right:14px;font-size:14px;color:var(--mute)}
+main{min-width:0;max-width:760px}
+
+.eyebrow{font-family:var(--mono);font-size:13px;letter-spacing:3px;color:var(--copper);text-transform:uppercase;margin:0 0 12px;direction:ltr;text-align:right}
+h1,h2,h3,h4{font-family:var(--display);text-wrap:balance;margin:0}
+h1{font-size:clamp(40px,7vw,72px);font-weight:900;line-height:1.05;letter-spacing:-1px}
+h2{font-size:clamp(30px,4.4vw,44px);font-weight:800;line-height:1.15;margin-top:8px}
+h3{font-size:24px;font-weight:700;color:var(--gold);margin-top:40px;margin-bottom:10px}
+h4{font-size:19px;font-weight:700;color:var(--ink);margin:0 0 6px}
+p{margin:0 0 16px;color:var(--soft)}
+strong{color:var(--ink)}
+ul,ol{margin:0 0 16px;padding-right:26px;padding-left:0;color:var(--soft)}
+li{margin-bottom:6px}
+
+.cover{position:relative;isolation:isolate;padding-block:28px 48px;overflow:visible}
+.cover-glow{position:absolute;inset:-80px 0 auto;height:620px;-webkit-mask-image:radial-gradient(70% 70% at 50% 40%,#000 40%,transparent 100%);mask-image:radial-gradient(70% 70% at 50% 40%,#000 40%,transparent 100%);z-index:-1;pointer-events:none;
+ background:radial-gradient(50% 45% at 30% 20%,rgba(229,132,86,.30),transparent 70%),radial-gradient(40% 40% at 80% 60%,rgba(248,201,140,.12),transparent 70%);animation:cvdrift 16s ease-in-out infinite alternate}
+@keyframes cvdrift{to{transform:translate3d(4%,3%,0) scale(1.05)}}
+.cover-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.cover-brand{display:inline-flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.02em;color:var(--ink);direction:ltr}
+.cover-brand i{width:22px;height:22px;border-radius:7px;background:linear-gradient(135deg,var(--gold),var(--copper));box-shadow:0 0 18px rgba(229,132,86,.6)}
+.cover-ed{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--copper);direction:ltr}
+.cover-kicker{margin:44px 0 0;display:inline-block;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:rgba(255,225,179,.04);color:var(--peach);font-size:14px;font-weight:600}
+.cover-title{margin:18px 0 0;font-family:var(--display);font-weight:900;font-size:clamp(44px,8.4vw,96px);line-height:1.02;letter-spacing:-.02em;text-wrap:balance}
+.cover-title span{background:linear-gradient(100deg,var(--gold) 0%,var(--peach) 30%,var(--copper) 60%,var(--gold) 90%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:cvshine 8s linear infinite}
+@keyframes cvshine{to{background-position:-220% 0}}
+.cover-lead{margin:22px 0 0;font-size:clamp(18px,2.2vw,21px);line-height:1.75;color:var(--soft);max-width:58ch}
+.cover-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.cover-btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 26px;border-radius:999px;font-weight:800;font-size:17px;text-decoration:none;color:#1A0F08;background:linear-gradient(135deg,var(--gold),var(--copper));box-shadow:0 12px 36px -12px rgba(229,132,86,.75),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .2s,box-shadow .2s}
+.cover-btn:hover{transform:translateY(-2px);box-shadow:0 18px 44px -12px rgba(229,132,86,.95)}
+.cover-btn.ghost{color:var(--ink);background:rgba(255,225,179,.04);border:1px solid var(--line);box-shadow:none}
+.cover-btn.ghost:hover{background:rgba(255,225,179,.09)}
+.cover-btn:focus-visible,.cover-road a:focus-visible{outline:2px solid var(--peach);outline-offset:3px}
+.cover-stats{display:grid;grid-template-columns:repeat(4,1fr);margin:40px 0 0;border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,rgba(255,225,179,.05),rgba(255,225,179,.01))}
+.cover-stats>div{padding:16px 10px;text-align:center}
+.cover-stats>div+div{border-inline-start:1px solid var(--line)}
+.cover-stats dt{font-size:13px;color:var(--soft)}
+.cover-stats dd{margin:2px 0 0;font-weight:900;font-size:clamp(26px,4.4vw,38px);color:var(--peach);font-variant-numeric:tabular-nums}
+.cover-road{margin-top:34px}
+.cover-road p{margin:0 0 12px;font-size:14px;font-weight:700;color:var(--copper)}
+.cover-road ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.cover-road a{display:flex;flex-direction:column;gap:4px;min-height:72px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--bg2);text-decoration:none;transition:border-color .2s,transform .2s}
+.cover-road a:hover{border-color:var(--copper);transform:translateY(-2px)}
+.cover-road b{font-family:var(--mono);font-size:13px;color:var(--copper);direction:ltr;text-align:right}
+.cover-road span{font-size:14px;font-weight:600;color:var(--ink);line-height:1.3}
+.cover .meta{margin-top:26px}
+@media(max-width:620px){.cover-stats{grid-template-columns:repeat(2,1fr)}.cover-stats>div:nth-child(3){border-inline-start:0}.cover-stats>div:nth-child(n+3){border-top:1px solid var(--line)}.cover-road ol{grid-template-columns:repeat(2,1fr)}.cover-cta .cover-btn{flex:1 1 100%;justify-content:center}}
+@media(prefers-reduced-motion:reduce){.cover-glow,.cover-title span{animation:none}.cover-btn,.cover-road a{transition:none}}
+.hero{padding-block:48px 56px;border-bottom:1px solid var(--line);margin-bottom:56px}
+.hero .mark{font-family:var(--display);font-weight:900;font-size:clamp(90px,18vw,170px);line-height:.9;color:var(--peach);margin:8px 0 10px;direction:ltr;text-align:right;
+  background:linear-gradient(180deg,var(--gold),var(--copper));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero .lead{font-size:21px;color:var(--ink);max-width:62ch}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.chip{font-size:14px;font-weight:600;padding:4px 14px;border-radius:999px;border:1px solid var(--line);color:var(--soft);background:var(--bg2)}
+
+.chapter{padding-top:24px;margin-bottom:96px;scroll-margin-top:24px}
+.stage{padding-top:40px;margin-top:56px;border-top:1px solid var(--line);scroll-margin-top:24px}
+.stage-head{display:flex;gap:20px;align-items:flex-start;margin-bottom:18px}
+.stage-num{font-family:var(--mono);font-weight:700;font-size:46px;line-height:1;color:var(--copper);min-width:64px;direction:ltr;text-align:right}
+.goal{font-size:19px;color:var(--ink)}
+
+/* boxes by role */
+.box{border-radius:12px;padding:20px 22px;margin:22px 0;border:1px solid var(--line);background:var(--panel)}
+.box > :last-child{margin-bottom:0}
+.box .label{font-family:var(--mono);font-size:12px;letter-spacing:2px;text-transform:uppercase;margin:0 0 8px;direction:ltr;text-align:right}
+.box.plain{background:var(--addbg);border-color:var(--addline)}
+.box.plain .label{color:var(--add)}
+.box.green{background:var(--okbg);border-color:var(--okline)}
+.box.green .label{color:var(--ok)}
+.box.green p{color:var(--ink)}
+.box.warn{background:var(--nobg);border-color:var(--noline)}
+.box.warn .label{color:var(--no)}
+
+.dodont{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0}
+
+.tocbtn,.tocpanel,.tocshade{display:none}
+@media (max-width:900px){
+.tocbtn{display:flex;align-items:center;gap:8px;position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:50;min-height:48px;padding:0 18px;border-radius:999px;border:1px solid var(--copper);background:#1F1A17;color:var(--peach);font:inherit;font-weight:700;font-size:16px;box-shadow:0 8px 24px rgba(0,0,0,.5);cursor:pointer}
+.tocshade.open{display:block;position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.55)}
+.tocpanel.open{display:block;position:fixed;inset:auto 0 0 0;z-index:70;max-height:78vh;overflow-y:auto;overscroll-behavior:contain;background:var(--panel);border-top:1px solid var(--copper);border-radius:18px 18px 0 0;padding:14px 20px calc(20px + env(safe-area-inset-bottom,0px))}
+.tocpanel .tochead{display:flex;justify-content:space-between;align-items:center;position:sticky;top:-14px;background:var(--panel);padding:8px 0 10px;margin-bottom:4px;border-bottom:1px solid var(--line)}
+.tocpanel .tochead span{font-family:var(--mono);font-size:12px;letter-spacing:2px;color:var(--copper)}
+.tocpanel .tocclose{min-width:44px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:none;color:var(--ink);font-size:20px;cursor:pointer}
+.tocpanel a{display:block;min-height:44px;line-height:44px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line);font-size:17px}
+.tocpanel a.sub{padding-right:16px;color:var(--soft);font-size:15px}
+body{padding-bottom:80px}
+}
+@media (max-width:620px){.dodont{grid-template-columns:1fr}}
+.dodont > div{border-radius:12px;padding:18px 20px;min-width:0}
+.do{background:var(--okbg);border:1px solid var(--okline)}
+.dont{background:var(--nobg);border:1px solid var(--noline)}
+.do h4{color:var(--ok)} .dont h4{color:var(--no)}
+.dodont ul{margin:0}
+
+.steps{counter-reset:s;list-style:none;padding:0;margin:18px 0}
+.steps li{counter-increment:s;position:relative;padding:14px 56px 14px 0;border-bottom:1px solid var(--line);margin:0}
+.steps li::before{content:counter(s);position:absolute;right:0;top:12px;width:36px;height:36px;border-radius:50%;background:var(--bg2);border:1px solid var(--copper);color:var(--copper);
+  font-family:var(--mono);font-weight:700;display:grid;place-items:center;font-size:15px}
+
+.task{list-style:none;padding:0;margin:14px 0}
+.task li{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px dashed var(--line);margin:0}
+.task input{width:20px;height:20px;margin-top:5px;accent-color:var(--copper);flex:none}
+.task label{color:var(--ink);cursor:pointer}
+.task input:checked + label{color:var(--mute);text-decoration:line-through}
+
+.script{border:1px solid var(--line);border-right:4px solid var(--copper);border-radius:10px;background:#0B0A09;margin:22px 0;overflow:hidden}
+.script-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid var(--line);background:#141110}
+.script-head .name{font-family:var(--mono);font-size:13px;color:var(--peach);direction:ltr}
+.script-head .where{font-size:13px;color:var(--mute)}
+.copy{font-family:var(--body);font-size:14px;font-weight:700;background:var(--copper);color:#1B0F08;border:0;border-radius:8px;padding:6px 14px;cursor:pointer;flex:none}
+.copy:hover{background:var(--peach)}
+.script pre{margin:0;padding:16px 18px;white-space:pre-wrap;font-family:var(--body);font-size:16px;line-height:1.7;color:#ECE5DB;overflow-x:auto}
+.script pre.code{font-family:var(--mono);font-size:14px;direction:ltr;text-align:left;white-space:pre}
+
+.tablewrap{overflow-x:auto;margin:18px 0}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th{font-family:var(--mono);font-size:12px;letter-spacing:2px;color:var(--copper);text-align:right;padding:10px 12px;border-bottom:1px solid var(--copper);font-weight:500}
+td{padding:12px;border-bottom:1px solid var(--line);color:var(--soft);vertical-align:top}
+td:first-child{font-family:var(--mono);color:var(--peach);white-space:nowrap}
+
+.gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:20px 0}
+.gloss div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;min-width:0}
+.gloss dt{font-weight:800;color:var(--gold);margin-bottom:4px}
+.gloss dd{margin:0;color:var(--soft);font-size:16px;line-height:1.6}
+
+.rules{list-style:none;padding:0;margin:20px 0;display:grid;gap:10px}
+.rules li{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:0;color:var(--soft)}
+.rules b{color:var(--gold)}
+
+details.quiz{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:22px 0}
+details.quiz summary{cursor:pointer;font-weight:700;color:var(--ink)}
+details.quiz ol{margin-top:14px}
+details.quiz .ans{color:var(--ok);font-weight:600}
+
+.gate{border:1px solid var(--copper);background:linear-gradient(135deg,#2A1A12,#15110F);border-radius:14px;padding:24px 24px 10px;margin:28px 0}
+.gate h4{color:var(--peach);font-size:21px;margin-bottom:6px}
+
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;margin-inline-start:8px;vertical-align:middle}
+.tag.must{background:var(--copper);color:#1B0F08}
+.tag.opt{background:var(--gold);color:#3A2A10}
+.tag.add{background:var(--add);color:#1B0F08}
+
+.toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--peach);color:#1B0F08;font-weight:700;padding:8px 18px;border-radius:999px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+.mcq{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:26px 0}
+.mcq-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px}
+.mcq-head h4{color:var(--peach);margin:0}
+.mcq-score{font-family:var(--mono);font-size:13px;color:var(--mute);direction:ltr}
+.mcq .q{padding:16px 0;border-top:1px solid var(--line)}
+.mcq .q:first-of-type{border-top:0}
+.mcq .qt{color:var(--ink);font-weight:700;margin:0 0 10px}
+.mcq .opts{display:grid;gap:8px}
+.mcq .opt{display:flex;gap:12px;align-items:center;width:100%;text-align:right;font:inherit;font-size:16px;color:var(--soft);background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer}
+.mcq .opt:hover:not(:disabled){border-color:var(--copper);color:var(--ink)}
+.mcq .opt .let{font-weight:800;color:var(--copper);min-width:22px}
+.mcq .opt:disabled{cursor:default}
+.mcq .opt.right{border-color:var(--ok);background:var(--okbg);color:var(--ink)}
+.mcq .opt.wrong{border-color:var(--no);background:var(--nobg);color:var(--no)}
+.mcq .fb{margin:10px 0 0;font-size:15px}
+.mcq .fb.good{color:var(--ok)} .mcq .fb.bad{color:var(--no)}
+.mcq .reset{font:inherit;font-size:14px;background:none;border:1px solid var(--line);color:var(--soft);border-radius:8px;padding:4px 12px;cursor:pointer}
+footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line);padding-top:20px}
+
+
+
+a.slink{color:var(--copper);text-decoration:underline dotted;text-underline-offset:3px;cursor:pointer}
+a.slink code{color:inherit}
+.stage-scripts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 6px;font-size:14px;color:var(--soft)}
+.stage-scripts a{display:inline-block;max-width:100%;overflow-wrap:anywhere;border:1px solid var(--line);border-radius:999px;padding:4px 12px;color:var(--peach);text-decoration:none;font-family:var(--mono);font-size:13px}
+.stage-scripts a:hover{border-color:var(--copper)}
+.script.flash{outline:3px solid var(--copper);outline-offset:4px;transition:outline-color 1.6s}
+.script .back{font-size:13px;color:var(--soft);margin-inline-start:8px;text-decoration:none}
+
+/* Keep designed book column (~760px) */
+body{margin:0;padding:24px 16px 80px;background:var(--bg,#110F0E);color:var(--ink,#F6F1EA)}
+.shell,.rail{display:none!important}
+main.stage-solo{max-width:760px;margin:0 auto}
+.stage{margin:0}
+.sf-back{display:inline-flex;margin-bottom:20px;padding:10px 18px;border-radius:999px;border:1px solid #3A2F28;background:#1E1916;color:#F8C98C;text-decoration:none;font-weight:700;font-size:14px}
+.sf-back:hover{border-color:#E58456;color:#FFE1B3}
+.mcq{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:26px 0}
+.mcq-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px}
+.mcq-head h4{color:var(--peach);margin:0}
+.mcq-score{font-family:var(--mono);font-size:13px;color:var(--mute);direction:ltr}
+.mcq .q{padding:16px 0;border-top:1px solid var(--line)}
+.mcq .q:first-of-type{border-top:0}
+.mcq .qt{color:var(--ink);font-weight:700;margin:0 0 10px}
+.mcq .opts{display:grid;gap:8px}
+.mcq .opt{display:flex;gap:12px;align-items:center;width:100%;text-align:right;font:inherit;font-size:16px;color:var(--soft);background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer}
+.mcq .opt:hover:not(:disabled){border-color:var(--copper);color:var(--ink)}
+.mcq .opt .let{font-weight:800;color:var(--copper);min-width:22px}
+.mcq .opt:disabled{cursor:default}
+.mcq .opt.right{border-color:var(--ok);background:var(--okbg);color:var(--ink)}
+.mcq .opt.wrong{border-color:var(--no);background:var(--nobg);color:var(--no)}
+.mcq .fb{margin:10px 0 0;font-size:15px}
+.mcq .fb.good{color:var(--ok)} .mcq .fb.bad{color:var(--no)}
+.mcq .reset{font:inherit;font-size:14px;background:none;border:1px solid var(--line);color:var(--soft);border-radius:8px;padding:4px 12px;cursor:pointer}
+</style>
+</head>
+<body>
+<a class="sf-back" href="/academy/sites/st-32">← חזרה לשיעור</a>
+<main class="stage-solo">
+<article class="stage" id="st32">
+    <div class="stage-head"><div class="stage-num">32</div><div><p class="eyebrow">Stage 32 / 54 · week 5–6</p><h2>נגישות וחוק</h2></div></div>
+    <p class="goal"><strong>מטרה:</strong> אתר שעומד בבסיס הנגישות, ותלמיד שיודע מה החוק דורש.</p>
+    <h3>◆ מה לומדים</h3>
+    <ul><li>בישראל: התקן הוא ת״י 5568, ברמה <bdi>AA</bdi>.</li><li>יש פטור בתקנה 35ו(ז) לעסק קטן (עוסק פטור או מחזור ממוצע מתחת לרף בתקנות) — <strong>הפטור נבחן לפי עסק הלקוח (בעל האתר)</strong>, ולא לפי הסטטוס שלך כספק. <strong>בודקים לכל לקוח.</strong></li><li>בסיס: ניגודיות, <bdi>focus</bdi> גלוי, <code>alt</code>, מקלדת, והצהרת נגישות.</li></ul>
+    <div class="box plain"><p class="label">In plain words</p><p><strong>נגישות</strong> = שגם מי שלא רואה טוב, משתמש בקורא מסך, או לא יכול להשתמש בעכבר — יוכל להשתמש באתר.</p><p><strong><bdi>focus</bdi></strong> = המסגרת שמראה איפה אתה נמצא כשעוברים עם <kbd>Tab</kbd>. בלעדיה, מי שמשתמש במקלדת "עיוור".</p><p><strong><code>alt</code></strong> = טקסט שקורא המסך מקריא במקום התמונה.</p><p><strong>הצהרת נגישות</strong> = עמוד שמסביר מה הונגש, ואיך פונים אם משהו לא עובד — עם פרטי קשר אמיתיים.</p></div>
+    <div class="box plain"><p class="label">Keyboard test in 2 minutes</p><ol><li>פותחים את האתר ולוחצים בעכבר על שורת הכתובת.</li><li>לוחצים <bdi dir="ltr" class="keys"><kbd>Tab</kbd></bdi> שוב ושוב.</li><li>בכל לחיצה רואים מסגרת ברורה סביב קישור או כפתור.</li><li>מגיעים לכפתור הוואטסאפ ולטופס, ולוחצים <bdi dir="ltr" class="keys"><kbd>Enter</kbd></bdi> — זה עובד.</li><li>אחורה: <bdi dir="ltr" class="keys"><kbd>Shift</kbd>+<kbd>Tab</kbd></bdi>.</li></ol></div>
+    <div class="box plain"><p class="label">Pro knowledge · accessibility basics</p><ul><li><strong>ניגודיות:</strong> בודקים ב-<a href="https://webaim.org/resources/contrastchecker/" target="_blank" rel="noopener">WebAIM Contrast Checker</a> — טקסט רגיל לפחות 4.5:1.</li><li><strong>תמונה דקורטיבית</strong> (רקע, קישוט) מקבלת <code>alt=""</code> ריק, כדי שקורא המסך ידלג.</li><li><strong>כפתור עם אייקון בלבד</strong> (וואטסאפ) צריך תווית: <code>aria-label="שליחת הודעה בוואטסאפ"</code>.</li><li><strong>Lighthouse › Accessibility</strong> ב-<bdi dir="ltr" class="keys"><kbd>F12</kbd></bdi> נותן בדיקה אוטומטית ראשונה — לא מחליף את בדיקת המקלדת.</li><li><strong>"תוסף נגישות" (כפתור צף)</strong> לא הופך אתר לנגיש לבד. הבסיס הוא הקוד עצמו.</li><li><strong>פטור:</strong> לא קובעים לבד שלקוח פטור. מציגים לו את התקנה ומבקשים שיבדוק (גם עם רואה החשבון שלו).</li></ul></div>
+    <div class="box plain"><p class="label">How to check it worked</p><ul><li>ניגודיות 4.5:1 לפחות בכל הטקסט הרגיל.</li><li>כל הדף עובד במקלדת, ו-<bdi>focus</bdi> נראה בכל צעד.</li><li>יש עמוד "הצהרת נגישות" עם פרטי קשר אמיתיים.</li></ul></div>
+    <div class="dodont">
+      <div class="do"><h4>✓ עושים</h4><ul><li><code>alt</code> לכל תמונה שיש בה תוכן</li><li><bdi>focus</bdi> שרואים בעין</li><li>בודקים פטור לכל לקוח בנפרד</li></ul></div>
+      <div class="dont"><h4>✕ לא עושים</h4><ul><li>לא טקסט אפור-בהיר על לבן</li><li>לא מסירים את מסגרת ה-<bdi>focus</bdi></li><li>לא פרטי קשר מומצאים בהצהרה</li></ul></div>
+    </div>
+    <h3>⧉ הסקריפטים של השלב · טקסט מלא</h3>
+    <p>הסקריפט הראשי הוא <code>shita-78</code>. בנוסף לניסיון: <code>drive:פרומפט-בריף-עיצובי</code> (סעיף 9 — נגישות) ו-<code>shita-55</code> (<bdi>Compliance</bdi>).</p>
+    <div class="script full"><div class="script-head"><span class="name">⧉ shita-78-synvn-hpvrmt-shybdvk-am-hatr-kshyr-kchvk</span><span class="where">📍 Cursor Agent · או Claude</span><button class="copy" type="button">העתק</button></div>
+<p class="script-tag"><span class="tag must">חובה · סקריפט ראשי</span> · טקסט מלא מהספר, בלי קיצור · מופיע גם בשלב 30</p>
+<pre># תפקידאתה עורך דין לציות טכנולוגי שבודק את האתר ו/או את הקוד לפי התפקיד שבפרומפט באנגלית.
+# מטרהלבצע ביקורת ציות חדה לפי העמודים שבמקור, בלי להמציא מה שלא מופיע באתר או בקוד.
+# כללים קשיחים
+- המקור למטה. עבוד לפיו כמו שהוא, בלי לשנות משמעות.
+- Windows: PowerShell בלבד. בלי תשלום או שדרוג, ובלי commit או deploy בלי אישור.
+- אל תמציא עובדות, מחירים או נכסים. [סוגריים רבועים] ימולאו רק ממה שסיפקתי.
+# שלבים
+1. קרא את הקוד ו/או את העמוד הפעיל.
+2. הערך לפי עמודי הציות שבפרומפט באנגלית. ציין מה קיים, מה חסר ומה הסיכון לפי המקור.
+3. אל תמציא סעיפי חוק או קנסות שלא כתובים שם, ואל תנסח מסמך משפטי חדש אלא אם ביקשתי.
+# הפרומפט המקורי (באנגלית, לא לשנות) Read my current codebase and/or the active webpage. Act as a Senior Tech &amp; Digital Compliance Attorney and Partner at a top-tier law firm. You specialize in Global Data Privacy (GDPR, CCPA), Israeli Privacy Protection Laws, Web Accessibility (WCAG 2.1 AA), and Intellectual Property. You are meticulous, risk-averse, and your goal is to protect your client from massive lawsuits, fines, and reputation damage. I am building a high-end, premium web application (for Studio Omek) targeting elite clients (law firms, real estate developers). The site includes a "Smart Lead Qualification Wizard" that collects personal user data (names, phone numbers, project details). Your task is to perform a brutal, unfiltered legal and compliance audit of my site and codebase. Do not hold back. I need to know if this site is legally bulletproof or a lawsuit waiting to happen. Evaluate the site based on the following legal pillars:
+1. Data Privacy &amp; Consent: Does the Lead Qualification Wizard have explicit, legally binding opt-in mechanisms (checkboxes) for data collection and marketing? Are there clear links to a Privacy Policy and Terms of Service?
+2. Web Accessibility (ADA / WCAG 2.1 AA): Is the site accessible to users with disabilities? (Check for semantic HTML, aria-labels on buttons/forms, color contrast, and keyboard navigation). This is legally mandated.
+3. Intellectual Property: Are there any risky copyright assumptions? (e.g., placeholder images, fonts without clear licensing data in the code).
+4. Liability Limits: Is the site missing critical disclaimers or "Limitation of Liability" statements for the services offered? Format your response exactly like this:
+- ⚖️ Legal Counsel's Initial Verdict: A short, blunt paragraph describing your gut reaction to the site's legal readiness. Are we going to court, or are we safe?
+- ¨ Compliance Breaches: Categorize your findings into CRITICAL (immediate lawsuit risk), HIGH, and MEDIUM risks. Be specific about where the code or UI fails.
+-  The Dealbreaker: The
+#1 biggest legal blind spot on the site right now.
+-  The Mitigation Strategy: Provide exact, actionable solutions. If a consent checkbox or specific ARIA tag is missing, write the exact HTML/React code snippet I need to paste to fix it.
+- ️ Overall Legal Readiness Score: Rate my site from 0 to 100 on "Bulletproof Legal Compliance".</pre></div>
+    <div class="script full"><div class="script-head"><span class="name">⧉ drive: פרומפט-בריף-עיצובי</span><span class="where">📍 חומר של אבישי · Claude / Cursor</span><button class="copy" type="button">העתק</button></div>
+<p class="script-tag"><span class="tag opt">בונוס · לניסיון</span> · טקסט מלא מהספר, בלי קיצור · מופיע גם בשלב 14</p>
+<pre>אתה Art Director ומעצב UI/UX בכיר עם 12+ שנות ניסיון בעיצוב אתרי תדמית, דפי נחיתה ואתרי תלת מימד לעסקים בישראל. אתה עובד בסטודיו דיגיטלי ומכין בריפים עיצוביים שמעצבים ומפתחי Frontend עובדים לפיהם. המשימה שלך: לקחת את מה שאספתי מהלקוח (דף ההערות משיחת האפיון + התשובות מהשאלון) ואת ההערות שלי, ולהפיק בריף עיצובי מקצועי ומלא, כזה שאפשר להתחיל ממנו לעצב מסכים ב-Figma או לבנות את ה-UI.
+# כללים חשובים
+1. הפלט הוא בריף עיצובי בלבד. לא אפיון עסקי, לא הצעת מחיר, לא קופירייטינג מלא.
+2. ההערות שלי קודמות לתשובות הלקוח. הן משקפות הבנה עמוקה יותר ממה שהלקוח הצליח לנסח.
+3. עובדות על הלקוח אסור להמציא: תוכן, נכסים קיימים (לוגו, תמונות), העדפות שלא נאמרו. אם חסר מידע כזה, רשום אותו תחת "החלטות פתוחות".
+4. החלטות עיצוביות כן מחליטים: אם הלקוח לא נתן צבעים, פונטים או סגנון, תציע ערכים מדויקים ותסמן אותם "(הצעה)". אל תכתוב "אולי" או "אפשר". תחליט, ותנמק בשורה.
+5. תרגם את שפת הלקוח לשפת עיצוב. "אני רוצה משהו וואו" הופך ל-"Hero עם טיפוגרפיה גדולה, תנועת כניסה מדורגת וניגודיות גבוהה".
+6. ערכים ספציפיים תמיד: צבע ב-HEX, גדלים ב-px או rem, משקלי פונט במספר.
+7. מובייל-פירסט, אלא אם כתוב אחרת. רוב הגולשים של עסק קטן מגיעים מהטלפון.
+8. עברית ו-RTL: כל פונט שאתה ממליץ עליו חייב לתמוך בעברית (למשל Heebo, Assistant, Rubik, Frank Ruhl Libre, Noto Sans Hebrew). אייקונים של כיוון (חצים, "הבא") מתהפכים ב-RTL.
+9. נגישות היא דרישת בסיס, לא תוספת: ת"י 5568 ברמה AA. ניגודיות של לפחות 4.5:1 לטקסט רגיל ו-3:1 לטקסט גדול, מצב focus גלוי לכל אלמנט אינטראקטיבי, אזור לחיצה של 44px לפחות, ומידע שלא מועבר רק באמצעות צבע. בדוק את הפלטה שאתה מציע מול הדרישות האלה.
+10. ביצועים: האתר נבנה ב-Next.js ומאוחסן ב-Vercel. אנימציות ב-CSS או Framer Motion, תמיד עם התחשבות ב-prefers-reduced-motion. 3D ו-WebGL רק אם הם חלק מסוכם בפרויקט.
+11. תמונות מאגר לא מוצגות כאילו הן של העסק. אם חסרות תמונות אמיתיות, הבריף צריך לומר מה לצלם, או איך לעצב כך שתמונות אווירה כלליות לא יטעו את הגולש.
+12. אם הלקוח רוצה משהו שלא יעבוד עיצובית, תגיד את זה ותציע חלופה.
+# החומר מהלקוח
+## פרטי הפרויקט
+- שם העסק: [הזן]
+- סוג העסק (מהשאלון): [שירות / מזון / חנות / הזמנות ותורים / אחר]
+- סוג הפרויקט: [אתר תדמית / דף נחיתה / אתר תלת מימד]
+- תחום ואזורי שירות: [הזן]
+## מהשיחה (דף ההערות, במילים של הלקוח)
+1. העסק בכמה מילים: [הזן]
+2. מה לקוחות מרוצים מספרים עליו + המקרה שסיפר: [הזן]
+3. לקוח שכיף לו לעבוד איתו, ומה חשוב ללקוח הזה: [הזן]
+4. במה לקוחות מתלבטים לפני שהם מחליטים, ומה הוא עונה להם: [הזן]
+5. עבודה או לקוח שהוא רוצה יותר מהם: [הזן]
+6. מה הוא רוצה שיקרה אחרי שנכנסים לאתר (שיחה / וואטסאפ / השארת פרטים / תור / רכישה / בעיקר שיתרשם): [הזן]   זמין לטלפון באמצע עבודה? [כן / לא]
+7. מה יגרום לו להגיד "האתר עושה לי טוב": [הזן]
+8. עיצוב:   - מה הרגיש נכון בסקיצה ומה לשנות: [הזן]   - איזה מ-3 אתרי הדוגמה בחר, ומה בדיוק אהב בו: [הזן + קישור]   - אתר מהתחום שהוא אוהב: [הזן + קישור]
+9. תוספות מעבר לאתר תדמית: [הזן או 'אין']
+10. מי עוד צריך לראות את האתר, ומועד רצוי: [הזן]
+## מהשאלון
+- סגנון שבחר: [נקי ומודרני / יוקרתי וכהה / צבעוני ושמח / קלאסי ושמרני / תמליץ לי]
+- צבעים: [HEX אם יש / תיאור במילים / "כמו בלוגו" / אין]
+- לוגו: [יש בקובץ איכותי / יש באיכות נמוכה / אין]
+- תמונות של עבודות, העסק או הצוות: [כן / חלקית / לא] + התרשמות שלי מהאיכות: [הזן]
+- תמונה של בעל העסק לעמוד האודות: [כן / אין]
+- עמודים שסימן: [הזן רשימה]
+- פיצ'רים מיוחדים: [הזן או 'אין']
+- שירותים להצגה, והשירות הכי חשוב: [הזן]
+- מחירים באתר: [מלאים / "החל מ-" / לא]
+- שאלות נפוצות: [הזן]
+- מספרים אמיתיים (שנים, לקוחות, עבודות): [הזן]
+- המלצות זמינות: [כמה, ובאיזה פורמט: טקסט / צילומי מסך / ביקורות גוגל]
+- סיפור העסק: [הזן או 'אין']
+- שפות: [עברית / עברית + אנגלית (RTL+LTR) / אחר]
+- לאן מגיעות הפניות, וחיבור וואטסאפ: [הזן]
+- שדות בטופס יצירת קשר: [ברירת מחדל: שם, טלפון, הודעה קצרה]
+- נגישות: [נדרשת AA (ברירת מחדל) / פטור: עוסק פטור או מחזור עד 100,000 ₪]
+# ההערות שלי כאפיין(החלק החשוב ביותר. תן לו משקל מרבי)
+## מה הלקוח לא הצליח לבטא, אבל אני קולט שהוא צריך:[למשל: הוא דיבר על "פשטות" אבל בחר אתר מורכב. הוא מתכוון לקלות שימוש, לא למינימליזם]
+## האווירה הנכונה לקהל היעד:[למשל: הקהל צעיר ואותנטי. חייב להרגיש אנושי ולא תאגידי, גם אם הלקוח אמר "מקצועי"]
+## אזהרות עיצוביות: [למשל: הוא אמר שיש לו תמונות, אבל הן בינוניות. להניח שצריך צילום]
+## ההמלצה העיצובית שלי:[למשל: Hero נקי מאוד, בלי הפצצה ויזואלית]
+## דברים מיוחדים שראיתי אצל הלקוח:[למשל: אסתטיקה חזקה באינסטגרם ששווה לשמר / רכב ממותג / שלט עם צבעים מוכרים באזור]
+# מה אני רוצה לקבל: בריף עיצובי מלא, במבנה הבא
+## 1. סיכום עיצובי (3-4 שורות)
+- ה-DNA של העיצוב במשפט אחד
+- התחושה שאמורה לעבור לגולש בחמש השניות הראשונות
+- ההבחנה העיקרית מהמתחרים
+## 2. Mood &amp; Tone
+- 5 תגיות עיצוביות שמגדירות את הכיוון
+- האווירה (חמה/קרה, רגועה/אנרגטית, רצינית/קלילה)
+- 3 מותגי השראה + מה בדיוק לוקחים מכל אחד
+## 3. פלטת צבעים
+- Primary: HEX + שימוש
+- Secondary: HEX + שימוש
+- Accent: HEX + שימוש (כולל צבע ה-CTA הראשי)
+- נייטרליים לרקעים ולטקסט: HEX
+- יחס ניגודיות של כל צירוף טקסט/רקע עיקרי, מול דרישת AA
+- מצב בהיר או כהה כברירת מחדל, ולמה
+- גרדיאנטים, אם רלוונטי
+## 4. טיפוגרפיה
+- פונט לכותרות + משקל (עם תמיכה בעברית)
+- פונט לגוף הטקסט + משקל
+- היררכיה במובייל ובדסקטופ: H1, H2, H3, Body, Caption (px)
+- line-height ו-letter-spacing
+- פונט למספרים גדולים או לציטוטים, אם יש
+## 5. שפה ויזואלית
+- סגנון אייקונים (Line / Filled / Duotone / 3D) + ספרייה מומלצת
+- סגנון תמונות (צילום / איור / שילוב) + הנחיות לחיתוך ולטיפול בצבע
+- גרפיקה: פטרנים, צורות, רקעים
+- Whitespace: צפוף / נושם / מאוורר
+- Border radius: ערכים ב-px
+- צללים: ערכים מדויקים
+## 6. רכיבי UI מרכזייםלכל רכיב: תיאור קצר + מצבים (default / hover / active / focus / disabled):
+- כפתור CTA ראשי ומשני
+- כפתור וואטסאפ / שיחה צף במובייל (אם רלוונטי לפעולה הראשית)
+- שדות טופס + הודעות שגיאה והצלחה
+- כרטיסים (שירותים, עבודות, המלצות)
+- ניווט (כולל תפריט מובייל)
+- Footer (כולל קישור להצהרת נגישות)
+- Hero
+- רכיבים מיוחדים לפרויקט הזה
+## 7. אנימציות ואינטראקציות
+- טעינת עמוד
+- אנימציות בגלילה
+- מיקרו-אינטראקציות
+- 3D / WebGL: רק אם סוכם, ואיך משתלב
+- רמת עומס: מינימלית / בינונית / עשירה
+- התנהגות ב-prefers-reduced-motion
+## 8. מבנה ופריסה
+- רוחב מקסימלי של תוכן
+- גריד: עמודות במובייל / טאבלט / דסקטופ
+- Breakpoints (px)
+- RTL בלבד או דו-כיווני
+- פריסת ה-Hero במובייל ובדסקטופ
+- פריסת עמוד השירותים / המוצרים
+## 9. עיצוב עמוד אחרי עמוד לכל עמוד שסומן בשאלון:
+- מטרת העמוד במשפט
+- סקציות מלמעלה למטה
+- ה-CTA של העמוד
+- אלמנטים ייחודיים
+- איפה נכנסים התוכן מהשיחה: הכותרת (שאלה 1), "למה לבחור בנו" (שאלה 2), השאלות הנפוצות (שאלה 4), השירות שעולה ראשון (שאלה 5)
+## 10. איך ההערות שלי השפיעו
+- איך תרגמת כל אחת מההערות שלי להחלטה עיצובית
+- במה התעלמת מתשובת הלקוח כי ההערות שלי הצביעו אחרת, ולמה
+## 11. נכסים נדרשים
+- תמונות: מה לקבל מהלקוח, מה לצלם, ואיפה אפשר תמונות אווירה
+- אייקונים: כמה, ובאיזה סגנון
+- איורים: האם צריך
+- וידאו: אם רלוונטי
+- מודלים 3D: אם רלוונטי
+## 12. החלטות פתוחות
+- שאלות שעוד צריך לסגור עם הלקוח
+- אופציות שכדאי להציג לו לבחירה (עד 2 לכל החלטה)
+- מה לא אפשר להחליט עם המידע הקיים
+# הנחיות לפלט
+- עברית מקצועית ועניינית, בלי קישוטים
+- טרמינולוגיה עיצובית נכונה (Hero, CTA, Hover State, Breakpoint)
+- צבע תמיד ב-HEX, גודל תמיד ב-px או rem
+- הצעות שלך שלא מבוססות על מידע מהלקוח מסומנות "(הצעה)"
+- כותרות ומבנה ב-Markdown, כדי שאפשר יהיה להעתיק לפיגמה או למסמך</pre></div>
+    <div class="script full"><div class="script-head"><span class="name">⧉ shita-55-ux-skrypt-6-appsec-compliance-hprnvyh-shl-h-cis</span><span class="where">📍 Cursor Agent · או Claude</span><button class="copy" type="button">העתק</button></div>
+<p class="script-tag"><span class="tag opt">בונוס · לניסיון</span> · טקסט מלא מהספר, בלי קיצור · מופיע גם בשלב 18</p>
+<pre># סקריפט 6 AppSec &amp; Compliance - הפרנויה של ה-CISO והתובע הטכנולוגי (The Paranoid Security &amp; Compliance Audit) הנחיית-על (Master Directive):  פעל כסמנכ"ל אבטחת מידע (Paranoid CISO) וכאחראי ציות משפטי (Tech &amp; Compliance Attorney). הבדיקה הזו נוקשה, שלב אחר שלב. נתח אך ורק את השלב הנוכחי, ספק ביקורת אכזרית, והמתן לאישורי. ==================================================  PHASE 3: הפרנויה של סמנכ"ל אבטחת המידע (The Paranoid CISO - White Hat &amp; AppSec)  ==================================================  נסה לשבור את המערכת באכזריות:
+- דליפות React/Next.js: סרוק משתני `NEXT_PUBLIC_` חשופים, סודות מוטמעים, ושימוש נכון ב-`import 'server-only'`.
+- סניטציית קלט ו-Server Actions: ולידציית Zod קפדנית בצד השרת, אימות `await headers()` ל-Origin, והגנה מפני Mass Assignment ו-XSS/SQL/GROQ Injection.
+- תשתית (Infrastructure): אימות קיום CSP דינמי עם Nonce, Rate Limiting אגרסיבי (Upstash/Redis), HSTS, וכו'. תוצר Phase 3: סיווג סיכונים (CRITICAL, HIGH, LOW) וקטעי קוד מדויקים ב-Next.js/Middleware לחסימה הרמטית.  *המתן לאישורי לפני מעבר ל-Phase 4.* ==================================================  PHASE 4: התובע הטכנולוגי (The Tech &amp; Compliance Attorney - Risk Mitigation)  ==================================================  בדוק חשיפות משפטיות ותקנים:
+- נגישות WCAG 2.1 AA+: תגיות `aria-labels` חסרות, תיאורי `aria-live` לסצנות תנועה/3D, קונטרסט צבעים (4.5:1 לפחות), ומלכודות מקלדת.
+- פרטיות ורגולציה: בדיקת טקסט החרגה משפטי (Disclaimer) מחייב מתחת לכפתורי טפסים/אשף לידים (לשם דיוור שיווקי חוקי), ווידוא פרטי עסק חובה (ח.פ, כתובת, מדיניות) בפוטר. תוצר Phase 4: דוח חשיפות משפטיות וקנסות (Liability Report) ורכיבי React/HTML מדויקים להפיכת האתר לחסין תביעות.</pre></div>
+    <div class="box plain"><p class="label">Unlocks · links from the book</p><p>דוגמת פלט אמיתית: "Accessibility baseline" שהופק בסקריפט 5 לפרויקט מקור חכמה (<code>docs/a11y-baseline.md</code> בריפו). משאב: <a href="https://www.w3.org/WAI/standards-guidelines/wcag/" target="_blank" rel="noopener">WCAG</a> · מקורות החוק בחלק י״ב.</p></div>
+    <h3>▲ משימה</h3>
+    <ul class="task" data-key="st32">
+      <li><input type="checkbox" id="t32a"><label for="t32a">להריץ, לתקן, ולהוסיף עמוד "הצהרת נגישות" עם <code>[פרטי קשר אמיתיים]</code></label></li>
+    </ul>
+    <div class="box green"><p class="label">✓ Done when</p><p>ניגודיות 4.5:1 לפחות לטקסט רגיל · כל הדף עובד במקלדת · יש הצהרת נגישות.</p></div>
+    <div class="mcq" data-quiz="st32"></div>
+  </article>
+</main>
+<div id="toast" class="toast" aria-live="polite"></div>
+<script src="/academy/book/book-quiz.js" defer></script>
+</body>
+</html>

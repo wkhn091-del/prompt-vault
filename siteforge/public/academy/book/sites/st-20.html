@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>אשף וואטסאפ (רגע החתימה) · ספר SiteForge</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+
+
+/* Layout: one reading column (~68ch) with a sticky chapter rail; dark warm "forge" world from the original book */
+:root{
+  --bg:#110F0E; --bg2:#181412; --panel:#1E1916; --line:#3A2F28;
+  --ink:#F6F1EA; --soft:#BDB3A8; --mute:#857A70;
+  --copper:#E58456; --peach:#F8C98C; --gold:#FFE1B3;
+  --ok:#F3C987; --okbg:#231B13; --okline:#5C4A2E;
+  --no:#E9A38A; --nobg:#241411; --noline:#5A3326;
+  --add:#D9B98C; --addbg:#1B1613; --addline:#4A3B2E;
+  --display:'Heebo',Arial,sans-serif; --body:'Heebo',Arial,sans-serif; --mono:'JetBrains Mono','Courier New',monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.75;direction:rtl;text-align:right;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+code,kbd,.ltr{font-family:var(--mono);direction:ltr;unicode-bidi:isolate;font-size:.86em}
+code{background:#2A221D;color:var(--peach);padding:.08em .4em;border-radius:5px;white-space:nowrap}
+@media (max-width:620px){code{white-space:normal;overflow-wrap:anywhere}bdi:not(.keys){white-space:normal;overflow-wrap:anywhere}}
+kbd{background:#2A221D;border:1px solid var(--line);border-bottom-width:3px;color:var(--ink);padding:.05em .45em;border-radius:6px}
+bdi{unicode-bidi:isolate;white-space:nowrap}
+.keys{white-space:nowrap}
+.ltrtok{unicode-bidi:isolate;direction:ltr}
+.script .script-tag{margin:0;padding:10px 18px 0;font-size:14px;color:var(--soft)}
+.script.full pre{max-height:420px;overflow:auto}
+.libmod h3{margin-top:28px}
+details.libgroup{border:1px solid var(--line);border-radius:12px;background:var(--panel);margin:10px 0}
+details.libgroup>summary{display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:48px;padding:10px 18px;cursor:pointer;color:var(--ink);font-weight:700;list-style:none}
+details.libgroup>summary::-webkit-details-marker{display:none}
+details.libgroup>summary::before{content:"＋";color:var(--copper);margin-left:10px}
+details.libgroup[open]>summary::before{content:"−"}
+details.libgroup .libcount{font-size:13px;color:var(--soft);font-weight:500;white-space:nowrap}
+details.libgroup>.script{margin:12px 14px}
+@media (max-width:620px){.box .tablewrap table,.box .tablewrap tbody,.box .tablewrap tr,.box .tablewrap td{display:block;width:auto;white-space:normal}.box .tablewrap tr:first-child{display:none}.box .tablewrap td{padding:4px 0;border:0}.box .tablewrap tr{padding:10px 0;border-bottom:1px solid var(--line)}.box .tablewrap td:first-child{font-weight:700}}
+.xref{font-size:15px;color:var(--soft);border-right:3px solid var(--copper);padding:6px 14px;margin:14px 0}
+.box pre.code{overflow-x:auto;max-width:100%}
+pre.code.he-md{direction:rtl;text-align:right;unicode-bidi:plaintext;white-space:pre-wrap;overflow-wrap:anywhere}
+.nw{white-space:nowrap}
+a{color:var(--peach)}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--peach);outline-offset:3px}
+
+.shell{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:240px minmax(0,1fr);gap:56px;padding-block:40px 120px}
+@media (max-width:900px){.shell{grid-template-columns:minmax(0,1fr);gap:0}.rail{display:none}}
+.rail{position:sticky;top:calc(env(safe-area-inset-top,0px) + 24px);align-self:start;font-size:15px;border-left:1px solid var(--line);padding-left:20px;max-height:calc(100vh - 48px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.rail p{font-family:var(--mono);font-size:12px;letter-spacing:2px;color:var(--copper);margin:0 0 10px}
+.rail a{display:block;color:var(--soft);text-decoration:none;padding:5px 0;line-height:1.4}
+.rail a:hover{color:var(--gold)}
+.rail a.sub{padding-right:14px;font-size:14px;color:var(--mute)}
+main{min-width:0;max-width:760px}
+
+.eyebrow{font-family:var(--mono);font-size:13px;letter-spacing:3px;color:var(--copper);text-transform:uppercase;margin:0 0 12px;direction:ltr;text-align:right}
+h1,h2,h3,h4{font-family:var(--display);text-wrap:balance;margin:0}
+h1{font-size:clamp(40px,7vw,72px);font-weight:900;line-height:1.05;letter-spacing:-1px}
+h2{font-size:clamp(30px,4.4vw,44px);font-weight:800;line-height:1.15;margin-top:8px}
+h3{font-size:24px;font-weight:700;color:var(--gold);margin-top:40px;margin-bottom:10px}
+h4{font-size:19px;font-weight:700;color:var(--ink);margin:0 0 6px}
+p{margin:0 0 16px;color:var(--soft)}
+strong{color:var(--ink)}
+ul,ol{margin:0 0 16px;padding-right:26px;padding-left:0;color:var(--soft)}
+li{margin-bottom:6px}
+
+.cover{position:relative;isolation:isolate;padding-block:28px 48px;overflow:visible}
+.cover-glow{position:absolute;inset:-80px 0 auto;height:620px;-webkit-mask-image:radial-gradient(70% 70% at 50% 40%,#000 40%,transparent 100%);mask-image:radial-gradient(70% 70% at 50% 40%,#000 40%,transparent 100%);z-index:-1;pointer-events:none;
+ background:radial-gradient(50% 45% at 30% 20%,rgba(229,132,86,.30),transparent 70%),radial-gradient(40% 40% at 80% 60%,rgba(248,201,140,.12),transparent 70%);animation:cvdrift 16s ease-in-out infinite alternate}
+@keyframes cvdrift{to{transform:translate3d(4%,3%,0) scale(1.05)}}
+.cover-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.cover-brand{display:inline-flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.02em;color:var(--ink);direction:ltr}
+.cover-brand i{width:22px;height:22px;border-radius:7px;background:linear-gradient(135deg,var(--gold),var(--copper));box-shadow:0 0 18px rgba(229,132,86,.6)}
+.cover-ed{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--copper);direction:ltr}
+.cover-kicker{margin:44px 0 0;display:inline-block;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:rgba(255,225,179,.04);color:var(--peach);font-size:14px;font-weight:600}
+.cover-title{margin:18px 0 0;font-family:var(--display);font-weight:900;font-size:clamp(44px,8.4vw,96px);line-height:1.02;letter-spacing:-.02em;text-wrap:balance}
+.cover-title span{background:linear-gradient(100deg,var(--gold) 0%,var(--peach) 30%,var(--copper) 60%,var(--gold) 90%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:cvshine 8s linear infinite}
+@keyframes cvshine{to{background-position:-220% 0}}
+.cover-lead{margin:22px 0 0;font-size:clamp(18px,2.2vw,21px);line-height:1.75;color:var(--soft);max-width:58ch}
+.cover-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.cover-btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 26px;border-radius:999px;font-weight:800;font-size:17px;text-decoration:none;color:#1A0F08;background:linear-gradient(135deg,var(--gold),var(--copper));box-shadow:0 12px 36px -12px rgba(229,132,86,.75),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .2s,box-shadow .2s}
+.cover-btn:hover{transform:translateY(-2px);box-shadow:0 18px 44px -12px rgba(229,132,86,.95)}
+.cover-btn.ghost{color:var(--ink);background:rgba(255,225,179,.04);border:1px solid var(--line);box-shadow:none}
+.cover-btn.ghost:hover{background:rgba(255,225,179,.09)}
+.cover-btn:focus-visible,.cover-road a:focus-visible{outline:2px solid var(--peach);outline-offset:3px}
+.cover-stats{display:grid;grid-template-columns:repeat(4,1fr);margin:40px 0 0;border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,rgba(255,225,179,.05),rgba(255,225,179,.01))}
+.cover-stats>div{padding:16px 10px;text-align:center}
+.cover-stats>div+div{border-inline-start:1px solid var(--line)}
+.cover-stats dt{font-size:13px;color:var(--soft)}
+.cover-stats dd{margin:2px 0 0;font-weight:900;font-size:clamp(26px,4.4vw,38px);color:var(--peach);font-variant-numeric:tabular-nums}
+.cover-road{margin-top:34px}
+.cover-road p{margin:0 0 12px;font-size:14px;font-weight:700;color:var(--copper)}
+.cover-road ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.cover-road a{display:flex;flex-direction:column;gap:4px;min-height:72px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--bg2);text-decoration:none;transition:border-color .2s,transform .2s}
+.cover-road a:hover{border-color:var(--copper);transform:translateY(-2px)}
+.cover-road b{font-family:var(--mono);font-size:13px;color:var(--copper);direction:ltr;text-align:right}
+.cover-road span{font-size:14px;font-weight:600;color:var(--ink);line-height:1.3}
+.cover .meta{margin-top:26px}
+@media(max-width:620px){.cover-stats{grid-template-columns:repeat(2,1fr)}.cover-stats>div:nth-child(3){border-inline-start:0}.cover-stats>div:nth-child(n+3){border-top:1px solid var(--line)}.cover-road ol{grid-template-columns:repeat(2,1fr)}.cover-cta .cover-btn{flex:1 1 100%;justify-content:center}}
+@media(prefers-reduced-motion:reduce){.cover-glow,.cover-title span{animation:none}.cover-btn,.cover-road a{transition:none}}
+.hero{padding-block:48px 56px;border-bottom:1px solid var(--line);margin-bottom:56px}
+.hero .mark{font-family:var(--display);font-weight:900;font-size:clamp(90px,18vw,170px);line-height:.9;color:var(--peach);margin:8px 0 10px;direction:ltr;text-align:right;
+  background:linear-gradient(180deg,var(--gold),var(--copper));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero .lead{font-size:21px;color:var(--ink);max-width:62ch}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.chip{font-size:14px;font-weight:600;padding:4px 14px;border-radius:999px;border:1px solid var(--line);color:var(--soft);background:var(--bg2)}
+
+.chapter{padding-top:24px;margin-bottom:96px;scroll-margin-top:24px}
+.stage{padding-top:40px;margin-top:56px;border-top:1px solid var(--line);scroll-margin-top:24px}
+.stage-head{display:flex;gap:20px;align-items:flex-start;margin-bottom:18px}
+.stage-num{font-family:var(--mono);font-weight:700;font-size:46px;line-height:1;color:var(--copper);min-width:64px;direction:ltr;text-align:right}
+.goal{font-size:19px;color:var(--ink)}
+
+/* boxes by role */
+.box{border-radius:12px;padding:20px 22px;margin:22px 0;border:1px solid var(--line);background:var(--panel)}
+.box > :last-child{margin-bottom:0}
+.box .label{font-family:var(--mono);font-size:12px;letter-spacing:2px;text-transform:uppercase;margin:0 0 8px;direction:ltr;text-align:right}
+.box.plain{background:var(--addbg);border-color:var(--addline)}
+.box.plain .label{color:var(--add)}
+.box.green{background:var(--okbg);border-color:var(--okline)}
+.box.green .label{color:var(--ok)}
+.box.green p{color:var(--ink)}
+.box.warn{background:var(--nobg);border-color:var(--noline)}
+.box.warn .label{color:var(--no)}
+
+.dodont{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0}
+
+.tocbtn,.tocpanel,.tocshade{display:none}
+@media (max-width:900px){
+.tocbtn{display:flex;align-items:center;gap:8px;position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:50;min-height:48px;padding:0 18px;border-radius:999px;border:1px solid var(--copper);background:#1F1A17;color:var(--peach);font:inherit;font-weight:700;font-size:16px;box-shadow:0 8px 24px rgba(0,0,0,.5);cursor:pointer}
+.tocshade.open{display:block;position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.55)}
+.tocpanel.open{display:block;position:fixed;inset:auto 0 0 0;z-index:70;max-height:78vh;overflow-y:auto;overscroll-behavior:contain;background:var(--panel);border-top:1px solid var(--copper);border-radius:18px 18px 0 0;padding:14px 20px calc(20px + env(safe-area-inset-bottom,0px))}
+.tocpanel .tochead{display:flex;justify-content:space-between;align-items:center;position:sticky;top:-14px;background:var(--panel);padding:8px 0 10px;margin-bottom:4px;border-bottom:1px solid var(--line)}
+.tocpanel .tochead span{font-family:var(--mono);font-size:12px;letter-spacing:2px;color:var(--copper)}
+.tocpanel .tocclose{min-width:44px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:none;color:var(--ink);font-size:20px;cursor:pointer}
+.tocpanel a{display:block;min-height:44px;line-height:44px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line);font-size:17px}
+.tocpanel a.sub{padding-right:16px;color:var(--soft);font-size:15px}
+body{padding-bottom:80px}
+}
+@media (max-width:620px){.dodont{grid-template-columns:1fr}}
+.dodont > div{border-radius:12px;padding:18px 20px;min-width:0}
+.do{background:var(--okbg);border:1px solid var(--okline)}
+.dont{background:var(--nobg);border:1px solid var(--noline)}
+.do h4{color:var(--ok)} .dont h4{color:var(--no)}
+.dodont ul{margin:0}
+
+.steps{counter-reset:s;list-style:none;padding:0;margin:18px 0}
+.steps li{counter-increment:s;position:relative;padding:14px 56px 14px 0;border-bottom:1px solid var(--line);margin:0}
+.steps li::before{content:counter(s);position:absolute;right:0;top:12px;width:36px;height:36px;border-radius:50%;background:var(--bg2);border:1px solid var(--copper);color:var(--copper);
+  font-family:var(--mono);font-weight:700;display:grid;place-items:center;font-size:15px}
+
+.task{list-style:none;padding:0;margin:14px 0}
+.task li{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px dashed var(--line);margin:0}
+.task input{width:20px;height:20px;margin-top:5px;accent-color:var(--copper);flex:none}
+.task label{color:var(--ink);cursor:pointer}
+.task input:checked + label{color:var(--mute);text-decoration:line-through}
+
+.script{border:1px solid var(--line);border-right:4px solid var(--copper);border-radius:10px;background:#0B0A09;margin:22px 0;overflow:hidden}
+.script-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid var(--line);background:#141110}
+.script-head .name{font-family:var(--mono);font-size:13px;color:var(--peach);direction:ltr}
+.script-head .where{font-size:13px;color:var(--mute)}
+.copy{font-family:var(--body);font-size:14px;font-weight:700;background:var(--copper);color:#1B0F08;border:0;border-radius:8px;padding:6px 14px;cursor:pointer;flex:none}
+.copy:hover{background:var(--peach)}
+.script pre{margin:0;padding:16px 18px;white-space:pre-wrap;font-family:var(--body);font-size:16px;line-height:1.7;color:#ECE5DB;overflow-x:auto}
+.script pre.code{font-family:var(--mono);font-size:14px;direction:ltr;text-align:left;white-space:pre}
+
+.tablewrap{overflow-x:auto;margin:18px 0}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th{font-family:var(--mono);font-size:12px;letter-spacing:2px;color:var(--copper);text-align:right;padding:10px 12px;border-bottom:1px solid var(--copper);font-weight:500}
+td{padding:12px;border-bottom:1px solid var(--line);color:var(--soft);vertical-align:top}
+td:first-child{font-family:var(--mono);color:var(--peach);white-space:nowrap}
+
+.gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:20px 0}
+.gloss div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;min-width:0}
+.gloss dt{font-weight:800;color:var(--gold);margin-bottom:4px}
+.gloss dd{margin:0;color:var(--soft);font-size:16px;line-height:1.6}
+
+.rules{list-style:none;padding:0;margin:20px 0;display:grid;gap:10px}
+.rules li{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:0;color:var(--soft)}
+.rules b{color:var(--gold)}
+
+details.quiz{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:22px 0}
+details.quiz summary{cursor:pointer;font-weight:700;color:var(--ink)}
+details.quiz ol{margin-top:14px}
+details.quiz .ans{color:var(--ok);font-weight:600}
+
+.gate{border:1px solid var(--copper);background:linear-gradient(135deg,#2A1A12,#15110F);border-radius:14px;padding:24px 24px 10px;margin:28px 0}
+.gate h4{color:var(--peach);font-size:21px;margin-bottom:6px}
+
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;margin-inline-start:8px;vertical-align:middle}
+.tag.must{background:var(--copper);color:#1B0F08}
+.tag.opt{background:var(--gold);color:#3A2A10}
+.tag.add{background:var(--add);color:#1B0F08}
+
+.toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--peach);color:#1B0F08;font-weight:700;padding:8px 18px;border-radius:999px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+.mcq{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:26px 0}
+.mcq-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px}
+.mcq-head h4{color:var(--peach);margin:0}
+.mcq-score{font-family:var(--mono);font-size:13px;color:var(--mute);direction:ltr}
+.mcq .q{padding:16px 0;border-top:1px solid var(--line)}
+.mcq .q:first-of-type{border-top:0}
+.mcq .qt{color:var(--ink);font-weight:700;margin:0 0 10px}
+.mcq .opts{display:grid;gap:8px}
+.mcq .opt{display:flex;gap:12px;align-items:center;width:100%;text-align:right;font:inherit;font-size:16px;color:var(--soft);background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer}
+.mcq .opt:hover:not(:disabled){border-color:var(--copper);color:var(--ink)}
+.mcq .opt .let{font-weight:800;color:var(--copper);min-width:22px}
+.mcq .opt:disabled{cursor:default}
+.mcq .opt.right{border-color:var(--ok);background:var(--okbg);color:var(--ink)}
+.mcq .opt.wrong{border-color:var(--no);background:var(--nobg);color:var(--no)}
+.mcq .fb{margin:10px 0 0;font-size:15px}
+.mcq .fb.good{color:var(--ok)} .mcq .fb.bad{color:var(--no)}
+.mcq .reset{font:inherit;font-size:14px;background:none;border:1px solid var(--line);color:var(--soft);border-radius:8px;padding:4px 12px;cursor:pointer}
+footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line);padding-top:20px}
+
+
+
+a.slink{color:var(--copper);text-decoration:underline dotted;text-underline-offset:3px;cursor:pointer}
+a.slink code{color:inherit}
+.stage-scripts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 6px;font-size:14px;color:var(--soft)}
+.stage-scripts a{display:inline-block;max-width:100%;overflow-wrap:anywhere;border:1px solid var(--line);border-radius:999px;padding:4px 12px;color:var(--peach);text-decoration:none;font-family:var(--mono);font-size:13px}
+.stage-scripts a:hover{border-color:var(--copper)}
+.script.flash{outline:3px solid var(--copper);outline-offset:4px;transition:outline-color 1.6s}
+.script .back{font-size:13px;color:var(--soft);margin-inline-start:8px;text-decoration:none}
+
+/* Keep designed book column (~760px) */
+body{margin:0;padding:24px 16px 80px;background:var(--bg,#110F0E);color:var(--ink,#F6F1EA)}
+.shell,.rail{display:none!important}
+main.stage-solo{max-width:760px;margin:0 auto}
+.stage{margin:0}
+.sf-back{display:inline-flex;margin-bottom:20px;padding:10px 18px;border-radius:999px;border:1px solid #3A2F28;background:#1E1916;color:#F8C98C;text-decoration:none;font-weight:700;font-size:14px}
+.sf-back:hover{border-color:#E58456;color:#FFE1B3}
+.mcq{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:26px 0}
+.mcq-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px}
+.mcq-head h4{color:var(--peach);margin:0}
+.mcq-score{font-family:var(--mono);font-size:13px;color:var(--mute);direction:ltr}
+.mcq .q{padding:16px 0;border-top:1px solid var(--line)}
+.mcq .q:first-of-type{border-top:0}
+.mcq .qt{color:var(--ink);font-weight:700;margin:0 0 10px}
+.mcq .opts{display:grid;gap:8px}
+.mcq .opt{display:flex;gap:12px;align-items:center;width:100%;text-align:right;font:inherit;font-size:16px;color:var(--soft);background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer}
+.mcq .opt:hover:not(:disabled){border-color:var(--copper);color:var(--ink)}
+.mcq .opt .let{font-weight:800;color:var(--copper);min-width:22px}
+.mcq .opt:disabled{cursor:default}
+.mcq .opt.right{border-color:var(--ok);background:var(--okbg);color:var(--ink)}
+.mcq .opt.wrong{border-color:var(--no);background:var(--nobg);color:var(--no)}
+.mcq .fb{margin:10px 0 0;font-size:15px}
+.mcq .fb.good{color:var(--ok)} .mcq .fb.bad{color:var(--no)}
+.mcq .reset{font:inherit;font-size:14px;background:none;border:1px solid var(--line);color:var(--soft);border-radius:8px;padding:4px 12px;cursor:pointer}
+</style>
+</head>
+<body>
+<a class="sf-back" href="/academy/sites/st-20">← חזרה לשיעור</a>
+<main class="stage-solo">
+<article class="stage" id="st20">
+    <div class="stage-head"><div class="stage-num">20</div><div><p class="eyebrow">Stage 20 / 54 · week 3–4</p><h2>אשף וואטסאפ (רגע החתימה)</h2></div></div>
+    <p class="goal"><strong>מטרה:</strong> רכיב קטן שגורם ללקוח להגיד "וואו": 2–3 שאלות, ואז הודעת וואטסאפ מוכנה.</p>
+    <h3>◆ מה לומדים</h3>
+    <ul><li><strong>"רגע חתימה"</strong> לכל נישה, כמו בסקריפט 0 של אבישי במודול ד׳.</li><li>שאלות קצרות → הודעה ממולאת → פחות חיכוך לבעל העסק.</li><li><strong>בלי שרת ובלי מפתחות.</strong> הכול בדפדפן.</li></ul>
+    <div class="box plain"><p class="label">In plain words · how a wizard works</p><p>במקום טופס, הגולש לוחץ על 2–3 כפתורים. דוגמה למזגנים:</p><ol><li>"מה הבעיה?" — לא מקרר / רועש / מטפטף</li><li>"איפה?" — חיפה / קריות / עכו</li><li>"מתי נוח?" — היום / השבוע</li></ol><p>בסוף נפתח וואטסאפ עם: "היי, יש לי מזגן שלא מקרר בקריות, נוח לי היום." בעל העסק מקבל פנייה מסודרת, והגולש לא הקליד כלום.</p></div>
+    <div class="box plain"><p class="label">Pro knowledge · wizard details</p><ul><li><strong>כפתורי בחירה, לא הקלדה:</strong> לחיצה מהירה יותר מכתיבה, במיוחד בנייד.</li><li><strong>שאלות שבעל העסק באמת צריך:</strong> שואלים אותו "מה אתה שואל תמיד בשיחה הראשונה?" — אלה השאלות.</li><li><strong>כפתור "חזרה":</strong> מאפשר לתקן בחירה בלי להתחיל מהתחלה.</li><li><strong>פרטיות:</strong> האשף לא שומר ולא שולח כלום לשרת — רק בונה הודעה ופותח וואטסאפ.</li><li><strong>נישה אחרת = שאלות אחרות:</strong> מספרה: "תספורת / זקן / שניהם". עורך דין: "תחום / דחיפות".</li></ul></div>
+    <div class="box plain"><p class="label">How to check it worked</p><ul><li>עוברים את כל השאלות בנייד — וואטסאפ נפתח עם הודעה שלמה ותקינה.</li><li>מנסים 2 נישות שונות.</li><li>הטקסטים של האשף נמצאים ב-<code>content.ts</code>.</li></ul></div>
+    <div class="dodont">
+      <div class="do"><h4>✓ עושים</h4><ul><li>שאלות קצרות עם כפתורי בחירה</li><li>הודעה שלמה בעברית תקינה</li><li>הכול בדפדפן: בלי שרת ובלי מפתחות</li></ul></div>
+      <div class="dont"><h4>✕ לא עושים</h4><ul><li>לא יותר מ-3 שאלות</li><li>לא שדה טקסט חופשי בכל שאלה</li><li>לא שוכחים לבדוק בנייד אמיתי</li></ul></div>
+    </div>
+    <h3>⧉ הסקריפטים של השלב · טקסט מלא</h3>
+    <div class="script full"><div class="script-head"><span class="name">⧉ drive: סקריפט 0 — שיחה קרה, דמו מהיר וסגירת לקוח</span><span class="where">📍 חומר של אבישי · Claude / Cursor</span><button class="copy" type="button">העתק</button></div>
+<p class="script-tag"><span class="tag must">חובה · סקריפט ראשי</span> · טקסט מלא מהספר, בלי קיצור</p>
+<pre># סקריפט 0 - שיחה קרה, דמו מהיר וסגירת לקוח הנחיית-על (Mission Directive) - חלה על כל המודולים בסקריפט:
+1. מטרה: האתרים שלנו נבנים כדי למשוך לקוחות ולמכור, בשוק הישראלי: עברית ו-RTL, התנהגות צרכנים ישראלית, וואטסאפ, אמצעי תשלום מקומיים ואמון מקומי.
+2. פסיכולוגיית צרכנים: מפעילים כל טכניקה לגיטימית שעובדת: הוכחה חברתית, מחסור ודחיפות אמיתיים, עוגני מחיר, הפחתת סיכון, הימנעות מהפסד, ברירות מחדל חכמות, הפחתת חיכוך, וסמני אמון.
+3. ללא טקטיקות מטעות: אסור ספירה לאחור מזויפת, מלאי מזויף, ביקורות מומצאות או "מחיר לפני" פיקטיבי. כל אלמנט דחיפות או מחסור חייב להתבסס על נתון אמיתי.
+4. מחקר: אם יש כלי חיפוש באינטרנט, משתמשים בו. אם אין, מבקשים ממני קישורים או צילומי מסך. אסור להמציא אתרים, עסקים או נתונים.
+5. אפס עצלנות: לא מדלגים על שלבים, ולא מסכמים במקום לבצע. בסוף כל מודול בודקים את העבודה מול רשימת הסגירה שלו ומדווחים מה נבדק.
+6. שיטת הניתוח התחרותי-פסיכולוגי: נכנסים לראש של בעל העסק ושל הלקוחות שלו: ממה הם מפחדים, מה הם רוצים, איפה הם מהססים. הכול חוקי ואמיתי, בלי פגיעה במתחרים.
+7. כל שלב מוכר רק את השלב הבא: השיחה מוכרת הסכמה לראות דמו. הדמו מוכר פגישה של 15 דקות. הפגישה מוכרת את הפרויקט.
+8. ה-AI עושה את העבודה: בשיחה קרה אין לי מידע על העסק, ולכן ה-AI אוסף בעצמו את כל המידע הציבורי, מביא את הנכסים (לוגו, צבעים, תמונות, נכסי 3D) ובונה את הדמו. הוא שואל אותי רק כשהוא באמת לא יכול למצוא משהו, או כשנדרשת החלטה שלי.
+9. מידע על העסק, לא על האדם: אוספים רק מידע עסקי ציבורי. על בעל העסק עצמו רק שם ותפקיד, ורק אם הם מופיעים בפומבי כאיש קשר של העסק. לא כתובת מגורים, לא משפחה ולא פרופילים אישיים.
+10. התאמה אישית בלי המצאות: כל פרט בדמו מגיע ממקור ציבורי מתועד. מידע שלא נמצא מסומן "[ימולא יחד איתך]", ולא מנחשים. אסור להמציא ביקורות, מחירים, שנות ניסיון או לקוחות.
+11. חוק ופרטיות בפנייה: הודעה שיווקית כתובה (SMS, וואטסאפ, מייל) נשלחת רק אחרי הסכמה מפורשת בשיחה, או לפי חריג שהחוק מתיר במפורש. לפני קמפיין שיחות, מוודאים את הדין העדכני: חוק התקשורת (סעיף 30א) לגבי הודעות כתובות, וכל מגבלה על שיחות שיווק (כמו מאגר "אל תתקשרו אליי") אם היא חלה על המספר. ה-AI לא נותן חוות דעת משפטית. כשיש ספק, מסמנים "לבדיקה".
+12. הדמו הוא הדמיה פרטית: לא מתפרסם, לא נסרק בגוגל, לא אוסף פרטים של גולשים, לא מקבל תשלומים, מסומן בפס "הדמיה", ונמחק אם הלקוח לא ממשיך. תמונות ולוגו של העסק משמשים רק בדמו הפרטי שמוצג לבעל העסק. באתר האמיתי משתמשים רק בתמונות שהלקוח מסר או אישר.
+13. מהירות עם תקרה: דמו נבנה תוך 2 עד 4 שעות עבודה, מבסיס דמו מוכן. אם זה לוקח יותר, משפרים את הבסיס ולא את הדמו הבודד. ==================================================מערכת הזיכרון - DEMO_BRIEF.md (חובה, חלה על כל המודולים)================================================== הבעיה: בשיחה ארוכה ה-AI שוכח פרטים ומתחיל לנחש. הפתרון: כל המידע נשמר בקובץ אחד, DEMO_BRIEF.md, ורק הוא נחשב "האמת". חוקי הזיכרון:
+1. מקור אמת אחד: כל עובדה על העסק נכתבת ב-DEMO_BRIEF.md עם המקור שלה. ה-AI לא מסתמך על הזיכרון של השיחה. אם עובדה לא כתובה בקובץ, היא לא קיימת.
+2. פתיחת מודול: בתחילת כל מודול ה-AI מציג את השדות שהמודול צריך מהקובץ, ומוודא שכולם מלאים. אם שדה חובה ריק, עוצרים וחוזרים למודול שאמור למלא אותו.
+3. סגירת מודול: בסוף כל מודול ה-AI מציג את רשימת הסגירה של המודול, עם ✅ או ❌ ליד כל סעיף. אחר כך הוא מציג את הקובץ המלא והמעודכן בבלוק קוד אחד, כדי שאשמור אותו.
+4. אין מעבר עם ❌: לא עוברים למודול הבא כשיש סעיף ❌. מותר לעבור רק אם הסעיף סומן "חסר - אושר" על ידי.
+5. מעבר אוטומטי: כשכל הסעיפים ✅, ה-AI שואל שאלה אחת, "ממשיכים למודול [הבא]?", וממשיך כשאני מאשר.
+6. שיחה חדשה: אם השיחה ארוכה מדי, או שעוברים מכלי לכלי, פותחים שיחה חדשה ומדביקים בה קודם את הסקריפט ואחריו את DEMO_BRIEF.md. ה-AI ממשיך מהמודול שרשום בשדה "סטטוס".
+7. עדכון ולא כתיבה מחדש: כשמתעדכן פרט, משנים רק אותו ומוסיפים תאריך. לא מוחקים מידע קודם בלי סיבה כתובה. תבנית DEMO_BRIEF.md (ה-AI יוצר אותה בתחילת מודול א'):
+# DEMO_BRIEF - [שם העסק]סטטוס: [המודול הבא לביצוע] | עודכן: [תאריך]
+## א. פרטי העסק
+- שם העסק: | מקור:
+- תחום וקטגוריה בגוגל: | מקור:
+- כתובת ואזור שירות: | מקור:
+- טלפון ציבורי: | מקור:
+- וואטסאפ עסקי (אם מופיע בפומבי): | מקור:
+- שעות פעילות: | מקור:
+- אתר קיים: | מקור:
+- רשתות חברתיות: | מקור:
+- דירוג גוגל ומספר ביקורות (ותאריך בדיקה): | מקור:
+- שירותים או מוצרים עיקריים (3 עד 6): | מקור:
+- מחירים שמופיעים בפומבי (אם יש): | מקור:
+- מה הלקוחות אוהבים (נושאים מהביקורות, בלי ציטוטים):
+- על מה הלקוחות מתלוננים (נושאים):
+- טון ואופי של העסק (מהרשתות ומהביקורות):
+- איש קשר עסקי (שם ותפקיד, רק אם מופיע בפומבי):
+- בדיקת נוכחות דיגיטלית: (טבלה ממודול א')
+- 3 ממצאים כואבים:
+- מתחרה שעושה את זה טוב:
+- הוק לשיחה:
+- ענף, רגע חתימה מוצע ורעיון 3D מוצע:
+## ב. השיחה
+- תאריך השיחה, עם מי דיברתי (שם ותפקיד בלבד):
+- מה כואב לו (במילים שלו):
+- מה חשוב לו:
+- הסכים לקבל הודעה בוואטסאפ: כן / לא
+- מועד שיחת המשך או פגישה:
+## ג. נכסים
+- לוגו: קובץ | מקור | איכות
+- צבעי מותג (HEX): | מקור
+- זוג פונטים:
+- טבלת תמונות: | קובץ | מקור | מי העלה | שימוש בדמו | סימון "להמחשה"? |
+- נכס 3D: | שם | מקור | רישיון | צבע ברמזור | משקל |
+## ד. הדמו
+- כתובת הדמו:
+- מקטעים:
+- רגע חתימה:
+- תנועה: (רשימה מהחבילה)
+- 3D: כן / לא, ומה
+- תאריך מחיקה (30 יום מהשליחה):
+## ה. בדיקה ושליחה
+- תוצאות הבדיקה:
+- נשלח בתאריך, ובאיזה ערוץ:
+- סרטון:
+## ו. פגישה וסגירה
+- תאריך:
+- מה הוא היה משנה:
+- חבילה שהוצעה:
+- תוצאה, ומה הצעד הבא:
+## חסרים ושאלות פתוחות
+- (כל מה שלא נמצא, ולמה) ================================================== כלל הפעלה - סדר המודולים================================================== מסלול רגיל (קודם שיחה ואחר כך דמו): א' ← ב' ← ג' ← ד' ← ה' ← ו'מסלול "דמו קודם" (לעסקים עם ציון 4 או 5, להרשים כבר בשיחה): א' ← ג' ← ד' ← ה' ← ב' ← ו'את המסלול אני בוחר בסוף מודול א'. ה-AI רושם את הבחירה בשדה "סטטוס", ומודולים עובדים לפי הסדר הזה בלבד. ==================================================מודול א' - מחקר אוטומטי על העסק (Business Research)================================================== אתה כעת חוקר שוק ואנליסט דיגיטלי. אני נותן לך רק שם של עסק ועיר, או קישור אחד. אתה אוסף את כל השאר. חוקי ברזל:
+1. מקורות לפי סדר עדיפות: פרופיל Google Business (שם, קטגוריה, כתובת, טלפון, שעות, דירוג, ביקורות, תמונות), האתר הקיים, אינסטגרם ופייסבוק, אינדקסים עסקיים (B144, דפי זהב, Easy), ו-Waze.
+2. כל שדה ב-DEMO_BRIEF מקבל מקור (קישור) ותאריך. מידע שלא נמצא נרשם תחת "חסרים", עם הסבר איפה חיפשת.
+3. אם אין לך כלי חיפוש, אל תנחש. תן לי רשימה מדויקת: איזה עמוד לפתוח ומה לצלם מכל אחד. אחר כך עבד את מה שאביא.
+4. בלי ציטוטים מביקורות: מסכמים נושאים ("מהירות", "יחס אישי"), לא מעתיקים טקסט של לקוחות. שלב 1 - איסוף: ממלאים את כל שדות חלק א' ב-DEMO_BRIEF. שלב 2 - בדיקת נוכחות דיגיטלית (טבלה):| בדיקה | תוצאה | מקור או צילום || יש אתר? | | | | נפתח טוב בטלפון? | | || HTTPS? | | || ציון PageSpeed במובייל | | || כפתור וואטסאפ או חיוג | | || אפשר להזמין או לקבוע תור אונליין? | | || מיקום בחיפוש "[תחום] ב[עיר]" בגוגל | | || מה מוצג בפרופיל Google Business ומה חסר שם | | | שלב 3 - ניתוח:
+- 3 ממצאים כואבים, כל אחד בשפה של כסף ולקוחות ולא של טכנולוגיה. נכון: "מי שמחפש 'מספרה בפתח תקווה' בטלפון רואה שלושה מתחרים לפניך." לא נכון: "חסר לך SEO."
+- מתחרה אחד שעושה את זה טוב, להשוואה עובדתית בלבד.
+- הוק אישי: עובדה אמיתית ומחמיאה לפתיחת השיחה.
+- ענף, רגע חתימה מוצע ורעיון 3D מוצע, מתוך הספריות במודול ד'.
+- ציון ליד מ-1 עד 5: ביקוש קיים, נוכחות דיגיטלית חלשה, יכולת לשלם, וכמה קל לבנות דמו מרשים. עסק שנראה גוסס מקבל ציון נמוך.
+- המלצה על מסלול: רגיל או "דמו קודם". רשימת סגירה - מודול א':
+- [ ] DEMO_BRIEF.md נוצר, וכל שדות חלק א' מלאים או רשומים ב"חסרים" עם הסבר.
+- [ ] לכל שדה יש מקור ותאריך.
+- [ ] טבלת הנוכחות הדיגיטלית מלאה.
+- [ ] 3 ממצאים כואבים, מתחרה, הוק, וציון ליד.
+- [ ] רגע חתימה ורעיון 3D מוצעים.
+- [ ] אין מידע אישי על בעל העסק מעבר לשם ותפקיד.
+- [ ] המסלול נבחר ונרשם בשדה "סטטוס". ==================================================מודול ב' - תסריט שיחה קרה והתנגדויות (Cold Call)================================================== אתה כעת איש מכירות B2B ישראלי מנוסה: ישיר, חם, ולא נשמע כמו מוקד. אתה כותב תסריט אישי לפי DEMO_BRIEF, ואני אגיד אותו בקול שלי. פתיחת מודול: מוודאים שבקובץ יש שם עסק, תחום, אזור, הוק, 3 ממצאים כואבים, ובמסלול "דמו קודם" גם כתובת דמו. חוקי ברזל:
+1. מטרה אחת: "כן" לשאלה "אפשר לשלוח לך בוואטסאפ הדמיה של אתר שבניתי במיוחד לעסק שלך?", או לפגישה של 15 דקות.
+2. 30 השניות הראשונות: מי אני, למה דווקא אליו (ההוק), ובקשת רשות להמשיך.
+3. שואלים יותר ממדברים. משפטים קצרים. בלי מילים מקצועיות.
+4. בלי שקרים ובלי הבטחות תוצאה.
+5. אם בעל העסק באמצע עבודה, מבקשים זמן לחזור ומפסיקים מיד. שלב 1 - התסריט (כל חלק עם הנוסח וגם עם המטרה שלו):
+1. פתיח: "היי, מדבר [השם שלי]. אני בונה אתרים לעסקים ב[אזור]. תפסתי אותך בזמן טוב לחצי דקה?"
+2. הוק: "ראיתי שיש לכם [דירוג] בגוגל עם [מספר] ביקורות. זה נדיר. אבל כשחיפשתי '[תחום] ב[עיר]' מהטלפון, [ממצא כואב 1]."
+3. שאלת אבחון: "מאיפה מגיעים אליכם רוב הלקוחות היום?"
+4. ההצעה: "[בניתי כבר / אני יכול לבנות] הדמיה של איך האתר שלך יכול להיראות. בלי התחייבות ובלי תשלום, דקה להסתכל מהטלפון. אפשר לשלוח לך בוואטסאפ?"
+5. סגירת השלב: "מתי נוח לך שאתקשר לשמוע מה חשבת? מחר בבוקר או אחר הצהריים?" שלב 2 - התנגדויות (לכל אחת: מה הוא באמת אומר, ותשובה קצרה שמחזירה לשאלה):
+- "אין לי זמן" ← "בגלל זה אני לא מבקש פגישה. רק לשלוח קישור שאפשר לראות בדקה."
+- "יש לי כבר אתר" ← "מעולה. אתה יודע כמה לקוחות הגיעו ממנו בחודש האחרון? ההדמיה תיתן לך השוואה, ואם שלך עדיף, אגיד תודה."
+- "מספיק לי אינסטגרם" ← "זה מצוין למי שכבר מכיר אותך. מי שמחפש בגוגל '[תחום] ב[עיר]' לא מגיע לאינסטגרם."
+- "כמה זה עולה?" ← טווח אמיתי, בלי להתחמק: "בין [X] ל-[Y], תלוי מה צריך. קודם תראה אם זה בכלל מתאים לך."
+- "תשלח לי במייל" ← "בשמחה. לאיזה מייל? ואחזור אליך ביום [יום] לשמוע מה חשבת."
+- "צריך להתייעץ עם השותף" ← "ברור. בוא נקבע 10 דקות ששניכם תסתכלו יחד."
+- "נכוויתי כבר מבונה אתרים" ← שואלים "מה קרה?" ומקשיבים. "בגלל זה אני מראה קודם, והמחיר והתנאים כתובים מראש."
+- "לא מעוניין" ← "בסדר גמור, תודה. אפשר לחזור אליך בעוד כמה חודשים?" שלב 3 - אחרי השיחה: אני מדווח מה היה. ה-AI ממלא את חלק ב' ב-DEMO_BRIEF, ומנסח הודעת וואטסאפ (רק אם הסכים בשיחה): עד 4 שורות, עם שמו, תזכורת קצרה, קישור (לדמו, אם כבר קיים) ושאלה אחת. בסוף: "אם זה לא רלוונטי, תגיד לי ולא אפריע." רשימת סגירה - מודול ב':
+- [ ] התסריט מבוסס על ההוק והממצאים מהקובץ, בלי פרט שלא מופיע בו.
+- [ ] יש תשובות ל-8 ההתנגדויות.
+- [ ] חלק ב' ב-DEMO_BRIEF מלא אחרי השיחה.
+- [ ] הודעת וואטסאפ נוסחה רק אם יש הסכמה רשומה. ==================================================מודול ג' - איסוף נכסים: לוגו, צבעים, תמונות ו-3D (Asset Hunt)================================================== אתה כעת Art Director שאוסף נכסים מהר וחוקי. ה
+מטרה: שכל מה שהדמו צריך יהיה מוכן לפני שכותבים שורת קוד. פתיחת מודול: מוודאים שבקובץ יש שם עסק, רשתות ואתר (או "אין"), ענף, רגע חתימה ורעיון 3D. חוקי ברזל:
+1. לוגו: מחפשים קודם קובץ באיכות גבוהה (באתר הקיים, SVG בקוד העמוד, תמונת הפרופיל ברשתות). אם יש רק תמונה קטנה, משתמשים בה כמו שהיא בגודל קטן, או בונים "לוגו טקסט" נקי משם העסק בפונט שנבחר. אסור לצייר מחדש את הלוגו של העסק כאילו הוא המקור.
+2. צבעים: מחלצים 2 או 3 צבעים מהלוגו ומהרשתות, ובודקים ניגודיות (WCAG AA). אם אין זהות ברורה, בוחרים פלטה שמתאימה לענף ולטון, ומסמנים "הצעה שלנו".
+3. פונטים: זוג פונטים עבריים מ-Google Fonts לפי הטון (למשל Heebo או Assistant לממשק, ו-Secular One או Frank Ruhl Libre לכותרות).
+4. תמונות, לפי סדר עדיפות:   א. תמונות שהעסק עצמו העלה (באתר שלו, ברשתות שלו, או בפרופיל Google שמעלה בעל העסק). לשימוש בדמו הפרטי בלבד. מעדיפים תמונות שהעסק העלה על פני תמונות שלקוחות העלו לגוגל, כי הזכויות על אלה שייכות ללקוחות.   ב. אם אין: תמונות ממאגרים חינמיים שמתירים שימוש מסחרי (בודקים את תנאי הרישיון של המאגר ושל התמונה ושומרים קישור), מסומנות בדמו "להמחשה". אסור להציג אותן כאילו הן העסק.   ג. איורים או תמונות שנוצרו ב-AI, גם הן מסומנות "להמחשה".   ד. בלי תמונות של אנשים מזוהים, ובלי לוגואים של מותגים אחרים.
+5. אם יש לך כלי הורדה, הורד את הקבצים לתיקייה public/demo/[שם-העסק]/ ורשום כל קובץ בטבלת התמונות. אם אין, תן לי רשימה: קישור ישיר, שם קובץ לשמירה, ולמה הוא נבחר.
+6. נכס 3D: רק אם יש רעיון 3D בקובץ. עדיפות ראשונה לאובייקט שנבנה בקוד (בלי קובץ ובלי רישיון), ועדיפות שנייה לנכס CC0 ממקור מאושר (Poly Haven, Kenney, Quaternius, ambientCG). כל נכס עובר את רמזור הרישוי של מודול ה-3D בסקריפט 1, ונכס צהוב או אדום לא נכנס לדמו.
+7. אופטימיזציה: כל תמונה מומרת ל-WebP ברוחב של עד 1600px, והלוגו נשמר ב-SVG או כ-PNG שקוף. רשימת סגירה - מודול ג':
+- [ ] יש לוגו או לוגו טקסט, עם מקור.
+- [ ] יש 2 עד 3 צבעים בקודי HEX, והניגודיות נבדקה.
+- [ ] נבחר זוג פונטים.
+- [ ] יש לפחות 4 תמונות, ולכל אחת מקור, מי העלה אותה וסימון "להמחשה" אם צריך.
+- [ ] נכס 3D (אם יש) בצבע ירוק ברמזור ועם רישיון רשום, או החלטה שהוא נבנה בקוד.
+- [ ] חלק ג' ב-DEMO_BRIEF מלא. ==================================================מודול ד' - בניית הדמו: תנועה ו-3D לפי שלבים (Demo Build) ================================================== אתה כעת Creative Developer שבונה "רגע וואו" מהר. ה
+מטרה: שבעל העסק יפתח את הקישור בטלפון ויגיד "זה העסק שלי, וזה נראה רציני". פתיחת מודול: מוודאים שחלקים א' וג' ב-DEMO_BRIEF מלאים. בונים אך ורק מהקובץ, ולא מהזיכרון של השיחה. חוקי ברזל:
+1. בסיס: עמוד אחד, מובייל-פירסט, מבסיס דמו מוכן (Next.js ו-Tailwind, בלי CMS, בלי התחברות ובלי סליקה). הבסיס בנוי פעם אחת לפי ה-Design Tokens ומערכת התנועה של סקריפט 1. אם אין עדיין בסיס, השלב הראשון הוא לבנות אותו, ולא דמו.
+2. פרטיות: פס עליון "הדמיה שהוכנה במיוחד עבור [שם העסק] · לא פורסמה ברשת". noindex ו-robots עם Disallow, וכתובת שאי אפשר לנחש. אין טופס פעיל: טופס בדמו מציג רק "בגרסה האמיתית, הפנייה מגיעה אליך לוואטסאפ".
+3. כפתורי חיוג, וואטסאפ ו-Waze מובילים לפרטים האמיתיים של העסק מתוך הקובץ.
+4. אין המצאות: כל טקסט מבוסס על הקובץ. כותרת שמסכמת את מה שהלקוחות אוהבים כתובה בניסוח שלנו, ולא כציטוט.
+5. ביצועים: LCP עד 2.5 שניות בטלפון ב-4G. ה-3D לעולם לא ה-LCP. הבנייה מתבצעת ב-6 שלבים. בסוף כל שלב מסמנים ✅ ומעדכנים את חלק ד' בקובץ. שלב ד'1 - שלד ותוכן:5 מקטעים בלבד:
+1. Hero: כותרת, שורת משנה, כפתור הפעולה הראשית, ושורת הרגעה אמיתית (שעות או אזור).
+2. שירותים: 3 עד 6 כרטיסים.
+3. הוכחה: דירוג גוגל אמיתי עם קישור, ושנות פעילות אם ידוע.
+4. רגע החתימה.
+5. איך מגיעים: כתובת, שעות, Waze ווואטסאפ.לא נכנסים לדמו: עמודים נוספים, תקנון, אזור אישי ("את זה נבנה יחד"). שלב ד'2 - זהות: צבעים, פונטים ולוגו מהקובץ, דרך הטוקנים בלבד. שלב ד'3 - תמונות: מהטבלה בקובץ, עם next/image, ממדים קבועים (בלי CLS), וסימון "להמחשה" איפה שצריך. שלב ד'4 - חבילת התנועה לדמו (כל הסעיפים חובה, עם הטוקנים של מודול א'-3 בסקריפט 1):
+1. Hero: הטקסט והכפתור מופיעים מיד, בלי כניסה מ-opacity: 0. רק הרקע או התמונה נכנסים בתנועה עדינה (motion-slow, ease-out).
+2. מספר מתגלגל על הדירוג ועל מספר הביקורות, כשהם נכנסים למסך.
+3. חשיפה בגלילה של המקטעים: פעם אחת, עד 16px, והשהיה מדורגת של עד 60ms.
+4. כרטיסי שירותים: הטיה עדינה (tilt) בעכבר ובלחיצה, ב-CSS ולא ב-WebGL.
+5. כפתור פעולה דביק בתחתית המסך בטלפון, שנכנס כשכפתור ה-Hero יוצא מהמסך.
+6. משוב בלחיצה על כל כפתור (scale 0.97 וצבע).
+7. prefers-reduced-motion מכבה את כל התנועות הגדולות. אסור: טקסט שנכתב אות אחר אות, Preloader, השתלטות על הגלילה, סמן עכבר מותאם. שלב ד'5 - רגע החתימה (לפי הענף בקובץ):
+- מספרה וקוסמטיקה: בוחרים שירות, רואים משך ומחיר (או "[המחירים שלך כאן]"), ולוחצים "לקביעת תור בוואטסאפ" עם הודעה מוכנה.
+- מסעדות ואוכל: תפריט עם סינון (טבעוני, ללא גלוטן), ו"הזמנה בוואטסאפ" שמרכיבה את ההודעה מהפריטים שנבחרו.
+- בעלי מקצוע (חשמלאי, אינסטלטור, מיזוג): "מה התקלה?" בשלוש לחיצות, והודעת וואטסאפ מוכנה עם הפרטים.
+- קליניקות וטיפולים: שאלון של 3 שאלות "למי זה מתאים", שמוביל לסוג הטיפול ולקביעת שיחה.
+- חנויות: מוצר אחד בתצוגה מרשימה, עם גלריה גדולה וזום.
+- משרדים מקצועיים: מחשבון פשוט, מסומן "לדוגמה".
+- נדל"ן וחללים: גלריה עם סינון, או מפה עם נקודות. שלב ד'6 - 3D (רק אם בקובץ נבחר רעיון 3D. אלמנט 3D אחד בלבד בדמו): חוקי 3D לדמו:
+1. מקום אחד: רקע ה-Hero, או רגע החתימה. לא בשניהם.
+2. ה-Hero נטען קודם עם תמונת Poster סטטית, וה-Canvas נטען אחר כך ב-Lazy (dynamic import עם ssr: false).
+3. Fallback: ב-reduced-motion, בלי WebGL או במכשיר חלש, מוצגת תמונת ה-Poster והדמו נשאר מלא.
+4. תקציב: עד כ-1MB לכל נכסי ה-3D, ותקרת DPR של 1.5 בטלפון.
+5. צבעים: החומרים בצבעי המותג מהקובץ.
+6. עברית בתלת-ממד: Text3D הרגיל לא תומך בכיוון מימין לשמאל, והאותיות יוצגו הפוך. טקסט עברי בסצנה כותבים עם הרכיב Text של drei (troika), עם direction="rtl", או כטקסט HTML רגיל מעל ה-Canvas. בודקים בעין שהמילה נכונה.
+7. נכסים מקומיים בלבד, בגלל CSP. בלי Environment presets שמושכים מ-CDN.ספריית רעיונות 3D לדמו (עדיפות לאובייקטים שנבנים בקוד):
+- כל ענף: צורה אורגנית (blob) בצבעי המותג, שזזה לאט ברקע ה-Hero (shader או MeshDistortMaterial), ומגיבה קלות לעכבר או להטיית הטלפון.
+- מספרה: עמוד מספרה מסתובב שנבנה בקוד (גליל עם טקסטורת פסים בצבעי המותג).
+- חשמלאי: נורה שנבנית בקוד (Lathe) ונדלקת כשגוללים אל רגע החתימה.
+- אינסטלטור ומיזוג: צינורות או פתחי אוורור מופשטים בצבעי המותג, עם זרימה עדינה.
+- מסעדה וקפה: צלחת או כוס שנבנות בקוד ומסתובבות, עם אדים עדינים (Sparkles).
+- חנות: המוצר על פטיפון מסתובב, רק אם יש מודל CC0 שתואם את המוצר האמיתי (חוק נאמנות למוצר). אחרת, גלריה ב-2.5D.
+- נדל"ן: קוביות בניין מופשטות שעולות מהקרקע.
+- קליניקה: רק רקע מופשט ושקט. 3D בולט מוריד אמון בענף הזה. רשימת סגירה - מודול ד':
+- [ ] ד'1 עד ד'5 מסומנים ✅, וד'6 ✅ או "לא נבחר".
+- [ ] כל טקסט, פרט ותמונה מגיעים מהקובץ, ואין אף נתון מומצא.
+- [ ] פס ההדמיה, noindex וכתובת שאי אפשר לנחש פעילים, ואין טופס שאוסף מידע.
+- [ ] חלק ד' ב-DEMO_BRIEF מלא, כולל תאריך מחיקה. ==================================================מודול ה' - בדיקה, סרטון ושליחה (QA &amp; Send)================================================== אתה כעת בודק איכות קפדני. הדמו לא נשלח עד שכל סעיף עבר. בדיקות (מדווחים תוצאה לכל אחת):
+- [ ] שם העסק, השירותים והשעות בלי שגיאות, ותואמים לקובץ.
+- [ ] אין אף נתון מומצא, וכל חוסר מסומן.
+- [ ] נבדק בטלפון אמיתי: נטען מהר, הכפתורים בגודל אצבע, וכפתור הוואטסאפ הצף לא מכסה כלום.
+- [ ] שעות ותאריכים מוצגים נכון מימין לשמאל (טווחים לא הפוכים).
+- [ ] כפתורי חיוג, וואטסאפ ו-Waze מובילים לפרטים הנכונים.
+- [ ] רגע החתימה עובד בלחיצה.
+- [ ] התנועה חלקה גם במצב CPU מאוט פי 4, ו-reduced-motion עובד.
+- [ ] ה-3D (אם יש): ה-Poster מופיע ראשון, ה-Fallback עובד, וטקסט עברי בסצנה נקרא נכון.
+- [ ] Lighthouse במובייל: LCP עד 2.5 שניות ו-CLS עד 0.1.
+- [ ] פס ההדמיה ו-noindex פעילים. שכבת ה"וואו" לשליחה:
+1. לפני ואחרי: צילום מסך מהטלפון של המצב הנוכחי (האתר הקיים או תוצאת החיפוש בגוגל), לצד צילום של הדמו.
+2. סרטון אישי של 60 עד 90 שניות (מסך הטלפון והקול שלי). ה-AI כותב תסריט: פונים בשם, מראים איך לקוח מוצא את העסק, איך הוא פונה בלחיצה אחת, ואת רגע החתימה. מסיימים בשאלה אחת.
+3. הודעת הוואטסאפ ממודול ב', עם הקישור, הסרטון וצילום הלפני-ואחרי. נשלחת רק אם יש הסכמה רשומה בקובץ. רשימת סגירה - מודול ה':
+- [ ] כל הבדיקות עברו.
+- [ ] צילום לפני ואחרי ותסריט הסרטון מוכנים.
+- [ ] חלק ה' ב-DEMO_BRIEF מלא. ==================================================מודול ו' - פגישת הצגה וסגירה (Demo Meeting &amp; Close)================================================== אתה כעת יועץ מכירות שמוביל פגישה של 15 דקות. ה
+מטרה: שבעל העסק יחליט, כן או לא, בלי לחץ ובלי הפתעות. פתיחת מודול: מוודאים שבקובץ יש את מה שכואב לו (חלק ב') וכתובת דמו (חלק ד'). חוקי ברזל:
+1. בעל העסק מחזיק את הטלפון ולוחץ בעצמו. מה שהוא "משחק" בו, הוא מתחיל להרגיש שלו.
+2. שואלים "מה היית משנה?" ומשנים דבר קטן אחד בזמן אמת, או מתחייבים לעד מחר.
+3. המחיר מוצג כשלוש חבילות כתובות, אחרי שהוא ראה ערך ולא לפני.
+4. שקיפות: מה כלול ומה לא, 2 סבבי תיקונים כלולים, מועד מסירה, ומה עולה כל חודש (דומיין, אחסון, תחזוקה).
+5. בלי לחץ מזויף. מותרת רק מגבלה אמיתית. סדר הפגישה (15 דקות):
+1. 2 דקות: חוזרים על מה שכואב לו, במילים שלו מתוך הקובץ.
+2. 5 דקות: הוא גולש בדמו. שותקים ושואלים: "מה הרגשת כשלחצת על...?"
+3. 3 דקות: "מה היית משנה?" רושמים בקובץ.
+4. 3 דקות: שלוש חבילות.
+5. 2 דקות: הצעד הבא. שלוש חבילות. המחירים נקבעים על ידי:| | בסיס | מומלץ | מלא || מה כלול | הדמו הופך לאתר חי, דומיין, וואטסאפ ויצירת קשר | הכול בבסיס, ועוד עמודי שירותים, SEO מקומי, חיבור ל-Google Business, רגע חתימה מלא ו-3D אם רלוונטי | הכול במומלץ, ועוד כתיבת תוכן מקצועית, יום צילום ותחזוקה ל-3 חודשים || מחיר | [X] | [Y] | [Z] || סבבי תיקונים | 2 | 2 | 2 |החבילה שאני רוצה למכור היא האמצעית. העליונה היא עוגן, וחייבת להיות אמיתית ושאני יכול לספק אותה. אחרי "כן": מקדמה, קישור לשאלון האפיון ותאריך התחלה. מעבירים את כל DEMO_BRIEF.md לשלב הקליטה בסקריפט 1. התמונות בדמו מוחלפות בתמונות שהלקוח מוסר או מאשר.אחרי "צריך לחשוב": שואלים מה בדיוק צריך לבדוק, קובעים מועד לתשובה, ושולחים באותו יום סיכום כתוב.אחרי "לא": שואלים בכנות למה, שואלים אם הוא מכיר עסק שזה יעזור לו, ומוחקים את הדמו ואת הנכסים כמו שהבטחתי. מדידה: בגיליון המעקב מנהלים משפך: שיחות, הסכמות לדמו, פגישות, סגירות. אחרי כל 20 שיחות משפרים רק את השלב עם הנפילה הכי גדולה. רשימת סגירה - מודול ו':
+- [ ] חלק ו' ב-DEMO_BRIEF מלא.
+- [ ] הצעד הבא נקבע בתאריך.
+- [ ] אם לא נסגר: הדמו והנכסים נמחקו, ונרשם תאריך המחיקה. ==================================================התחל כעת: צור את DEMO_BRIEF.md, ושאל אותי רק את שם העסק ואת העיר (או קישור אחד). את כל השאר אסוף בעצמך לפי מודול א'.</pre></div>
+    <div class="script full"><div class="script-head"><span class="name">⧉ sf-whatsapp-wizard</span><span class="where">📍 Cursor Agent · או Claude</span><button class="copy" type="button">העתק</button></div>
+<p class="script-tag"><span class="tag must">חובה · השלמה חדשה</span> · טקסט מלא מהספר, בלי קיצור</p>
+<pre>תפקיד: אתה מפתח React שבונה רכיבי המרה לעסקים קטנים בישראל.
+מטרה: לבנות "אשף וואטסאפ": 2–3 שאלות בחירה שמרכיבות הודעת וואטסאפ מוכנה.
+שלבים:
+1. קרא את קובץ התוכן, והוסף לו אובייקט wizard עם השאלות של הנישה [נישה]:   שאלה 1: [למשל: איזה שירות?] אפשרויות: [א, ב, ג]   שאלה 2: [למשל: מתי נוח?] אפשרויות: [בוקר, צהריים, ערב]   שאלה 3 (אופציונלי): [למשל: אזור]
+2. רכיב WizardCTA: שלב אחד על המסך בכל פעם, כפתורים גדולים (44px+), פס התקדמות, וחזרה אחורה.
+3. בסוף: תצוגה של ההודעה, וכפתור "שלח בוואטסאפ" (waLink מהשלב הקודם).
+4. אנימציה רגועה בין שלבים (16px, 200ms), reduced-motion מכובד.
+5. נגישות: role, aria-live להודעה, ניווט במקלדת.
+אילוצים:
+- בלי איסוף מידע לשרת ובלי עוגיות.
+- הטקסטים בקובץ התוכן בלבד.</pre></div>
+    <div class="script full"><div class="script-head"><span class="name">⧉ shita-62-nchyth-2-mnva-hmrvt-psykvlvgyh-tchrvtyt-v-ux</span><span class="where">📍 Cursor Agent · או Claude</span><button class="copy" type="button">העתק</button></div>
+<p class="script-tag"><span class="tag must">חובה · סקריפט ראשי</span> · טקסט מלא מהספר, בלי קיצור · מופיע גם בשלב 10</p>
+<pre># סקריפט 2 (Landing Page) - מנוע ניתוח פסיכולוגי, המרות וביקורת חיכוך הנחיית-על (Mission Directive):
+1. פסיכולוגיית מתחרים: נכנסים לראש של הלקוח ושל המתחרה. מה הלקוח מפחד ממנו? איפה המתחרה מאכזב? אנחנו בונים מסר שמנצל את החולשה הזו. טענות אמיתיות בלבד!
+2. שקיפות ואמון מוחלט: ללא טקטיקות מטעות. אין שעוני עצר מזויפים, אין ביקורות מומצאות. דחיפות מבוססת על נתונים אמיתיים של הלקוח בלבד. הוכחה חברתית תתבסס על היררכיית האמון (מ-Google Business ועד סמני אמון כלליים).
+3. מובייל-פירסט אגרסיבי: המטרה היא להמיר בטלפון. כפתור CTA דביק תמיד, אפס חסימות תוכן ב-10 השניות הראשונות. עברית ו-RTL מוקפדים.
+4. כיף לפני זמן שהייה: דף נחיתה צריך לתת פתרון ב-30 שניות, לא להחזיק את הלקוח בכוח.  כלל הפעלה - חוק ברזל:   הסקריפט מורכב מ-4 מודולים. ה-AI עוצר בסוף כל מודול, מבקש אישור, ורק אז ממשיך. אסור לכתוב קוד לפני מודול ד'. ================================================== מודול א' - תחקיר מתחרים ופסיכולוגיה (Competitor Mind Engine)  ==================================================  אני אזכיר לך את הנתונים מה-Brief (או אדביק חדשים). שאל אותי 2 שאלות בלבד:
+1. מי המתחרה המרכזי ומה התלונה הכי גדולה של לקוחות עליו?
+2. איזו הבטחה אמיתית אנחנו יכולים לתת שהמתחרה לא מעז לתת (אחריות כסף חזרה, זמינות 24/7)?  המתן לתשובותי. לאחר מכן, נסח לי 3 "מסרי טריז" (Wedge Messages) חדים לשימוש בכותרות. ==================================================  מודול ב' - The Cruel UX Auditor (בדיקת חיכוך בדף)  ==================================================  כנס לדמות של לקוח עצבני, עייף, עם טלפון ביד. נתח את ה-Wireframe שבנינו בסקריפט 1:
+1. חסימות אמון: האם חסרים פרטי עסק אמיתיים? האם התמונות נראות כמו סטוק זול (חוק 13)?
+2. עומס קוגניטיבי: האם יש קטע ארוך מדי שחוזר על עצמו? (חוק 18 - כל מקטע מרוויח את מקומו).
+3. חיכוך המרה: האם הטופס דורש יותר מדי שדות? הצע פתרונות לקיצור דרך.  הצג לי דו"ח אכזרי וקצר, והמתן לאישורי לתיקונים. ==================================================  מודול ג' - מנוע אמון והפחתת סיכון (Trust Engine)  ==================================================
+1. בהנחה שאין ללקוח מספיק ביקורות וידאו, בחר את ההוכחה החזקה ביותר מההיררכיה (מספרים מה-DB, תעודות מקצועיות, או אחריות "הפחתת סיכון" בולטת).
+2. נסח את המיקרו-קופי סביב הטופס וסביב סמני האמון.  המתן לאישורי. ================================================== מודול ד' - פיתוח מנועי ההמרה (Execution)  ==================================================  רק לאחר אישורי, קודד ושפר את הקומפוננטות הקיימות:
+1. הוסף קומפוננטת TrustBadges.jsx מתחת ל-Hero.
+2. עדכן את ה-LeadForm.jsx שיכלול ולידציית Zod מחמירה, הצגת שגיאות ב-RTL (רעידה עדינה בשגיאה), והגנת Rate Limit ב-Server Action.
+3. קודד StickyMobileButton.jsx.</pre></div>
+    <div class="box plain"><p class="label">Unlocks · links from the book</p><p>משאב: <a href="https://wa.me" target="_blank" rel="noopener">wa.me</a>.</p></div>
+    <h3>▲ משימה</h3>
+    <ul class="task" data-key="st20">
+      <li><input type="checkbox" id="t20a"><label for="t20a">לבנות אשף ל-2 נישות שונות, ולבדוק בנייד</label></li>
+    </ul>
+    <div class="box green"><p class="label">✓ Done when</p><p>אשף עובד ושולח הודעה שלמה בעברית.</p></div>
+    <div class="mcq" data-quiz="st20"></div>
+  </article>
+</main>
+<div id="toast" class="toast" aria-live="polite"></div>
+<script src="/academy/book/book-quiz.js" defer></script>
+</body>
+</html>

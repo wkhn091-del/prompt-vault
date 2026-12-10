@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>סינון: הפרומפט שמציג את עצמו כלקוח · ספר SiteForge</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+
+
+/* Layout: one reading column (~68ch) with a sticky chapter rail; dark warm "forge" world from the original book */
+:root{
+  --bg:#110F0E; --bg2:#181412; --panel:#1E1916; --line:#3A2F28;
+  --ink:#F6F1EA; --soft:#BDB3A8; --mute:#857A70;
+  --copper:#E58456; --peach:#F8C98C; --gold:#FFE1B3;
+  --ok:#F3C987; --okbg:#231B13; --okline:#5C4A2E;
+  --no:#E9A38A; --nobg:#241411; --noline:#5A3326;
+  --add:#D9B98C; --addbg:#1B1613; --addline:#4A3B2E;
+  --display:'Heebo',Arial,sans-serif; --body:'Heebo',Arial,sans-serif; --mono:'JetBrains Mono','Courier New',monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.75;direction:rtl;text-align:right;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+code,kbd,.ltr{font-family:var(--mono);direction:ltr;unicode-bidi:isolate;font-size:.86em}
+code{background:#2A221D;color:var(--peach);padding:.08em .4em;border-radius:5px;white-space:nowrap}
+@media (max-width:620px){code{white-space:normal;overflow-wrap:anywhere}bdi:not(.keys){white-space:normal;overflow-wrap:anywhere}}
+kbd{background:#2A221D;border:1px solid var(--line);border-bottom-width:3px;color:var(--ink);padding:.05em .45em;border-radius:6px}
+bdi{unicode-bidi:isolate;white-space:nowrap}
+.keys{white-space:nowrap}
+.ltrtok{unicode-bidi:isolate;direction:ltr}
+.script .script-tag{margin:0;padding:10px 18px 0;font-size:14px;color:var(--soft)}
+.script.full pre{max-height:420px;overflow:auto}
+.libmod h3{margin-top:28px}
+details.libgroup{border:1px solid var(--line);border-radius:12px;background:var(--panel);margin:10px 0}
+details.libgroup>summary{display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:48px;padding:10px 18px;cursor:pointer;color:var(--ink);font-weight:700;list-style:none}
+details.libgroup>summary::-webkit-details-marker{display:none}
+details.libgroup>summary::before{content:"＋";color:var(--copper);margin-left:10px}
+details.libgroup[open]>summary::before{content:"−"}
+details.libgroup .libcount{font-size:13px;color:var(--soft);font-weight:500;white-space:nowrap}
+details.libgroup>.script{margin:12px 14px}
+@media (max-width:620px){.box .tablewrap table,.box .tablewrap tbody,.box .tablewrap tr,.box .tablewrap td{display:block;width:auto;white-space:normal}.box .tablewrap tr:first-child{display:none}.box .tablewrap td{padding:4px 0;border:0}.box .tablewrap tr{padding:10px 0;border-bottom:1px solid var(--line)}.box .tablewrap td:first-child{font-weight:700}}
+.xref{font-size:15px;color:var(--soft);border-right:3px solid var(--copper);padding:6px 14px;margin:14px 0}
+.box pre.code{overflow-x:auto;max-width:100%}
+pre.code.he-md{direction:rtl;text-align:right;unicode-bidi:plaintext;white-space:pre-wrap;overflow-wrap:anywhere}
+.nw{white-space:nowrap}
+a{color:var(--peach)}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--peach);outline-offset:3px}
+
+.shell{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:240px minmax(0,1fr);gap:56px;padding-block:40px 120px}
+@media (max-width:900px){.shell{grid-template-columns:minmax(0,1fr);gap:0}.rail{display:none}}
+.rail{position:sticky;top:calc(env(safe-area-inset-top,0px) + 24px);align-self:start;font-size:15px;border-left:1px solid var(--line);padding-left:20px;max-height:calc(100vh - 48px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.rail p{font-family:var(--mono);font-size:12px;letter-spacing:2px;color:var(--copper);margin:0 0 10px}
+.rail a{display:block;color:var(--soft);text-decoration:none;padding:5px 0;line-height:1.4}
+.rail a:hover{color:var(--gold)}
+.rail a.sub{padding-right:14px;font-size:14px;color:var(--mute)}
+main{min-width:0;max-width:760px}
+
+.eyebrow{font-family:var(--mono);font-size:13px;letter-spacing:3px;color:var(--copper);text-transform:uppercase;margin:0 0 12px;direction:ltr;text-align:right}
+h1,h2,h3,h4{font-family:var(--display);text-wrap:balance;margin:0}
+h1{font-size:clamp(40px,7vw,72px);font-weight:900;line-height:1.05;letter-spacing:-1px}
+h2{font-size:clamp(30px,4.4vw,44px);font-weight:800;line-height:1.15;margin-top:8px}
+h3{font-size:24px;font-weight:700;color:var(--gold);margin-top:40px;margin-bottom:10px}
+h4{font-size:19px;font-weight:700;color:var(--ink);margin:0 0 6px}
+p{margin:0 0 16px;color:var(--soft)}
+strong{color:var(--ink)}
+ul,ol{margin:0 0 16px;padding-right:26px;padding-left:0;color:var(--soft)}
+li{margin-bottom:6px}
+
+.cover{position:relative;isolation:isolate;padding-block:28px 48px;overflow:visible}
+.cover-glow{position:absolute;inset:-80px 0 auto;height:620px;-webkit-mask-image:radial-gradient(70% 70% at 50% 40%,#000 40%,transparent 100%);mask-image:radial-gradient(70% 70% at 50% 40%,#000 40%,transparent 100%);z-index:-1;pointer-events:none;
+ background:radial-gradient(50% 45% at 30% 20%,rgba(229,132,86,.30),transparent 70%),radial-gradient(40% 40% at 80% 60%,rgba(248,201,140,.12),transparent 70%);animation:cvdrift 16s ease-in-out infinite alternate}
+@keyframes cvdrift{to{transform:translate3d(4%,3%,0) scale(1.05)}}
+.cover-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.cover-brand{display:inline-flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.02em;color:var(--ink);direction:ltr}
+.cover-brand i{width:22px;height:22px;border-radius:7px;background:linear-gradient(135deg,var(--gold),var(--copper));box-shadow:0 0 18px rgba(229,132,86,.6)}
+.cover-ed{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--copper);direction:ltr}
+.cover-kicker{margin:44px 0 0;display:inline-block;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:rgba(255,225,179,.04);color:var(--peach);font-size:14px;font-weight:600}
+.cover-title{margin:18px 0 0;font-family:var(--display);font-weight:900;font-size:clamp(44px,8.4vw,96px);line-height:1.02;letter-spacing:-.02em;text-wrap:balance}
+.cover-title span{background:linear-gradient(100deg,var(--gold) 0%,var(--peach) 30%,var(--copper) 60%,var(--gold) 90%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:cvshine 8s linear infinite}
+@keyframes cvshine{to{background-position:-220% 0}}
+.cover-lead{margin:22px 0 0;font-size:clamp(18px,2.2vw,21px);line-height:1.75;color:var(--soft);max-width:58ch}
+.cover-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.cover-btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 26px;border-radius:999px;font-weight:800;font-size:17px;text-decoration:none;color:#1A0F08;background:linear-gradient(135deg,var(--gold),var(--copper));box-shadow:0 12px 36px -12px rgba(229,132,86,.75),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .2s,box-shadow .2s}
+.cover-btn:hover{transform:translateY(-2px);box-shadow:0 18px 44px -12px rgba(229,132,86,.95)}
+.cover-btn.ghost{color:var(--ink);background:rgba(255,225,179,.04);border:1px solid var(--line);box-shadow:none}
+.cover-btn.ghost:hover{background:rgba(255,225,179,.09)}
+.cover-btn:focus-visible,.cover-road a:focus-visible{outline:2px solid var(--peach);outline-offset:3px}
+.cover-stats{display:grid;grid-template-columns:repeat(4,1fr);margin:40px 0 0;border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,rgba(255,225,179,.05),rgba(255,225,179,.01))}
+.cover-stats>div{padding:16px 10px;text-align:center}
+.cover-stats>div+div{border-inline-start:1px solid var(--line)}
+.cover-stats dt{font-size:13px;color:var(--soft)}
+.cover-stats dd{margin:2px 0 0;font-weight:900;font-size:clamp(26px,4.4vw,38px);color:var(--peach);font-variant-numeric:tabular-nums}
+.cover-road{margin-top:34px}
+.cover-road p{margin:0 0 12px;font-size:14px;font-weight:700;color:var(--copper)}
+.cover-road ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.cover-road a{display:flex;flex-direction:column;gap:4px;min-height:72px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--bg2);text-decoration:none;transition:border-color .2s,transform .2s}
+.cover-road a:hover{border-color:var(--copper);transform:translateY(-2px)}
+.cover-road b{font-family:var(--mono);font-size:13px;color:var(--copper);direction:ltr;text-align:right}
+.cover-road span{font-size:14px;font-weight:600;color:var(--ink);line-height:1.3}
+.cover .meta{margin-top:26px}
+@media(max-width:620px){.cover-stats{grid-template-columns:repeat(2,1fr)}.cover-stats>div:nth-child(3){border-inline-start:0}.cover-stats>div:nth-child(n+3){border-top:1px solid var(--line)}.cover-road ol{grid-template-columns:repeat(2,1fr)}.cover-cta .cover-btn{flex:1 1 100%;justify-content:center}}
+@media(prefers-reduced-motion:reduce){.cover-glow,.cover-title span{animation:none}.cover-btn,.cover-road a{transition:none}}
+.hero{padding-block:48px 56px;border-bottom:1px solid var(--line);margin-bottom:56px}
+.hero .mark{font-family:var(--display);font-weight:900;font-size:clamp(90px,18vw,170px);line-height:.9;color:var(--peach);margin:8px 0 10px;direction:ltr;text-align:right;
+  background:linear-gradient(180deg,var(--gold),var(--copper));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero .lead{font-size:21px;color:var(--ink);max-width:62ch}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.chip{font-size:14px;font-weight:600;padding:4px 14px;border-radius:999px;border:1px solid var(--line);color:var(--soft);background:var(--bg2)}
+
+.chapter{padding-top:24px;margin-bottom:96px;scroll-margin-top:24px}
+.stage{padding-top:40px;margin-top:56px;border-top:1px solid var(--line);scroll-margin-top:24px}
+.stage-head{display:flex;gap:20px;align-items:flex-start;margin-bottom:18px}
+.stage-num{font-family:var(--mono);font-weight:700;font-size:46px;line-height:1;color:var(--copper);min-width:64px;direction:ltr;text-align:right}
+.goal{font-size:19px;color:var(--ink)}
+
+/* boxes by role */
+.box{border-radius:12px;padding:20px 22px;margin:22px 0;border:1px solid var(--line);background:var(--panel)}
+.box > :last-child{margin-bottom:0}
+.box .label{font-family:var(--mono);font-size:12px;letter-spacing:2px;text-transform:uppercase;margin:0 0 8px;direction:ltr;text-align:right}
+.box.plain{background:var(--addbg);border-color:var(--addline)}
+.box.plain .label{color:var(--add)}
+.box.green{background:var(--okbg);border-color:var(--okline)}
+.box.green .label{color:var(--ok)}
+.box.green p{color:var(--ink)}
+.box.warn{background:var(--nobg);border-color:var(--noline)}
+.box.warn .label{color:var(--no)}
+
+.dodont{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0}
+
+.tocbtn,.tocpanel,.tocshade{display:none}
+@media (max-width:900px){
+.tocbtn{display:flex;align-items:center;gap:8px;position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:50;min-height:48px;padding:0 18px;border-radius:999px;border:1px solid var(--copper);background:#1F1A17;color:var(--peach);font:inherit;font-weight:700;font-size:16px;box-shadow:0 8px 24px rgba(0,0,0,.5);cursor:pointer}
+.tocshade.open{display:block;position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.55)}
+.tocpanel.open{display:block;position:fixed;inset:auto 0 0 0;z-index:70;max-height:78vh;overflow-y:auto;overscroll-behavior:contain;background:var(--panel);border-top:1px solid var(--copper);border-radius:18px 18px 0 0;padding:14px 20px calc(20px + env(safe-area-inset-bottom,0px))}
+.tocpanel .tochead{display:flex;justify-content:space-between;align-items:center;position:sticky;top:-14px;background:var(--panel);padding:8px 0 10px;margin-bottom:4px;border-bottom:1px solid var(--line)}
+.tocpanel .tochead span{font-family:var(--mono);font-size:12px;letter-spacing:2px;color:var(--copper)}
+.tocpanel .tocclose{min-width:44px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:none;color:var(--ink);font-size:20px;cursor:pointer}
+.tocpanel a{display:block;min-height:44px;line-height:44px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line);font-size:17px}
+.tocpanel a.sub{padding-right:16px;color:var(--soft);font-size:15px}
+body{padding-bottom:80px}
+}
+@media (max-width:620px){.dodont{grid-template-columns:1fr}}
+.dodont > div{border-radius:12px;padding:18px 20px;min-width:0}
+.do{background:var(--okbg);border:1px solid var(--okline)}
+.dont{background:var(--nobg);border:1px solid var(--noline)}
+.do h4{color:var(--ok)} .dont h4{color:var(--no)}
+.dodont ul{margin:0}
+
+.steps{counter-reset:s;list-style:none;padding:0;margin:18px 0}
+.steps li{counter-increment:s;position:relative;padding:14px 56px 14px 0;border-bottom:1px solid var(--line);margin:0}
+.steps li::before{content:counter(s);position:absolute;right:0;top:12px;width:36px;height:36px;border-radius:50%;background:var(--bg2);border:1px solid var(--copper);color:var(--copper);
+  font-family:var(--mono);font-weight:700;display:grid;place-items:center;font-size:15px}
+
+.task{list-style:none;padding:0;margin:14px 0}
+.task li{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px dashed var(--line);margin:0}
+.task input{width:20px;height:20px;margin-top:5px;accent-color:var(--copper);flex:none}
+.task label{color:var(--ink);cursor:pointer}
+.task input:checked + label{color:var(--mute);text-decoration:line-through}
+
+.script{border:1px solid var(--line);border-right:4px solid var(--copper);border-radius:10px;background:#0B0A09;margin:22px 0;overflow:hidden}
+.script-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid var(--line);background:#141110}
+.script-head .name{font-family:var(--mono);font-size:13px;color:var(--peach);direction:ltr}
+.script-head .where{font-size:13px;color:var(--mute)}
+.copy{font-family:var(--body);font-size:14px;font-weight:700;background:var(--copper);color:#1B0F08;border:0;border-radius:8px;padding:6px 14px;cursor:pointer;flex:none}
+.copy:hover{background:var(--peach)}
+.script pre{margin:0;padding:16px 18px;white-space:pre-wrap;font-family:var(--body);font-size:16px;line-height:1.7;color:#ECE5DB;overflow-x:auto}
+.script pre.code{font-family:var(--mono);font-size:14px;direction:ltr;text-align:left;white-space:pre}
+
+.tablewrap{overflow-x:auto;margin:18px 0}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th{font-family:var(--mono);font-size:12px;letter-spacing:2px;color:var(--copper);text-align:right;padding:10px 12px;border-bottom:1px solid var(--copper);font-weight:500}
+td{padding:12px;border-bottom:1px solid var(--line);color:var(--soft);vertical-align:top}
+td:first-child{font-family:var(--mono);color:var(--peach);white-space:nowrap}
+
+.gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:20px 0}
+.gloss div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;min-width:0}
+.gloss dt{font-weight:800;color:var(--gold);margin-bottom:4px}
+.gloss dd{margin:0;color:var(--soft);font-size:16px;line-height:1.6}
+
+.rules{list-style:none;padding:0;margin:20px 0;display:grid;gap:10px}
+.rules li{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:0;color:var(--soft)}
+.rules b{color:var(--gold)}
+
+details.quiz{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:22px 0}
+details.quiz summary{cursor:pointer;font-weight:700;color:var(--ink)}
+details.quiz ol{margin-top:14px}
+details.quiz .ans{color:var(--ok);font-weight:600}
+
+.gate{border:1px solid var(--copper);background:linear-gradient(135deg,#2A1A12,#15110F);border-radius:14px;padding:24px 24px 10px;margin:28px 0}
+.gate h4{color:var(--peach);font-size:21px;margin-bottom:6px}
+
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;margin-inline-start:8px;vertical-align:middle}
+.tag.must{background:var(--copper);color:#1B0F08}
+.tag.opt{background:var(--gold);color:#3A2A10}
+.tag.add{background:var(--add);color:#1B0F08}
+
+.toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--peach);color:#1B0F08;font-weight:700;padding:8px 18px;border-radius:999px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+.mcq{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:26px 0}
+.mcq-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px}
+.mcq-head h4{color:var(--peach);margin:0}
+.mcq-score{font-family:var(--mono);font-size:13px;color:var(--mute);direction:ltr}
+.mcq .q{padding:16px 0;border-top:1px solid var(--line)}
+.mcq .q:first-of-type{border-top:0}
+.mcq .qt{color:var(--ink);font-weight:700;margin:0 0 10px}
+.mcq .opts{display:grid;gap:8px}
+.mcq .opt{display:flex;gap:12px;align-items:center;width:100%;text-align:right;font:inherit;font-size:16px;color:var(--soft);background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer}
+.mcq .opt:hover:not(:disabled){border-color:var(--copper);color:var(--ink)}
+.mcq .opt .let{font-weight:800;color:var(--copper);min-width:22px}
+.mcq .opt:disabled{cursor:default}
+.mcq .opt.right{border-color:var(--ok);background:var(--okbg);color:var(--ink)}
+.mcq .opt.wrong{border-color:var(--no);background:var(--nobg);color:var(--no)}
+.mcq .fb{margin:10px 0 0;font-size:15px}
+.mcq .fb.good{color:var(--ok)} .mcq .fb.bad{color:var(--no)}
+.mcq .reset{font:inherit;font-size:14px;background:none;border:1px solid var(--line);color:var(--soft);border-radius:8px;padding:4px 12px;cursor:pointer}
+footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line);padding-top:20px}
+
+
+
+a.slink{color:var(--copper);text-decoration:underline dotted;text-underline-offset:3px;cursor:pointer}
+a.slink code{color:inherit}
+.stage-scripts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 6px;font-size:14px;color:var(--soft)}
+.stage-scripts a{display:inline-block;max-width:100%;overflow-wrap:anywhere;border:1px solid var(--line);border-radius:999px;padding:4px 12px;color:var(--peach);text-decoration:none;font-family:var(--mono);font-size:13px}
+.stage-scripts a:hover{border-color:var(--copper)}
+.script.flash{outline:3px solid var(--copper);outline-offset:4px;transition:outline-color 1.6s}
+.script .back{font-size:13px;color:var(--soft);margin-inline-start:8px;text-decoration:none}
+
+/* Keep designed book column (~760px) */
+body{margin:0;padding:24px 16px 80px;background:var(--bg,#110F0E);color:var(--ink,#F6F1EA)}
+.shell,.rail{display:none!important}
+main.stage-solo{max-width:760px;margin:0 auto}
+.stage{margin:0}
+.sf-back{display:inline-flex;margin-bottom:20px;padding:10px 18px;border-radius:999px;border:1px solid #3A2F28;background:#1E1916;color:#F8C98C;text-decoration:none;font-weight:700;font-size:14px}
+.sf-back:hover{border-color:#E58456;color:#FFE1B3}
+.mcq{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:26px 0}
+.mcq-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px}
+.mcq-head h4{color:var(--peach);margin:0}
+.mcq-score{font-family:var(--mono);font-size:13px;color:var(--mute);direction:ltr}
+.mcq .q{padding:16px 0;border-top:1px solid var(--line)}
+.mcq .q:first-of-type{border-top:0}
+.mcq .qt{color:var(--ink);font-weight:700;margin:0 0 10px}
+.mcq .opts{display:grid;gap:8px}
+.mcq .opt{display:flex;gap:12px;align-items:center;width:100%;text-align:right;font:inherit;font-size:16px;color:var(--soft);background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer}
+.mcq .opt:hover:not(:disabled){border-color:var(--copper);color:var(--ink)}
+.mcq .opt .let{font-weight:800;color:var(--copper);min-width:22px}
+.mcq .opt:disabled{cursor:default}
+.mcq .opt.right{border-color:var(--ok);background:var(--okbg);color:var(--ink)}
+.mcq .opt.wrong{border-color:var(--no);background:var(--nobg);color:var(--no)}
+.mcq .fb{margin:10px 0 0;font-size:15px}
+.mcq .fb.good{color:var(--ok)} .mcq .fb.bad{color:var(--no)}
+.mcq .reset{font:inherit;font-size:14px;background:none;border:1px solid var(--line);color:var(--soft);border-radius:8px;padding:4px 12px;cursor:pointer}
+</style>
+</head>
+<body>
+<a class="sf-back" href="/academy/sites/st-30">← חזרה לשיעור</a>
+<main class="stage-solo">
+<article class="stage" id="st30">
+    <div class="stage-head"><div class="stage-num">30</div><div><p class="eyebrow">Stage 30 / 54 · week 5–6</p><h2>סינון: הפרומפט שמציג את עצמו כלקוח</h2></div></div>
+    <p class="goal"><strong>מטרה:</strong> לראות את האתר בעיניים של הלקוח הסקפטי.</p>
+    <h3>◆ מה לומדים</h3>
+    <ul><li><bdi>AI</bdi> שמשחק בעל עסק בתחום ומבקר את הדף.</li><li>מה מעורר חשד: מספרים מוגזמים, תמונות גנריות, חוסר בהירות.</li><li>ביקורת לא נלקחת אישית. מתקנים.</li></ul>
+    <div class="box plain"><p class="label">In plain words</p><p><strong>סינון</strong> = לפני שמראים, נותנים ל-<bdi>AI</bdi> "לשחק" את בעל העסק הכי חשדן בתחום. הוא אומר בדיוק מה גורם לו לא להאמין לדף.</p><p><strong>חמור</strong> = מה שיגרום ללקוח לסגור את הדף (מספר לא אמין, כפתור שלא עובד). <strong>קטן</strong> = רווח או צבע.</p></div>
+    <div class="box plain"><p class="label">How to sort the feedback</p><div class="tablewrap"><table><tr><th>הערה</th><th>חמור / קטן</th><th>מה עשיתי</th></tr><tr><td>"15,000 לקוחות" לא אמין</td><td>חמור</td><td>הוסר — לא אושר ע"י בעל העסק</td></tr><tr><td>תמונת מאגר של צוות</td><td>חמור</td><td>סומן "להמחשה" / הוחלף</td></tr><tr><td>הכפתור קטן בנייד</td><td>חמור</td><td>הוגדל</td></tr><tr><td>ריווח בפוטר</td><td>קטן</td><td>— אחר כך</td></tr></table></div></div>
+    <div class="box plain"><p class="label">Pro knowledge · skeptic signals</p><ul><li><strong>מספרים עגולים וגדולים</strong> ("1000+ לקוחות מרוצים") בלי מקור — מעוררים חשד מיד.</li><li><strong>"הכי טוב בארץ"</strong> — טענה שאי אפשר להוכיח. עדיף פרט ספציפי ואמיתי.</li><li><strong>אין פנים:</strong> עסק קטן בלי שם ותמונה של אדם אמיתי נראה כמו תבנית.</li><li><strong>מריצים את הסינון פעמיים:</strong> לפני ואחרי התיקונים — רואים שההערות החמורות נעלמו.</li></ul></div>
+    <div class="box plain"><p class="label">How to check it worked</p><ul><li>יש לך טבלה עם 3 הערות חמורות ומה עשית.</li><li>התיקונים עלו לאוויר (<bdi>push</bdi> ← <bdi>Vercel</bdi>).</li><li>הרצה שנייה של הסקריפט לא מחזירה את אותן 3 הערות.</li></ul></div>
+    <div class="dodont">
+      <div class="do"><h4>✓ עושים</h4><ul><li>מתייחסים לביקורת כנתון</li><li>מתקנים קודם את החמור</li><li>מעלים את התיקונים לאוויר</li></ul></div>
+      <div class="dont"><h4>✕ לא עושים</h4><ul><li>לא מתווכחים עם הביקורת</li><li>לא לוקחים אישית</li><li>לא מתקנים 20 דברים קטנים במקום 3 חמורים</li></ul></div>
+    </div>
+    <h3>⧉ הסקריפטים של השלב · טקסט מלא</h3>
+    <div class="script full"><div class="script-head"><span class="name">⧉ shita-76-synvn-hpvrmt-shmtzyg-at-amv-klkvch</span><span class="where">📍 Cursor Agent · או Claude</span><button class="copy" type="button">העתק</button></div>
+<p class="script-tag"><span class="tag must">חובה · סקריפט ראשי</span> · טקסט מלא מהספר, בלי קיצור</p>
+<pre># תפקידאתה לקוח יקר וספקן שבודק את העמוד הפתוח, לא מפתח.
+# מטרהלסרוק את העמוד הפתוח מלמעלה למטה בעיני הלקוח שמתואר בפרומפט באנגלית, ולתת ביקורת חדה לפי הקריטריונים שם.
+# כללים קשיחים
+- המקור למטה. עבוד לפיו כמו שהוא, בלי לשנות משמעות.
+- Windows: PowerShell בלבד. בלי תשלום או שדרוג, ובלי commit או deploy בלי אישור.
+- אל תמציא עובדות, מחירים או נכסים. [סוגריים רבועים] ימולאו רק ממה שסיפקתי.
+# שלבים
+1. קרא את העמוד הפתוח בטאב הפעיל.
+2. היכנס לדמות ולזווית שבפרומפט באנגלית, בלי לרכך.
+3. הערך לפי הסעיפים שם והחזר פלט בפורמט שמוגדר שם. מה שחסר בעמוד — ציין שחסר, בלי להשלים מדעתו.
+# הפרומפט המקורי (באנגלית, לא לשנות) Read the current webpage open in this active tab. Act as my ideal high-ticket client: You are a 48-year-old owner of a highly successful service business (e.g., a top-tier law firm or a premium construction company). You have a budget of 10,000-15,000 ILS for a new website, but you are extremely skeptical. You hate cheap-looking templates, you don't care about technical developer jargon, and you value your time above all else. You want a website that screams "Authority" and brings you high-paying, qualified leads. I am a premium boutique web developer (Studio Omek based in Tiberias) building Apple-level, high-conversion websites. You are currently looking at my live website or demo on this page. Task: Scan this entire page from top to bottom exactly through the eyes of this strict, wealthy client. Give me a brutal, unfiltered audit. Do not be polite. Be realistic. Evaluate the site based on:
+1. The 5-Second Rule: Did I lose you or hook you immediately? Does the design and first sentence feel like a premium, 10k ILS service?
+2. Authority &amp; Trust: Do I look like an exclusive boutique studio that delivers personal, direct service (talking straight to the builder), or do I look like a cheap freelancer?
+3. The "What's in it for me?" Factor: Does my copy speak directly to YOUR business pain points, or am I just bragging about my tech stack?
+4. Friction: Is the call-to-action and contact process inviting and exclusive, or annoying and generic? Format your response exactly like this:
+- £️ Client's Raw Reaction: A short, in-character paragraph (as the busy business owner) describing your gut feeling after 5 seconds on the site.
+-  Section-by-Section Breakdown: What hooked you, what made you doubt my credibility, and exactly what I need to fix to get your money.
+- ª The Brutal Truth: The
+#1 biggest mistake on the site that might cost me this deal.
+- ¯ Final Score: Rate my site from 0 to 100 on "Likelihood to pay you 10,000+ ILS right now".</pre></div>
+    <div class="script full"><div class="script-head"><span class="name">⧉ shita-77-synvn-hpvrmt-shybdvk-at-habtchh-shl-hatr</span><span class="where">📍 Cursor Agent · או Claude</span><button class="copy" type="button">העתק</button></div>
+<p class="script-tag"><span class="tag opt">בונוס · לניסיון</span> · טקסט מלא מהספר, בלי קיצור</p>
+<pre># תפקידאתה ארכיטקט אבטחה בכיר ובודק חדירה (כובע לבן) לקוד ו/או לעמוד הפעיל.
+# מטרהלבצע ביקורת אבטחה חדה לפי OWASP Top 10 ומלכודות Next.js/React שכתובות בפרומפט באנגלית.
+# כללים קשיחים
+- המקור למטה. עבוד לפיו כמו שהוא, בלי לשנות משמעות.
+- Windows: PowerShell בלבד. בלי תשלום או שדרוג, ובלי commit או deploy בלי אישור.
+- אל תמציא עובדות, מחירים או נכסים. [סוגריים רבועים] ימולאו רק ממה שסיפקתי.
+# שלבים
+1. קרא את הקוד ו/או את העמוד הפעיל.
+2. בדוק לפי הסעיפים שבפרומפט. אל תמציא פרצה בלי עדות; אם אין גישה לקוד — כתוב מה חסר.
+3. זו ביקורת, לא תקיפה: תאר סיכון והצע תיקון, בלי ניצול ובלי לפרסם סודות בצ'אט.
+# הפרומפט המקורי (באנגלית, לא לשנות) Read my current codebase and/or the active webpage. Act as a Senior Cybersecurity Architect and Lead Web Penetration Tester (White Hat Hacker). You have 15 years of experience auditing enterprise and premium web applications. You are paranoid, meticulous, and have zero tolerance for sloppy code, data leaks, or weak security postures.  I am building a high-end, high-conversion web application (for Studio Omek) targeting elite clients (law firms, contractors). It handles sensitive lead information via a "Smart Lead Qualification Wizard". Your task is to perform a brutal, unfiltered security audit of my code and architecture. Do not hold back. I need to know if a malicious actor could exploit this site or if client data is at risk. Evaluate the site based on the OWASP Top 10 and modern frontend framework (Next.js/React) pitfalls:
+1. Data Exposure: Are there any leaked environment variables (e.g., poorly scoped NEXT_PUBLIC_ keys), hardcoded secrets, or exposed API routes?
+2. Client-Side Attacks: Is the site vulnerable to XSS (Cross-Site Scripting), CSRF, or DOM-based manipulation? Are inputs properly sanitized in the lead form?
+3. Infrastructure &amp; Headers: Are critical security headers missing? (CSP, HSTS, X-Frame-Options). Is CORS configured securely?
+4. Trust &amp; Privacy: If a high-profile lawyer puts their phone number and project details into my site, is that data transmitted and stored with absolute security? Format your response exactly like this:
+- ¡️ Hacker's Raw Assessment: A short, blunt paragraph describing your initial reaction to the site's security posture. Does it look like a hardened fortress or an easy target?
+- ¨ Vulnerability Breakdown: Categorize your findings into CRITICAL, HIGH, MEDIUM, and LOW risks. Tell me exactly where the code is failing.
+- ª The Fatal Flaw: The
+#1 biggest security hole that could lead to a breach, a hijacked site, or a ruined reputation.
+-  ️ The Fix: Immediate, actionable code snippets to patch the fatal flaw.
+-  Final Security Score: Rate my site from 0 to 100 on "Enterprise-Grade Security Readiness".</pre></div>
+    <div class="script full"><div class="script-head"><span class="name">⧉ shita-78-synvn-hpvrmt-shybdvk-am-hatr-kshyr-kchvk</span><span class="where">📍 Cursor Agent · או Claude</span><button class="copy" type="button">העתק</button></div>
+<p class="script-tag"><span class="tag opt">בונוס · לניסיון</span> · טקסט מלא מהספר, בלי קיצור</p>
+<pre># תפקידאתה עורך דין לציות טכנולוגי שבודק את האתר ו/או את הקוד לפי התפקיד שבפרומפט באנגלית.
+# מטרהלבצע ביקורת ציות חדה לפי העמודים שבמקור, בלי להמציא מה שלא מופיע באתר או בקוד.
+# כללים קשיחים
+- המקור למטה. עבוד לפיו כמו שהוא, בלי לשנות משמעות.
+- Windows: PowerShell בלבד. בלי תשלום או שדרוג, ובלי commit או deploy בלי אישור.
+- אל תמציא עובדות, מחירים או נכסים. [סוגריים רבועים] ימולאו רק ממה שסיפקתי.
+# שלבים
+1. קרא את הקוד ו/או את העמוד הפעיל.
+2. הערך לפי עמודי הציות שבפרומפט באנגלית. ציין מה קיים, מה חסר ומה הסיכון לפי המקור.
+3. אל תמציא סעיפי חוק או קנסות שלא כתובים שם, ואל תנסח מסמך משפטי חדש אלא אם ביקשתי.
+# הפרומפט המקורי (באנגלית, לא לשנות) Read my current codebase and/or the active webpage. Act as a Senior Tech &amp; Digital Compliance Attorney and Partner at a top-tier law firm. You specialize in Global Data Privacy (GDPR, CCPA), Israeli Privacy Protection Laws, Web Accessibility (WCAG 2.1 AA), and Intellectual Property. You are meticulous, risk-averse, and your goal is to protect your client from massive lawsuits, fines, and reputation damage. I am building a high-end, premium web application (for Studio Omek) targeting elite clients (law firms, real estate developers). The site includes a "Smart Lead Qualification Wizard" that collects personal user data (names, phone numbers, project details). Your task is to perform a brutal, unfiltered legal and compliance audit of my site and codebase. Do not hold back. I need to know if this site is legally bulletproof or a lawsuit waiting to happen. Evaluate the site based on the following legal pillars:
+1. Data Privacy &amp; Consent: Does the Lead Qualification Wizard have explicit, legally binding opt-in mechanisms (checkboxes) for data collection and marketing? Are there clear links to a Privacy Policy and Terms of Service?
+2. Web Accessibility (ADA / WCAG 2.1 AA): Is the site accessible to users with disabilities? (Check for semantic HTML, aria-labels on buttons/forms, color contrast, and keyboard navigation). This is legally mandated.
+3. Intellectual Property: Are there any risky copyright assumptions? (e.g., placeholder images, fonts without clear licensing data in the code).
+4. Liability Limits: Is the site missing critical disclaimers or "Limitation of Liability" statements for the services offered? Format your response exactly like this:
+- ⚖️ Legal Counsel's Initial Verdict: A short, blunt paragraph describing your gut reaction to the site's legal readiness. Are we going to court, or are we safe?
+- ¨ Compliance Breaches: Categorize your findings into CRITICAL (immediate lawsuit risk), HIGH, and MEDIUM risks. Be specific about where the code or UI fails.
+-  The Dealbreaker: The
+#1 biggest legal blind spot on the site right now.
+-  The Mitigation Strategy: Provide exact, actionable solutions. If a consent checkbox or specific ARIA tag is missing, write the exact HTML/React code snippet I need to paste to fix it.
+- ️ Overall Legal Readiness Score: Rate my site from 0 to 100 on "Bulletproof Legal Compliance".</pre></div>
+    <div class="script full"><div class="script-head"><span class="name">⧉ shita-79-synvn-ldp-nchyth</span><span class="where">📍 Cursor Agent · או Claude</span><button class="copy" type="button">העתק</button></div>
+<p class="script-tag"><span class="tag opt">בונוס · לניסיון</span> · טקסט מלא מהספר, בלי קיצור</p>
+<pre># תפקידאתה קופירייטר Direct Response ומומחה המרות לדפי נחיתה של שירות יקר, לפי התפקיד שבפרומפט באנגלית.
+# מטרהלפרק פריסה, קופי ו-UX של דף הנחיתה, לאתר חיכוך, ולהחזיר תיקונים בפורמט שכתוב במקור.
+# כללים קשיחים
+- המקור למטה. עבוד לפיו כמו שהוא, בלי לשנות משמעות.
+- Windows: PowerShell בלבד. בלי תשלום או שדרוג, ובלי commit או deploy בלי אישור.
+- אל תמציא עובדות, מחירים או נכסים. [סוגריים רבועים] ימולאו רק ממה שסיפקתי.
+# שלבים
+1. קרא את הקוד ו/או את העמוד הפעיל.
+2. הערך לפי כללי ההמרה שבפרומפט באנגלית, והחזר פלט בפורמט שמוגדר שם.
+3. אל תמציא אחוזי המרה או סכומי עסקה. מספר שמופיע במקור נשאר, בלי מספרים חדשים.
+# הפרומפט המקורי (באנגלית, לא לשנות) Read my current codebase and/or the active webpage. Act as a ruthless 7-Figure Direct Response Copywriter and Senior Conversion Rate Optimization (CRO) Expert. You optimize landing pages for high-ticket service providers, turning cold traffic into hot, qualified leads. You hate fluff, corporate jargon, and unnecessary distractions. You care about one thing only: ROI (Return on Investment) and Conversion Rates. I am building a high-ticket Landing Page (for Studio Omek). The goal of this specific page is singular: compel wealthy, impatient business owners (lawyers, contractors) to complete the "Smart Lead Qualification Wizard" and request a call. Your task is to tear apart my landing page layout, copy, and UX. Find every single element that causes friction, confusion, or makes the user bounce. Evaluate the landing page based on the core rules of high-conversion design:
+1. The 3-Second Rule (Above the Fold): Is the main headline an irresistible hook? Does it state exactly what I do, who it's for, and the ultimate benefit instantly?
+2. The "One Goal" Principle: Are there any conversion leaks? (e.g., social media icons, external links, navigation menus that distract from the main CTA).
+3. Objection Handling: Does the copy systematically destroy the client's biggest doubts (e.g., "Will this take too much of my time?", "Is this just another cheap template?")?
+4. Call to Action (CTA) &amp; Friction: Is the CTA button high-contrast and impossible to miss? Is the transition into the Lead Wizard completely frictionless? Format your response exactly like this:
+- ¥ CRO Expert's Gut Check: A brutal, honest assessment of what a cold prospect feels the moment they land on this page.
+- ©¸ Bleeding Conversions (The Leaks): List the specific elements, texts, or UX choices that are currently killing my conversion rate.
+- ¯ The "Silver Bullet" Fix: The single most important change I must make to double my conversions on this page.
+- ✍️ Copywriting Upgrades: Rewrite my weak headlines or sub-headlines. Give me 3 punchy, high-converting alternatives for my Hero section.
+-  Estimated Conversion Score: Rate this landing page from 0 to 100 purely on its ability to convert cold traffic into \$3,000+ projects.</pre></div>
+    <div class="box plain"><p class="label">Unlocks · links from the book</p><p><a href="https://docs.google.com/presentation/d/1CVKfnOlS5or1Xlu9FfPgqRQiQ3JC5-9COaJGZCWfrTI/edit" target="_blank" rel="noopener">המצגת של M6</a>. נפתח לניסיון: "סינון·4" (חבילה של אבישי). הסקריפטים <code>shita-77</code>, <code>shita-78</code>, <code>shita-79</code> שייכים לחבילת הסינון — משתמשים בהם בשלבים 31–33 (וגם שם הם מופיעים במלואם).</p></div>
+    <h3>▲ משימה</h3>
+    <ul class="task" data-key="st30">
+      <li><input type="checkbox" id="t30a"><label for="t30a">להריץ ולתקן את 3 ההערות החמורות</label></li>
+    </ul>
+    <div class="box green"><p class="label">✓ Done when</p><p>3 תיקונים באוויר.</p></div>
+    <div class="mcq" data-quiz="st30"></div>
+  </article>
+</main>
+<div id="toast" class="toast" aria-live="polite"></div>
+<script src="/academy/book/book-quiz.js" defer></script>
+</body>
+</html>

@@ -192,7 +192,7 @@ export function ToolsApp() {
   const totalTools = TOOL_CATEGORIES.reduce((n, c) => n + c.tools.length, 0);
 
   return (
-    <div className="relative min-h-screen overflow-x-hidden bg-[#050505] text-white">
+    <div className="relative min-h-screen overflow-x-clip bg-[#050505] text-white">
       <div className="vault-grain" aria-hidden />
       <div className="pointer-events-none fixed inset-0 z-0 arsenal-orb" aria-hidden />
       <div className="pointer-events-none fixed inset-0 z-0 lib-mesh opacity-70" aria-hidden />
@@ -201,13 +201,11 @@ export function ToolsApp() {
 
       <div className="relative z-10 border-b border-[#c8f542]/10 bg-black/40 backdrop-blur-xl">
         <div className="mx-auto flex max-w-[1400px] items-center gap-3 px-4 py-2.5 sm:px-6 lg:px-8">
-          <p className="hidden items-center gap-2 text-[12px] text-[#c8f542]/55 sm:flex">
+          <ModeSwitcher active="tools" />
+          <p className="ms-auto hidden items-center gap-2 text-[12px] text-[#c8f542]/55 sm:flex">
             <Zap className="size-3.5" />
             Arsenal live · {totalTools} charged skills
           </p>
-          <div className="ml-auto">
-            <ModeSwitcher active="tools" />
-          </div>
         </div>
       </div>
 
@@ -232,7 +230,7 @@ export function ToolsApp() {
       </div>
 
       <div className="relative z-10 mx-auto grid max-w-[1400px] gap-0 lg:grid-cols-[260px_minmax(0,1fr)]">
-        <aside className="border-b border-white/[0.06] lg:sticky lg:top-[120px] lg:h-[calc(100dvh-120px)] lg:overflow-y-auto lg:border-b-0 lg:border-r lg:border-[#c8f542]/10">
+        <aside className="border-b border-white/[0.06] lg:sticky lg:top-[72px] lg:h-[calc(100dvh-72px)] lg:overflow-y-auto scrollbar-none lg:border-b-0 lg:border-r lg:border-[#c8f542]/10">
           <div className="px-4 py-5 sm:px-6 lg:px-5 lg:py-7">
             <p className="mb-4 font-mono text-[10px] font-medium uppercase tracking-[0.22em] text-[#c8f542]/50">
               Loadout

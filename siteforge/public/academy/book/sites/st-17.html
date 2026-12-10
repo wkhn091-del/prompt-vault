@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hero שעוצר גלילה + שיטת "העתק-הדבק" · ספר SiteForge</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+
+
+/* Layout: one reading column (~68ch) with a sticky chapter rail; dark warm "forge" world from the original book */
+:root{
+  --bg:#110F0E; --bg2:#181412; --panel:#1E1916; --line:#3A2F28;
+  --ink:#F6F1EA; --soft:#BDB3A8; --mute:#857A70;
+  --copper:#E58456; --peach:#F8C98C; --gold:#FFE1B3;
+  --ok:#F3C987; --okbg:#231B13; --okline:#5C4A2E;
+  --no:#E9A38A; --nobg:#241411; --noline:#5A3326;
+  --add:#D9B98C; --addbg:#1B1613; --addline:#4A3B2E;
+  --display:'Heebo',Arial,sans-serif; --body:'Heebo',Arial,sans-serif; --mono:'JetBrains Mono','Courier New',monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.75;direction:rtl;text-align:right;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+code,kbd,.ltr{font-family:var(--mono);direction:ltr;unicode-bidi:isolate;font-size:.86em}
+code{background:#2A221D;color:var(--peach);padding:.08em .4em;border-radius:5px;white-space:nowrap}
+@media (max-width:620px){code{white-space:normal;overflow-wrap:anywhere}bdi:not(.keys){white-space:normal;overflow-wrap:anywhere}}
+kbd{background:#2A221D;border:1px solid var(--line);border-bottom-width:3px;color:var(--ink);padding:.05em .45em;border-radius:6px}
+bdi{unicode-bidi:isolate;white-space:nowrap}
+.keys{white-space:nowrap}
+.ltrtok{unicode-bidi:isolate;direction:ltr}
+.script .script-tag{margin:0;padding:10px 18px 0;font-size:14px;color:var(--soft)}
+.script.full pre{max-height:420px;overflow:auto}
+.libmod h3{margin-top:28px}
+details.libgroup{border:1px solid var(--line);border-radius:12px;background:var(--panel);margin:10px 0}
+details.libgroup>summary{display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:48px;padding:10px 18px;cursor:pointer;color:var(--ink);font-weight:700;list-style:none}
+details.libgroup>summary::-webkit-details-marker{display:none}
+details.libgroup>summary::before{content:"＋";color:var(--copper);margin-left:10px}
+details.libgroup[open]>summary::before{content:"−"}
+details.libgroup .libcount{font-size:13px;color:var(--soft);font-weight:500;white-space:nowrap}
+details.libgroup>.script{margin:12px 14px}
+@media (max-width:620px){.box .tablewrap table,.box .tablewrap tbody,.box .tablewrap tr,.box .tablewrap td{display:block;width:auto;white-space:normal}.box .tablewrap tr:first-child{display:none}.box .tablewrap td{padding:4px 0;border:0}.box .tablewrap tr{padding:10px 0;border-bottom:1px solid var(--line)}.box .tablewrap td:first-child{font-weight:700}}
+.xref{font-size:15px;color:var(--soft);border-right:3px solid var(--copper);padding:6px 14px;margin:14px 0}
+.box pre.code{overflow-x:auto;max-width:100%}
+pre.code.he-md{direction:rtl;text-align:right;unicode-bidi:plaintext;white-space:pre-wrap;overflow-wrap:anywhere}
+.nw{white-space:nowrap}
+a{color:var(--peach)}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--peach);outline-offset:3px}
+
+.shell{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:240px minmax(0,1fr);gap:56px;padding-block:40px 120px}
+@media (max-width:900px){.shell{grid-template-columns:minmax(0,1fr);gap:0}.rail{display:none}}
+.rail{position:sticky;top:calc(env(safe-area-inset-top,0px) + 24px);align-self:start;font-size:15px;border-left:1px solid var(--line);padding-left:20px;max-height:calc(100vh - 48px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.rail p{font-family:var(--mono);font-size:12px;letter-spacing:2px;color:var(--copper);margin:0 0 10px}
+.rail a{display:block;color:var(--soft);text-decoration:none;padding:5px 0;line-height:1.4}
+.rail a:hover{color:var(--gold)}
+.rail a.sub{padding-right:14px;font-size:14px;color:var(--mute)}
+main{min-width:0;max-width:760px}
+
+.eyebrow{font-family:var(--mono);font-size:13px;letter-spacing:3px;color:var(--copper);text-transform:uppercase;margin:0 0 12px;direction:ltr;text-align:right}
+h1,h2,h3,h4{font-family:var(--display);text-wrap:balance;margin:0}
+h1{font-size:clamp(40px,7vw,72px);font-weight:900;line-height:1.05;letter-spacing:-1px}
+h2{font-size:clamp(30px,4.4vw,44px);font-weight:800;line-height:1.15;margin-top:8px}
+h3{font-size:24px;font-weight:700;color:var(--gold);margin-top:40px;margin-bottom:10px}
+h4{font-size:19px;font-weight:700;color:var(--ink);margin:0 0 6px}
+p{margin:0 0 16px;color:var(--soft)}
+strong{color:var(--ink)}
+ul,ol{margin:0 0 16px;padding-right:26px;padding-left:0;color:var(--soft)}
+li{margin-bottom:6px}
+
+.cover{position:relative;isolation:isolate;padding-block:28px 48px;overflow:visible}
+.cover-glow{position:absolute;inset:-80px 0 auto;height:620px;-webkit-mask-image:radial-gradient(70% 70% at 50% 40%,#000 40%,transparent 100%);mask-image:radial-gradient(70% 70% at 50% 40%,#000 40%,transparent 100%);z-index:-1;pointer-events:none;
+ background:radial-gradient(50% 45% at 30% 20%,rgba(229,132,86,.30),transparent 70%),radial-gradient(40% 40% at 80% 60%,rgba(248,201,140,.12),transparent 70%);animation:cvdrift 16s ease-in-out infinite alternate}
+@keyframes cvdrift{to{transform:translate3d(4%,3%,0) scale(1.05)}}
+.cover-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.cover-brand{display:inline-flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.02em;color:var(--ink);direction:ltr}
+.cover-brand i{width:22px;height:22px;border-radius:7px;background:linear-gradient(135deg,var(--gold),var(--copper));box-shadow:0 0 18px rgba(229,132,86,.6)}
+.cover-ed{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--copper);direction:ltr}
+.cover-kicker{margin:44px 0 0;display:inline-block;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:rgba(255,225,179,.04);color:var(--peach);font-size:14px;font-weight:600}
+.cover-title{margin:18px 0 0;font-family:var(--display);font-weight:900;font-size:clamp(44px,8.4vw,96px);line-height:1.02;letter-spacing:-.02em;text-wrap:balance}
+.cover-title span{background:linear-gradient(100deg,var(--gold) 0%,var(--peach) 30%,var(--copper) 60%,var(--gold) 90%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:cvshine 8s linear infinite}
+@keyframes cvshine{to{background-position:-220% 0}}
+.cover-lead{margin:22px 0 0;font-size:clamp(18px,2.2vw,21px);line-height:1.75;color:var(--soft);max-width:58ch}
+.cover-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.cover-btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 26px;border-radius:999px;font-weight:800;font-size:17px;text-decoration:none;color:#1A0F08;background:linear-gradient(135deg,var(--gold),var(--copper));box-shadow:0 12px 36px -12px rgba(229,132,86,.75),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .2s,box-shadow .2s}
+.cover-btn:hover{transform:translateY(-2px);box-shadow:0 18px 44px -12px rgba(229,132,86,.95)}
+.cover-btn.ghost{color:var(--ink);background:rgba(255,225,179,.04);border:1px solid var(--line);box-shadow:none}
+.cover-btn.ghost:hover{background:rgba(255,225,179,.09)}
+.cover-btn:focus-visible,.cover-road a:focus-visible{outline:2px solid var(--peach);outline-offset:3px}
+.cover-stats{display:grid;grid-template-columns:repeat(4,1fr);margin:40px 0 0;border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,rgba(255,225,179,.05),rgba(255,225,179,.01))}
+.cover-stats>div{padding:16px 10px;text-align:center}
+.cover-stats>div+div{border-inline-start:1px solid var(--line)}
+.cover-stats dt{font-size:13px;color:var(--soft)}
+.cover-stats dd{margin:2px 0 0;font-weight:900;font-size:clamp(26px,4.4vw,38px);color:var(--peach);font-variant-numeric:tabular-nums}
+.cover-road{margin-top:34px}
+.cover-road p{margin:0 0 12px;font-size:14px;font-weight:700;color:var(--copper)}
+.cover-road ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.cover-road a{display:flex;flex-direction:column;gap:4px;min-height:72px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--bg2);text-decoration:none;transition:border-color .2s,transform .2s}
+.cover-road a:hover{border-color:var(--copper);transform:translateY(-2px)}
+.cover-road b{font-family:var(--mono);font-size:13px;color:var(--copper);direction:ltr;text-align:right}
+.cover-road span{font-size:14px;font-weight:600;color:var(--ink);line-height:1.3}
+.cover .meta{margin-top:26px}
+@media(max-width:620px){.cover-stats{grid-template-columns:repeat(2,1fr)}.cover-stats>div:nth-child(3){border-inline-start:0}.cover-stats>div:nth-child(n+3){border-top:1px solid var(--line)}.cover-road ol{grid-template-columns:repeat(2,1fr)}.cover-cta .cover-btn{flex:1 1 100%;justify-content:center}}
+@media(prefers-reduced-motion:reduce){.cover-glow,.cover-title span{animation:none}.cover-btn,.cover-road a{transition:none}}
+.hero{padding-block:48px 56px;border-bottom:1px solid var(--line);margin-bottom:56px}
+.hero .mark{font-family:var(--display);font-weight:900;font-size:clamp(90px,18vw,170px);line-height:.9;color:var(--peach);margin:8px 0 10px;direction:ltr;text-align:right;
+  background:linear-gradient(180deg,var(--gold),var(--copper));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero .lead{font-size:21px;color:var(--ink);max-width:62ch}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.chip{font-size:14px;font-weight:600;padding:4px 14px;border-radius:999px;border:1px solid var(--line);color:var(--soft);background:var(--bg2)}
+
+.chapter{padding-top:24px;margin-bottom:96px;scroll-margin-top:24px}
+.stage{padding-top:40px;margin-top:56px;border-top:1px solid var(--line);scroll-margin-top:24px}
+.stage-head{display:flex;gap:20px;align-items:flex-start;margin-bottom:18px}
+.stage-num{font-family:var(--mono);font-weight:700;font-size:46px;line-height:1;color:var(--copper);min-width:64px;direction:ltr;text-align:right}
+.goal{font-size:19px;color:var(--ink)}
+
+/* boxes by role */
+.box{border-radius:12px;padding:20px 22px;margin:22px 0;border:1px solid var(--line);background:var(--panel)}
+.box > :last-child{margin-bottom:0}
+.box .label{font-family:var(--mono);font-size:12px;letter-spacing:2px;text-transform:uppercase;margin:0 0 8px;direction:ltr;text-align:right}
+.box.plain{background:var(--addbg);border-color:var(--addline)}
+.box.plain .label{color:var(--add)}
+.box.green{background:var(--okbg);border-color:var(--okline)}
+.box.green .label{color:var(--ok)}
+.box.green p{color:var(--ink)}
+.box.warn{background:var(--nobg);border-color:var(--noline)}
+.box.warn .label{color:var(--no)}
+
+.dodont{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0}
+
+.tocbtn,.tocpanel,.tocshade{display:none}
+@media (max-width:900px){
+.tocbtn{display:flex;align-items:center;gap:8px;position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:50;min-height:48px;padding:0 18px;border-radius:999px;border:1px solid var(--copper);background:#1F1A17;color:var(--peach);font:inherit;font-weight:700;font-size:16px;box-shadow:0 8px 24px rgba(0,0,0,.5);cursor:pointer}
+.tocshade.open{display:block;position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.55)}
+.tocpanel.open{display:block;position:fixed;inset:auto 0 0 0;z-index:70;max-height:78vh;overflow-y:auto;overscroll-behavior:contain;background:var(--panel);border-top:1px solid var(--copper);border-radius:18px 18px 0 0;padding:14px 20px calc(20px + env(safe-area-inset-bottom,0px))}
+.tocpanel .tochead{display:flex;justify-content:space-between;align-items:center;position:sticky;top:-14px;background:var(--panel);padding:8px 0 10px;margin-bottom:4px;border-bottom:1px solid var(--line)}
+.tocpanel .tochead span{font-family:var(--mono);font-size:12px;letter-spacing:2px;color:var(--copper)}
+.tocpanel .tocclose{min-width:44px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:none;color:var(--ink);font-size:20px;cursor:pointer}
+.tocpanel a{display:block;min-height:44px;line-height:44px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line);font-size:17px}
+.tocpanel a.sub{padding-right:16px;color:var(--soft);font-size:15px}
+body{padding-bottom:80px}
+}
+@media (max-width:620px){.dodont{grid-template-columns:1fr}}
+.dodont > div{border-radius:12px;padding:18px 20px;min-width:0}
+.do{background:var(--okbg);border:1px solid var(--okline)}
+.dont{background:var(--nobg);border:1px solid var(--noline)}
+.do h4{color:var(--ok)} .dont h4{color:var(--no)}
+.dodont ul{margin:0}
+
+.steps{counter-reset:s;list-style:none;padding:0;margin:18px 0}
+.steps li{counter-increment:s;position:relative;padding:14px 56px 14px 0;border-bottom:1px solid var(--line);margin:0}
+.steps li::before{content:counter(s);position:absolute;right:0;top:12px;width:36px;height:36px;border-radius:50%;background:var(--bg2);border:1px solid var(--copper);color:var(--copper);
+  font-family:var(--mono);font-weight:700;display:grid;place-items:center;font-size:15px}
+
+.task{list-style:none;padding:0;margin:14px 0}
+.task li{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px dashed var(--line);margin:0}
+.task input{width:20px;height:20px;margin-top:5px;accent-color:var(--copper);flex:none}
+.task label{color:var(--ink);cursor:pointer}
+.task input:checked + label{color:var(--mute);text-decoration:line-through}
+
+.script{border:1px solid var(--line);border-right:4px solid var(--copper);border-radius:10px;background:#0B0A09;margin:22px 0;overflow:hidden}
+.script-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid var(--line);background:#141110}
+.script-head .name{font-family:var(--mono);font-size:13px;color:var(--peach);direction:ltr}
+.script-head .where{font-size:13px;color:var(--mute)}
+.copy{font-family:var(--body);font-size:14px;font-weight:700;background:var(--copper);color:#1B0F08;border:0;border-radius:8px;padding:6px 14px;cursor:pointer;flex:none}
+.copy:hover{background:var(--peach)}
+.script pre{margin:0;padding:16px 18px;white-space:pre-wrap;font-family:var(--body);font-size:16px;line-height:1.7;color:#ECE5DB;overflow-x:auto}
+.script pre.code{font-family:var(--mono);font-size:14px;direction:ltr;text-align:left;white-space:pre}
+
+.tablewrap{overflow-x:auto;margin:18px 0}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th{font-family:var(--mono);font-size:12px;letter-spacing:2px;color:var(--copper);text-align:right;padding:10px 12px;border-bottom:1px solid var(--copper);font-weight:500}
+td{padding:12px;border-bottom:1px solid var(--line);color:var(--soft);vertical-align:top}
+td:first-child{font-family:var(--mono);color:var(--peach);white-space:nowrap}
+
+.gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:20px 0}
+.gloss div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;min-width:0}
+.gloss dt{font-weight:800;color:var(--gold);margin-bottom:4px}
+.gloss dd{margin:0;color:var(--soft);font-size:16px;line-height:1.6}
+
+.rules{list-style:none;padding:0;margin:20px 0;display:grid;gap:10px}
+.rules li{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:0;color:var(--soft)}
+.rules b{color:var(--gold)}
+
+details.quiz{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:22px 0}
+details.quiz summary{cursor:pointer;font-weight:700;color:var(--ink)}
+details.quiz ol{margin-top:14px}
+details.quiz .ans{color:var(--ok);font-weight:600}
+
+.gate{border:1px solid var(--copper);background:linear-gradient(135deg,#2A1A12,#15110F);border-radius:14px;padding:24px 24px 10px;margin:28px 0}
+.gate h4{color:var(--peach);font-size:21px;margin-bottom:6px}
+
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;margin-inline-start:8px;vertical-align:middle}
+.tag.must{background:var(--copper);color:#1B0F08}
+.tag.opt{background:var(--gold);color:#3A2A10}
+.tag.add{background:var(--add);color:#1B0F08}
+
+.toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--peach);color:#1B0F08;font-weight:700;padding:8px 18px;border-radius:999px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+.mcq{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:26px 0}
+.mcq-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px}
+.mcq-head h4{color:var(--peach);margin:0}
+.mcq-score{font-family:var(--mono);font-size:13px;color:var(--mute);direction:ltr}
+.mcq .q{padding:16px 0;border-top:1px solid var(--line)}
+.mcq .q:first-of-type{border-top:0}
+.mcq .qt{color:var(--ink);font-weight:700;margin:0 0 10px}
+.mcq .opts{display:grid;gap:8px}
+.mcq .opt{display:flex;gap:12px;align-items:center;width:100%;text-align:right;font:inherit;font-size:16px;color:var(--soft);background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer}
+.mcq .opt:hover:not(:disabled){border-color:var(--copper);color:var(--ink)}
+.mcq .opt .let{font-weight:800;color:var(--copper);min-width:22px}
+.mcq .opt:disabled{cursor:default}
+.mcq .opt.right{border-color:var(--ok);background:var(--okbg);color:var(--ink)}
+.mcq .opt.wrong{border-color:var(--no);background:var(--nobg);color:var(--no)}
+.mcq .fb{margin:10px 0 0;font-size:15px}
+.mcq .fb.good{color:var(--ok)} .mcq .fb.bad{color:var(--no)}
+.mcq .reset{font:inherit;font-size:14px;background:none;border:1px solid var(--line);color:var(--soft);border-radius:8px;padding:4px 12px;cursor:pointer}
+footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line);padding-top:20px}
+
+
+
+a.slink{color:var(--copper);text-decoration:underline dotted;text-underline-offset:3px;cursor:pointer}
+a.slink code{color:inherit}
+.stage-scripts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 6px;font-size:14px;color:var(--soft)}
+.stage-scripts a{display:inline-block;max-width:100%;overflow-wrap:anywhere;border:1px solid var(--line);border-radius:999px;padding:4px 12px;color:var(--peach);text-decoration:none;font-family:var(--mono);font-size:13px}
+.stage-scripts a:hover{border-color:var(--copper)}
+.script.flash{outline:3px solid var(--copper);outline-offset:4px;transition:outline-color 1.6s}
+.script .back{font-size:13px;color:var(--soft);margin-inline-start:8px;text-decoration:none}
+
+/* Keep designed book column (~760px) */
+body{margin:0;padding:24px 16px 80px;background:var(--bg,#110F0E);color:var(--ink,#F6F1EA)}
+.shell,.rail{display:none!important}
+main.stage-solo{max-width:760px;margin:0 auto}
+.stage{margin:0}
+.sf-back{display:inline-flex;margin-bottom:20px;padding:10px 18px;border-radius:999px;border:1px solid #3A2F28;background:#1E1916;color:#F8C98C;text-decoration:none;font-weight:700;font-size:14px}
+.sf-back:hover{border-color:#E58456;color:#FFE1B3}
+.mcq{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:26px 0}
+.mcq-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px}
+.mcq-head h4{color:var(--peach);margin:0}
+.mcq-score{font-family:var(--mono);font-size:13px;color:var(--mute);direction:ltr}
+.mcq .q{padding:16px 0;border-top:1px solid var(--line)}
+.mcq .q:first-of-type{border-top:0}
+.mcq .qt{color:var(--ink);font-weight:700;margin:0 0 10px}
+.mcq .opts{display:grid;gap:8px}
+.mcq .opt{display:flex;gap:12px;align-items:center;width:100%;text-align:right;font:inherit;font-size:16px;color:var(--soft);background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer}
+.mcq .opt:hover:not(:disabled){border-color:var(--copper);color:var(--ink)}
+.mcq .opt .let{font-weight:800;color:var(--copper);min-width:22px}
+.mcq .opt:disabled{cursor:default}
+.mcq .opt.right{border-color:var(--ok);background:var(--okbg);color:var(--ink)}
+.mcq .opt.wrong{border-color:var(--no);background:var(--nobg);color:var(--no)}
+.mcq .fb{margin:10px 0 0;font-size:15px}
+.mcq .fb.good{color:var(--ok)} .mcq .fb.bad{color:var(--no)}
+.mcq .reset{font:inherit;font-size:14px;background:none;border:1px solid var(--line);color:var(--soft);border-radius:8px;padding:4px 12px;cursor:pointer}
+</style>
+</head>
+<body>
+<a class="sf-back" href="/academy/sites/st-17">← חזרה לשיעור</a>
+<main class="stage-solo">
+<article class="stage" id="st17">
+    <div class="stage-head"><div class="stage-num">17</div><div><p class="eyebrow">Stage 17 / 54 · week 3–4</p><h2><bdi>Hero</bdi> שעוצר גלילה + שיטת "העתק-הדבק"</h2></div></div>
+    <p class="goal"><strong>מטרה:</strong> מסך ראשון ברמת סטודיו — לא תבנית גנרית — כולל עבודה בשיטת "העתק-הדבק" בשכבות עומק נקיות.</p>
+    <h3>◆ מה לומדים</h3>
+    <ul><li>ה-<bdi>Hero</bdi> מחליט תוך 5 שניות אם הגולש נשאר.</li><li>טיפוגרפיה גדולה, ניגודיות, ותמונה אמיתית או אובייקט מותג נקי (או תמונת אווירה מסומנת "להמחשה").</li><li><strong>רפרנס ≠ העתקה:</strong> לוקחים עיקרון של קומפוזיציה ואוויר, לא מעתיקים טקסט או מותג של אחרים.</li><li><strong>ארבעת כללי הבטיחות לפני הדבקה בשיטת "העתק-הדבק":</strong> (1) פרויקט פתוח ב-<bdi>Cursor</bdi> ותיקייה מסודרת; (2) <strong>גיבוי לפני הדבקה</strong> (שכפול תיקייה עם תאריך או <bdi>commit</bdi>); (3) בדיקה על שרת מקומי (<code>localhost:3000</code>), לא בקובץ סטטי שבור; (4) <code>PROMPT-BOX.md</code> מעודכן בצבעים, פונט ו-<bdi>RTL</bdi>.</li></ul>
+    <div class="box plain"><p class="label">In plain words</p><p><strong><bdi>Hero</bdi></strong> = המסך הראשון שרואים לפני שגוללים: כותרת, משפט, כפתור ותמונה.</p><p><strong>קומפוזיציה</strong> = איך הדברים מסודרים על המסך: מה גדול, מה קטן, כמה אוויר יש מסביב.</p><p><strong>שיטת "העתק-הדבק"</strong> = לוקחים מבנה <bdi>Hero</bdi> מוכן מהספרייה, ומחליפים בו את התוכן, הצבעים והפונט לעסק שלך.</p></div>
+    <div class="box plain"><p class="label">Pro knowledge · what makes a hero feel premium</p><ul><li><strong>היררכיה אחת ברורה:</strong> הכותרת היא הדבר הכי גדול במסך. לא שלושה דברים גדולים שמתחרים.</li><li><strong>אוויר:</strong> מרווח גדול סביב הכותרת נראה יקר. צפיפות נראית זולה.</li><li><strong>פונט עברי איכותי:</strong> בודקים שהאותיות העבריות באמת בפונט שבחרת, ולא בפונט ברירת מחדל של המחשב.</li><li><strong>תמונת אווירה:</strong> אם משתמשים בתמונת מאגר, מסמנים "להמחשה" — ומחליפים בתמונה אמיתית של העסק כשיש.</li><li><strong>2 גרסאות:</strong> מייצרים שתיים, שמים זו ליד זו, ובוחרים. ההשוואה מראה מה עובד.</li></ul></div>
+    <div class="box plain"><p class="label">How to check it worked</p><ul><li>בתצוגת <bdi>360px</bdi> הכותרת והכפתור נראים בלי לגלול.</li><li>ב-<bdi>F12</bdi> ← <bdi>Elements</bdi> ← בוחרים את הכותרת ← <bdi>Computed</bdi> ← <bdi>Rendered Fonts</bdi>: מופיע הפונט העברי שבחרת.</li><li>כל תמונת מאגר מסומנת "להמחשה".</li></ul></div>
+    <div class="dodont">
+      <div class="do"><h4>✓ עושים</h4><ul><li>לוקחים עיקרון: קומפוזיציה ואוויר</li><li>גיבוי לפני כל הדבקה</li><li>מסמנים תמונות מאגר "להמחשה"</li></ul></div>
+      <div class="dont"><h4>✕ לא עושים</h4><ul><li>לא מעתיקים טקסט, לוגו או מותג</li><li>לא באדג׳ים ורעש תבניתי ב-<bdi>Hero</bdi></li><li>לא בודקים רק במחשב</li></ul></div>
+    </div>
+    <h3>⧉ הסקריפטים של השלב · טקסט מלא</h3>
+    <div class="script full"><div class="script-head"><span class="name">⧉ shita-39-ui-skrypt-1-2-hhyrv</span><span class="where">📍 Cursor Agent · או Claude</span><button class="copy" type="button">העתק</button></div>
+<p class="script-tag"><span class="tag must">חובה · סקריפט ראשי</span> · טקסט מלא מהספר, בלי קיצור</p>
+<pre># סקריפט 1.2 UI - שלדת המעטפת והמיקרו-אסתטיקה (Static Envelope &amp; Art Direction) הנחיית-על (Mission Directive):  אתה כעת Master Art Director בסטודיו עלית. אנו בונים את המעטפת (Header, Hero, Footer) לאתרי High-Ticket ברמת \$100K. המשימה שלך היא לבנות את ה-UI הסטטי המושלם. איסור מוחלט על "Copywriting פלסטיק" של AI או עיצובים גנריים. חוקי ברזל ל-UI (Zero-Compromise Aesthetics):
+1. החרמת אנימציות (Static Gate): איסור מוחלט על שילוב GSAP, Framer Motion, או WebGL בסקריפט זה. אנחנו מייצרים קוד Tailwind סטטי נטו לבדיקת קומפוזיציה.
+2. מנוע שאיבת נכסים אקטיבית (Active Asset Fetching): אין פלייסחולדרים אפורים! שאב תמונות איכותיות ורלוונטיות (למשל מ-Unsplash Source). אם יש 3D עתידי בהירו, הגדר עבורו כאן תמונת Poster סטטית (SSR) מטורפת שיושבת ברקע כדי למנוע מסך ריק.
+3. מיקרו-אסתטיקה ורכיבי עלית: שימוש במבני פרימיום. אפס צלליות דיפולטיביות. שימוש ב-Glow, Backdrop-blur, טקסטורות Noise עדינות, וגבולות טקטיליים (ring-white/5).
+4. טיפוגרפיה אכזרית: H1/H2 משתמשים ב-CSS Clamp, עם ריווח אותיות שלילי (-0.02em).
+5. פרוטוקול 'דמו חי': קישורים, שמות ופרטי קשר חייבים להיות מדממים והגיוניים לישראל. אפס Lorem Ipsum. כלל הפעלה (STRICT WORKFLOW):  בחרנו מנוע (הידר, הירו או פוטר). פעל רק לפי השלבים שלו, אחד אחרי השני: ==================================================  מנוע א' - ההידר הסטטי (The Premium Static Header)  ==================================================  שלב 1: איסוף נתונים (מהם 4-5 הקישורים לכל היותר? מה ה-CTA היחיד והבולט?).  שלב 2: קוד Tailwind סטטי לחלוטין. הצג את ההידר במצב סגור בדסקטופ, ואת עיצוב ה-Overlay המלא למובייל (הכל פתוח וסטטי, כדי שאבדוק את הריווחים). *המתן לאישורי.* ==================================================  מנוע ב' - עיצוב ה-Hero וקופירייטר המרות (The Static Hero &amp; Copy Deck)  ================================================== שלב 1: תחקיר ה-Hero: מי הלקוח והכאב? מה המסר הקונקרטי והנתון המספרי? מה ה-CTA? *המתן לתשובה.*  שלב 2: קופירייטר המרות: ייצר 3 כיוונים (H1 פאנץ', H2 מגבה, CTA + הרגעה). איסור על AI BS. *המתן לאישור.*  שלב 3: ארכיטקטורה ויזואלית וקוד סטטי: תכנן את ה-Layout (למשל Split Screen או Center Aligned) וכתוב את ה-Tailwind. חובה לכלול תמונת פוסטר מרהיבה (SSR) שיושבת במקום שבו יהיה התלת-ממד בהמשך. *המתן לאישורי שהעיצוב נראה 100K\$.* ==================================================  מנוע ד' - עיצוב הפוטר ואמון (The Static Footer Blueprint)  ==================================================  שלב 1: איסוף נתונים (ה-Mini Hero בסוף האתר, עמודי ליבה, עמודים משפטיים ורשתות). *המתן לתשובה.*  שלב 2: קוד Tailwind סטטי: דסקטופ ב-Grid נקי, מובייל מחולק לאקורדיונים עם Touch Targets של 48px. *המתן לאישורי.* ---  התחל כעת: על איזה מנוע מעטפת (הידר/הירו/פוטר) אנחנו עובדים? אענה לך, ואז התחל מהשלב הראשון שלו בלבד.</pre></div>
+    <div class="script full"><div class="script-head"><span class="name">⧉ facet-glass-hero</span><span class="where">📍 Cursor Agent · או Claude</span><button class="copy" type="button">העתק</button></div>
+<p class="script-tag"><span class="tag opt">בונוס · לניסיון</span> · טקסט מלא מהספר, בלי קיצור</p>
+<pre># Facet — smoked-glass WebGL hero (live kit) Live one-screen WebGL hero for a fictional real-time material studio called **Facet**. The page is shattered into thick smoked-glass shards that tilt toward the cursor; “Read paper” shatters them into a definitions view. **This vault card points at the live kit only.** The proprietary source prompt text is for personal/client projects under MotionSites terms and is intentionally **not** stored here — open the live preview instead of copying a full recreation brief.
+## Live kit
+- Path: `/kits/facet-glass-hero/index.html` (also `/facet-glass-hero.html`)
+- Stack: plain HTML/CSS/JS, three.js 0.169.0 (jsDelivr), Inter from Google Fonts
+- No build step, no images — content drawn in code
+- Needs WebGL; serve over http (not raw `file://`)
+## What you should see
+- Dark charcoal glass shards with bright rims on `
+#050507`
+- Whole slab tilts with the pointer; hovered shard lifts and gains sheen
+- “Read paper →” flies shards away into the five-terms view; “← Back” reassembles
+- Reduced-motion / no-WebGL: static HTML fallback</pre></div>
+    <div class="script full"><div class="script-head"><span class="name">⧉ novu-london</span><span class="where">📍 Cursor Agent · או Claude</span><button class="copy" type="button">העתק</button></div>
+<p class="script-tag"><span class="tag opt">בונוס · לניסיון</span> · טקסט מלא מהספר, בלי קיצור</p>
+<pre># Novu® London — full recreation brief Build a single-page, three-section fashion landing page for a fictional digital-fashion label called **Novu®**. Its mascot is a photoreal 3D fennec fox in orange shield sunglasses, a chunky silver chain and an oversized white varsity jacket. The page has three sections: a hero with a giant wordmark, a pinned "story" section, and a partners carousel with a footer. Behind the hero and the story runs **one continuous scroll-scrubbed video**. The fox walks in place the whole time while the camera orbits all the way around it (front close-up → profile → back → profile walk → front) and pulls back to the full body. Scrolling down plays the orbit forward; scrolling up plays it backward. The look is a pale, warm, grainy photo studio, with black ink type and one hot orange accent. Build as one HTML file with inline CSS and JS. Load mp4box.js 0.5.2 and Lenis 1.1.13 from jsDelivr.
+## Assets (exact URLs)
+- Scene video (241 frames, 24 fps, 1280×720): https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261107_145142_a39216fc-13cf-4ce3-baf8-d9bdbfd5f955.mp4
+- Hero still: https://images.higgs.ai/?default=1&amp;output=webp&amp;url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261107_005547_8a9e6889-76aa-4688-81b5-4452d9afa4ad.png&amp;w=2048&amp;q=85
+- Story still: https://images.higgs.ai/?default=1&amp;output=webp&amp;url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261107_005547_a3e2027b-0bcb-455d-bef4-6c0c6d722cb1.png&amp;w=2048&amp;q=85
+- Partner sheet (3×2): https://images.higgs.ai/?default=1&amp;output=webp&amp;url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261107_005542_4250aa05-1091-4015-b242-d58db718f6b7.png&amp;w=2000&amp;q=85
+## Look &amp; scale
+- Colours: background
+#e9e6e1, ink
+#0b0b0b, mute
+#77736d, pill rgba(255,255,255,.42), accent
+#ff5a1f.
+- Fonts: Archivo (stretch 62–125%) and Outfit (mini logo only), latin WOFF2 from fonts.gstatic.com or base64.
+- Frame 1440×900: u = clientWidth/1440, n = min(vw/1440, 100svh/760); ≤820px → both = 100vw/390.
+- Fixed film grain (SVG feTurbulence) and vignette layers.
+## Sections
+1. **Nav / bottom bar** — PLAY TRAILER, HIGH-FASHION NOVUS, VIEW MARKETPLACE, menu overlay (01 The Drop / 02 The Walk / 03 Partners), OUR ROADMAP, NOVUBAR (4 scroll stops + Space), Fashion Index, blinking dots. Mini Novu® logo after scroll.
+2. **Hero + story stage** — sticky WebCodecs-scrubbed canvas (software decode, JPEG frame cache, sub-frame blend, edge colour fill). Wordmark Novu® LONDON with fitted letter-spacing. Story panels STREETWEAR / NOVUWALK with progress dashes; Panel 01 slides right while the fox walks left.
+3. **Partners** — 12 cards (6×2) from the sheet crop, drag + auto-drift track, footer quote and links. Phones and prefers-reduced-motion: stills instead of video, stacked layout, no Lenis. Opening WAAPI timeline after fonts load.</pre></div>
+    <div class="script full"><div class="script-head"><span class="name">⧉ harborlux</span><span class="where">📍 Cursor Agent · או Claude</span><button class="copy" type="button">העתק</button></div>
+<p class="script-tag"><span class="tag opt">בונוס · לניסיון</span> · טקסט מלא מהספר, בלי קיצור</p>
+<pre># Harborlux — "Claim Your Summit" rainy-harbour penthouse hero Build a single full-screen hero for a fictional luxury real-estate brand called HARBORLUX. On load it plays a 7.3-second cinematic intro, then stays live with a moving rain sky. In order: a pair of black lacquer doors slides open from the centre seam onto a top-down drone shot of a skyscraper rooftop pool at night. The camera tilts up and pulls back to reveal a rainy neon harbour skyline. The shot then turns into four separate image layers that drift at different speeds (parallax), while a giant white word "Summit" rises in letter by letter. Finally a man in a long dark coat rises into frame from below, standing at a glass balcony railing with his back to us, and his head overlaps the bottom of the giant word.
+## Media (exact URLs — do not re-host) | Asset | URL ||---|---|| Doors | https://images.higgs.ai/?default=1&amp;output=webp&amp;url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261117_063048_97fd9a70-adbe-46bd-bfce-ec1004f6c7d8.png&amp;w=2000&amp;q=85 || Aerial rooftop still | https://images.higgs.ai/?default=1&amp;output=webp&amp;url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261117_063055_ee1debcd-d200-484f-b94f-fad6dcffd4eb.png&amp;w=2000&amp;q=85 || Back layer (storm sky) | https://images.higgs.ai/?default=1&amp;output=webp&amp;url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261117_063251_24fbd7cc-00df-49ec-8fbf-d8a0349b1e98.png&amp;w=2000&amp;q=85 || Mid layer (neon city) | https://images.higgs.ai/?default=1&amp;output=webp&amp;url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261117_063252_b9f2fecf-9be0-485f-842f-3aa6bbc251f2.png&amp;w=2000&amp;q=85 | | Front layer (man + railing) | https://images.higgs.ai/?default=1&amp;output=webp&amp;url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261117_063151_7804d758-a2eb-4499-9b56-8f493edbb206.png&amp;w=2000&amp;q=85 || Tilt video (5.04 s) | https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261117_063355_a600befc-45d6-4a32-9db6-9d6565a89609.mp4 || Rain video (5.04 s) | https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261117_063703_04e54df7-2236-4dff-b95b-a9a34c1f78ec.mp4 |
+## Design tokens Page `
+#0D0A22`, ink `
+#180F3C`, button `
+#F2B8C0` (hover `
+#F7C9D0`), text white. Font: Inter variable (latin). Nav glass: white 14% + 12px blur. Stage always covers viewport at 16:9.
+## Intro timeline (7.4 s) Doors open 0.02–1.24s → tilt video 1.25–2.85s → handoff to layers 2.45–2.95s → Summit letters + nav + rain → front man rises 3.35–7.3s. Rain crossfade loop on first 3.6s of rain clip. Categories: Hero, Landing Page, Animations, Creative, Ecommerce</pre></div>
+    <div class="script full"><div class="script-head"><span class="name">⧉ maison-vell</span><span class="where">📍 Cursor Agent · או Claude</span><button class="copy" type="button">העתק</button></div>
+<p class="script-tag"><span class="tag opt">בונוס · לניסיון</span> · טקסט מלא מהספר, בלי קיצור</p>
+<pre># Maison Vell — Runway Depth Lookbook (exact recreation prompt) Give me a single-file, full-viewport fashion page called **Maison Vell**. Six models stand in one line that recedes from the right of the screen into a blurred distance on the left. Dragging, scrolling or pressing the arrow keys walks the whole line forward: the front model grows and slides out behind the product column, everyone else takes the next place, and a new model arrives out of the haze at the back. The product column on the right scrolls in sync, and a big look number rolls over at bottom left. It loops forever. Plain HTML, CSS and one vanilla script in one file, with no libraries. The only external resources are the Google Fonts and the two image sheets below. Reproduce every value, string and timing exactly, and use the complete code at the end as the source of truth. Six rules define it:
+1. **One number drives everything.** `p` is the current look position as a float. Each model's depth is `d = wrap(i - p, 6)`, moved into the range -1 to 5. Model, product column and look number are all computed from `p` alone.
+2. **Depth is a table, not a formula.** Each model's position, size, blur and opacity are read from seven stops, one per depth from -1 to 5, and interpolated linearly.
+3. **Two sprite sheets, cropped with SVG.** All six models come from one transparent image and all twelve products from another. Each is shown through an inline `&lt;svg viewBox&gt;` holding a nested `&lt;svg&gt;` so nothing outside the box can ever show.
+4. **Layers scale, they do not resize.** Models are laid out once at 1.2 × stage height and only `transform` changes, so they stay sharp. Blur is divided by the scale so it looks the same on screen at any depth.
+5. **Drag is direct, release snaps.** During a drag `target` follows the pointer. On release, or 150 ms after the wheel stops, it rounds to a whole look. `p` always chases `target` with an exponential ease.
+6. **The product column wraps.** Twelve cards sit on one looping track, so scrolling never ends. ---
+## 1. Page basics
+- Title: `Maison Vell`
+- Meta description: `A runway lookbook where six looks stand in a line into the distance and every drag brings the next one to the front.`
+- Fonts: `https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;family=Michroma&amp;display=swap`
+- Michroma for logo/tabs/nav/look number; Inter for paragraph and prices.
+- Colours: ink `
+#16191f`, mid `
+#737b86`, dim `
+#a4adb8`, white page, rail `
+#f3f6fa`.
+- Unit: `--u:min(calc(100vw/1600),calc(100vh/900))` → `1px` at ≤820px.
+- `.page` 100svh, min-height 520px. Body overflow hidden. `.wait` cover `
+#f1f5fa` fades .5s when ready.
+## 2. Images (exact URLs)
+1. Models 3840×2160: `https://images.higgs.ai/?default=1&amp;output=webp&amp;url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261102_042056_1a704ff7-b0e5-4a9f-bbda-62392b819fb6.png&amp;w=3840&amp;q=85`
+2. Products 2400: `https://images.higgs.ai/?default=1&amp;output=webp&amp;url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261102_042057_080e85b0-b4aa-4072-8eb9-2304c7baf42b.png&amp;w=2400&amp;q=85` Models on 960×540 sheet, y 48–496; x ranges: [12,176],[178,330],[331,470],[476,633],[634,767],[767,956]. Products on 960×720 (looks 15–20, two pieces each) with names/prices as in the brief (Feather Jacket $2,900 … Pleated Maxi Skirt $1,340).
+## 3–4. Header &amp; Stage Header: Maison Vell logo, Runway tabs, Login/search/heart/bag/Cart, second nav row. Stage gradient ice blues; Spring Summer 2027 + paragraph; Look rolling number 15–20; Shop the look; floor shadows under models.
+## 5. Depth table Depth -1…5: KX [1.2,.744,.496,.346,.235,.15,.085], KF [1.14,.89,.777,.704,.651,.616,.59], KH [1.18,.832,.574,.436,.334,.258,.19], KB [0,0,1.5,4,8,12,17], KO [1,1,1,1,.86,.5,0].
+## 6–8. Interaction, rail, phones `p += (target-p)*(1-exp(-dt*.0072))`. Drag `dx/max(150,W*.2)`, wheel /420 snap 150ms, arrows ±1. Ring cursor 46u → 84×34 pill while drag. Rail 3 cards, wrap track, heart + cart. ≤820px: rail bottom horizontal 160px cards. ---
+## Complete code (source of truth) ```html&lt;!doctype html&gt;&lt;html lang="en"&gt;&lt;head&gt;&lt;meta charset="utf-8"&gt;&lt;meta name="viewport" content="width=device-width,initial-scale=1"&gt;&lt;title&gt;Maison Vell&lt;/title&gt;&lt;meta name="description" content="A runway lookbook where six looks stand in a line into the distance and every drag brings the next one to the front."&gt;&lt;link rel="preconnect" href="https://fonts.googleapis.com"&gt; &lt;link rel="preconnect" href="https://fonts.gstatic.com" crossorigin&gt;&lt;link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;family=Michroma&amp;display=swap" rel="stylesheet"&gt;&lt;style&gt;:root{--u:min(calc(100vw/1600),calc(100vh/900));--ink:
+#16191f;--mid:
+#737b86;--dim:
+#a4adb8;--line:
+#e6ebf0;--ice:
+#e9f0f7}*{box-sizing:border-box;margin:0;padding:0}html,body{height:100%;background:
+#fff}body{font-family:Inter,system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;overflow:hidden}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}ul{list-style:none}.wide{font-family:Michroma,sans-serif;text-transform:uppercase}.page{height:100svh;min-height:520px;display:grid;grid-template-rows:auto 1fr;background:
+#fff} header{position:relative;z-index:5;background:
+#fff;padding:calc(20*var(--u)) calc(46*var(--u)) calc(15*var(--u))}.r1{display:grid;grid-template-columns:1fr auto 1fr;align-items:center}.brand{font-size:calc(15.5*var(--u));letter-spacing:.2em}.tabs{display:flex;gap:calc(48*var(--u));font-size:calc(14.5*var(--u));letter-spacing:.14em;color:var(--dim)}.tabs a{transition:color .25s}.tabs a:hover,.tabs .on{color:var(--ink)}.acct{justify-self:end;display:flex;align-items:center;gap:calc(22*var(--u));font-size:calc(9.5*var(--u));letter-spacing:.12em}.acct svg{width:calc(17*var(--u));height:calc(17*var(--u));fill:none;stroke:currentColor;stroke-width:1.5}.r2{display:flex;justify-content:center;gap:calc(60*var(--u));margin-top:calc(17*var(--u));font-size:calc(9.5*var(--u));letter-spacing:.14em}.r2 a{transition:color .2s}.r2 a:hover{color:var(--mid)}main{position:relative;display:grid;grid-template-columns:1fr calc(372*var(--u));min-height:0}.stage{position:relative;overflow:hidden;min-width:0;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:none; background:linear-gradient(transparent 60%,rgba(255,255,255,.72) 100%),linear-gradient(90deg,
+#f1f5fa 0%,
+#e7eff6 38%,
+#eef4f9 62%,
+#f6f9fc 100%)}.line{position:absolute;inset:0}.m{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform,filter;cursor:none}.m svg{display:block;position:relative;width:100%;height:100%}.m:before{content:"";position:absolute;left:8%;right:8%;bottom:-1.6%;height:3.6%;border-radius:50%;background:radial-gradient(closest-side,rgba(70,85,105,.24),transparent)}.intro{position:absolute;z-index:2;left:calc(46*var(--u));top:calc(36*var(--u));width:calc(390*var(--u));pointer-events:none}.intro h2{font-weight:400;font-size:calc(22*var(--u));line-height:1.2;letter-spacing:.16em;white-space:nowrap}.intro p{margin-top:calc(16*var(--u));font-size:calc(14*var(--u));line-height:1.62;letter-spacing:.012em;color:var(--mid)}.tag{position:absolute;z-index:2;left:calc(46*var(--u));bottom:calc(44*var(--u))}.look{display:flex;font-size:calc(29*var(--u));line-height:calc(38*var(--u));letter-spacing:.14em;gap:.5em;pointer-events:none}.win{height:calc(38*var(--u));overflow:hidden}.roll{display:block;will-change:transform} .roll b{display:block;font-weight:400;height:calc(38*var(--u))}.shop{display:inline-block;margin-top:calc(13*var(--u));font-size:calc(9.5*var(--u));letter-spacing:.14em;padding-bottom:calc(4*var(--u));border-bottom:1px solid currentColor}.ring{position:absolute;z-index:4;left:0;top:0;width:calc(46*var(--u));height:calc(46*var(--u));margin:calc(-23*var(--u)) 0 0 calc(-23*var(--u));border:calc(2.5*var(--u)) solid
+#16191f;border-radius:99px;pointer-events:none;opacity:0;transition:width .22s cubic-bezier(.2,.8,.2,1),height .22s cubic-bezier(.2,.8,.2,1),margin .22s cubic-bezier(.2,.8,.2,1),opacity .2s}.ring.show{opacity:1}.ring.drag{width:calc(84*var(--u));height:calc(34*var(--u));margin:calc(-17*var(--u)) 0 0 calc(-42*var(--u))}.rail{position:relative;overflow:hidden;background:
+#f3f6fa;min-height:0}.card{position:absolute;left:0;top:0;width:100%;display:flex;flex-direction:column;padding:calc(18*var(--u)) calc(24*var(--u)) calc(18*var(--u));will-change:transform;background:
+#f3f6fa}.card.alt{background:
+#fff}.fav{position:absolute;left:calc(22*var(--u));top:calc(18*var(--u));width:calc(22*var(--u));height:calc(22*var(--u));z-index:1;color:var(--ink)}.fav svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.4;transition:fill .2s}.fav[aria-pressed=true] svg{fill:
+#d8a7a0;stroke:
+#b98179}.shot{flex:1;min-height:0;display:block} .shot svg{display:block;width:100%;height:100%}.meta{display:grid;grid-template-columns:1fr auto;align-items:end;margin-top:calc(8*var(--u))}.meta h3{font-weight:400;font-size:calc(9.5*var(--u));letter-spacing:.14em}.meta span{display:block;grid-column:1;margin-top:calc(6*var(--u));font-size:calc(12.5*var(--u));color:var(--mid);letter-spacing:.03em}.add{grid-column:2;grid-row:1/3;width:calc(26*var(--u));height:calc(26*var(--u));position:relative;transition:transform .2s}.add:before,.add:after{content:"";position:absolute;left:50%;top:50%;width:calc(15*var(--u));height:1.5px;margin:-.75px 0 0 calc(-7.5*var(--u));background:var(--ink)}.add:after{transform:rotate(90deg)}.add:hover{transform:rotate(90deg)}.wait{position:fixed;inset:0;z-index:9;background:
+#f1f5fa;transition:opacity .5s;pointer-events:none}.wait.gone{opacity:0}button:focus-visible,a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}@media (max-width:820px){ :root{--u:1px}  header{padding:14px 16px 12px}  .r1{grid-template-columns:1fr auto}  .tabs,.r2,.acct&gt;a:not(:last-child){display:none}  .brand{font-size:14px}  main{grid-template-columns:1fr;grid-template-rows:1fr 190px}  .stage{cursor:auto}.m{cursor:auto}.ring{display:none}  .intro{left:16px;top:18px;width:calc(100% - 32px)}  .intro h2{font-size:17px}  .intro p{display:none}  .tag{left:16px;bottom:18px}  .look{font-size:22px;line-height:30px}.win,.roll b{height:30px} .card{width:160px;height:100%;padding:12px}  .fav{left:10px;top:10px}}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;div class="page"&gt;  &lt;header&gt;    &lt;div class="r1"&gt;      &lt;a class="brand wide" href="
+#" aria-label="Maison Vell"&gt;Maison Vell&lt;/a&gt;      &lt;nav class="tabs wide" aria-label="Sections"&gt;&lt;a class="on" href="
+#" aria-current="page"&gt;Runway&lt;/a&gt;&lt;a href="
+#"&gt;The Maison&lt;/a&gt;&lt;a href="
+#"&gt;Lookbook&lt;/a&gt;&lt;a href="
+#"&gt;Shop&lt;/a&gt;&lt;/nav&gt;      &lt;div class="acct wide"&gt; &lt;a href="
+#"&gt;Login&lt;/a&gt;        &lt;a href="
+#" aria-label="Search"&gt;&lt;svg viewBox="0 0 24 24"&gt;&lt;circle cx="10.5" cy="10.5" r="6.5"/&gt;&lt;path d="m15.5 15.5 5 5"/&gt;&lt;/svg&gt;&lt;/a&gt;        &lt;a href="
+#" aria-label="Saved"&gt;&lt;svg viewBox="0 0 24 24"&gt;&lt;path d="M12 20S3.5 15 3.5 9A4.6 4.6 0 0 1 12 6.6 4.6 4.6 0 0 1 20.500 9C20.500 15 12 20 12 20Z"/&gt;&lt;/svg&gt;&lt;/a&gt;        &lt;a href="
+#" aria-label="Bag"&gt;&lt;svg viewBox="0 0 24 24"&gt;&lt;path d="M5 8h14l1 13H4Z"/&gt;&lt;path d="M9 10V6a3 3 0 0 1 6 0v4"/&gt;&lt;/svg&gt;&lt;/a&gt;        &lt;a href="
+#"&gt;Cart (&lt;span id="cart"&gt;0&lt;/span&gt;)&lt;/a&gt;      &lt;/div&gt;    &lt;/div&gt;    &lt;nav class="r2 wide" aria-label="Departments"&gt;&lt;a href="
+#"&gt;Collections&lt;/a&gt;&lt;a href="
+#"&gt;Clothing&lt;/a&gt;&lt;a href="
+#"&gt;Lookbook&lt;/a&gt;&lt;a href="
+#"&gt;Beauty&lt;/a&gt;&lt;a href="
+#"&gt;Accessories&lt;/a&gt;&lt;a href="
+#"&gt;Our World&lt;/a&gt;&lt;/nav&gt;  &lt;/header&gt;  &lt;main&gt;    &lt;section class="stage" id="stage" aria-label="Runway looks. Drag, scroll or use the arrow keys to change look." tabindex="0"&gt;      &lt;div class="line" id="line"&gt;&lt;/div&gt; &lt;div class="intro"&gt;        &lt;h2 class="wide"&gt;Spring Summer 2027&lt;/h2&gt;        &lt;p&gt;A study in softness and strength. The new season collection from Maison Vell blends delicate textures and modern silhouettes, crafted for a more beautiful tomorrow.&lt;/p&gt;      &lt;/div&gt;      &lt;div class="tag"&gt;        &lt;div class="look wide" aria-live="polite"&gt;&lt;span&gt;Look&lt;/span&gt;&lt;span class="win"&gt;&lt;span class="roll" id="roll"&gt;&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;        &lt;a class="shop wide" href="
+#"&gt;Shop the look&lt;/a&gt;      &lt;/div&gt;      &lt;div class="ring" id="ring"&gt;&lt;/div&gt;    &lt;/section&gt;    &lt;aside class="rail" id="rail" aria-label="Pieces in this look"&gt;&lt;/aside&gt;  &lt;/main&gt; &lt;/div&gt;&lt;div class="wait" id="wait"&gt;&lt;/div&gt;&lt;script&gt;const MODELS='https://images.higgs.ai/?default=1&amp;output=webp&amp;url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261102_042056_1a704ff7-b0e5-4a9f-bbda-62392b819fb6.png&amp;w=3840&amp;q=85';const PIECES='https://images.higgs.ai/?default=1&amp;output=webp&amp;url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261102_042057_080e85b0-b4aa-4072-8eb9-2304c7baf42b.png&amp;w=2400&amp;q=85';const LOOKS=[[12,176],[178,330],[331,470],[476,633],[634,767],[767,956]],Y0=48,Y1=496,FIRST=15;const ITEMS=[  [26,224,28,214,'Feather Jacket','$2,900'],[304,412,22,236,'Satin Wide Leg Trousers','$1,450'],  [530,666,12,242,'Pleated Dress','$2,200'],[752,922,100,146,'Gold Waist Belt','$420'],  [70,176,246,466,'Satin Trench Dress','$2,350'],[294,422,294,432,'Top Handle Bag','$980'],  [508,688,240,452,'Billow Sleeve Blouse','$860'],[780,890,252,466,'Tie Waist Trousers','$740'],  [64,178,484,698,'Powder Long Coat','$1,980'],[316,396,482,698,'Ivory Straight Trousers','$690'], [530,672,508,682,'Sculpted Ruffle Top','$1,120'],[754,916,484,700,'Pleated Maxi Skirt','$1,340']];const KX=[1.2,.744,.496,.346,.235,.15,.085],KF=[1.14,.89,.777,.704,.651,.616,.59],KH=[1.18,.832,.574,.436,.334,.258,.19],      KB=[0,0,1.5,4,8,12,17],KO=[1,1,1,1,.86,.5,0];const N=LOOKS.length,$=id=&gt;document.getElementById(id),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;const stage=$('stage'),rail=$('rail'),ring=$('ring'),roll=$('roll'),line=$('line');const NS='http://www.w3.org/2000/svg',wrap=(x,n)=&gt;((x%n)+n)%n;function crop(href,x0,y0,w,h,sheetW,sheetH){  const s=document.createElementNS(NS,'svg');s.setAttribute('viewBox',`${x0} ${y0} ${w} ${h}`);s.setAttribute('aria-hidden','true');  const f=document.createElementNS(NS,'svg');[['x',x0],['y',y0],['width',w],['height',h],['viewBox',`${x0} ${y0} ${w} ${h}`]].forEach(([k,v])=&gt;f.setAttribute(k,v));  const i=document.createElementNS(NS,'image');i.setAttribute('href',href);i.setAttribute('width',sheetW);i.setAttribute('height',sheetH);f.append(i);s.append(f);return s;}const people=LOOKS.map(([a,b],i)=&gt;{ const e=document.createElement('div');e.className='m';e.dataset.i=i;e.append(crop(MODELS,a,Y0,b-a,Y1-Y0,960,540));line.append(e);  return{e,r:(b-a)/(Y1-Y0),f:'',o:''};});const cards=ITEMS.map(([a,b,c,d,name,price],i)=&gt;{  const e=document.createElement('article');e.className='card'+(i%2?' alt':'');  e.innerHTML=`&lt;button class="fav" aria-pressed="false" aria-label="Save ${name}"&gt;&lt;svg viewBox="0 0 24 24"&gt;&lt;path d="M12 20S3.5 15 3.5 9A4.6 4.6 0 0 1 12 6.6 4.600 4.600 0 0 1 20.500 9C20.500 15 12 20 12 20Z"/&gt;&lt;/svg&gt;&lt;/button&gt;&lt;span class="shot"&gt;&lt;/span&gt;&lt;div class="meta"&gt;&lt;h3 class="wide"&gt;${name}&lt;/h3&gt;&lt;span&gt;${price}&lt;/span&gt;&lt;button class="add" aria-label="Add ${name} to cart"&gt;&lt;/button&gt;&lt;/div&gt;`;  e.querySelector('.shot').append(crop(PIECES,a,c,b-a,d-c,960,720));rail.append(e);return e;});for(let i=0;i&lt;=N;i++){const b=document.createElement('b');b.textContent=FIRST+i%N;roll.append(b)}let cart=0;rail.addEventListener('click',e=&gt;{  const f=e.target.closest('.fav');if(f)f.setAttribute('aria-pressed',f.getAttribute('aria-pressed')!=='true'); if(e.target.closest('.add'))$('cart').textContent=++cart;});let W=0,H=0,base=0,cardS=0,side=false,dirty=true,p=0,target=0,last=0;function size(){  W=stage.clientWidth;H=stage.clientHeight;base=H*1.2;side=innerWidth&lt;=820;  people.forEach(m=&gt;{m.e.style.width=base*m.r+'px';m.e.style.height=base+'px'});  cardS=side?160:rail.clientHeight/3;  cards.forEach(c=&gt;c.style.height=side?'100%':cardS+'px');  roll.style.setProperty('--h',roll.firstChild.getBoundingClientRect().height);  dirty=true;}addEventListener('resize',size); function paint(){  people.forEach((m,i)=&gt;{    let d=wrap(i-p,N);if(d&gt;N-1)d-=N;    const k=clamp(d+1,0,6),a=Math.floor(k),b=Math.min(6,a+1),t=k-a,mix=A=&gt;A[a]+(A[b]-A[a])*t;    const h=mix(KH)*H,s=h/base,w=h*m.r,x=mix(KX)*W-w/2,y=mix(KF)*H-h;    m.e.style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) scale(${s.toFixed(4)})`;    const f=mix(KB)/s,fs=f&lt;.2?'none':`blur(${f.toFixed(1)}px)`,o=mix(KO).toFixed(3);    if(fs!==m.f){m.f=fs;m.e.style.filter=fs}    if(o!==m.o){m.o=o;m.e.style.opacity=o}    m.e.style.zIndex=100-Math.round(d*10);  });  const all=cardS*ITEMS.length; cards.forEach((c,i)=&gt;{    let y=wrap(i*cardS-p*2*cardS,all);if(y&gt;all-cardS)y-=all;    c.style.transform=side?`translate3d(${y.toFixed(1)}px,0,0)`:`translate3d(0,${y.toFixed(1)}px,0)`;  });  roll.style.transform=`translate3d(0,${(-wrap(p,N)*roll.firstChild.offsetHeight).toFixed(1)}px,0)`;}const clamp=(x,a,b)=&gt;Math.min(b,Math.max(a,x));function frame(now){  const dt=Math.min(50,now-last)||16;last=now;  const was=p;  if(calm)p=target;else p+=(target-p)*(1-Math.exp(-dt*.0072));  if(Math.abs(target-p)&lt;.0004)p=target; if(p!==was||dirty){dirty=false;paint()}  cx+=(mx-cx)*.32;cy+=(my-cy)*.32;  ring.style.transform=`translate3d(${cx.toFixed(1)}px,${cy.toFixed(1)}px,0)`;}let mx=0,my=0,cx=0,cy=0,down=false,sx=0,st=0,moved=0,wheelT=0;const PULL=()=&gt;Math.max(150,W*.2);stage.addEventListener('pointerenter',e=&gt;{if(e.pointerType==='mouse')ring.classList.add('show')});stage.addEventListener('pointerleave',()=&gt;ring.classList.remove('show'));stage.addEventListener('pointermove',e=&gt;{  const r=stage.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;  if(!down)return;  const dx=e.clientX-sx;moved=Math.max(moved,Math.abs(dx));target=st+dx/PULL(); });stage.addEventListener('pointerdown',e=&gt;{  if(e.target.closest('a'))return;  down=true;sx=e.clientX;st=target;moved=0;stage.setPointerCapture(e.pointerId);ring.classList.add('drag');});function release(e){  if(!down)return;down=false;ring.classList.remove('drag');  if(moved&lt;6){    const hit=document.elementsFromPoint(e.clientX,e.clientY).find(x=&gt;x.classList&amp;&amp;x.classList.contains('m'));    if(hit){let d=wrap(+hit.dataset.i-target,N);d=Math.round(d);if(d&gt;0&amp;&amp;d&lt;N)target=Math.round(target)+d}  }else target=Math.round(target);} stage.addEventListener('pointerup',release);stage.addEventListener('pointercancel',release);stage.addEventListener('wheel',e=&gt;{  e.preventDefault();target+=clamp(e.deltaY+e.deltaX,-120,120)/420;  clearTimeout(wheelT);wheelT=setTimeout(()=&gt;{target=Math.round(target)},150);},{passive:false});addEventListener('keydown',e=&gt;{  if(['ArrowRight','ArrowDown'].includes(e.key)){e.preventDefault();target=Math.round(target)+1}  if(['ArrowLeft','ArrowUp'].includes(e.key)){e.preventDefault();target=Math.round(target)-1}});function loop(t){frame(t);requestAnimationFrame(loop)}Promise.all([MODELS,PIECES].map(u=&gt;{const i=new Image;i.src=u;return i.decode().catch(()=&gt;{})})).then(()=&gt;document.fonts.ready).then(()=&gt;{  size();paint();$('wait').classList.add('gone'); });size();requestAnimationFrame(loop);&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;``` Categories: Hero, Ecommerce, Animations, Landing Page, Creative</pre></div>
+    <div class="box plain"><p class="label">Unlocks · links from the book</p><p>מה-<bdi>Vault Library</bdi> נפתחים: <bdi>Facet Glass Hero</bdi>, <bdi>Novu London</bdi>, <bdi>Harborlux</bdi>, <bdi>Maison Vell</bdi> (הטקסט המלא — למעלה). תיקיית <bdi>HERO</bdi> (<code>Hero-01-Cantilever.html</code>, <code>Hero-02-Arch.html</code>): <a href="https://drive.google.com/drive/folders/1Ubvp520-NwkfezWhLB22zY3MmsYHE6aE" target="_blank" rel="noopener">Drive</a>. משאבים: <a href="https://www.awwwards.com" target="_blank" rel="noopener">Awwwards</a> · <a href="https://land-book.com" target="_blank" rel="noopener">Land-book</a> · <a href="https://21st.dev" target="_blank" rel="noopener">21st.dev</a>.</p></div>
+    <h3>▲ משימה</h3>
+    <ul class="task" data-key="st17">
+      <li><input type="checkbox" id="t17a"><label for="t17a">לבחור 2 רפרנסים מ-<bdi>Awwwards</bdi> או <bdi>Land-book</bdi> (או להשתמש במבנה "העתק-הדבק #01")</label></li>
+      <li><input type="checkbox" id="t17b"><label for="t17b">לגבות את הפרויקט, להריץ את הסקריפט / פרומפט ה-<bdi>Hero</bdi>, לייצר 2 גרסאות <bdi>Hero</bdi> ולבחור אחת</label></li>
+    </ul>
+    <div class="box green"><p class="label">✓ Done when</p><p><bdi>Hero</bdi> שעובד ב-<bdi>360px</bdi>, פונט עברי מרונדר כראוי, ותמונות מאגר מסומנות "להמחשה".</p></div>
+    <div class="mcq" data-quiz="st17"></div>
+  </article>
+</main>
+<div id="toast" class="toast" aria-live="polite"></div>
+<script src="/academy/book/book-quiz.js" defer></script>
+</body>
+</html>

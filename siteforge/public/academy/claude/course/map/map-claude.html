@@ -43,8 +43,11 @@ document.getElementById('title').innerHTML=MAP.title+' <em>'+MAP.titleEm+'</em>'
 document.getElementById('sub').textContent=MAP.sub;
 document.getElementById('stats').innerHTML=MAP.stats.map(s=>`<span class="stat"><b>${s[0]}</b>${s[1]}</span>`).join('');
 document.getElementById('footL').textContent=MAP.foot;
-const order=MAP.modules.flatMap(m=>m.stages.map(s=>s.id)), curIdx=order.indexOf(MAP.current);
-const stateOf=id=>{const i=order.indexOf(id);return i<curIdx?'done':i===curIdx?'cur':'lock'};
+const order=MAP.modules.flatMap(m=>m.stages.map(s=>s.id));
+const doneSet=new Set((()=>{try{return JSON.parse(localStorage.getItem('sf-academy-done-claude')||'[]')}catch{return[]}})());
+const firstUndone=order.findIndex(id=>!doneSet.has(id));
+const curIdx=firstUndone===-1?order.length:firstUndone;
+const stateOf=id=>{if(doneSet.has(id))return'done';const i=order.indexOf(id);return i<curIdx?'done':i===curIdx?'cur':'lock'};
 const modDone=m=>order.indexOf(m.stages[m.stages.length-1].id)<curIdx;
 const W=1440,X0=70,X1=W-70,BAND=300,TOP=40,R=30,RC=38;
 const NB=MAP.modules.length+1, H=TOP+NB*BAND+40;

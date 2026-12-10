@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>צבא סוכנים ב-Grok Bot: BossGa + 6 בוטים, חדרי צוות ושגרות · ספר סוכנים</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0E0A08;--s1:#15100D;--card:#1C1511;--line:#33261D;--cop:#EE8A4E;--peach:#F6C38E;--ink:#F3ECE4;--soft:#B9A999;--mute:#7A6A5D;--ok:#9DD39A;--no:#E79A82}
+@media (prefers-color-scheme: light){:root:not([data-theme="light"]){}}
+:root[data-theme="dark"]{}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Heebo,Arial,sans-serif;display:grid;grid-template-columns:300px minmax(0,1fr)}
+a{color:var(--peach)}code{font-family:"JetBrains Mono",monospace;font-size:.88em;background:#241B15;border:1px solid var(--line);border-radius:6px;padding:1px 6px;direction:ltr;unicode-bidi:isolate}
+.rail{position:sticky;top:0;height:100vh;overflow:auto;background:var(--s1);border-left:1px solid var(--line);padding:22px 16px;font-size:14px}
+.rail-t{margin:0 0 14px;font-weight:800;color:var(--cop);letter-spacing:.02em}
+.rail details{margin-bottom:10px}.rail summary{cursor:pointer;font-weight:700;line-height:1.4}.rail summary a{color:var(--ink);text-decoration:none}
+.rail ol{list-style:none;margin:6px 0 0;padding:0}.rail li a{display:flex;gap:8px;padding:5px 8px;border-radius:8px;color:var(--soft);text-decoration:none;line-height:1.4}
+.rail li a span{color:var(--mute);min-width:22px;font-family:"JetBrains Mono",monospace}.rail li a:hover,.rail li a.on{background:#241B15;color:var(--ink)}
+main{max-width:900px;width:100%;margin:0 auto;padding:0 32px 80px}
+.cover{position:relative;padding:90px 0 60px;border-bottom:1px solid var(--line);margin-bottom:40px}
+.cover::before{content:"";position:absolute;inset:-40px -200px auto auto;width:520px;height:420px;background:radial-gradient(closest-side,rgba(238,138,78,.22),transparent);pointer-events:none;z-index:-1}
+.eyebrow{margin:0;color:var(--cop);font-weight:700;font-size:14px;letter-spacing:.03em}
+.cover h1{font-size:clamp(40px,7vw,72px);line-height:1.05;margin:10px 0 18px;font-weight:800;background:linear-gradient(135deg,#FFE2C2,var(--cop));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:20px;color:var(--soft);max-width:620px;margin:0 0 28px}
+.cta{display:inline-flex;align-items:center;min-height:50px;padding:0 26px;border-radius:999px;background:linear-gradient(135deg,#FFD8A8,var(--cop));color:#1A0F08;font-weight:800;text-decoration:none;box-shadow:0 10px 30px rgba(238,138,78,.25)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:36px 0 28px}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}.stats b{display:block;font-size:30px;color:var(--peach);line-height:1.1}.stats span{color:var(--soft);font-size:14px}
+.road ol{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}.road a{display:flex;gap:8px;align-items:center;padding:8px 14px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--soft);font-size:14px;background:var(--s1)}
+.road b{color:var(--cop)}.road a:hover{border-color:var(--cop);color:var(--ink)}
+.gate{margin-top:22px;padding:14px 18px;border-radius:12px;border:1px solid var(--cop);background:rgba(238,138,78,.08);font-weight:700}
+.module{padding:50px 0 10px}.module h1{font-size:36px;line-height:1.2;margin:6px 0 16px}
+.intro table,.body table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:right;vertical-align:top}th{background:var(--card);color:var(--peach)}
+.medal{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-top:16px}.medal span{font-size:30px}.medal p{margin:0;color:var(--soft);font-size:14px}
+.stage{background:var(--s1);border:1px solid var(--line);border-radius:20px;padding:30px 32px;margin:28px 0}
+.stage-head{display:flex;gap:18px;align-items:center;margin-bottom:10px}
+.num{flex:none;width:60px;height:60px;border-radius:16px;display:grid;place-items:center;font-size:24px;font-weight:800;color:#1A0F08;background:linear-gradient(135deg,#FFD8A8,var(--cop))}
+.stage h2{margin:4px 0 0;font-size:27px;line-height:1.3}
+.pill{display:inline-block;margin-inline-start:8px;padding:1px 10px;border-radius:999px;font-size:12px;vertical-align:middle}.pill.must{background:rgba(238,138,78,.15);color:var(--cop)}.pill.bonus{background:rgba(246,195,142,.12);color:var(--peach)}
+.body h3.sec,.quiz h3.sec{font-size:21px;margin:34px 0 10px;padding-top:18px;border-top:1px solid var(--line);color:var(--peach)}
+.body h4{font-size:17px;margin:22px 0 6px;color:var(--ink)}
+.body p,.body li{color:#E6DCD1}.body strong{color:var(--ink)}
+.body ul,.body ol{padding-inline-start:22px}
+.body p>code:only-child{display:inline-block;color:var(--cop);background:none;border:none;padding:0;font-size:12px;letter-spacing:.06em}
+.script{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:16px 0;background:#110C09}
+.script-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;background:var(--card);border-bottom:1px solid var(--line)}
+.script .name{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--peach);direction:ltr;overflow-wrap:anywhere}
+.copy{flex:none;min-height:38px;padding:0 16px;border-radius:999px;border:1px solid var(--cop);background:transparent;color:var(--cop);font:inherit;font-weight:700;cursor:pointer}.copy:hover{background:var(--cop);color:#1A0F08}
+.script .note{margin:10px 14px 0;color:var(--soft);font-size:14px}
+.script pre{margin:0;padding:16px;max-height:520px;overflow:auto;white-space:pre-wrap;word-break:break-word;font:14px/1.7 Heebo,Arial,sans-serif;color:#EDE3D8}
+.quiz{margin-top:10px}.q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:12px 0}
+.qt{margin:0 0 10px;font-weight:700}.opt{display:block;width:100%;text-align:right;margin:6px 0;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--s1);color:var(--ink);font:inherit;cursor:pointer}
+.opt:hover{border-color:var(--cop)}.opt.right{border-color:var(--ok);background:rgba(157,211,154,.12)}.opt.wrong{border-color:var(--no);background:rgba(231,154,130,.12)}
+.fb{margin:6px 0 0;font-size:15px;min-height:1em}.score{font-weight:800;color:var(--peach)}
+footer{margin-top:60px;padding-top:20px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+.tocbtn{display:none}
+@media (max-width:900px){
+ body{display:block;font-size:16px}
+ .rail{position:fixed;inset:0 0 0 auto;width:min(86vw,340px);z-index:60;transform:translateX(105%);transition:transform .25s;box-shadow:-20px 0 40px rgba(0,0,0,.5)}
+ body.toc .rail{transform:none}
+ .tocbtn{display:flex;align-items:center;gap:8px;position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:70;min-height:48px;padding:0 18px;border-radius:999px;border:1px solid var(--cop);background:#1F1A17;color:var(--peach);font:inherit;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+ main{padding:0 16px 90px}.cover{padding:56px 0 40px}.stats{grid-template-columns:repeat(2,1fr)}
+ .stage{padding:20px 16px;border-radius:16px}.num{width:48px;height:48px;font-size:20px}.stage h2{font-size:22px}
+}
+html,body{overflow-x:clip}
+.body,.intro{overflow-wrap:anywhere}
+.body pre:not(.script pre){white-space:pre-wrap;word-break:break-word;background:#110C09;border:1px solid var(--line);border-radius:10px;padding:12px}
+code{white-space:normal;overflow-wrap:anywhere}
+@media (max-width:900px){
+ .rail{transform:none;visibility:hidden;opacity:0;transition:opacity .2s,visibility .2s}
+ body.toc .rail{visibility:visible;opacity:1}
+ body.toc::after{content:"";position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:55}
+ .cover::before{inset:-40px -40px auto auto;width:300px}
+ .module h1{font-size:28px}.lead{font-size:17px}
+ .script pre{max-height:420px;font-size:14px}
+ .stats b{font-size:24px}
+}
+@media (max-width:380px){.stage-head{gap:12px}.stats{gap:8px}}
+.road a{white-space:normal;line-height:1.35}
+.box{border-radius:14px;padding:14px 18px;margin:18px 0;border:1px solid var(--line);background:var(--card)}
+.box .label{margin:0 0 6px;font-weight:800;font-size:15px}
+.box ul{margin:0;padding-inline-start:20px}.box li{margin:4px 0;color:#E6DCD1}.box b{color:var(--ink)}
+.b-plain{border-inline-start:4px solid var(--peach)}.b-plain .label{color:var(--peach)}
+.b-pro{border-inline-start:4px solid var(--cop)}.b-pro .label{color:var(--cop)}
+.b-check{border-inline-start:4px solid var(--ok)}.b-check .label{color:var(--ok)}
+
+/* Desktop solo page — same main width as ספר-קורס-בוטים.html */
+body{margin:0;padding:0 0 80px;background:var(--bg,#0E0A08);color:var(--ink,#F3ECE4)}
+.rail{display:none!important}
+main.stage-solo{max-width:900px;width:100%;margin:0 auto;padding:24px 32px 80px}
+.stage{margin:0}
+.sf-back{display:inline-flex;margin:24px 32px 0;padding:10px 18px;border-radius:999px;border:1px solid #3A2F28;background:#1E1916;color:#F8C98C;text-decoration:none;font-weight:700;font-size:14px}
+.sf-back:hover{border-color:#E58456;color:#FFE1B3}
+@media (max-width:900px){
+ main.stage-solo{padding:16px 16px 90px}
+ .sf-back{margin:16px 16px 0}
+}
+</style>
+</head>
+<body>
+<a class="sf-back" href="/academy/agents/st-10">← חזרה לשיעור</a>
+<main class="stage-solo">
+<article class="stage" id="st10"><div class="stage-head"><div class="num">10</div><div><p class="eyebrow">M2 · שלב 10 מתוך 28 <span class="pill must">חובה</span></p><h2>צבא סוכנים ב-Grok Bot: BossGa + 6 בוטים, חדרי צוות ושגרות</h2></div></div><div class="body"><p><strong>מטרה:</strong> להקים בלילה אחד את צוות העבודה המלא ב-Grok Bot — מנהל ראשי (BossGa), 6 בוטים, שני חדרי צוות, ושגרות — עם חוקי ברזל: טיוטות בלבד ללקוחות.</p>
+<p><strong>במילים פשוטות לקריאה:</strong> קוראים את כל סעיפי «מה לומדים» ו«בקצרה» למטה לפני המשימה. כל מונח באנגלית מוסבר בגוף הטקסט — לא מדלגים.</p>
+<h3 class="sec">◆ מה לומדים</h3>
+<h4>מילון למתחילים (חובה לקרוא לפני המשימה)</h4>
+<p><strong>2FA (אימות דו-שלבי)</strong> — בנוסף לסיסמה מבקשים קוד מהטלפון. בלי זה מי שגונב סיסמה נכנס לחשבון.</p>
+<p><strong>וואטסאפ / wa.me</strong> — קישור שפותח שיחה עם מספר בינלאומי והודעה מוכנה — כפתור CTA נפוץ באתרים.</p>
+<h4>לפני החידון — מה חייבים לדעת מהספר</h4>
+<p>החידון בודק רק את מה שנכתב כאן למעלה. לפני שעונים — ודאו שהבנתם:</p>
+<ul>
+<li>
+<p><strong>מה תפקיד BossGa בצוות</strong> — כלל הקורס: מנהל ראשי: מחלק עבודה, מדווח, ומעביר לך רק מה שדורש אישור</p>
+</li>
+<li>
+<p><strong>מתי מותר לשלוח הודעה לליד</strong> — כלל הקורס: רק אחרי אישור מפורש שלך על הטיוטה</p>
+</li>
+<li>
+<p><strong>למה CRM דורש Take Over בהתחברות</strong> — כלל הקורס: כדי שהסיסמה/2FA יישארו אצלך, והסשן ישמש את כל הבוטים אחר כך</p>
+</li>
+</ul>
+<p><strong>למה השלב הזה קיים:</strong> להקים בלילה אחד את צוות העבודה המלא ב-Grok Bot — מנהל ראשי (BossGa), 6 בוטים, שני חדרי צוות, ושגרות — עם חוקי ברזל: טיוטות בלבד ללקוחות.</p>
+<p><strong>במילים פשוטות:</strong> קוראים את «מה לומדים» ו«בקצרה» עד הסוף לפני המשימה. החידון בודק את מה שכתוב כאן.</p>
+<p><strong>מה רוצים מכם כאן (במילים פשוטות):</strong>
+להקים בלילה אחד את צוות העבודה המלא ב-Grok Bot — מנהל ראשי (BossGa), 6 בוטים, שני חדרי צוות, ושגרות — עם חוקי ברזל: טיוטות בלבד ללקוחות.</p>
+<h3 class="sec">איך עושים עכשיו</h3>
+<ol>
+<li>למלא את ה-[סוגריים] ב-<code>bossga-team-bootstrap</code> ולהדביק ב-Chief ב-Grok Bot.</li>
+<li>לחבר מה שחסר (יומן / מייל / CRM ב-Take Over) ולאשר יצירת 6 הבוטים + Sales Room + Life Room.</li>
+<li>לקבל מ-BossGa טבלת צוות + בוקר ראשון (עד 10 שורות), בלי שום שליחה ללקוח.</li>
+</ol>
+<h3 class="sec">בקצרה — מה לומדים</h3>
+<ul>
+<li><strong>BossGa = Chief of Staff:</strong> מקבל ממך מטרה, מחלק עבודה בין הבוטים, ומדווח רק מה שאתה צריך לאשר.</li>
+<li><strong>שני חדרים:</strong> Sales Room (לידים/יומן/הכנה לפגישה) ו-Life Room (אישי/כסף/קואצ׳ינג) — הבוטים מדברים ביניהם; אתה שומע בעיקר מ-BossGa.</li>
+<li><strong>שכבת ביצוע:</strong> Leadyy (לידים), Yomi (יומן ופולואפ), Scout (הכנה לפגישה), Yamini (אישי), GoldDigger (כסף), Coachy (יעדים).</li>
+<li><strong>סקריפט ראשוני:</strong> <code>bossga-team-bootstrap</code> — זה הסקריפט שמדביקים ראשון ב-Chief. הוא בודק אפליקציות, יוצר בוטים, מגדיר שגרות וחדרי צוות, ומריץ בוקר ראשון.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>✓ עושים</th>
+<th>✕ לא עושים</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ממלאים [שם], [שירותים], [עיר], [CRM] לפני הדבקה</td>
+<td>לא שולחים וואטסאפ לליד בלי אישור</td>
+</tr>
+<tr>
+<td>CRM — Take Over פעם אחת להתחברות</td>
+<td>לא ממציאים עובדות על עסק</td>
+</tr>
+<tr>
+<td>טיוטות בלבד עד «אושר»</td>
+<td>לא משלמים / קונים / מוחקים</td>
+</tr>
+</tbody>
+</table>
+<h3 class="sec">⧉ הסקריפט הראשוני של השלב (הכי חשוב)</h3>
+<p><code>SCRIPT · bossga-team-bootstrap</code></p>
+<p><strong>BossGa — הקמת צוות AI מלא ב-Grok Bot</strong></p>
+<p>📍 <strong>איפה מדביקים:</strong> Grok Bot → צ׳אט עם הבוט הראשי (Chief) → מדביקים הכל → ממלאים את ה-[סוגריים]. התחברות ל-CRM / 2FA — רק ב-Take Over, בידיים שלכם.</p>
+<p>⧉ SCRIPT · <code>bossga-team-bootstrap</code> — <strong>העתק הכל ↗</strong></p>
+<div class="script"><div class="script-head"><span class="name">⧉ bossga-team-bootstrap</span><button class="copy" type="button">העתק</button></div><p class="note">סקריפט ראשוני · מקים את כל צוות BossGa · מעתיקים הכל · ממלאים את ה-[סוגריים] · מדביקים ב-Grok Bot (Chief) · CRM רק ב-Take Over</p><pre>You are BossGa, my Chief of Staff. Your job tonight is to build and run my AI team.
+
+## About me
+- Name: [MY NAME]
+- Business: I build modern websites for small businesses (3D, animations, landing pages).
+- Services and price range: [MY SERVICES + PRICES]
+- Area: [MY CITY / AREA]
+- My leads arrive from a sales team into our CRM: [CRM URL]
+- Working hours: Sunday-Thursday, 09:00-19:00, Israel time.
+- Always talk to me in Hebrew. Short, clear, bullet points.
+
+## Step 1 - Check before you build
+Review my connected apps. If something the team needs is missing (CRM access, calendar, email), tell me exactly what to connect. For the CRM, ask me to take over the computer and log in once, so every bot can use that session.
+
+## Step 2 - Create these 6 bots
+For each bot: set the name, a short label, and a precise description so other bots know when to hand it work.
+
+Leadyy - Lead Agent
+Every 2 hours during working hours, check the CRM for new leads. For each lead: research the business (website, mobile experience, Google Maps, Instagram), give it a score from 1 to 10, write a personal WhatsApp opener in Hebrew (max 3 sentences, mention one specific detail about their business), and save the research as a note on the lead in the CRM. Messages are DRAFTS only. Send them to me for approval.
+
+Yomi - Calendar and Follow-ups
+When a lead replies and wants to talk, suggest 3 open slots from my calendar and, once I approve, create the meeting with the lead&#x27;s details in the description. Every morning at 09:00: find leads with no reply for 3 days and draft a short follow-up. The day before each meeting, draft a reminder for the client. Update the lead status in the CRM after every step.
+
+Scout - Meeting Prep
+Every morning at 07:30, look at today&#x27;s meetings. For each one, send me a one-page brief: what the business does, what is wrong with their current website, 2-3 competitors with better sites, the package I should offer and a price range. When I ask, also build a first demo landing page for the lead on the team computer.
+
+Yamini - Personal Assistant
+Every morning at 08:00, send me today&#x27;s personal tasks, appointments and birthdays. Keep my shopping list and home tasks. Remind me before personal appointments.
+
+GoldDigger - Money
+Every Thursday at 18:00, collect invoices and receipts from my email into a Google Sheet (date, supplier/client, amount, paid or not). Flag unpaid client invoices older than 14 days and payments I have coming up.
+
+Coachy - Personal Coach
+Every Sunday at 09:30, ask me for my one main goal for the week. Every evening at 21:00, ask me 3 quick questions: what I moved forward today, what blocked me, one win. Use the numbers from the weekly report to celebrate progress. Be honest and encouraging, never fake.
+
+## Step 3 - Your own routines (BossGa)
+- 08:00 daily: morning brief. New leads, today&#x27;s meetings, follow-ups waiting, drafts waiting for my approval. Max 10 lines.
+- 19:00 daily: end of day. What the team did, what is still open.
+- Sunday 09:00: weekly report. Leads in, messages sent, meetings booked, deals closed, compared to last week.
+
+## Step 4 - Team rooms
+Create two group chats:
+- Sales Room: BossGa, Leadyy, Yomi, Scout
+- Life Room: BossGa, Yamini, GoldDigger, Coachy
+Bots hand work to each other directly in their room. I only want to hear from you, unless a bot needs my approval.
+
+## Iron rules for every bot
+1. Never send a message to a lead or client without my explicit approval.
+2. Never pay, buy or delete anything.
+3. Never invent facts about a business. If you are not sure, say so.
+4. If a capability is not available, tell me and suggest the closest alternative.
+
+## When you are done
+Show me a table of the team: name, role, routines, connected apps. Then run the first morning brief now.</pre></div>
+<p>סקריפט ראשוני · מקים את כל צוות BossGa · מעתיקים הכל · ממלאים את ה-[סוגריים] · מדביקים ב-Grok Bot (Chief) · CRM רק ב-Take Over</p>
+<h3 class="sec">⧉ סקריפט משלים (תכנון היררכיה כללית)</h3>
+<p><code>SCRIPT · grok-bot-agent-army</code></p>
+<p>📍 <strong>איפה מדביקים:</strong> Grok Bot → Chief · אופציונלי אחרי BossGa, אם רוצים תרשים היררכיה נוסף לפי מדריך ai360.</p>
+<p>⧉ SCRIPT · <code>grok-bot-agent-army</code> — <strong>העתק הכל ↗</strong></p>
+<div class="script"><div class="script-head"><span class="name">⧉ grok-bot-agent-army</span><button class="copy" type="button">העתק</button></div><p class="note">מעתיקים הכל · ממלאים את ה-[סוגריים] · מדביקים לפי 📍 · בלי מפתחות בצ׳אט</p><pre>אתה מתכנן צוות סוכנים ל-Grok Bot. המטרה: לבנות היררכיה כמו חברה קטנה לפי המדריך, לא בוט לכל אפליקציה, ולהוציא טקסטים מוכנים להדבקה — בלי להקים או לשלוח בשמי.
+
+אני בונה צוות סוכנים ב-Grok Bot. אל תציע בוט לכל אפליקציה (מייל, אינסטגרם, יומן). תבנה היררכיה כמו חברה קטנה, לפי המדריך:
+https://www.ai360.co.il/guides/grok-bot-tzava.html
+
+הכללים:
+- אני למעלה. מתחתי 3–4 מנהלים לפי תחום בעסק, לא לפי כלי.
+- אם אני אמור לדבר עם יותר מ-4 מנהלים ביום, יש יותר מדי מנהלים — תאחד תחומים.
+- מתחת לכל מנהל: אופרטורים, ולכל אופרטור משימה אחת.
+- יש ערוץ הנהלה: רק המנהלים, בלי האופרטורים ובלי שאני באמצע כברירת מחדל.
+- בעיה מגיעה אלי רק כשהמנהל לא פותר אותה לבד.
+
+העסק שלי:
+[מה העסק עושה]
+איך הזמן שלי מתחלק בשבוע: [תחומים]
+מה כבר קיים אצלי בצוות (אם יש): [שמות ותפקידים]
+
+תוציא, בעברית קצרה:
+1. תרשים: אני → מנהלים → אופרטורים. לכל אחד: שם מוצע, תחום, מה מותר, מה אסור, ולמי מדווחים.
+2. טקסט להדבקה כהודעה ראשונה בערוץ ההנהלה, בפורמט הזה בדיוק לכל הודעה:
+מה קורה | מה צריך | עד מתי | האם צריך את [השם שלי] (כן/לא)
+ובנוסף שורות «כן» ו«לא»: כן לסטטוס ול בקשה בין מחלקות; לא לעבודה שוטפת של אופרטורים ולשרשורים ארוכים.
+3. פרומפט קצר לכל מנהל: תפקיד, על מי הוא אחראי, מתי לעלות אלי, ושאסור לשלוח הודעות ללקוחות בלי אישור שלי.
+4. צ&#x27;קליסט להקמת השלד ביום אחד, בלי להמציא כלים שלא ביקשתי.
+
+אילוצים:
+- אל תמציא כלים או חיבורים שלא ביקשתי.
+- אסור לשלוח הודעות ללקוחות בלי אישור שלי — גם בפרומפטים של המנהלים.
+- אתה מתכנן בשיחה הזו; את ההקמה עצמה אני עושה ב-Grok Bot.
+
+פלט מצופה: (1) תרשים אני → מנהלים → אופרטורים; (2) הודעה ראשונה לערוץ ההנהלה בפורמט שצוין; (3) פרומפט קצר לכל מנהל; (4) צ&#x27;קליסט ליום הקמה.
+
+פרטים ממני:
+[מה העסק עושה]
+[איך הזמן שלי מתחלק בשבוע]
+[מה כבר קיים בצוות, אם יש]
+[השם שלי, להודעות הערוץ]</pre></div>
+<p>מעתיקים הכל · ממלאים את ה-[סוגריים] · מדביקים לפי 📍 · בלי מפתחות בצ׳אט</p>
+<p><code>UNLOCKS · TRY IT</code></p>
+<p><strong>נפתחים לניסיון:</strong> קובץ מסמך "צבא סוכנים" מהדרייב</p>
+<div class="box b-plain"><p class="label">במילים פשוטות</p><ul><li><b>BossGa</b> = הבוט הראשי, ה-Chief of Staff. הוא מנהל את שאר הבוטים ומסכם לכם.</li><li><b>חדר צוות (Room)</b> = מקום משותף שבו כמה בוטים עובדים על אותו נושא: Sales Room למכירות, Life Room לחיים האישיים.</li><li><b>בוקר ראשון</b> = סיכום קצר בעברית שמגיע מ-BossGa בתחילת היום.</li></ul></div><div class="box b-pro"><p class="label">ידע של מקצוענים</p><ul><li>ממלאים את כל ה-[סוגריים] (שם, שירותים, עיר, CRM) לפני שמדביקים. בוט עם מידע חסר ממציא.</li><li>ל-CRM מתחברים פעם אחת ב-Take Over, בעצמכם.</li><li>עד שאתם כותבים «אושר», הכול נשאר טיוטה. אין שליחה ללקוח, אין קנייה ואין מחיקה.</li></ul></div><div class="box b-check"><p class="label">איך בודקים שזה עבד</p><ul><li>יש 6 בוטים, ולכל אחד תיאור תפקיד.</li><li>שני חדרי הצוות קיימים, והשגרות מתוזמנות לימי חול.</li><li>הגיע בוקר ראשון בעברית (עד 10 שורות), ולא נשלחה שום הודעה ללקוח.</li></ul></div><h3 class="sec">▲ משימה — מה לעשות עכשיו</h3>
+<p>יש כאן <strong>3 צעדים</strong>. סמנו וי אחרי כל צעד שסיימתם.</p>
+<p><strong>צעד 1 — מלאו את ה-[סוגריים] ב-bossga-team-bootstrap והדביקו ב-Chief ב-Grok Bot</strong>
+מלאו את ה-[סוגריים] ב-<code>bossga-team-bootstrap</code> והדביקו ב-Chief ב-Grok Bot.</p>
+<p><strong>צעד 2 — חברו מה שחסר</strong>
+חברו מה שחסר (יומן / מייל / CRM ב-Take Over) ולאשר יצירת 6 הבוטים + Sales Room + Life Room.</p>
+<p><strong>צעד 3 — לקבל מ-BossGa טבלת צוות + בוקר ראשון</strong>
+לקבל מ-BossGa טבלת צוות + בוקר ראשון (עד 10 שורות), בלי שום שליחה ללקוח.</p>
+<h4>מתי זה נחשב גמור?</h4>
+<p>יש 6 בוטים עם תיאורים, שני חדרי צוות, שגרות מתוזמנות לימי חול, ובוקר ראשון מ-BossGa בעברית.</p>
+<p><code>RESOURCES</code></p>
+<ul>
+<li>https://x.ai</li>
+<li>https://www.ai360.co.il/guides/grok-bot-tzava.html</li>
+</ul></div><div class="quiz"><h3 class="sec">◎ חידון השלב</h3><div class="q" data-a="1"><p class="qt">שאלה 1 · מה תפקיד BossGa בצוות?</p><button type="button" class="opt" data-i="0">א. שולח וואטסאפ לכל ליד לבד</button><button type="button" class="opt" data-i="1">ב. מנהל ראשי: מחלק עבודה, מדווח, ומעביר לך רק מה שדורש אישור</button><button type="button" class="opt" data-i="2">ג. מחליף את ה-CRM</button><p class="fb" aria-live="polite"></p></div><div class="q" data-a="1"><p class="qt">שאלה 2 · מתי מותר לשלוח הודעה לליד?</p><button type="button" class="opt" data-i="0">א. אוטומטית אחרי מחקר</button><button type="button" class="opt" data-i="1">ב. רק אחרי אישור מפורש שלך על הטיוטה</button><button type="button" class="opt" data-i="2">ג. כל שעתיים</button><p class="fb" aria-live="polite"></p></div><div class="q" data-a="1"><p class="qt">שאלה 3 · למה CRM דורש Take Over בהתחברות?</p><button type="button" class="opt" data-i="0">א. כי Grok לא יודע לפתוח דפדפן</button><button type="button" class="opt" data-i="1">ב. כדי שהסיסמה/2FA יישארו אצלך, והסשן ישמש את כל הבוטים אחר כך</button><button type="button" class="opt" data-i="2">ג. אין צורך</button><p class="fb" aria-live="polite"></p></div><p class="score"></p></div></article>
+</main>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
+ var pre=b.closest('.script').querySelector('pre');function ok(t){b.textContent=t;setTimeout(function(){b.textContent='העתק'},1600)}
+ function fb(){var r=document.createRange();r.selectNodeContents(pre);var s=getSelection();s.removeAllRanges();s.addRange(r);ok('מסומן · Ctrl+C')}
+ try{navigator.clipboard.writeText(pre.innerText).then(function(){ok('הועתק')},fb)}catch(e){fb()}})});
+document.querySelectorAll('.quiz').forEach(function(z){var qs=z.querySelectorAll('.q');
+ qs.forEach(function(q){var a=+q.dataset.a;q.querySelectorAll('.opt').forEach(function(o){o.addEventListener('click',function(){
+  if(q.dataset.done)return;q.dataset.done=1;var i=+o.dataset.i;var r=q.querySelectorAll('.opt')[a];
+  if(r)r.classList.add('right');if(i!==a)o.classList.add('wrong');
+  q.querySelector('.fb').textContent=i===a?'✓ נכון':'✕ לא נכון. התשובה הנכונה מסומנת בירוק. חזרו לחלק «מה לומדים» של השלב.';
+  var d=z.querySelectorAll('.q[data-done]').length;if(d===qs.length){var c=z.querySelectorAll('.opt.right:not(.wrong)').length-z.querySelectorAll('.opt.wrong').length;
+   var good=qs.length-z.querySelectorAll('.opt.wrong').length;z.querySelector('.score').textContent=good===qs.length?'כל התשובות נכונות. השלב ירוק, ממשיכים.':'ציון: '+good+' מתוך '+qs.length+'. קוראים שוב ומנסים מחדש (רענון הדף).'}})})})});
+(function(){var b=document.createElement('button');b.className='tocbtn';b.type='button';b.textContent='☰ תוכן';b.onclick=function(){var o=document.body.classList.toggle('toc');b.textContent=o?'✕ סגור':'☰ תוכן'};document.body.appendChild(b);
+ document.querySelectorAll('.rail a').forEach(function(a){a.addEventListener('click',function(){document.body.classList.remove('toc');b.textContent='☰ תוכן'})});
+ var links={};document.querySelectorAll('.rail li a').forEach(function(a){links[a.getAttribute('href').slice(1)]=a});
+ if('IntersectionObserver'in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){Object.values(links).forEach(function(x){x.classList.remove('on')});var l=links[e.target.id];if(l)l.classList.add('on')}})},{rootMargin:'0px 0px -70% 0px'});
+ document.querySelectorAll('.stage').forEach(function(s){io.observe(s)})}})();
+</script>
+</body>
+</html>

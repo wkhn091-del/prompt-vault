@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>מערכת משולבת אחת: מענה בוואטסאפ, תזכורות פגישה ובקשת ביקורת בגוגל · ספר סוכנים</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0E0A08;--s1:#15100D;--card:#1C1511;--line:#33261D;--cop:#EE8A4E;--peach:#F6C38E;--ink:#F3ECE4;--soft:#B9A999;--mute:#7A6A5D;--ok:#9DD39A;--no:#E79A82}
+@media (prefers-color-scheme: light){:root:not([data-theme="light"]){}}
+:root[data-theme="dark"]{}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Heebo,Arial,sans-serif;display:grid;grid-template-columns:300px minmax(0,1fr)}
+a{color:var(--peach)}code{font-family:"JetBrains Mono",monospace;font-size:.88em;background:#241B15;border:1px solid var(--line);border-radius:6px;padding:1px 6px;direction:ltr;unicode-bidi:isolate}
+.rail{position:sticky;top:0;height:100vh;overflow:auto;background:var(--s1);border-left:1px solid var(--line);padding:22px 16px;font-size:14px}
+.rail-t{margin:0 0 14px;font-weight:800;color:var(--cop);letter-spacing:.02em}
+.rail details{margin-bottom:10px}.rail summary{cursor:pointer;font-weight:700;line-height:1.4}.rail summary a{color:var(--ink);text-decoration:none}
+.rail ol{list-style:none;margin:6px 0 0;padding:0}.rail li a{display:flex;gap:8px;padding:5px 8px;border-radius:8px;color:var(--soft);text-decoration:none;line-height:1.4}
+.rail li a span{color:var(--mute);min-width:22px;font-family:"JetBrains Mono",monospace}.rail li a:hover,.rail li a.on{background:#241B15;color:var(--ink)}
+main{max-width:900px;width:100%;margin:0 auto;padding:0 32px 80px}
+.cover{position:relative;padding:90px 0 60px;border-bottom:1px solid var(--line);margin-bottom:40px}
+.cover::before{content:"";position:absolute;inset:-40px -200px auto auto;width:520px;height:420px;background:radial-gradient(closest-side,rgba(238,138,78,.22),transparent);pointer-events:none;z-index:-1}
+.eyebrow{margin:0;color:var(--cop);font-weight:700;font-size:14px;letter-spacing:.03em}
+.cover h1{font-size:clamp(40px,7vw,72px);line-height:1.05;margin:10px 0 18px;font-weight:800;background:linear-gradient(135deg,#FFE2C2,var(--cop));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:20px;color:var(--soft);max-width:620px;margin:0 0 28px}
+.cta{display:inline-flex;align-items:center;min-height:50px;padding:0 26px;border-radius:999px;background:linear-gradient(135deg,#FFD8A8,var(--cop));color:#1A0F08;font-weight:800;text-decoration:none;box-shadow:0 10px 30px rgba(238,138,78,.25)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:36px 0 28px}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}.stats b{display:block;font-size:30px;color:var(--peach);line-height:1.1}.stats span{color:var(--soft);font-size:14px}
+.road ol{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}.road a{display:flex;gap:8px;align-items:center;padding:8px 14px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--soft);font-size:14px;background:var(--s1)}
+.road b{color:var(--cop)}.road a:hover{border-color:var(--cop);color:var(--ink)}
+.gate{margin-top:22px;padding:14px 18px;border-radius:12px;border:1px solid var(--cop);background:rgba(238,138,78,.08);font-weight:700}
+.module{padding:50px 0 10px}.module h1{font-size:36px;line-height:1.2;margin:6px 0 16px}
+.intro table,.body table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:right;vertical-align:top}th{background:var(--card);color:var(--peach)}
+.medal{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-top:16px}.medal span{font-size:30px}.medal p{margin:0;color:var(--soft);font-size:14px}
+.stage{background:var(--s1);border:1px solid var(--line);border-radius:20px;padding:30px 32px;margin:28px 0}
+.stage-head{display:flex;gap:18px;align-items:center;margin-bottom:10px}
+.num{flex:none;width:60px;height:60px;border-radius:16px;display:grid;place-items:center;font-size:24px;font-weight:800;color:#1A0F08;background:linear-gradient(135deg,#FFD8A8,var(--cop))}
+.stage h2{margin:4px 0 0;font-size:27px;line-height:1.3}
+.pill{display:inline-block;margin-inline-start:8px;padding:1px 10px;border-radius:999px;font-size:12px;vertical-align:middle}.pill.must{background:rgba(238,138,78,.15);color:var(--cop)}.pill.bonus{background:rgba(246,195,142,.12);color:var(--peach)}
+.body h3.sec,.quiz h3.sec{font-size:21px;margin:34px 0 10px;padding-top:18px;border-top:1px solid var(--line);color:var(--peach)}
+.body h4{font-size:17px;margin:22px 0 6px;color:var(--ink)}
+.body p,.body li{color:#E6DCD1}.body strong{color:var(--ink)}
+.body ul,.body ol{padding-inline-start:22px}
+.body p>code:only-child{display:inline-block;color:var(--cop);background:none;border:none;padding:0;font-size:12px;letter-spacing:.06em}
+.script{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:16px 0;background:#110C09}
+.script-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;background:var(--card);border-bottom:1px solid var(--line)}
+.script .name{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--peach);direction:ltr;overflow-wrap:anywhere}
+.copy{flex:none;min-height:38px;padding:0 16px;border-radius:999px;border:1px solid var(--cop);background:transparent;color:var(--cop);font:inherit;font-weight:700;cursor:pointer}.copy:hover{background:var(--cop);color:#1A0F08}
+.script .note{margin:10px 14px 0;color:var(--soft);font-size:14px}
+.script pre{margin:0;padding:16px;max-height:520px;overflow:auto;white-space:pre-wrap;word-break:break-word;font:14px/1.7 Heebo,Arial,sans-serif;color:#EDE3D8}
+.quiz{margin-top:10px}.q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:12px 0}
+.qt{margin:0 0 10px;font-weight:700}.opt{display:block;width:100%;text-align:right;margin:6px 0;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--s1);color:var(--ink);font:inherit;cursor:pointer}
+.opt:hover{border-color:var(--cop)}.opt.right{border-color:var(--ok);background:rgba(157,211,154,.12)}.opt.wrong{border-color:var(--no);background:rgba(231,154,130,.12)}
+.fb{margin:6px 0 0;font-size:15px;min-height:1em}.score{font-weight:800;color:var(--peach)}
+footer{margin-top:60px;padding-top:20px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+.tocbtn{display:none}
+@media (max-width:900px){
+ body{display:block;font-size:16px}
+ .rail{position:fixed;inset:0 0 0 auto;width:min(86vw,340px);z-index:60;transform:translateX(105%);transition:transform .25s;box-shadow:-20px 0 40px rgba(0,0,0,.5)}
+ body.toc .rail{transform:none}
+ .tocbtn{display:flex;align-items:center;gap:8px;position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:70;min-height:48px;padding:0 18px;border-radius:999px;border:1px solid var(--cop);background:#1F1A17;color:var(--peach);font:inherit;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+ main{padding:0 16px 90px}.cover{padding:56px 0 40px}.stats{grid-template-columns:repeat(2,1fr)}
+ .stage{padding:20px 16px;border-radius:16px}.num{width:48px;height:48px;font-size:20px}.stage h2{font-size:22px}
+}
+html,body{overflow-x:clip}
+.body,.intro{overflow-wrap:anywhere}
+.body pre:not(.script pre){white-space:pre-wrap;word-break:break-word;background:#110C09;border:1px solid var(--line);border-radius:10px;padding:12px}
+code{white-space:normal;overflow-wrap:anywhere}
+@media (max-width:900px){
+ .rail{transform:none;visibility:hidden;opacity:0;transition:opacity .2s,visibility .2s}
+ body.toc .rail{visibility:visible;opacity:1}
+ body.toc::after{content:"";position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:55}
+ .cover::before{inset:-40px -40px auto auto;width:300px}
+ .module h1{font-size:28px}.lead{font-size:17px}
+ .script pre{max-height:420px;font-size:14px}
+ .stats b{font-size:24px}
+}
+@media (max-width:380px){.stage-head{gap:12px}.stats{gap:8px}}
+.road a{white-space:normal;line-height:1.35}
+.box{border-radius:14px;padding:14px 18px;margin:18px 0;border:1px solid var(--line);background:var(--card)}
+.box .label{margin:0 0 6px;font-weight:800;font-size:15px}
+.box ul{margin:0;padding-inline-start:20px}.box li{margin:4px 0;color:#E6DCD1}.box b{color:var(--ink)}
+.b-plain{border-inline-start:4px solid var(--peach)}.b-plain .label{color:var(--peach)}
+.b-pro{border-inline-start:4px solid var(--cop)}.b-pro .label{color:var(--cop)}
+.b-check{border-inline-start:4px solid var(--ok)}.b-check .label{color:var(--ok)}
+
+/* Desktop solo page — same main width as ספר-קורס-בוטים.html */
+body{margin:0;padding:0 0 80px;background:var(--bg,#0E0A08);color:var(--ink,#F3ECE4)}
+.rail{display:none!important}
+main.stage-solo{max-width:900px;width:100%;margin:0 auto;padding:24px 32px 80px}
+.stage{margin:0}
+.sf-back{display:inline-flex;margin:24px 32px 0;padding:10px 18px;border-radius:999px;border:1px solid #3A2F28;background:#1E1916;color:#F8C98C;text-decoration:none;font-weight:700;font-size:14px}
+.sf-back:hover{border-color:#E58456;color:#FFE1B3}
+@media (max-width:900px){
+ main.stage-solo{padding:16px 16px 90px}
+ .sf-back{margin:16px 16px 0}
+}
+</style>
+</head>
+<body>
+<a class="sf-back" href="/academy/agents/st-13">← חזרה לשיעור</a>
+<main class="stage-solo">
+<article class="stage" id="st13"><div class="stage-head"><div class="num">13</div><div><p class="eyebrow">M3 · שלב 13 מתוך 28 <span class="pill must">חובה</span></p><h2>מערכת משולבת אחת: מענה בוואטסאפ, תזכורות פגישה ובקשת ביקורת בגוגל</h2></div></div><div class="body"><p><strong>מטרה:</strong> להרחיב מבוט תורים בודד למערכת שלוש-אוטומציות שמייצרת לעסק גם תורים, גם אפס הברזות, וגם דירוג גבוה בגוגל (בגבולות החוק).</p>
+<p><strong>במילים פשוטות לקריאה:</strong> קוראים את כל סעיפי «מה לומדים» ו«בקצרה» למטה לפני המשימה. כל מונח באנגלית מוסבר בגוף הטקסט — לא מדלגים.</p>
+<h3 class="sec">◆ מה לומדים</h3>
+<h4>מילון למתחילים (חובה לקרוא לפני המשימה)</h4>
+<p><strong>Cursor</strong> — תוכנת העבודה שבה בונים את האתר ומדביקים סקריפטים לבינה המלאכותית.</p>
+<p><strong>וואטסאפ / wa.me</strong> — קישור שפותח שיחה עם מספר בינלאומי והודעה מוכנה — כפתור CTA נפוץ באתרים.</p>
+<h4>לפני החידון — מה חייבים לדעת מהספר</h4>
+<p>החידון בודק רק את מה שנכתב כאן למעלה. לפני שעונים — ודאו שהבנתם:</p>
+<ul>
+<li>
+<p><strong>מה אסור בתכלית האיסור בבקשת ביקורת ב-Google</strong> — כלל הקורס: להציע פרס או הנחה רק למי שנותן 5 כוכבים</p>
+</li>
+<li>
+<p><strong>מתי מופעלת אוטומציית בקשת הביקורת</strong> — כלל הקורס: רק אחרי שהפגישה סומנה כ"הושלמה" ולא לפני כן</p>
+</li>
+<li>
+<p><strong>מה מונע הברזות מתורים שנקבעו</strong> — כלל הקורס: תזכורת מנומסת מאושרת לפני המועד עם אפשרות אישור/דחייה</p>
+</li>
+</ul>
+<p><strong>למה השלב הזה קיים:</strong> להרחיב מבוט תורים בודד למערכת שלוש-אוטומציות שמייצרת לעסק גם תורים, גם אפס הברזות, וגם דירוג גבוה בגוגל (בגבולות החוק).</p>
+<p><strong>במילים פשוטות:</strong> קוראים את «מה לומדים» ו«בקצרה» עד הסוף לפני המשימה. החידון בודק את מה שכתוב כאן.</p>
+<p><strong>מה רוצים מכם כאן (במילים פשוטות):</strong>
+להרחיב מבוט תורים בודד למערכת שלוש-אוטומציות שמייצרת לעסק גם תורים, גם אפס הברזות, וגם דירוג גבוה בגוגל (בגבולות החוק).</p>
+<h3 class="sec">איך עושים עכשיו</h3>
+<ol>
+<li>להריץ את <code>sagiv-grant-02-three-automations-one-system</code> על הפרויקט מהשלב הקודם.</li>
+<li>להוסיף מצבי סטטוס לליד (<code>חדש</code> → <code>נקבע תור</code> → <code>הושלם</code> → <code>נשלחה בקשת ביקורת</code>).</li>
+<li>להריץ סימולציה מלאה על לקוח בדיקה ולהראות את שלוש ההודעות בתבנית מאושרת (מבלי לשלוח לאף אדם אמיתי).</li>
+</ol>
+<h3 class="sec">בקצרה — מה לומדים</h3>
+<ul>
+<li>שלוש הזרועות של מערכת עסקית שלמה:</li>
+<li><strong>מענה חכם לליד נכנס:</strong> ברכה מהירה + סינון + קביעת תור (תוך הקפדה על 24 שעות / Opt-in).</li>
+<li><strong>תזכורת פגישה אוטומטית (24 שעות לפני):</strong> הודעת תבנית מאושרת ללקוח שמאשר את הגעתו (לעולם לא נשלחת בשבת/חג).</li>
+<li><strong>בקשת ביקורת בגוגל אחרי שירות (<code>Google Business Profile</code>):</strong> שליחה מנומסת של קישור ביקורת ישיר רק לאחר שהפגישה סומנה כ"הושלמה", עם אפשרות להסרה.</li>
+<li><strong>כללי אתיקה וחוק לביקורות גוגל ולמענה:</strong> לעולם לא קונים ביקורות, לא מציעים מתנות תמורת דירוג 5 כוכבים (מנוגד למדיניות Google), ולא שולחים בלי Opt-in.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>✓ עושים</th>
+<th>✕ לא עושים</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>תבניות מאושרות בלבד מחוץ ל-24 שעות</td>
+<td>לא מציעים פרס תמורת 5 כוכבים</td>
+</tr>
+<tr>
+<td>ביקורת רק אחרי "הושלם"</td>
+<td>לא שולחים תזכורת בשבת</td>
+</tr>
+<tr>
+<td>אפשרות הסרה בכל הודעה</td>
+<td>לא שולחים בלי Opt-in</td>
+</tr>
+</tbody>
+</table>
+<h3 class="sec">⧉ הסקריפט המלא של השלב</h3>
+<p><code>SCRIPT · sagiv-grant-02-three-automations-one-system</code></p>
+<p><strong>שלוש אוטומציות לעסק במערכת אחת: סוכן וואטסאפ, תזכורות לפגישה ובקשת ביקורת בגוגל</strong></p>
+<p>📍 <strong>איפה מדביקים:</strong> Cursor → תיקיית הפרויקט → צ׳אט Agent חדש, או בטרמינל PowerShell: claude → מדביקים הכל. פקודות PowerShell בתוך הסקריפט — רק אחרי שאישרתם.</p>
+<p>⧉ SCRIPT · <code>sagiv-grant-02-three-automations-one-system</code> — <strong>העתק הכל ↗</strong></p>
+<div class="script"><div class="script-head"><span class="name">⧉ sagiv-grant-02-three-automations-one-system</span><button class="copy" type="button">העתק</button></div><p class="note">מעתיקים הכל · ממלאים את ה-[סוגריים] · מדביקים לפי 📍 · בלי מפתחות בצ׳אט</p><pre>אתה יועץ אוטומציות לעסקים קטנים בישראל. המטרה: לתכנן מערכת אחת עם סוכן AI אחד שמריץ שלושה תהליכים ברצף — מענה לליד בוואטסאפ כולל קביעת פגישה, תזכורות לפגישה, ובקשת ביקורת בגוגל אחרי השירות — ואז להכין טיוטות וקבצים מקומיים. אל תשלח הודעות, אל תחבר חשבונות, אל תתקין כלים ואל תעשה commit או deploy בלי שאכתוב «מאשר».
+
+דבר אליי בגוף שני, בעברית מדוברת, משפטים קצרים. בלי סלנג גס ובלי מילים כמו «מהפכני».
+
+שלושת התהליכים, לפי הסדר. אל תשנה את הרצף ואל תוסיף כלי שלא ציינתי:
+
+1) סוכן AI לוואטסאפ. ליד שולח הודעה, גם ב-22:00 וגם ב-14:00. אם אני באמצע עבודה ולא עונה, הליד מתקרר. הסוכן עונה על השאלות ויכול לקבוע פגישה ביומן.
+
+2) פולואו-אפ. אחרי שנקבעה פגישה, נשלחת תזכורת וואטסאפ יום אחרי הקביעה, ועוד תזכורת 5 דקות לפני הפגישה עצמה.
+
+3) בקשת ביקורת בגוגל. אחרי שסיימתי לתת את השירות והליד הפך ללקוח, יום אחרי סיום השירות נשלחת הודעת וואטסאפ שמבקשת להשאיר ביקורת בגוגל על העסק. אותו נוסח לכל הלקוחות.
+
+העיקרון: לא שלוש מערכות נפרדות, אלא מערכת אחת וסוכן AI אחד שמטפל בשלושתם.
+
+כללים שאי אפשר לעבור:
+- אל תמציא פלטפורמת אוטומציה. אם [פלטפורמת אוטומציה] ריק, תשאל ותציע שתיים–שלוש אפשרויות מוכרות בלי להתקין ובלי להעדיף אחת בלי שאלה.
+- וואטסאפ: רק WhatsApp Business API רשמי, או ספק רשמי שיושב עליו. לא ספריות לא רשמיות, לא חיבור לחשבון אישי בסריקה, ולא שליחה ממספר פרטי בלי אישור.
+- מחוץ לחלון המענה של מטא (בדרך כלל 24 שעות מהודעת הלקוח) נדרשות תבניות הודעה מאושרות. ציין את זה בתכנון. אל תמציא תבניות שכבר אושרו לי.
+- ביקורות Google: אסור תמריץ (הנחה, מתנה, הטבה) תמורת ביקורת. אסור לבקש מספר כוכבים («רק 5 כוכבים»). אסור לסנן רק לקוחות מרוצים. אסור לכתוב ביקורת בשם הלקוח או לבקש למחוק ביקורת כנה תמורת פיצוי. פונים לכל הלקוחות באותו נוסח, אחרי השירות, בלי לחץ.
+- קישור הביקורת: רק קישור רשמי שהעתקתי מפרופיל Google לעסק, או הנחיה איך ליצור אותו בפרופיל (Ask for reviews). אל תמציא קישור.
+- הסוכן לא ממציא מחירים, זמינות, הנחות או הבטחות. אם חסר מידע — הוא אומר זאת ומעביר אליי. קביעת פגישה רק בתוך [שעות פעילות] ורק לשירותים שציינתי.
+- אין התקנה, חיבור API, שליחת הודעה, שינוי ביומן או ב-CRM, commit או deploy בלי «מאשר». קודם מראים לי בדיוק מה ייכתב ומה יתחבר.
+
+שלב 1, תיקיית עבודה ב-Windows (קבצים מקומיים בלבד, בלי חיבור לאינטרנט מעבר למה שכבר פתוח אצלי). ב-PowerShell:
+
+$root = &quot;[תיקיית עבודה, למשל C:\Users\$env:USERNAME\Documents\business-automations]&quot;
+New-Item -ItemType Directory -Force -Path $root, &quot;$root\drafts&quot; | Out-Null
+Set-Location $root
+if (Test-Path .\inventory.txt) { Copy-Item .\inventory.txt &quot;.\inventory.bak-$(Get-Date -Format yyyyMMdd-HHmm).txt&quot; }
+@&quot;
+שם העסק: [שם העסק]
+עיר: [עיר]
+תחום: [תחום, למשל מספרה / קליניקה / בית קפה]
+WhatsApp עסקי (כן/לא, ומספר העסק בלבד): [WhatsApp עסקי]
+יומן: [Google Calendar / יומן אחר / אין]
+CRM: [שם הכלי, או אין]
+פרופיל Google לעסק (כן/לא): [פרופיל Google]
+קישור רשמי לביקורת, אם יש: [קישור לביקורת]
+פלטפורמת אוטומציה שבחרתי, אם יש: [פלטפורמת אוטומציה]
+שעות פעילות: [שעות פעילות]
+שירותים שאפשר לקבוע, ומשך כל אחד: [שירותים ומשך]
+מי מעבירים אליו שיחה שהסוכן לא יודע לענות: [איש קשר פנימי]
+&quot;@ | Set-Content -Encoding utf8 .\inventory.txt
+Get-ChildItem -Recurse | Select-Object FullName, Length, LastWriteTime
+
+אל תריץ פקודות אחרות בשלב הזה. אחרי ההרצה, אשר שהתיקייה נוצרה והצג את נתיב inventory.txt. אם חסר ערך בסוגריים, תשאל בבת אחת. אל תנחש שעות, מחירים, קישור ביקורת או שם כלי.
+
+שלב 2, מסמך תכנון. כתוב בעברית לקובץ plan.md באותה תיקייה, בסדר הזה:
+1. משפך קצר: הודעה נכנסת → מענה וקביעת פגישה → תזכורות → סיום שירות → בקשת ביקורת.
+2. שלוש הזרימות, לכל אחת: טריגר, המתנה אם יש, פעולה, מה נשמר (ליד/פגישה/לקוח), ומתי מעבירים לאדם.
+3. כללי הסוכן: מה מותר לענות, מה אסור להמציא, איך קובעים פגישה, ומה קורה מחוץ לשעות הפעילות.
+4. מדיניות וואטסאפ (API רשמי, הסכמה, חלון 24 שעות ותבניות) ומדיניות ביקורות Google, כולל הקישורים הרשמיים למטה.
+5. רשימת חיבורים נדרשים (וואטסאפ, יומן, CRM אם יש, קישור ביקורת) — מה כבר יש אצלי ומה חסר. בלי לחבר.
+6. מה עלול לעלות כסף (מודל, WhatsApp API, פלטפורמה, CRM) — סמן «לא ידוע» אם אין מחיר רשמי בידך. אל תמציא מחיר.
+7. שאלות פתוחות שצריכות תשובה ממני לפני יישום.
+
+ב-PowerShell, רק אחרי שיש טקסט מוכן, שמור כך (החלף את התוכן בטקסט שכתבת, בקידוד UTF-8):
+Set-Content -Encoding utf8 .\plan.md -Value @&quot;
+[כאן הדבק את תוכן plan.md]
+&quot;@
+
+שלב 3, טיוטות הודעות — לקבצים בתיקייה drafts, מוכנות להעתקה, בלי לשלוח:
+- drafts\whatsapp-agent-guidelines.md: הנחיות קצרות לסוכן, כולל משפט העברה לאדם, ו-3 דוגמאות תשובה לשאלות נפוצות שלי (אם לא מסרתי שאלות, כתוב תבניות עם מצייני מקום).
+- drafts\followup-day-after.txt: תזכורת יום אחרי קביעת הפגישה. עד 3 משפטים, עם [שם], [תאריך], [שעה], [שירות].
+- drafts\followup-5-min.txt: תזכורת 5 דקות לפני. עוד יותר קצרה.
+- drafts\google-review-request.txt: בקשת ביקורת יום אחרי השירות. עד 3 משפטים, תודה, בקשה עדינה, [קישור לביקורת]. בלי לבקש 5 כוכבים ובלי «רק אם היית מרוצה».
+
+שלב 4, רק אם כתבתי «מאשר תכנון» ומילאתי [פלטפורמת אוטומציה]: כתוב תוכנית יישום קצרה לאותו כלי בלבד, בקובץ implement-[פלטפורמת אוטומציה].md. מה בונים בכל זרימה, אילו חיבורים, מה חינמי ומה עלול לעלות (רק ממקור רשמי, אחרת «לא ידוע»), ומה לבדוק בסביבת ניסיון לפני עלייה לאוויר. אל תתקין, אל תחבר ואל תשלח. כל פעולה כזו רק אחרי «מאשר» נפרד.
+
+פלט צפוי: נתיב התיקייה, inventory.txt מעודכן, plan.md, ארבע הטיוטות, רשימת מה שחסר, ושאלות פתוחות. בלי חיבור ובלי שליחה. אם אושר שלב 4 — גם קובץ תוכנית היישום, בלי הפעלה.
+
+מקורות רשמיים לבדיקה (אל תמציא כללים במקומם):
+- בקשת ביקורות: https://support.google.com/business/answer/3474122
+- מה אסור בביקורות: https://support.google.com/contributionpolicy/answer/7400114
+- קישור או QR לביקורת: https://support.google.com/business/answer/16816815
+- WhatsApp Cloud API: https://developers.facebook.com/docs/whatsapp/cloud-api
+
+פרטים ממני:
+[שם העסק]
+[עיר]
+[תחום]
+[WhatsApp עסקי]
+[יומן]
+[CRM]
+[פרופיל Google]
+[קישור לביקורת]
+[פלטפורמת אוטומציה]
+[שעות פעילות]
+[שירותים ומשך]
+[איש קשר פנימי]
+[תיקיית עבודה]
+[שאלות נפוצות של לקוחות, אם יש]</pre></div>
+<p>מעתיקים הכל · ממלאים את ה-[סוגריים] · מדביקים לפי 📍 · בלי מפתחות בצ׳אט</p>
+<p><code>UNLOCKS · TRY IT</code></p>
+<p><strong>נפתחים לניסיון:</strong> סיכום מסמך "מענה אוטומטי חכם בוואטסאפ" מהדרייב בדרייב</p>
+<div class="box b-plain"><p class="label">במילים פשוטות</p><ul><li><b>סטטוס ליד</b> = איפה הלקוח נמצא בתהליך: חדש, נקבע תור, הושלם, נשלחה בקשת ביקורת.</li><li><b>תבנית מאושרת</b> = הודעה ש-Meta אישרה מראש, ושולחים אותה מחוץ לחלון 24 השעות.</li><li><b>הברזה</b> = לקוח שקבע תור ולא הגיע. תזכורת יום לפני מצמצמת את זה.</li></ul></div><div class="box b-pro"><p class="label">ידע של מקצוענים</p><ul><li>שלוש האוטומציות עובדות לפי הסטטוס: מענה לליד חדש, תזכורת 24 שעות לפני התור, ובקשת ביקורת רק אחרי "הושלם".</li><li>לא מציעים פרס או הנחה תמורת 5 כוכבים. זה אסור לפי הכללים של Google.</li><li>בכל הודעה יש אפשרות להסיר את עצמכם מהרשימה, ולא שולחים בשבת.</li></ul></div><div class="box b-check"><p class="label">איך בודקים שזה עבד</p><ul><li>הליד בבדיקה עבר את כל ארבעת הסטטוסים לפי הסדר.</li><li>שלוש ההודעות (מענה, תזכורת, בקשת ביקורת) הופקו בסימולציה, ואף אחת לא נשלחה לאדם אמיתי.</li><li>בתבנית התזכורת ובתבנית הביקורת יש אפשרות הסרה, ואין בהן הבטחה לפרס.</li></ul></div><h3 class="sec">▲ משימה — מה לעשות עכשיו</h3>
+<p>יש כאן <strong>3 צעדים</strong>. סמנו וי אחרי כל צעד שסיימתם.</p>
+<p><strong>צעד 1 — הריצו את הקובץ על הפרויקט מהשלב הקודם</strong>
+הריצו את <code>sagiv-grant-02-three-automations-one-system</code> על הפרויקט מהשלב הקודם.</p>
+<p><strong>צעד 2 — הוסיפו מצבי סטטוס לליד</strong>
+הוסיפו מצבי סטטוס לליד (<code>חדש</code> → <code>נקבע תור</code> → <code>הושלם</code> → <code>נשלחה בקשת ביקורת</code>).</p>
+<p><strong>צעד 3 — הריצו סימולציה מלאה על לקוח בדיקה ולהראות</strong>
+הריצו סימולציה מלאה על לקוח בדיקה ולהראות את שלוש ההודעות בתבנית מאושרת (מבלי שלחו לאף אדם אמיתי).</p>
+<h4>מתי זה נחשב גמור?</h4>
+<p>שלוש האוטומציות מחוברות למסלול אחד, לוגיקת הסטטוסים עובדת, וקיימת תבנית תזכורת + ביקורת שעומדת במגבלות Meta ו-Google.</p>
+<p><code>RESOURCES</code></p>
+<ul>
+<li>https://support.google.com/business/answer/3474122</li>
+</ul></div><div class="quiz"><h3 class="sec">◎ חידון השלב</h3><div class="q" data-a="1"><p class="qt">שאלה 1 · מה אסור בתכלית האיסור בבקשת ביקורת ב-Google?</p><button type="button" class="opt" data-i="0">א. לשלוח קישור ישיר לביקורת</button><button type="button" class="opt" data-i="1">ב. להציע פרס או הנחה רק למי שנותן 5 כוכבים</button><button type="button" class="opt" data-i="2">ג. לבקש משוב כנה אחרי השירות</button><p class="fb" aria-live="polite"></p></div><div class="q" data-a="1"><p class="qt">שאלה 2 · מתי מופעלת אוטומציית בקשת הביקורת?</p><button type="button" class="opt" data-i="0">א. לפני הפגישה הראשונה</button><button type="button" class="opt" data-i="1">ב. רק אחרי שהפגישה סומנה כ&quot;הושלמה&quot; ולא לפני כן</button><button type="button" class="opt" data-i="2">ג. כל בוקר לכל הלידים</button><p class="fb" aria-live="polite"></p></div><div class="q" data-a="0"><p class="qt">שאלה 3 · מה מונע הברזות מתורים שנקבעו?</p><button type="button" class="opt" data-i="0">א. תזכורת מנומסת מאושרת לפני המועד עם אפשרות אישור/דחייה</button><button type="button" class="opt" data-i="1">ב. שליחת 10 הודעות בלילה</button><button type="button" class="opt" data-i="2">ג. הסתרת הכתובת</button><p class="fb" aria-live="polite"></p></div><p class="score"></p></div></article>
+</main>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
+ var pre=b.closest('.script').querySelector('pre');function ok(t){b.textContent=t;setTimeout(function(){b.textContent='העתק'},1600)}
+ function fb(){var r=document.createRange();r.selectNodeContents(pre);var s=getSelection();s.removeAllRanges();s.addRange(r);ok('מסומן · Ctrl+C')}
+ try{navigator.clipboard.writeText(pre.innerText).then(function(){ok('הועתק')},fb)}catch(e){fb()}})});
+document.querySelectorAll('.quiz').forEach(function(z){var qs=z.querySelectorAll('.q');
+ qs.forEach(function(q){var a=+q.dataset.a;q.querySelectorAll('.opt').forEach(function(o){o.addEventListener('click',function(){
+  if(q.dataset.done)return;q.dataset.done=1;var i=+o.dataset.i;var r=q.querySelectorAll('.opt')[a];
+  if(r)r.classList.add('right');if(i!==a)o.classList.add('wrong');
+  q.querySelector('.fb').textContent=i===a?'✓ נכון':'✕ לא נכון. התשובה הנכונה מסומנת בירוק. חזרו לחלק «מה לומדים» של השלב.';
+  var d=z.querySelectorAll('.q[data-done]').length;if(d===qs.length){var c=z.querySelectorAll('.opt.right:not(.wrong)').length-z.querySelectorAll('.opt.wrong').length;
+   var good=qs.length-z.querySelectorAll('.opt.wrong').length;z.querySelector('.score').textContent=good===qs.length?'כל התשובות נכונות. השלב ירוק, ממשיכים.':'ציון: '+good+' מתוך '+qs.length+'. קוראים שוב ומנסים מחדש (רענון הדף).'}})})})});
+(function(){var b=document.createElement('button');b.className='tocbtn';b.type='button';b.textContent='☰ תוכן';b.onclick=function(){var o=document.body.classList.toggle('toc');b.textContent=o?'✕ סגור':'☰ תוכן'};document.body.appendChild(b);
+ document.querySelectorAll('.rail a').forEach(function(a){a.addEventListener('click',function(){document.body.classList.remove('toc');b.textContent='☰ תוכן'})});
+ var links={};document.querySelectorAll('.rail li a').forEach(function(a){links[a.getAttribute('href').slice(1)]=a});
+ if('IntersectionObserver'in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){Object.values(links).forEach(function(x){x.classList.remove('on')});var l=links[e.target.id];if(l)l.classList.add('on')}})},{rootMargin:'0px 0px -70% 0px'});
+ document.querySelectorAll('.stage').forEach(function(s){io.observe(s)})}})();
+</script>
+</body>
+</html>

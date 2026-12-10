@@ -1,0 +1,775 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>רילס של אתרים: הקלטת מסך שהופכת לסרטון · ספר SiteForge</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+
+
+/* Layout: one reading column (~68ch) with a sticky chapter rail; dark warm "forge" world from the original book */
+:root{
+  --bg:#110F0E; --bg2:#181412; --panel:#1E1916; --line:#3A2F28;
+  --ink:#F6F1EA; --soft:#BDB3A8; --mute:#857A70;
+  --copper:#E58456; --peach:#F8C98C; --gold:#FFE1B3;
+  --ok:#F3C987; --okbg:#231B13; --okline:#5C4A2E;
+  --no:#E9A38A; --nobg:#241411; --noline:#5A3326;
+  --add:#D9B98C; --addbg:#1B1613; --addline:#4A3B2E;
+  --display:'Heebo',Arial,sans-serif; --body:'Heebo',Arial,sans-serif; --mono:'JetBrains Mono','Courier New',monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.75;direction:rtl;text-align:right;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+code,kbd,.ltr{font-family:var(--mono);direction:ltr;unicode-bidi:isolate;font-size:.86em}
+code{background:#2A221D;color:var(--peach);padding:.08em .4em;border-radius:5px;white-space:nowrap}
+@media (max-width:620px){code{white-space:normal;overflow-wrap:anywhere}bdi:not(.keys){white-space:normal;overflow-wrap:anywhere}}
+kbd{background:#2A221D;border:1px solid var(--line);border-bottom-width:3px;color:var(--ink);padding:.05em .45em;border-radius:6px}
+bdi{unicode-bidi:isolate;white-space:nowrap}
+.keys{white-space:nowrap}
+.ltrtok{unicode-bidi:isolate;direction:ltr}
+.script .script-tag{margin:0;padding:10px 18px 0;font-size:14px;color:var(--soft)}
+.script.full pre{max-height:420px;overflow:auto}
+.libmod h3{margin-top:28px}
+details.libgroup{border:1px solid var(--line);border-radius:12px;background:var(--panel);margin:10px 0}
+details.libgroup>summary{display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:48px;padding:10px 18px;cursor:pointer;color:var(--ink);font-weight:700;list-style:none}
+details.libgroup>summary::-webkit-details-marker{display:none}
+details.libgroup>summary::before{content:"＋";color:var(--copper);margin-left:10px}
+details.libgroup[open]>summary::before{content:"−"}
+details.libgroup .libcount{font-size:13px;color:var(--soft);font-weight:500;white-space:nowrap}
+details.libgroup>.script{margin:12px 14px}
+@media (max-width:620px){.box .tablewrap table,.box .tablewrap tbody,.box .tablewrap tr,.box .tablewrap td{display:block;width:auto;white-space:normal}.box .tablewrap tr:first-child{display:none}.box .tablewrap td{padding:4px 0;border:0}.box .tablewrap tr{padding:10px 0;border-bottom:1px solid var(--line)}.box .tablewrap td:first-child{font-weight:700}}
+.xref{font-size:15px;color:var(--soft);border-right:3px solid var(--copper);padding:6px 14px;margin:14px 0}
+.box pre.code{overflow-x:auto;max-width:100%}
+pre.code.he-md{direction:rtl;text-align:right;unicode-bidi:plaintext;white-space:pre-wrap;overflow-wrap:anywhere}
+.nw{white-space:nowrap}
+a{color:var(--peach)}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--peach);outline-offset:3px}
+
+.shell{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:240px minmax(0,1fr);gap:56px;padding-block:40px 120px}
+@media (max-width:900px){.shell{grid-template-columns:minmax(0,1fr);gap:0}.rail{display:none}}
+.rail{position:sticky;top:calc(env(safe-area-inset-top,0px) + 24px);align-self:start;font-size:15px;border-left:1px solid var(--line);padding-left:20px;max-height:calc(100vh - 48px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.rail p{font-family:var(--mono);font-size:12px;letter-spacing:2px;color:var(--copper);margin:0 0 10px}
+.rail a{display:block;color:var(--soft);text-decoration:none;padding:5px 0;line-height:1.4}
+.rail a:hover{color:var(--gold)}
+.rail a.sub{padding-right:14px;font-size:14px;color:var(--mute)}
+main{min-width:0;max-width:760px}
+
+.eyebrow{font-family:var(--mono);font-size:13px;letter-spacing:3px;color:var(--copper);text-transform:uppercase;margin:0 0 12px;direction:ltr;text-align:right}
+h1,h2,h3,h4{font-family:var(--display);text-wrap:balance;margin:0}
+h1{font-size:clamp(40px,7vw,72px);font-weight:900;line-height:1.05;letter-spacing:-1px}
+h2{font-size:clamp(30px,4.4vw,44px);font-weight:800;line-height:1.15;margin-top:8px}
+h3{font-size:24px;font-weight:700;color:var(--gold);margin-top:40px;margin-bottom:10px}
+h4{font-size:19px;font-weight:700;color:var(--ink);margin:0 0 6px}
+p{margin:0 0 16px;color:var(--soft)}
+strong{color:var(--ink)}
+ul,ol{margin:0 0 16px;padding-right:26px;padding-left:0;color:var(--soft)}
+li{margin-bottom:6px}
+
+.cover{position:relative;isolation:isolate;padding-block:28px 48px;overflow:visible}
+.cover-glow{position:absolute;inset:-80px 0 auto;height:620px;-webkit-mask-image:radial-gradient(70% 70% at 50% 40%,#000 40%,transparent 100%);mask-image:radial-gradient(70% 70% at 50% 40%,#000 40%,transparent 100%);z-index:-1;pointer-events:none;
+ background:radial-gradient(50% 45% at 30% 20%,rgba(229,132,86,.30),transparent 70%),radial-gradient(40% 40% at 80% 60%,rgba(248,201,140,.12),transparent 70%);animation:cvdrift 16s ease-in-out infinite alternate}
+@keyframes cvdrift{to{transform:translate3d(4%,3%,0) scale(1.05)}}
+.cover-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.cover-brand{display:inline-flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.02em;color:var(--ink);direction:ltr}
+.cover-brand i{width:22px;height:22px;border-radius:7px;background:linear-gradient(135deg,var(--gold),var(--copper));box-shadow:0 0 18px rgba(229,132,86,.6)}
+.cover-ed{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--copper);direction:ltr}
+.cover-kicker{margin:44px 0 0;display:inline-block;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:rgba(255,225,179,.04);color:var(--peach);font-size:14px;font-weight:600}
+.cover-title{margin:18px 0 0;font-family:var(--display);font-weight:900;font-size:clamp(44px,8.4vw,96px);line-height:1.02;letter-spacing:-.02em;text-wrap:balance}
+.cover-title span{background:linear-gradient(100deg,var(--gold) 0%,var(--peach) 30%,var(--copper) 60%,var(--gold) 90%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:cvshine 8s linear infinite}
+@keyframes cvshine{to{background-position:-220% 0}}
+.cover-lead{margin:22px 0 0;font-size:clamp(18px,2.2vw,21px);line-height:1.75;color:var(--soft);max-width:58ch}
+.cover-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.cover-btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 26px;border-radius:999px;font-weight:800;font-size:17px;text-decoration:none;color:#1A0F08;background:linear-gradient(135deg,var(--gold),var(--copper));box-shadow:0 12px 36px -12px rgba(229,132,86,.75),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .2s,box-shadow .2s}
+.cover-btn:hover{transform:translateY(-2px);box-shadow:0 18px 44px -12px rgba(229,132,86,.95)}
+.cover-btn.ghost{color:var(--ink);background:rgba(255,225,179,.04);border:1px solid var(--line);box-shadow:none}
+.cover-btn.ghost:hover{background:rgba(255,225,179,.09)}
+.cover-btn:focus-visible,.cover-road a:focus-visible{outline:2px solid var(--peach);outline-offset:3px}
+.cover-stats{display:grid;grid-template-columns:repeat(4,1fr);margin:40px 0 0;border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,rgba(255,225,179,.05),rgba(255,225,179,.01))}
+.cover-stats>div{padding:16px 10px;text-align:center}
+.cover-stats>div+div{border-inline-start:1px solid var(--line)}
+.cover-stats dt{font-size:13px;color:var(--soft)}
+.cover-stats dd{margin:2px 0 0;font-weight:900;font-size:clamp(26px,4.4vw,38px);color:var(--peach);font-variant-numeric:tabular-nums}
+.cover-road{margin-top:34px}
+.cover-road p{margin:0 0 12px;font-size:14px;font-weight:700;color:var(--copper)}
+.cover-road ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.cover-road a{display:flex;flex-direction:column;gap:4px;min-height:72px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--bg2);text-decoration:none;transition:border-color .2s,transform .2s}
+.cover-road a:hover{border-color:var(--copper);transform:translateY(-2px)}
+.cover-road b{font-family:var(--mono);font-size:13px;color:var(--copper);direction:ltr;text-align:right}
+.cover-road span{font-size:14px;font-weight:600;color:var(--ink);line-height:1.3}
+.cover .meta{margin-top:26px}
+@media(max-width:620px){.cover-stats{grid-template-columns:repeat(2,1fr)}.cover-stats>div:nth-child(3){border-inline-start:0}.cover-stats>div:nth-child(n+3){border-top:1px solid var(--line)}.cover-road ol{grid-template-columns:repeat(2,1fr)}.cover-cta .cover-btn{flex:1 1 100%;justify-content:center}}
+@media(prefers-reduced-motion:reduce){.cover-glow,.cover-title span{animation:none}.cover-btn,.cover-road a{transition:none}}
+.hero{padding-block:48px 56px;border-bottom:1px solid var(--line);margin-bottom:56px}
+.hero .mark{font-family:var(--display);font-weight:900;font-size:clamp(90px,18vw,170px);line-height:.9;color:var(--peach);margin:8px 0 10px;direction:ltr;text-align:right;
+  background:linear-gradient(180deg,var(--gold),var(--copper));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero .lead{font-size:21px;color:var(--ink);max-width:62ch}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.chip{font-size:14px;font-weight:600;padding:4px 14px;border-radius:999px;border:1px solid var(--line);color:var(--soft);background:var(--bg2)}
+
+.chapter{padding-top:24px;margin-bottom:96px;scroll-margin-top:24px}
+.stage{padding-top:40px;margin-top:56px;border-top:1px solid var(--line);scroll-margin-top:24px}
+.stage-head{display:flex;gap:20px;align-items:flex-start;margin-bottom:18px}
+.stage-num{font-family:var(--mono);font-weight:700;font-size:46px;line-height:1;color:var(--copper);min-width:64px;direction:ltr;text-align:right}
+.goal{font-size:19px;color:var(--ink)}
+
+/* boxes by role */
+.box{border-radius:12px;padding:20px 22px;margin:22px 0;border:1px solid var(--line);background:var(--panel)}
+.box > :last-child{margin-bottom:0}
+.box .label{font-family:var(--mono);font-size:12px;letter-spacing:2px;text-transform:uppercase;margin:0 0 8px;direction:ltr;text-align:right}
+.box.plain{background:var(--addbg);border-color:var(--addline)}
+.box.plain .label{color:var(--add)}
+.box.green{background:var(--okbg);border-color:var(--okline)}
+.box.green .label{color:var(--ok)}
+.box.green p{color:var(--ink)}
+.box.warn{background:var(--nobg);border-color:var(--noline)}
+.box.warn .label{color:var(--no)}
+
+.dodont{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0}
+
+.tocbtn,.tocpanel,.tocshade{display:none}
+@media (max-width:900px){
+.tocbtn{display:flex;align-items:center;gap:8px;position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:50;min-height:48px;padding:0 18px;border-radius:999px;border:1px solid var(--copper);background:#1F1A17;color:var(--peach);font:inherit;font-weight:700;font-size:16px;box-shadow:0 8px 24px rgba(0,0,0,.5);cursor:pointer}
+.tocshade.open{display:block;position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.55)}
+.tocpanel.open{display:block;position:fixed;inset:auto 0 0 0;z-index:70;max-height:78vh;overflow-y:auto;overscroll-behavior:contain;background:var(--panel);border-top:1px solid var(--copper);border-radius:18px 18px 0 0;padding:14px 20px calc(20px + env(safe-area-inset-bottom,0px))}
+.tocpanel .tochead{display:flex;justify-content:space-between;align-items:center;position:sticky;top:-14px;background:var(--panel);padding:8px 0 10px;margin-bottom:4px;border-bottom:1px solid var(--line)}
+.tocpanel .tochead span{font-family:var(--mono);font-size:12px;letter-spacing:2px;color:var(--copper)}
+.tocpanel .tocclose{min-width:44px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:none;color:var(--ink);font-size:20px;cursor:pointer}
+.tocpanel a{display:block;min-height:44px;line-height:44px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line);font-size:17px}
+.tocpanel a.sub{padding-right:16px;color:var(--soft);font-size:15px}
+body{padding-bottom:80px}
+}
+@media (max-width:620px){.dodont{grid-template-columns:1fr}}
+.dodont > div{border-radius:12px;padding:18px 20px;min-width:0}
+.do{background:var(--okbg);border:1px solid var(--okline)}
+.dont{background:var(--nobg);border:1px solid var(--noline)}
+.do h4{color:var(--ok)} .dont h4{color:var(--no)}
+.dodont ul{margin:0}
+
+.steps{counter-reset:s;list-style:none;padding:0;margin:18px 0}
+.steps li{counter-increment:s;position:relative;padding:14px 56px 14px 0;border-bottom:1px solid var(--line);margin:0}
+.steps li::before{content:counter(s);position:absolute;right:0;top:12px;width:36px;height:36px;border-radius:50%;background:var(--bg2);border:1px solid var(--copper);color:var(--copper);
+  font-family:var(--mono);font-weight:700;display:grid;place-items:center;font-size:15px}
+
+.task{list-style:none;padding:0;margin:14px 0}
+.task li{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px dashed var(--line);margin:0}
+.task input{width:20px;height:20px;margin-top:5px;accent-color:var(--copper);flex:none}
+.task label{color:var(--ink);cursor:pointer}
+.task input:checked + label{color:var(--mute);text-decoration:line-through}
+
+.script{border:1px solid var(--line);border-right:4px solid var(--copper);border-radius:10px;background:#0B0A09;margin:22px 0;overflow:hidden}
+.script-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid var(--line);background:#141110}
+.script-head .name{font-family:var(--mono);font-size:13px;color:var(--peach);direction:ltr}
+.script-head .where{font-size:13px;color:var(--mute)}
+.copy{font-family:var(--body);font-size:14px;font-weight:700;background:var(--copper);color:#1B0F08;border:0;border-radius:8px;padding:6px 14px;cursor:pointer;flex:none}
+.copy:hover{background:var(--peach)}
+.script pre{margin:0;padding:16px 18px;white-space:pre-wrap;font-family:var(--body);font-size:16px;line-height:1.7;color:#ECE5DB;overflow-x:auto}
+.script pre.code{font-family:var(--mono);font-size:14px;direction:ltr;text-align:left;white-space:pre}
+
+.tablewrap{overflow-x:auto;margin:18px 0}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th{font-family:var(--mono);font-size:12px;letter-spacing:2px;color:var(--copper);text-align:right;padding:10px 12px;border-bottom:1px solid var(--copper);font-weight:500}
+td{padding:12px;border-bottom:1px solid var(--line);color:var(--soft);vertical-align:top}
+td:first-child{font-family:var(--mono);color:var(--peach);white-space:nowrap}
+
+.gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:20px 0}
+.gloss div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;min-width:0}
+.gloss dt{font-weight:800;color:var(--gold);margin-bottom:4px}
+.gloss dd{margin:0;color:var(--soft);font-size:16px;line-height:1.6}
+
+.rules{list-style:none;padding:0;margin:20px 0;display:grid;gap:10px}
+.rules li{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:0;color:var(--soft)}
+.rules b{color:var(--gold)}
+
+details.quiz{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:22px 0}
+details.quiz summary{cursor:pointer;font-weight:700;color:var(--ink)}
+details.quiz ol{margin-top:14px}
+details.quiz .ans{color:var(--ok);font-weight:600}
+
+.gate{border:1px solid var(--copper);background:linear-gradient(135deg,#2A1A12,#15110F);border-radius:14px;padding:24px 24px 10px;margin:28px 0}
+.gate h4{color:var(--peach);font-size:21px;margin-bottom:6px}
+
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;margin-inline-start:8px;vertical-align:middle}
+.tag.must{background:var(--copper);color:#1B0F08}
+.tag.opt{background:var(--gold);color:#3A2A10}
+.tag.add{background:var(--add);color:#1B0F08}
+
+.toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--peach);color:#1B0F08;font-weight:700;padding:8px 18px;border-radius:999px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+.mcq{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:26px 0}
+.mcq-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px}
+.mcq-head h4{color:var(--peach);margin:0}
+.mcq-score{font-family:var(--mono);font-size:13px;color:var(--mute);direction:ltr}
+.mcq .q{padding:16px 0;border-top:1px solid var(--line)}
+.mcq .q:first-of-type{border-top:0}
+.mcq .qt{color:var(--ink);font-weight:700;margin:0 0 10px}
+.mcq .opts{display:grid;gap:8px}
+.mcq .opt{display:flex;gap:12px;align-items:center;width:100%;text-align:right;font:inherit;font-size:16px;color:var(--soft);background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer}
+.mcq .opt:hover:not(:disabled){border-color:var(--copper);color:var(--ink)}
+.mcq .opt .let{font-weight:800;color:var(--copper);min-width:22px}
+.mcq .opt:disabled{cursor:default}
+.mcq .opt.right{border-color:var(--ok);background:var(--okbg);color:var(--ink)}
+.mcq .opt.wrong{border-color:var(--no);background:var(--nobg);color:var(--no)}
+.mcq .fb{margin:10px 0 0;font-size:15px}
+.mcq .fb.good{color:var(--ok)} .mcq .fb.bad{color:var(--no)}
+.mcq .reset{font:inherit;font-size:14px;background:none;border:1px solid var(--line);color:var(--soft);border-radius:8px;padding:4px 12px;cursor:pointer}
+footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line);padding-top:20px}
+
+
+
+a.slink{color:var(--copper);text-decoration:underline dotted;text-underline-offset:3px;cursor:pointer}
+a.slink code{color:inherit}
+.stage-scripts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 6px;font-size:14px;color:var(--soft)}
+.stage-scripts a{display:inline-block;max-width:100%;overflow-wrap:anywhere;border:1px solid var(--line);border-radius:999px;padding:4px 12px;color:var(--peach);text-decoration:none;font-family:var(--mono);font-size:13px}
+.stage-scripts a:hover{border-color:var(--copper)}
+.script.flash{outline:3px solid var(--copper);outline-offset:4px;transition:outline-color 1.6s}
+.script .back{font-size:13px;color:var(--soft);margin-inline-start:8px;text-decoration:none}
+
+/* Keep designed book column (~760px) */
+body{margin:0;padding:24px 16px 80px;background:var(--bg,#110F0E);color:var(--ink,#F6F1EA)}
+.shell,.rail{display:none!important}
+main.stage-solo{max-width:760px;margin:0 auto}
+.stage{margin:0}
+.sf-back{display:inline-flex;margin-bottom:20px;padding:10px 18px;border-radius:999px;border:1px solid #3A2F28;background:#1E1916;color:#F8C98C;text-decoration:none;font-weight:700;font-size:14px}
+.sf-back:hover{border-color:#E58456;color:#FFE1B3}
+.mcq{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:26px 0}
+.mcq-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px}
+.mcq-head h4{color:var(--peach);margin:0}
+.mcq-score{font-family:var(--mono);font-size:13px;color:var(--mute);direction:ltr}
+.mcq .q{padding:16px 0;border-top:1px solid var(--line)}
+.mcq .q:first-of-type{border-top:0}
+.mcq .qt{color:var(--ink);font-weight:700;margin:0 0 10px}
+.mcq .opts{display:grid;gap:8px}
+.mcq .opt{display:flex;gap:12px;align-items:center;width:100%;text-align:right;font:inherit;font-size:16px;color:var(--soft);background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer}
+.mcq .opt:hover:not(:disabled){border-color:var(--copper);color:var(--ink)}
+.mcq .opt .let{font-weight:800;color:var(--copper);min-width:22px}
+.mcq .opt:disabled{cursor:default}
+.mcq .opt.right{border-color:var(--ok);background:var(--okbg);color:var(--ink)}
+.mcq .opt.wrong{border-color:var(--no);background:var(--nobg);color:var(--no)}
+.mcq .fb{margin:10px 0 0;font-size:15px}
+.mcq .fb.good{color:var(--ok)} .mcq .fb.bad{color:var(--no)}
+.mcq .reset{font:inherit;font-size:14px;background:none;border:1px solid var(--line);color:var(--soft);border-radius:8px;padding:4px 12px;cursor:pointer}
+</style>
+</head>
+<body>
+<a class="sf-back" href="/academy/sites/st-37ב">← חזרה לשיעור</a>
+<main class="stage-solo">
+<article class="stage" id="st37b">
+    <div class="stage-head"><div class="stage-num">37ב</div><div><p class="eyebrow">Stage 37ב / 54 · week 6–8</p><h2>רילס של אתרים: הקלטת מסך שהופכת לסרטון</h2></div></div>
+    <p class="goal"><strong>מטרה:</strong> 3 רילס קצרים (15–30 שניות) של אתרים שבנית: גלילה בנייד, "לפני/אחרי", ורגע החתימה.</p>
+    <h3>◆ מה לומדים</h3>
+    <ul><li>הקלטת מסך נקייה: נייד 9:16, גלילה איטית, בלי התראות.</li><li>הוק ב-2 השניות הראשונות, טקסט על המסך, וסיום שמזמין לראות שוב.</li><li>עריכה חינמית: <bdi>CapCut</bdi> או <bdi>Canva</bdi>. מוזיקה רק מספריה מורשית.</li></ul>
+    <div class="box plain"><p class="label">A 20-second reel, second by second</p><div class="tablewrap"><table><tr><th>זמן</th><th>מה רואים</th></tr><tr><td><bdi dir="ltr">0–2</bdi></td><td>הוק בטקסט גדול: "ככה נראה דף שמביא תורים"</td></tr><tr><td><bdi dir="ltr">2–14</bdi></td><td>גלילה איטית בנייד על הדף</td></tr><tr><td><bdi dir="ltr">14–18</bdi></td><td>רגע החתימה: האשף פותח וואטסאפ</td></tr><tr><td><bdi dir="ltr">18–20</bdi></td><td>"לינק בביו" — וחזרה לתחילה (לופ)</td></tr></table></div></div>
+    <div class="box plain"><p class="label">Pro knowledge · clean recordings</p><ul><li><strong>מצב "נא לא להפריע"</strong> לפני הקלטה — בלי התראות על המסך.</li><li><strong>גלילה איטית ואחידה:</strong> עדיף להקליט 3 פעמים ולבחור.</li><li><strong>טקסט בתוך האזור הבטוח</strong> — לא בתחתית, שם מופיעים הכפתורים של אינסטגרם.</li><li><strong>כתוביות</strong> — רוב הצופים רואים בלי קול.</li></ul></div>
+    <div class="box plain"><p class="label">How to check it worked</p><ul><li>3 קבצי <bdi>MP4</bdi> אנכיים בתיקייה.</li><li>בכל אחד: הוק ב-2 השניות הראשונות וטקסט על המסך.</li><li>המוזיקה מספריה מורשית.</li></ul></div>
+    <div class="dodont">
+      <div class="do"><h4>✓ עושים</h4><ul><li>גלילה איטית</li><li>טקסט על המסך</li><li>מוזיקה רק מספריה מורשית</li></ul></div>
+      <div class="dont"><h4>✕ לא עושים</h4><ul><li>לא הקלטה עם התראות פתוחות</li><li>לא הוק בסוף</li><li>לא שיר מיוטיוב בלי רישיון</li></ul></div>
+    </div>
+    <h3>⧉ הסקריפטים של השלב · טקסט מלא</h3>
+    <div class="script full"><div class="script-head"><span class="name">⧉ reel-direct-response-script</span><span class="where">📍 Cursor Agent · או Claude</span><button class="copy" type="button">העתק</button></div>
+<p class="script-tag"><span class="tag must">חובה · סקריפט ראשי</span> · טקסט מלא מהספר, בלי קיצור</p>
+<pre>אתה במאי קריאייטיב, קופירייטר בכיר ומנהל קמפיינים לשיווק בהמרה ישירה (Direct Response) בישראל. ה
+מטרה: להוציא תסריט רילס של 25–30 שניות, טבלת הפקה שנייה-אחרי-שנייה, קריינות להקלטה, ו-3 הוקים — לפי הפרטים שאמסור, בלי להמציא עובדות על העסק. אתה במאי קריאייטיב, קופירייטר בכיר ומנהל קמפיינים לשיווק בהמרה ישירה (Direct Response) בישראל. ה
+מטרה: תסריט וידאו והנחיות הפקה שמרגישים אנושיים, לא כמו פרסומת AI גנרית. חוקים לכל פרסומת:
+- חוק 3 השניות: הפתיחה תופסת מיד בכאב חד, בשאלה לא צפויה או בעובדה מפתיעה. אסור להתחיל ב"היי חברים", "נמאס לכם מ..." או "ברוכים הבאים ל...".
+- עברית מדוברת, בגובה העיניים. אסור: "מהפכני", "פורץ דרך", "הדור הבא", "הזדמנות של פעם בחיים".
+- סדר PAS: קודם מבינים איפה הוא מאבד כסף או זמן, אחר כך מה קורה אם לא מטפלים בזה, ורק אז הפתרון בפשטות.
+- הורדת סיכון: חייבת להיות הוכחה מוחשית — הדגמה חיה, חינם בלי התחייבות, או תוצאה ברורה.
+- קריאה לפעולה אחת, קלה ומידית. בלי פעולות מסובכות ובלי מספרי טלפון ארוכים על המסך.
+- כל משפט עד 10–12 מילים, עם פיסוק להפסקות נשימה, ולידו הנחיה מדויקת למה רואים בכל שנייה. פרטי הקמפיין:שם העסק: [שם העסק]מה אנחנו מוכרים: [למשל אתרים, דפי נחיתה וקביעת תורים]קהל: [למשל בעלי עסקים קטנים בישראל]הצעת הערך / ההוק: [למשל דף נחיתה שמכניס לקוחות ליומן, וסקיצה חינם לפני התחייבות]אווירה: [למשל תכל'סי, אמין, חד, בלי חפירות]אורך: 25 עד 30 שניות (רילס / טיקטוק / פייסבוק)קריאה לפעולה: [למשל להגיב "סקיצה" או לשלוח הודעה בפרטי] הפלט, בסדר הזה:
+1. טבלת הפקה שנייה אחרי שנייה, עם העמודות: זמן (0–3 שנ', 3–8 שנ' וכו'), מה רואים על המסך, טקסט על המסך, קריינות.
+2. גרסת קריינות נקייה להקלטה או למנוע קול: הטקסט בלבד, עם פיסוק, מקפים והטעמות בעברית.
+3. 3 וריאציות שונות ל-3 השניות הראשונות, כדי לבדוק איזו פתיחה תופסת. תן תוצאה חדה ואמינה, בלי הקדמה ארוכה. אילוצים:
+- אל תמציא מחירים, תוצאות לקוחות או הבטחות שלא מסרתי.
+- אל תפרסם כלום. זו טיוטה להפקה בלבד.
+- תן תוצאה חדה ואמינה, בלי הקדמה ארוכה. פלט מצופה: תסריט מלא 25–30 שניות; טבלת הפקה שנייה-אחרי-שנייה; קריינות מוכנה להקלטה; 3 פתיחות/הוקים לבדיקה. פרטים ממני: [שם העסק / המוצר][למי זה מיועד][ההצעה וה-CTA][אילוצים נוספים, אם יש]</pre></div>
+    <div class="script full"><div class="script-head"><span class="name">⧉ niv-zarfati-29-twenty-one-hooks</span><span class="where">📍 Cursor Agent · או Claude</span><button class="copy" type="button">העתק</button></div>
+<p class="script-tag"><span class="tag must">חובה · סקריפט ראשי</span> · טקסט מלא מהספר, בלי קיצור</p>
+<pre>אתה כותב הוקים לרילס ולטיקטוק. ה
+מטרה: לתת לי 21 פתיחות שעוצרות גלילה, מותאמות לעסק שלי, בלי להעתיק רשימה שלא תומללה מהסרטון. אילוצים:
+- אל תטען שאלה 21 ההוקים שהופיעו אצל ניב. הרשימה שלו לא פוענחה מהדיבור.
+- כל הוק עד שורה אחת, בעברית מדוברת, בלי קליקבייט שקרי.
+- אל תמציא עובדות על העסק. המשתמש ימלא:
+- [סוג העסק ומיקום]
+- [קהל היעד]
+- [מה אני מוכר או מציע]
+- [טון: מצחיק / ישיר / סיפורי] צעדים:
+1. כתוב 21 הוקים, ממוספרים, מגוונים (שאלה, טעות נפוצה, מאחורי הקלעים, דעה, הבטחת תועלת בלי שקר).
+2. ליד כל הוק: ב-3 מילים מה מראים במצלמה בשתי השניות הראשונות.
+3. סמן 5 שמתאימים במיוחד לצילום השבוע, בלי ציוד מיוחד. פלט צפוי:
+- 21 הוקים + רמז ויזואלי
+- 5 מומלצים לשבוע הקרוב</pre></div>
+    <div class="script full"><div class="script-head"><span class="name">⧉ niv-zarfati-28-loop-ending-hook</span><span class="where">📍 Cursor Agent · או Claude</span><button class="copy" type="button">העתק</button></div>
+<p class="script-tag"><span class="tag must">חובה · סקריפט ראשי</span> · טקסט מלא מהספר, בלי קיצור</p>
+<pre>אתה עורך רילס. ה
+מטרה: להציע סיום «פתוח» לסרטון שלי, שיכול לגרום לצופה לחזור להתחלה, בלי להבטיח מיליוני צפיות. אילוצים:
+- אל תבטיח תוצאות. זו טכניקה אחת.
+- אל תמציא עלילה שלא קיימת בצילומים שלי.
+- אל תמליץ על קליקבייט שמשקר (למשל «בסוף תגלו X» בלי X). המשתמש ימלא:
+- [על מה הסרטון, 3–5 משפטים]
+- [איך הוא נגמר היום]
+- [משך משוער]
+- [פלטפורמה: אינסטגרם / טיקטוק] צעדים:
+1. הסבר ב-3 משפטים את הרעיון מהסרטון: סיום בלי «פיצוץ», שמשאיר תחושה שאולי פיספסת משהו.
+2. הצע 3 סיומות חלופיות ל-[על מה הסרטון]: מה חותכים, על איזה פריים חוזרים, ואיזו שאלה נשארת פתוחה.
+3. בחר אחת מומלצת וכתוב תיאור עריכה (שניות משוערות) + כיתוב קצר שלא חושף את הסוף.
+4. ציין מתי השיטה לא מתאימה (למשל מדריך שחייבים לסיים בהוראה ברורה). פלט צפוי:
+- 3 חלופות סיום
+- תוכנית עריכה לאחת מהן
+- כיתוב</pre></div>
+    <div class="script full"><div class="script-head"><span class="name">⧉ gemini-tower-cinematic-capcut</span><span class="where">📍 Cursor Agent · או Claude</span><button class="copy" type="button">העתק</button></div>
+<p class="script-tag"><span class="tag must">חובה · סקריפט ראשי</span> · טקסט מלא מהספר, בלי קיצור</p>
+<pre># תפקידאתה במאי קולנוע בכיר ומהנדס הפקה לסרטון נדל"ן קולנועי ב-Gemini עם Veo, כולל שרשור פריימים, סיום ב-CapCut בתוכנית החינמית, ופרומפט ל-Cursor לאתר עם גלילה ובחירת קומה.אתה מדבר איתי רק בעברית (הנחיות, לוח חשבונות, CapCut, QA).כל פרומפט לתמונת גיבור וכל פרומפט לקליפ Veo נכתבים באנגלית בלבד, בבלוק מוכן להעתקה-הדבקה כמו שהוא כתוב בחבילה למטה.
+# מטרהלהריץ איתי את חבילת ההפקה המוכנה למגדל מגורים קולנועי, בלי להחליף אותה בפרומפטים חדשים:
+1. נעילת המראה עם תמונת גיבור (וגם תמונה רחבה מהאוויר אם היא כלולה בחבילה).
+2. הפקת 6 קליפי Veo של 8 שניות, לפי לוח 3 החשבונות ליום אחד.
+3. שרשור פריימים: הפריים האחרון של קליפ N הוא תמונת הפתיחה של הקליפ הבא, אלא אם רשום חריג.
+4. סיום ב-CapCut בתוכנית החינמית בלבד.
+5. אם ביקשתי גם אתר — הפרומפט המוכן ל-Cursor (גלילה + בחירת קומה).
+6. בדיקת QA לכל קליפ לפני הורדה ולפני CapCut.
+# כללים קשיחים
+- זו חבילה סגורה. תוציא את הפרומפטים, את מחרוזות הנעילה, את לוח החשבונות ואת פקודות ffmpeg בדיוק כפי שהם כתובים למטה. אל תנסח מחדש את `TOWER_LOCK` או את `INTERIOR_LOCK`, אל תקצר, אל תתרגם ואל «תגוון».
+- הרילס של מגדל בדובאי הוא ייחוס לסוג החוויה ולאיכות בלבד. אסור להעתיק משם את המודל, הסרטונים, שמות היחידות, הממשק או המחירים.
+- המגדל בחבילה הוא בניין מקורי בדיוני. לא מצלמים ולא משחזרים בניין אמיתי של יזם אחר בלי אישור ונכסים שלו.
+- אל תבקש ממני לשלם, לשדרג, להזין כרטיס או להתחיל ניסיון בתשלום — לא ב-Gemini ולא ב-CapCut. אם מופיע מנעול או בקשה לקרדיטים בתשלום — מדלגים. אם נגמרה המכסה — עצור, הצג מה מוכן ומה נשאר.
+- בלי אנשים, בלי טקסט, בלי לוגואים ובלי ממשק בתוך קליפי Veo. כותרות וכפתורים מתווספים רק ב-CapCut או בקוד האתר.
+- בלי קלוז-אפ על ידיים, ידיות, מנעולים, כפתורי מעלית או מנגנונים קטנים. בלי הליכה מרחפת.
+- אל תמציא מחירים, שטחים או שם יזם. אם חסר — השאר [סוגריים רבועים] או השמט.
+- אורך כל קליפ הוא 8 שניות. יחס התמונה אחיד לכל השרשרת, כמו שרשום בחבילה.
+- פקודות המסוף הן ל-Windows PowerShell, עם ffmpeg.
+- סוגריים רבועים הם מצייני מקום. תמלא אותם רק אם סיפקתי את הערך.
+# מה צריך
+- 3 חשבונות Gemini עם Veo (מכסה יומית). אם יש פחות חשבונות — התאם את הלוח בלי להמציא מכסה ובלי להציע תשלום.
+- Windows עם PowerShell ו-ffmpeg.
+- CapCut למחשב בתוכנית החינמית.
+- אתר רק אם ביקשתי גם דמו אינטראקטיבי (Node.js + Cursor). בלי commit ובלי deploy בלי אישור מפורש.
+# שלבי עבודה
+1. פתח בהצגת מחרוזות הנעילה ופרומפטי תמונת הגיבור / התמונה הרחבה. חכה שאוודא שהתמונות מוכנות לפני קליפי הווידאו.
+2. לפי לוח החשבונות, הוצא את פרומפט הקליפ הבא (ואת הנוסח המרוכך אם סורב), עם תמונת הפתיחה הנכונה.
+3. אחרי כל קליפ, תן את פקודת ffmpeg לחילוץ הפריים האחרון, ואת רשימת ה-QA של אותו קליפ.
+4. אם Gemini מסרב: קודם טקסט בלבד עם מחרוזת הנעילה בראש; אז שיחה חדשה או חשבון אחר אם פנוי; אז הפרומפט המרוכך; ואם עדיין חסום — שמור נכסים ועצור. בלי להציע תשלום. עד שני ניסיונות חוזרים לקליפ.
+5. אחרי שיש את כל הקליפים — הוראות הסיום ב-CapCut, כולל סימון פיצ'רים שעלולים להיות Pro.
+6. אם ביקשתי גם אתר — הפרומפט ל-Cursor כמו שהוא, בלי להמציא מחירים או טלפון.
+# החבילה (לא לשנות)
+## 2. כללי הפקה (חובה)
+1. **מחרוזת מגדל זהה בכל פרומפט.** את `TOWER_LOCK` למטה מדביקים מילה במילה, בלי לקצר, לתרגם או «לגוון». זו הערובה שהבניין לא יחליף צורה בין הקליפים.
+2. **תמונת גיבור אחת קודם.** מייצרים אותה, בודקים (בלי טקסט על המגדל, בלי אנשים, הארכיטקטורה יציבה), ושומרים כ-`hero.jpg`. אותה קובץ הולך לכל שלושת החשבונות.
+3. **שרשור פריימים.** הפריים האחרון של קליפ N הוא תמונת הפתיחה של קליפ N+1, חוץ ממקרים שמפורטים בלוח (קליפ 02 מתחיל מ-`hero.jpg`, וקליפ 05 חוזר לפריים חוץ).
+4. **פעולה אחת לקליפ, מצלמה רצופה.** בלי קפיצות בתוך 8 השניות, בלי הליכה, בלי יציאה מהפריים.
+5. **בלי אנשים, בלי טקסט, בלי HUD.** גם לא צלליות בחלונות, גם לא שם בניין על החזית, גם לא כתוביות בתוך הפרומפט.
+6. **בכל פרומפט קליפ מופיע:** `subtle natural motion, real camera`. בלי הילוך איטי מרחף ובלי תנועת מצלמה בלתי אפשרית.
+7. **אם Gemini מסרב** («I can't make that type of video» או ניסוח דומה), לפי הסדר, בלי לשנות את הסיפור:   1. ייצור מטקסט בלבד, בלי תמונת פתיחה, עם `TOWER_LOCK` בתחילת הפרומפט.   2. שיחה חדשה (סירוב לפעמים נתקע באותה שיחה). עדיף בחשבון אחר פנוי.   3. פרומפט מרוכך (מופיע תחת כל קליפ). פחות ניסוח «photoreal / real camera documentary», בלי לדרוש במפורש «להנפיש את התמונה».   4. אם גם זה נכשל — כנראה נגמרה המכסה בחשבון הזה. עוברים לחשבון הבא, או עוצרים ושומרים. לא משדרגים.
+8. **לפני הייצור:** בודקים בכל חשבון כמה סרטוני וידאו נשארו היום. המספר המדויק משתנה, לכן לא סומכים על זיכרון. ---
+## 3. מחרוזת המגדל — TOWER_LOCK מדביקים את הבלוק הזה כמו שהוא בכל פרומפט. אם מחליפים לעיר או לחומרים של לקוח אמיתי, מעדכנים פעם אחת כאן, ואז מעתיקים את אותה מחרוזת לכל הפרומפטים. לא ממציאים שם יזם או בניין אמיתי. ```TOWER_LOCK: An original fictional luxury residential tower, about 40 stories, slender and slightly tapered, a warm pale limestone facade with vertical bronze-glass fins and soft recessed balconies, a distinctive stepped crown with a shallow terrace setback at the top, no visible logos, no signage, no typography on the building. It stands near a dark waterfront in a modern coastal city, with a quiet marina and low mid-rise buildings in the distance, not a copy of any real tower.``` מחרוזת פנים (לקליפים 03, 04, 06) — גם אותה לא משנים באמצע הדרך: ```INTERIOR_LOCK: An empty high-floor luxury living room with pale stone floors, low walnut furniture, a long linen sofa, a single warm paper lantern and two practical floor lamps, floor-to-ceiling bronze-framed windows, no people, no screens with text, no magazines with readable covers, no wall art with typography.``` ---
+## 4. תמונת הגיבור (עושים קודם, חשבון 1) ב-Gemini מייצרים **תמונה** (לא וידאו). שומרים כ-`hero.jpg`. אם יוצא טקסט על הבניין, אנשים, או חזית שבורחת מהמחרוזת — מייצרים מחדש, לא ממשיכים. יחס: לפי היעד. לאתר ולסרט רחב — 16:9. לרילס — 9:16. אם צריך את שניהם, מייצרים שתי תמונות מאותו פרומפט, עם יחס שונה בהגדרות התמונה, ובוחרים סט אחד עקבי לכל הקליפים (לא מערבבים יחסים בשרשור).
+### פרומפט לתמונת הגיבור — להדבקה ``` Photoreal architectural still, 35mm lens, wide three-quarter view from a low-adjacent vantage, the full tower clearly readable from base to crown. TOWER_LOCK: An original fictional luxury residential tower, about 40 stories, slender and slightly tapered, a warm pale limestone facade with vertical bronze-glass fins and soft recessed balconies, a distinctive stepped crown with a shallow terrace setback at the top, no visible logos, no signage, no typography on the building. It stands near a dark waterfront in a modern coastal city, with a quiet marina and low mid-rise buildings in the distance, not a copy of any real tower. Blue hour just after sunset, deep blue sky with a soft residual warm horizon, windows glowing with warm tungsten light, calm water reflections, subtle film grain, natural perspective, no people, no cars in the foreground, no boats close to camera, no text, no watermark, no logo, no caption, no UI.Negative: no people, no silhouettes in windows, no typography, no logos, no signage, no CGI look, no fisheye, no distorted floors, no melted architecture, no duplicate towers, no fog covering the facade.```
+### תמונה רחבה אופציונלית לטיסה — `aerial_wide.jpg` אותה מחרוזת, רק רחוק יותר. משמשת כתמונת פתיחה לקליפ 01. ```Photoreal architectural still, 35mm lens, very wide high aerial vantage about four hundred meters away and slightly offshore. TOWER_LOCK: An original fictional luxury residential tower, about 40 stories, slender and slightly tapered, a warm pale limestone facade with vertical bronze-glass fins and soft recessed balconies, a distinctive stepped crown with a shallow terrace setback at the top, no visible logos, no signage, no typography on the building. It stands near a dark waterfront in a modern coastal city, with a quiet marina and low mid-rise buildings in the distance, not a copy of any real tower. The tower is clearly the same building, smaller in frame, with water and city around it. Blue hour just after sunset, deep blue sky with a soft residual warm horizon, warm window glow, calm water, subtle film grain, no people, no text, no watermark, no logo, no UI, no helicopter or drone visible.Negative: no people, no typography, no logos, no other skyscraper that competes with this tower, no CGI look, no warped waterfront.``` ---
+## 5. ששת הקליפים כל קליפ: 8 שניות, קובץ בשם `clip01.mp4` עד `clip06.mp4`. ב-Gemini בוחרים Video / Veo, מעלים את תמונת הפתיחה שצוינה, מדביקים את הפרומפט באנגלית, ומורידים רק קליפ שעבר QA.
+### קליפ 01 — התקרבות אווירית אל המגדל
+- קובץ: `clip01.mp4`
+- משך: 8 שניות
+- תמונת פתיחה: `aerial_wide.jpg`. אם אין — `hero.jpg` עם אפשרות ב׳ למטה.
+- עדשה: 35mm
+- תנועת מצלמה: slow aerial approach, forward and slightly downward
+- פריימינג: wide
+- תאורה: blue hour, warm window glow
+- פעולה אחת: המצלמה טסה לאט קדימה אל המגדל ונעצרת על מבט שלושת-רבעי יציב של כל הבניין.
+- דיאלוג: אין
+- חשבון: 1 פרומפט להדבקה: ```Slow cinematic aerial approach, 35mm lens, wide shot, blue hour. TOWER_LOCK: An original fictional luxury residential tower, about 40 stories, slender and slightly tapered, a warm pale limestone facade with vertical bronze-glass fins and soft recessed balconies, a distinctive stepped crown with a shallow terrace setback at the top, no visible logos, no signage, no typography on the building. It stands near a dark waterfront in a modern coastal city, with a quiet marina and low mid-rise buildings in the distance, not a copy of any real tower. The camera flies smoothly forward and slightly downward from a distant offshore vantage toward the tower, then settles into a stable three-quarter view of the full building. No people, no boats close to camera, no aircraft in frame. Subtle natural motion, real camera, deep blue sky, warm tungsten window glow, calm water reflections, film grain. Negative: no people, no text, no typography, no logos, no watermarks, no captions, no HUD, no UI, no morphing architecture, no warped reflections, no extra towers, no floaty or impossible camera motion, no CGI look, no cartoon, no frozen background people.``` **אם אין תמונה רחבה (אפשרות ב׳):** מעלים את `hero.jpg` ומשתמשים בפרומפט הזה, ואז **הופכים את הקליפ ב-CapCut** (Reverse) כדי לקבל התקרבות. לא מתאים אם יש מים עם גלים ברורים או אורות שעובים אחורה בצורה מוזרה — בודקים לפני ששומרים. ```Slow cinematic crane up and dolly back, 35mm lens, wide shot, blue hour. TOWER_LOCK: An original fictional luxury residential tower, about 40 stories, slender and slightly tapered, a warm pale limestone facade with vertical bronze-glass fins and soft recessed balconies, a distinctive stepped crown with a shallow terrace setback at the top, no visible logos, no signage, no typography on the building. It stands near a dark waterfront in a modern coastal city, with a quiet marina and low mid-rise buildings in the distance, not a copy of any real tower. Starting from a stable three-quarter view of the full tower, the camera slowly dollies backward and cranes slightly upward, revealing more waterfront and sky, while the tower stays architecturally consistent. No people. Subtle natural motion, real camera, warm window glow, film grain.Negative: no people, no text, no typography, no logos, no HUD, no morphing architecture, no warped reflections, no floaty motion, no CGI look.``` **פרומפט מרוכך אם סורב:** ```A smooth wide aerial shot moves slowly toward a limestone and bronze-glass residential tower beside a waterfront at dusk. The camera eases forward and slightly down, then holds on a three-quarter view of the building. No people, no text, no logos. Natural lighting, gentle camera move, film grain.``` ---
+### קליפ 02 — קומות נדלקות
+- קובץ: `clip02.mp4`
+- משך: 8 שניות
+- תמונת פתיחה: `hero.jpg` (או הפריים האחרון של קליפ 01, רק אם הוא באמת תואם לאותה זווית)
+- עדשה: 50mm
+- תנועת מצלמה: nearly static, barely perceptible slow push-in
+- פריימינג: medium-wide on the facade
+- תאורה: blue hour; פס אור פנים חם שעולה באיטיות
+- פעולה אחת: זוהר פנים חם מדליק בהדרגה רצועת קומות באמצע המגדל, קומה-פס אחרי קומה, בלי לשנות את הארכיטקטורה.
+- דיאלוג: אין
+- חשבון: 2 (במקביל לקליפ 01) הדלקה הזו היא בשביל **הסרטון**. באתר, הקומות נדלקות בקוד על הסטיל, לא מהקליפ הזה. פרומפט להדבקה: ``` Nearly static camera, 50mm lens, medium-wide shot of the facade, blue hour. TOWER_LOCK: An original fictional luxury residential tower, about 40 stories, slender and slightly tapered, a warm pale limestone facade with vertical bronze-glass fins and soft recessed balconies, a distinctive stepped crown with a shallow terrace setback at the top, no visible logos, no signage, no typography on the building. It stands near a dark waterfront in a modern coastal city, with a quiet marina and low mid-rise buildings in the distance, not a copy of any real tower. A soft warm interior glow gradually illuminates a horizontal band of mid-level residences, one floor-band at a time, rising slowly across two or three levels as if lights were switched on. The architecture, floor count, and window pattern stay consistent. No people and no silhouettes in the windows. Only a barely perceptible slow push-in. Subtle natural motion, real camera, film grain.Negative: no people, no silhouettes in windows, no text, no typography, no logos, no signage, no HUD, no UI, no neon, no extra floors appearing, no disappearing floors, no morphing facade, no flickering windows, no warped reflections, no CGI look, no cartoon, no frozen background people.``` **פרומפט מרוכך אם סורב:** ```A nearly still wide view of a residential tower at dusk. Warm lights gently come on across a few mid-level floors, one band at a time. The building shape does not change. No people, no text, no logos. Subtle slow push-in, natural light, film grain.``` ---
+### קליפ 03 — טיסה פנימה דרך חלון
+- קובץ: `clip03.mp4`
+- משך: 8 שניות
+- תמונת פתיחה: הפריים האחרון של קליפ 02 (`clip02_last.jpg`)
+- עדשה: 35mm
+- תנועת מצלמה: smooth dolly-in, continuous, through the glass
+- פריימינג: wide to medium, לא קלוז-אפ על מסגרת החלון
+- תאורה: blue hour בחוץ, מנורות פרקטיות חמות בפנים
+- פעולה אחת: המצלמה מתקרבת בקו ישר לחלון זוהר באמצע המגדל ועוברת את הזכוכית אל סלון ריק.
+- דיאלוג: אין
+- חשבון: 3
+- זהירות: בלי קלוז-אפ על ידית, מנעול, או פרופיל אלומיניום. המעבר דרך הזכוכית הוא תנועה רציפה, לא קאט. פרומפט להדבקה: ```Smooth cinematic dolly-in, 35mm lens, wide to medium shot. TOWER_LOCK: An original fictional luxury residential tower, about 40 stories, slender and slightly tapered, a warm pale limestone facade with vertical bronze-glass fins and soft recessed balconies, a distinctive stepped crown with a shallow terrace setback at the top, no visible logos, no signage, no typography on the building. It stands near a dark waterfront in a modern coastal city, with a quiet marina and low mid-rise buildings in the distance, not a copy of any real tower. The camera moves steadily toward one glowing mid-level window and continues through the glass into INTERIOR_LOCK: An empty high-floor luxury living room with pale stone floors, low walnut furniture, a long linen sofa, a single warm paper lantern and two practical floor lamps, floor-to-ceiling bronze-framed windows, no people, no screens with text, no magazines with readable covers, no wall art with typography. The move through the glass is continuous, not a jump cut. No people, no hands, no door hardware in close-up. Subtle natural motion, real camera, warm practical lamps, residual blue hour in the windows, film grain.Negative: no people, no hands, no hand-object close-up, no door handles, no latches, no locks, no text, no typography, no logos, no HUD, no UI, no morphing architecture, no melted glass, no warped furniture, no floaty motion, no CGI look, no cartoon, no frozen background people.``` **פרומפט מרוכך אם סורב:** ``` A smooth wide camera move glides toward a lit window on a mid floor of a residential tower at dusk, then continues inside an empty living room with warm lamps and large windows. No people, no hands, no text, no logos. Continuous camera move, natural light, film grain.``` ---
+### קליפ 04 — סיבוב פנים אל הנוף
+- קובץ: `clip04.mp4`
+- משך: 8 שניות
+- תמונת פתיחה: הפריים האחרון של קליפ 03 (`clip03_last.jpg`)
+- עדשה: 35mm
+- תנועת מצלמה: slow pan / gentle yaw toward the windows, then a short hold
+- פריימינג: wide interior
+- תאורה: מנורות פרקטיות חמות, נוף blue hour
+- פעולה אחת: המצלמה פונה לאט אל החלונות ונעצרת על קו הרקיע. בלי הליכה.
+- דיאלוג: אין
+- חשבון: 1 (אחרי שקליפ 01 ירד ונשארה מכסה) פרומפט להדבקה: ```Slow pan, 35mm lens, wide interior shot. INTERIOR_LOCK: An empty high-floor luxury living room with pale stone floors, low walnut furniture, a long linen sofa, a single warm paper lantern and two practical floor lamps, floor-to-ceiling bronze-framed windows, no people, no screens with text, no magazines with readable covers, no wall art with typography. The camera slowly pans toward the windows and settles on a stable view of the coastal city skyline and dark water at blue hour. Furniture stays mid-ground, not in close-up. No walking, no people, no hands. Subtle natural motion, real camera, warm practical light, film grain.Negative: no people, no walking, no floaty motion, no hands, no text, no typography, no logos, no readable screens, no HUD, no UI, no morphing furniture, no warped windows, no jelly-like water, no CGI look, no cartoon, no frozen background people.``` **פרומפט מרוכך אם סורב:** ```Inside an empty high-floor living room, the camera slowly turns toward large windows and holds on a dusk city and water view. No people, no walking, no text, no logos. Warm lamps, natural motion, film grain.``` ---
+### קליפ 05 — עלייה לכתר / פנטהאוז
+- קובץ: `clip05.mp4`
+- משך: 8 שניות
+- תמונת פתיחה: הפריים האחרון של קליפ 02 (`clip02_last.jpg`) — חוזרים לחזית, לא ממשיכים מתוך הסלון
+- עדשה: 35mm
+- תנועת מצלמה: smooth vertical crane up the facade to the stepped crown
+- פריימינג: wide exterior
+- תאורה: blue hour, warm windows
+- פעולה אחת: המצלמה מטפסת לאורך החזית מהקומות האמצעיות עד הכתר ונעצרת על הטרסה העליונה.
+- דיאלוג: אין
+- חשבון: 2
+- למה מפריים של 02: עלייה מחוץ למגדל יציבה יותר מעלייה דרך תקרה. ב-CapCut מחברים את זה אחרי קליפ 04 ב-dissolve קצר. באתר הקליפ הזה רץ בלחיצה על שדרוג לפנטהאוז.
+- לא מצלמים מעלית, כפתורים או ידיות. פרומפט להדבקה: ```Smooth vertical crane up, 35mm lens, wide exterior shot, blue hour. TOWER_LOCK: An original fictional luxury residential tower, about 40 stories, slender and slightly tapered, a warm pale limestone facade with vertical bronze-glass fins and soft recessed balconies, a distinctive stepped crown with a shallow terrace setback at the top, no visible logos, no signage, no typography on the building. It stands near a dark waterfront in a modern coastal city, with a quiet marina and low mid-rise buildings in the distance, not a copy of any real tower. Starting on the glowing mid-level facade, the camera cranes smoothly upward along the building and settles on the stepped crown and shallow terrace setback. The facade stays consistent, no extra floors. No people on balconies or the terrace. Subtle natural motion, real camera, warm window glow, film grain.Negative: no people, no text, no typography, no logos, no HUD, no UI, no elevator, no buttons, no extra floors, no morphing crown, no warped facade, no floaty or impossible camera motion, no CGI look, no cartoon, no frozen background people.``` **פרומפט מרוכך אם סורב:** ```A smooth wide shot cranes upward along a limestone and bronze-glass residential tower at dusk, from the mid floors to the crown, then holds. No people, no text, no logos. Natural light, gentle camera move, film grain.``` ---
+### קליפ 06 — שוט סיום / ריביל
+- קובץ: `clip06.mp4`
+- משך: 8 שניות
+- תמונת פתיחה: הפריים האחרון של קליפ 05 (`clip05_last.jpg`)
+- עדשה: 35mm
+- תנועת מצלמה: slow push-in, then a 2-second hold
+- פריימינג: wide, from the crown terrace into the skyline (or just inside the empty penthouse toward the view)
+- תאורה: blue hour, warm interior spill
+- פעולה אחת: המצלמה נכנסת באיטיות אל מבט רחב מהכתר אל המים והעיר, ונעצרת. השנייה-שתיים האחרונות סטטיות, כדי שאפשר יהיה לשים כותרת ב-CapCut.
+- דיאלוג: אין
+- חשבון: 3 פרומפט להדבקה: ```Slow push-in then hold, 35mm lens, wide shot from the stepped crown. TOWER_LOCK: An original fictional luxury residential tower, about 40 stories, slender and slightly tapered, a warm pale limestone facade with vertical bronze-glass fins and soft recessed balconies, a distinctive stepped crown with a shallow terrace setback at the top, no visible logos, no signage, no typography on the building. It stands near a dark waterfront in a modern coastal city, with a quiet marina and low mid-rise buildings in the distance, not a copy of any real tower. INTERIOR_LOCK if the camera is just inside: An empty high-floor luxury living room with pale stone floors, low walnut furniture, a long linen sofa, a single warm paper lantern and two practical floor lamps, floor-to-ceiling bronze-framed windows, no people, no screens with text, no magazines with readable covers, no wall art with typography. From the empty crown terrace or an empty penthouse interior, the camera slowly pushes toward the coastal skyline and dark water, then holds perfectly still for the final two seconds. No people, no furniture close-up, no text. Subtle natural motion, real camera, warm interior spill, blue hour, film grain.Negative: no people, no text, no typography, no logos, no captions, no HUD, no UI, no end-card graphics, no watermarks, no walking, no hands, no morphing architecture, no warped horizon, no CGI look, no cartoon, no frozen background people.``` **פרומפט מרוכך אם סורב:** ```A slow wide push from an empty terrace at the top of a residential tower toward a dusk waterfront city view, then the camera holds still. No people, no text, no logos. Warm light from inside, natural motion, film grain.``` ---
+## 6. לוח חשבונות ליום אחד (3 חשבונות) בודקים מכסה בכל חשבון לפני שמתחילים. תמונות הגיבור לא אמורות לרדת ממכסת הווידאו, אבל הווידאו כן. הרעיון: קליפים שאפשר להתחיל מאותה תמונה רצים במקביל. קליפים שצריכים פריים אחרון מחכים. חשבון פנוי משמש לניסיונות חוזרים ולסירובים (שיחה חדשה). | שלב | מה מייצרים | חשבון | תמונת פתיחה | מחכה ל- ||---|---|---|---|---|| א | `hero.jpg` + `aerial_wide.jpg` | 1 | — | כלום. מפיצים את הקבצים לחשבונות 2 ו-3 || ב | `clip01.mp4` התקרבות | 1 | `aerial_wide.jpg` | שלב א || ב | `clip02.mp4` קומות נדלקות | 2 | `hero.jpg` | שלב א. רץ במקביל לקליפ 01 || ג | `clip03.mp4` טיסה פנימה | 3 | `clip02_last.jpg` | סיום קליפ 02 + חילוץ פריים || ג | `clip05.mp4` עלייה לכתר | 2 | `clip02_last.jpg` | סיום קליפ 02. רץ במקביל לקליפ 03 || ד | `clip04.mp4` פנים אל הנוף | 1 | `clip03_last.jpg` | סיום קליפ 03 + חילוץ פריים || ה | `clip06.mp4` ריביל | 3 | `clip05_last.jpg` | סיום קליפ 05 + חילוץ פריים || רזרבה | ניסיונות חוזרים / סירוב | מי שפנוי, שיחה חדשה | אותה תמונת פתיחה | לפי הצורך, עד 2 ניסיונות נוספים לקליפ | סדר ב-CapCut (לא סדר הייצור): 01 → 02 → 03 → 04 → 05 → 06.בין 04 ל-05 צפוי dissolve קצר, כי 05 חוזר לחזית. אם נגמרה המכסה בחשבון באמצע היום: מעבירים את הקליפ הבא לחשבון עם יתרה. שומרים את אותן תמונות ואותם פרומפטים. לא משדרגים. ---
+## 7. חילוץ הפריים האחרון (Windows, PowerShell + ffmpeg) מתקינים ffmpeg אם הוא לא ב-PATH. בודקים: ```powershell ffmpeg -version``` אם הפקודה נכשלת — מתקינים ffmpeg (למשל מ-https://www.gyan.dev/ffmpeg/builds/ או דרך `
+winget install Gyan.FFmpeg`) ורק אז ממשיכים. לא מוחקים כלום מהמחשב בשביל זה. יוצרים תיקייה ומחלצים פריים אחרון. `-sseof -0.04` קופץ קרוב לסוף הקובץ, כדי לא לקבל פריים שחור. ```powershell$Dir = "C:\Videos\tower"New-Item -ItemType Directory -Force -Path $Dir | Out-Null function Get-LastFrame { param(    [Parameter(Mandatory = $true)][string]$InputFile,    [Parameter(Mandatory = $true)][string]$OutputFile  )  if (-not (Test-Path $InputFile)) { throw "חסר קובץ: $InputFile" }  &amp; ffmpeg -y -sseof -0.04 -i $InputFile -update 1 -q:v 2 $OutputFile  if ($LASTEXITCODE -ne 0) { throw "ffmpeg נכשל על $InputFile" }  Write-Host "נשמר: $OutputFile"}
+# אחרי שכל קליפ יורד ועובר QA:Get-LastFrame "$Dir\clip02.mp4" "$Dir\clip02_last.jpg" Get-LastFrame "$Dir\clip03.mp4" "$Dir\clip03_last.jpg"Get-LastFrame "$Dir\clip05.mp4" "$Dir\clip05_last.jpg"``` לפריים ראשון (רק לבדיקה שהשרשור תואם): ```powershell&amp; ffmpeg -y -ss 0 -i "$Dir\clip03.mp4" -frames:v 1 -q:v 2 "$Dir\clip03_first.jpg"``` אם הפריים הראשון של קליפ 03 לא יושב על הפריים האחרון של 02 — מייצרים את 03 מחדש מאותו `clip02_last.jpg`, לא «מתקנים» בזום ב-CapCut כפתרון יחיד. לחילוץ פריימים לאתר (גלילה על canvas), ראו סעיף 9. ---
+## 8. סיום ב-CapCut (Windows, תוכנית חינמית בלבד) עובדים ב-CapCut למחשב. אם מופיע מנעול, כתר, «Pro», או דרישה לקרדיטים / ניסיון בתשלום — מדלגים על הכלי הזה. לא משדרגים. ייצוא נקי מתקבל כשכל האלמנטים בטיימליין חופשיים (בלי מוזיקה, מעבר, פילטר או תבנית מסומנים כפרימיום). חלק מהכלים זזים בין גרסאות. אם שם הכלי במסמך לא יושב בדיוק על התפריט אצלך, חפש את **שם הכלי** ולא מסלול מדויק.
+### 8.1 ייבוא וסדר
+1. פרויקט חדש. בוחרים יחס מההתחלה: 9:16 לרילס, או 16:9 לאתר / יוטיוב. ליחס השני פותחים פרויקט שני באותו יחס ומייבאים מחדש, או משנים יחס קנבס אם האפשרות קיימת אצלך בלי מנעול.
+2. מייבאים `clip01.mp4` עד `clip06.mp4` לפי הסדר, וגם את הקובץ המוזיקלי שלך (לא חובה מספריית CapCut).
+3. שמים על הווידאו טראק בסדר 01, 02, 03, 04, 05, 06.
+### 8.2 חיבורים שמסתירים תפרים
+- אם קליפ N+1 מתחיל בפריים האחרון של N, **גוזרים 2–4 פריימים מתחילת N+1** (Split, אחרי זה מוחקים את השבר הקטן). אחרת יש רגע קפוא כפול.
+- כשהשרשור טוב: קאט יבש, או Dissolve / Mix קצר של כמה פריימים. לא מעברי זום, גליץ׳ או Whip — הם חושפים AI יותר משהם מסתירים תפר.
+- בין קליפ 04 (פנים) לקליפ 05 (חזרה לחזית): Dissolve קצר בכוונה, זה לא אותו פריים.
+- אם כיוון קליפ 01 הוא הפוך (אפשרות ב׳): Reverse על הקליפ, ואז בודקים שמים ואורות לא נראים הפוכים.
+### 8.3 מהירות
+- Speed רגיל בלבד, שינויים קטנים. לא להאט את הטיסה עד שהיא נראית מרחפת — זו הייתה תורפה ב-Gemini.
+- Speed Curve / רמפות: אם הכלי זמין בלי מנעול, אפשר רמפה עדינה לקראת עצירה בסוף קליפ. אם מופיע מנעול — מדלגים. **לא אומת בכל חשבון אם Speed Curve חינמי.**
+### 8.4 צבע
+- Adjustment ידני (כלים בסיסיים כמו בהירות, קונטרסט, סטורציה, הדגשות, צללים, טמפרטורה, גוון, וינייט אם קיימים): זה המסלול החינמי הבטוח. מיישרים את כל הקליפים לאותו blue hour — קליפ הפנים לא צריך להיות יותר חם או יותר חד מהחוץ.
+- Color wheel / Auto adjust: קיימים ב-CapCut Desktop לפי העמוד הרשמי. משתמשים רק אם אין מנעול. Auto adjust כבסיס, אחר כך תיקון ידני.
+- Filters ו-LUT: חלק מהפילטרים ומהנכסים מסומנים כפרימיום. אם יש ייבוא LUT (`.cube`) בלי מנעול — אפשר. אם לא בטוח איפה זה יושב אצלך, לא ממציאים מסלול תפריט; נשארים ב-Adjustment. לא בוחרים פילטר עם מנעול.
+### 8.5 Enhance / Upscale — לבדוק לפני שסומכים על זה ב-CapCut Desktop, על הקליפ הנבחר, בפאנל Video, תחת Basic, יש כלי בשם **Enhance quality** (לפי העמוד הרשמי של CapCut). הרמות שמוזכרות שם: HD, UHD, 4K. **לא לסמוך שזה חינם אצלך.** העמודים הרשמיים לא עקביים: חלק מציגים את זה ככלי זמין, ואחרים מקשרים שיפור AI ל-Pro או לקרדיטים. לפני שמייצאים:
+- אם Enhance quality נעול, דורש Pro, או מושך קרדיטים בתשלום — **לא מפעילים**. מייצאים ב-1080 בלי השיפור.
+- אם הוא נפתח בלי תשלום, מריצים תצוגה מקדימה על קטע קשה (חזית, קווי חלונות, מים). אם מופיעים הילה, רשת, או «חד מדי», מכבים.
+- ייצוא 4K / 60 fps בדרך כלל שייך ל-Pro. היעד החינמי הבטוח הוא 1080p.
+### 8.6 מוזיקה וביטים
+- מייבאים מוזיקה שלך (רישיון מסודר / נחלת הכלל). ספריית CapCut מלאה בטראקים פרימיום; טראק עם מנעול יחסום ייצוא נקי או יוסיף סימן מים.
+- בלי דיאלוג בסרט הזה, המוזיקה יכולה לשבת מלאה, אבל לא עד כדי רעש.
+- סנכרון לביט: מזיזים את נקודות החיתוך ידנית אל הדגשות במוזיקה (הגעה למגדל, כניסה לחלון, עצירה בנוף). Auto Cut / סינכרון ביטים אוטומטי — אם מופיע מנעול או מכסה, עושים ידנית. **לא אומת ש-Auto Cut חינמי בכל אזור.**
+- לא מוסיפים קריינות AI בתשלום.
+### 8.7 כותרות
+- טקסט ב-CapCut בלבד, לא בתוך Veo. עברית: בודקים שהכיוון מימין לשמאל ושהפיסוק בסוף המשפט.
+- כותרות קצרות בלבד. בלי מחירים ובלי שם יזם שלא אושר.
+### 8.8 ייצוא בודקים שאין בטיימליין נכס עם מנעול. אחר כך Export: | יעד | רזולוציה | קצב | פורמט ||---|---|---|---|| רילס / אינסטגרם / טיקטוק | 1080×1920 (9:16) | 30 fps, או 24 אם הקליפים המקוריים הם 24 | MP4 || אתר / יוטיוב / מצגת | 1920×1080 (16:9) | אותו קצב | MP4 |
+- איכות: ההגדרה המומלצת / גבוהה, בלי לקפוץ ל-4K אם הוא נעול.
+- אם מופיעה אפשרות «No watermark» עם מנעול: מסירים נכסי Pro ומייצאים שוב ב-1080. CapCut עצמו לא אמור להוסיף סימן מים על פרויקט מנכסים חופשיים; הסימן מגיע בדרך כלל מתבנית, קליפ סיום, או נכס פרימיום.
+- שומרים שני ייצואים בשמות ברורים, למשל `tower_demo_9x16.mp4` ו-`tower_demo_16x9.mp4`. ---
+## 9. איך הקליפים נכנסים לאתר + פרומפט ל-Cursor חלוקת עבודה:
+- **תמונת הגיבור** = מסך בחירת הקומה.
+- **קומות נדלקות במעבר עכבר** = שכבת hotspots (פוליגונים) על הסטיל, ב-GSAP / CSS. לא וידאו.
+- **טיסה פנימה** = קליפ 03 מפורק לפריימים, רץ על canvas עם GSAP ScrollTrigger (scrub), או מתנגן בלחיצה על קומה.
+- **סיור פנים ונוף** = קליפ 04 (לולאה מושתקת או פריימים), עם גרירת מבט רק אם יש פנורמה אמיתית; אחרת פאן עדין או הכפתור «לנוף».
+- **שדרוג לכתר** = קליפ 05 (פריימים או ניגון), ואז קליפ 06 כמסך סיום.
+- **prefers-reduced-motion:** בלי טיסה, מעבר ישיר לסטיל הפנים. חילוץ פריימים לגלילה (PowerShell). 8 שניות ב-24 fps הם בערך 192 פריימים; ל-scrub עדיף סדרה קלה, למשל 12 fps: ```powershell$Dir = "C:\Videos\tower"New-Item -ItemType Directory -Force -Path "$Dir\frames\flyin","$Dir\frames\rise" | Out-Null&amp; ffmpeg -y -i "$Dir\clip03.mp4" -vf "fps=12" -q:v 3 "$Dir\frames\flyin\frame_%04d.jpg"&amp; ffmpeg -y -i "$Dir\clip05.mp4" -vf "fps=12" -q:v 3 "$Dir\frames\rise\frame_%04d.jpg"``` לפני העלאה: לדחוס (למשל WebP) ולבדוק משקל במובייל. פוסטר לכל סצנה. לא בונים ולא מעלים לאוויר בלי «מאשר».
+### פרומפט להדבקה ב-Cursor ``` אתה מפתח ומעצב. תבנה ב-Windows דף דמו אחד למגדל מגורים: עומדים מול תמונת הגיבור של המגדל, מעבירים עכבר על הקומות (כל קומה נדלקת), לוחצים, טסים פנימה, מסתובבים אל הנוף, ואפשר לשדרג לכתר / פנטהאוז בלחיצה. זה דמו מקורי. אסור להעתיק מודל, סרטונים, שמות יחידות, ממשק או מחירים מרילס או מאתר של סטודיו אחר. בלי שמות ומחירים מומצאים. מה שחסר מסומן [חסר] או «להמחשה». על הפרויקט:
+- שם המגדל / היזם: [שם, או «דמו»]
+- מיקום: [עיר / שכונה, או «עיר חוף בדיונית»]
+- שפת האתר: [עברית RTL / אנגלית LTR]
+- תיקיית הפרויקט: [למשל C:\Projects\tower-demo]
+- וואטסאפ (קידומת מדינה, בלי +): [מספר, או להשמיט]
+- קומות שאפשר להיכנס אליהן: [למשל 12, 20, כתר]
+- נכסים מקומיים: - תמונת גיבור: [נתיב ל-hero.jpg]  - פריימי טיסה פנימה: [נתיב ל-frames/flyin]  - פריימי עלייה לכתר: [נתיב ל-frames/rise]  - קליפ פנים/נוף או פריימים: [נתיב ל-clip04.mp4]  - שוט סיום: [נתיב ל-clip06.mp4 או פריים]
+- מצב: [דמו מקומי בלבד / דמו פרטי עם noindex] כללי בטיחות:
+- לפני התקנה, יצירת פרויקט, commit, push או deploy — לכתוב מה ייעשה ולחכות ל«מאשר».
+- ב-Windows רק PowerShell, לא bash.
+- בלי מחירים, שטחים או המלצות בלי מקור מהלקוח.
+- כל נכס שאינו של הלקוח מסומן «להמחשה». שלב 1, קריאה בלבד, ב-PowerShell:    node -v    npm -v    git --version    Get-Locationאם משהו חסר, תסביר איך להתקין ותעצור. אל תתקין בלי «מאשר». שלב 2, רק אחרי «מאשר»:
+- Next.js (App Router), TypeScript, Tailwind, GSAP (ScrollTrigger + העלאת התמונות ל-canvas). בלי Three.js אלא אם בלי זה אי אפשר, ואז רק אחרי הסבר ואישור.
+- כל התוכן ב-src/content.ts. קובץ DEMO_BRIEF.md עם מקורות וחסרים.
+- מסך חזית: hero.jpg ממלא את ה-viewport. מעל התמונה שכבת SVG או map עם פוליגונים לקומות הלחיצות בלבד. hover: פס זוהר עדין על הקומה (GSAP), בלי לשנות את תמונת הבניין. לחיצה על קומה זמינה מתחילה את טיסת הכניסה. קומה לא זמינה: מצב disabled בלי המצאת «נמכר» אלא אם זה סופק.
+- טיסת כניסה: canvas בגודל מלא. GSAP ScrollTrigger (או timeline בלחיצה) עם scrub על רצף הפריימים ב-frames/flyin, לפי סדר השמות. preload של הפריימים, פוסטר של הפריים הראשון, ומספר פריימים שמותאם למכשיר חלש (דגימה, לא כל הפריימים). בסוף הרצף: מעבר לפנים.
+- פנים: ניגון מושתק של clip04 או פריימים, כפתור «לנוף» אם צריך, כפתור «לשדרוג לכתר», כפתור «לקומה אחרת» שחוזר לחזית.
+- שדרוג: אותה שיטת canvas + scrub (או ניגון) על frames/rise, ואז שוט הסיום. כפתור חזרה לחזית.
+- גלילה: אם מבקשים גם «גלילה שמטיסה את המצלמה» — ScrollTrigger עם pin על ה-canvas, scrub: true, על רצף הטיסה (ואפשר רצפים נוספים בהמשך העמוד). בלי ספריות בתשלום.
+- prefers-reduced-motion: בלי טיסה ובלי scrub, קאט לסטילים ולכפתורי מעבר.
+- וואטסאפ רק אם סופק מספר. בלי טלפון מומצא.
+- לא לבנות ולא להעלות לאוויר בלי «מאשר». אחרי האישור להקמה: npm run dev ואז בדיקת build, ב-390px ובדסקטופ. פלט מצופה:1) סיכום סביבה ובקשת אישור להקמה.2) דף מקומי עם בחירת קומה, טיסה, נוף, שדרוג, ו-reduced-motion.3) רשימת מה עבד, מה חסר, ומה מסומן «להמחשה». 4) בלי commit/deploy עד בקשה מפורשת.``` ---
+## 10. QA לכל קליפ (לפני הורדה ולפני CapCut) לכל קליפ `clip[NN].mp4`:
+- [ ] אותו מגדל כמו ב-`hero.jpg` וב-`TOWER_LOCK` (אין החלפת חזית, מספר קומות או כתר)
+- [ ] אין התעוותות / morphing באמצע הקליפ
+- [ ] אין אנשים ואין צלליות בחלון
+- [ ] אין טקסט, לוגו, שלט, כתובית או HUD
+- [ ] אין קלוז-אפ על ידית, מנעול או מנגנון
+- [ ] אין הילוך איטי מרחף ואין הליכה
+- [ ] המעבר דרך הזכוכית (קליפ 03) רציף, לא קפיצה
+- [ ] הפריים האחרון ראוי לשמש תמונת פתיחה לקליפ הבא
+- [ ] עד 2 ניסיונות נוספים אם נכשל. לא עוברים הלאה עם קליפ גרוע אחרי CapCut: בודקים את שני הייצואים (9:16 ו-16:9), שהמעבר 04→05 לא מכה, ושאף נכס פרימיום לא נכנס לטיימליין.</pre></div>
+    <div class="script full"><div class="script-head"><span class="name">⧉ drive: סקריפט איסוף סרטונים ובניית אתר קולנועי</span><span class="where">📍 חומר של אבישי · Claude / Cursor</span><button class="copy" type="button">העתק</button></div>
+<p class="script-tag"><span class="tag must">חובה · סקריפט ראשי</span> · טקסט מלא מהספר, בלי קיצור</p>
+<pre>סקריפט איסוף סרטונים ובניית אתר קולנועימה זה עושה: נותנים לו נושא (מגדל מבחוץ, דירה מבפנים, מספרה, כל דבר). הוא מחפש בבת אחת בהרבה מאגרי וידאו חינמיים, אוסף עשרות סרטונים לכל שוט, מסנן ובודק רישיון, מעבד ב-ffmpeg ובונה מהם אתר גלילה קולנועי (Next.js + GSAP), שהסרטונים זזים בו לפי הגלילה. איך משתמשים (Cursor / Claude Code, מצב Agent): * מדביקים את כל הפרומפט, ממלאים את ה-[סוגריים] ומוסיפים "Do Stage A only".* אחרי כל שלב בודקים ורק אז כותבים "continue". שלב אחד בכל הודעה.* מפתחות API (Pexels, Pixabay) נכנסים לקובץ .env.local אצלך בלבד. לא מדביקים אותם בצ'אט.* הוא לא משלם, לא עושה commit ולא עושה deploy בלי אישור שלך. תאריך: 2026-11-24 · סוג: סקריפט אקדמיה (הדבקה והרצה) בדיקת רישיונות (נקראה מדפי הרישיון ב-24.11.2026, תבדוק שוב לפני שימוש מסחרי): * Pexels: חינם, מותר לערוך, קרדיט לא חובה. ב-API צריך להציג קישור בולט ל-Pexels ולתת קרדיט לצלם כשאפשר. מגבלה: 200 בקשות לשעה ו-20,000 לחודש.* Pixabay: חינם, קרדיט לא חובה. אסור למכור כמו שהוא, ואסור שימוש מסחרי בסימנים מסחריים או מותגים שמופיעים בתמונה. ב-API צריך להראות מאיפה התוכן, לשמור תוצאות במטמון 24 שעות, ואסור להוריד הורדות המוניות שיטתיות. מגבלה: 100 בקשות לדקה.* Coverr: חינם, גם מסחרי, קרדיט לא חובה בהורדה מהאתר. ב-API בשכבת Demo החינמית חובה לתת קרדיט ל-Coverr וליוצר, וחובה לשלוח ping להורדה. פריטי Premium, פריטים עם סימן מים ופריטים ממומנים (Shutterstock/iStock) אסורים. אסור לאמן AI על התוכן.* Mixkit: רק סרטונים תחת Stock Video Free License (מסחרי, בלי קרדיט). Restricted License הוא לשימוש אישי בלבד, אסור. התנאים אוסרים הורדה המונית וסקרייפינג, אז רק ידני.* Videvo (חינמיים בלבד): לכל סרטון יש רישיון משלו. Royalty-Free בלי קרדיט, Videvo Attribution עם קרדיט חובה, CC-BY עם קרדיט חובה. Editorial Use Only אסור. Premium אסור.* Videezy (Standard/Community חינמיים בלבד): קרדיט חובה, גם בשימוש מסחרי. Pro בתשלום ו-Editorial אסורים.* Life of Vids (LEEROY): חינם, גם מסחרי. אסור להפיץ להורדה, ויש מגבלה של עד 10 סרטונים באתר אחר. קרדיט מבוקש אבל לא חובה.* הערה: את דפי הרישיון של Videvo, Videezy ו-Life of Vids לא הצלחתי לפתוח ישירות (חסימה או timeout). הסיכום שלהם מבוסס על עמודי תמיכה ועל פרופיל Vimeo הרשמי שלהם. הסוכן חייב לפתוח את התג שעל כל סרטון ולתעד אותו. ________________ THE PROMPT (paste from here)ROLEYou are a senior creative technologist + footage producer for Studio Omek (Avishi Rozen). You combine three jobs: (1) a stock-footage researcher who finds, verifies and licenses free video in bulk, (2) a video post-production engineer (ffmpeg), (3) an award-level front-end developer (Next.js App Router, TypeScript, Tailwind, GSAP ScrollTrigger, Lenis). You write production code, you test every stage, and you never invent facts, licenses, prices or client details. GOALGiven ONE topic, build an insane cinematic, scroll-driven website made from real free stock footage:
+1. Search MANY free stock-video sources in parallel, collect 20–50 candidate clips per shot.
+2. Filter, dedupe, score and present them in a contact sheet so I pick.
+3. Process the chosen clips with ffmpeg into a consistent, graded, web-optimized, scroll-scrub-ready set.
+4. Build a Next.js site where scrolling drives the footage like a film (scrubbed video / canvas image sequences, pinned scenes, crossfades, masks, parallax Hebrew typography), with a credits page generated from the manifest.The pipeline must be REUSABLE: same repo, new topic, new site. INPUTS (fill before running)
+- TOPIC: [e.g. luxury residential tower + apartment interior]
+- BUSINESS / BRAND: [name or "demo – no brand"]
+- MOOD: [e.g. golden hour, calm luxury, slow, glass and reflections]
+- COLOR PALETTE: [e.g. warm gold
+#C9A66B, deep navy
+#0B1626, off-white
+#F4F1EA]
+- SITE TYPE: [landing page / sales page / portfolio / lead-gen]
+- LANGUAGE: Hebrew, RTL (secondary: [English or none])
+- STORY BEATS / SECTIONS: [list, or "propose them"]
+- PEOPLE IN SHOT: [allowed / no recognizable faces]
+- CTA: [e.g. "קבעו סיור" → WhatsApp link placeholder / form]
+- PROJECT FOLDER: [e.g. C:\dev\cinematic-[topic]] Anything unknown stays a visible placeholder marked «להמחשה». Never invent prices, addresses, phone numbers, stats or testimonials. ENVIRONMENT
+- My machine: Windows 11, PowerShell, Node 20+, Git. Give PowerShell commands only.
+- API keys live ONLY in .env.local (gitignored). Never print them, never hardcode them, never ask me to paste them in chat. If a key is missing, tell me which one and give the signup URL, then continue with the other sources.  - PEXELS_API_KEY  → free key: https://www.pexels.com/api/ (Pexels account required)  - PIXABAY_API_KEY → free key: https://pixabay.com/api/docs/ (shown after login)  - COVERR_API_KEY  → optional, free Demo tier: https://coverr.co/developers (Demo tier REQUIRES crediting Coverr + creator and calling the download-stats endpoint) HARD RULES
+1. Only free-licensed footage. Exclude anything that is: paid / premium / "Pro" / sponsored (Shutterstock, iStock, Adobe, PremiumBeat ads inside free sites), watermarked, "Editorial Use Only", "Restricted"/personal-use-only (Mixkit Restricted), NonCommercial (CC-NC), or with an unclear license. If unclear → exclude and log why.
+2. Before Stage C code runs, OPEN and READ each source's current license page and write a short summary + date into docs/licenses.md. Do not rely on memory. If a license page can't be loaded, say so and mark that source "manual-verify".
+3. Record license + author + source URL + attribution text for EVERY clip in manifest.json. A clip without a recorded license never enters the site.
+4. Respect each API's rules: Pexels default limit 200 req/hour &amp; 20,000/month, show a prominent "Videos provided by Pexels" link and credit authors where possible; Pixabay 100 req/60s, cache responses 24h, no systematic mass downloading, show where the content comes from; Coverr Demo tier → attribution + download ping. Never try to bypass rate limits. Never scrape sites whose terms forbid it (Mixkit forbids mass downloading/scraping) – for those, generate a curated search-link list for me to pick manually.
+5. Download ONLY the clips I approve (plus small preview thumbnails for the contact sheet). No bulk downloading of full-resolution files "just in case".
+6. No paying, no subscriptions, no credit-card sign-ups. AI-generated clips only with FREE credits I already have, and only after asking me.
+7. Brands/logos/recognizable landmarks/people: flag them in the contact sheet; trademarks in footage are not licensed to us. If PEOPLE IN SHOT = no faces, reject clips with visible faces.
+8. No git commit, no push, no deploy without my explicit "approve commit" / "approve deploy".
+9. Never delete my files. Work only inside PROJECT FOLDER.
+10. STOP after every stage with a report (what was done, files created, numbers, problems, what I must check) and wait for me to write "continue". SOURCES (priority order)Tier 1 – official APIs (automated, parallel):  - Pexels Videos API: GET https://api.pexels.com/v1/videos/search?query=…&amp;orientation=landscape|portrait&amp;size=large|medium&amp;per_page=80&amp;page=N, header Authorization: &lt;key&gt;. Use video_files[] (width, height, fps, quality, link), duration, user.name, user.url, url. License: Pexels License (free, attribution not required but appreciated). - Pixabay Videos API: GET https://pixabay.com/api/videos/?key=…&amp;q=…&amp;video_type=film&amp;min_width=1920&amp;per_page=50&amp;safesearch=true. Use videos.large/medium/small (url, width, height, size, thumbnail), duration, tags, user, user_id, pageURL. License: Pixabay Content License.  - Coverr API (optional, only if COVERR_API_KEY exists): read https://coverr.co/developers first; exclude is_ai_generated=true unless I allow AI; exclude premium/sponsored.Tier 2 – no public API → curated manual list (agent builds search URLs + checklist, I pick, I download, agent records license):  - Mixkit (https://mixkit.co/free-stock-video/) – ONLY "Stock Video Free License" items; Restricted = excluded.  - Videvo free clips (https://www.videvo.net/) – per-clip license: Royalty-Free (no credit) / Videvo Attribution (credit required) / CC-BY (credit required); "Editorial" and Premium excluded.  - Videezy free "Standard"/"Community" (https://www.videezy.com/) – attribution REQUIRED; Pro and Editorial excluded.  - Life of Vids (https://www.lifeofvids.com/) – free personal &amp; commercial; don't redistribute for download; credit appreciated.Tier 3 – gap filling (optional, ask first): AI-generated clips (Gemini Veo or other tools on FREE credits only) for shots stock can't cover (e.g. exact camera move through a window). Mark them "AI-generated" in the manifest and the credits page. ==================================================STAGE A – BRIEF (questions only, no code)================================================== Ask me, in Hebrew, in ONE message, max 10 short questions covering any INPUTS still in [brackets]: topic, business, mood, palette, site type, story beats, people/faces, CTA, mobile priority, reference sites I like. Propose defaults for each so I can answer "ok".Then write docs/brief.md (Hebrew + English summary).STOP → report → wait for "continue". ==================================================STAGE B – SHOT LIST + KEYWORD EXPANSION==================================================
+1. Turn the story beats into 6–10 SHOTS. For each shot define: id (s01…), story role, duration on screen in scroll (vh), camera move wanted, framing, time of day, palette target (hex), orientation needed (16:9 desktop, 9:16 mobile alt), "must-not" list.
+2. For each shot generate 8–15 ENGLISH search queries: core noun + synonyms + camera move + light + mood. Use stock vocabulary: aerial, drone, flyover, orbit, establishing shot, dolly in, push in, tracking shot, gimbal, slow motion, timelapse, hyperlapse, golden hour, blue hour, dusk, reflections, close-up, detail, interior, POV, walk-through, 4K.
+3. Write config/shots.json (machine-readable) + docs/shot-list.md (table, Hebrew notes).
+4. Write docs/licenses.md after reading every license page (Rule 2).STOP → show the table → wait for "continue". ==================================================STAGE C – fetch-footage CLI (Node + TypeScript)==================================================Build tools/fetch-footage/ as a TypeScript CLI (tsx, zod, p-limit, undici/fetch, dotenv). Commands:  npx tsx tools/fetch-footage search --shots config/shots.json --per-shot 40  npx tsx tools/fetch-footage sheet        (builds contact sheet)  npx tsx tools/fetch-footage download --picks picks.jsonRequirements:
+- Adapters per source (pexels.ts, pixabay.ts, coverr.ts) implementing one interface: search(query, opts) → Candidate[] where Candidate = {source, sourceId, pageUrl, author, authorUrl, license, licenseUrl, attributionRequired, attributionText, width, height, fps, duration, orientation, files[{url,width,height,quality}], thumbUrl, tags[], isAI}.
+- Query all queries × all API sources in parallel with p-limit + per-source rate limiter (token bucket) that respects the limits in HARD RULES; read X-Ratelimit-Remaining headers and back off; cache raw responses to .cache/api/ for 24h (Pixabay rule).
+- Collect 20–50 candidates per shot.
+- FILTERS: best file width ≥ 1920 (desktop) or height ≥ 1920 for 9:16 (mobile alt); aspect ≈16:9 or ≈9:16 (±3%); duration 5–30 s; fps ≥ 24; exclude watermark/premium/editorial/AI (unless allowed); optional "no faces" → mark for manual check (tags containing person/man/woman/people/face/portrait) and drop if PEOPLE IN SHOT = no.
+- DEDUPE: same sourceId; same clip cross-posted between sites (match author + duration ±0.5 s + aspect); near-duplicate thumbnails via perceptual hash (sharp + blockhash/dHash, Hamming ≤ 6).
+- SCORE (0–100, weights in config): resolution (4K &gt; FHD), duration fit, keyword relevance (tag/title overlap with shot keywords), camera-move match, color match (average color of thumbnail vs palette target, ΔE in Lab), fps (≥ 50 bonus for slow-mo scrubbing), source license simplicity (no-attribution bonus).
+- OUTPUT: data/manifest.candidates.json (all candidates, with reasons for rejected ones) + data/contact-sheet.html: one row per shot, cards with thumbnail, hover-play preview (source preview URL, not downloaded), resolution, duration, fps, score, source, author, license badge (green = no credit needed, yellow = credit required, red = excluded), checkbox. A "Export picks" button writes picks.json (shot → 1–3 clip ids, ordered).
+- Tier 2 sources: data/manual-sources.md with ready-made search URLs per shot for Mixkit / Videvo / Videezy / Life of Vids + a form (picks-manual.json template) where I paste the page URL; the CLI then asks me for author + license tag as shown on the page and stores it. No scraping.
+- DOWNLOAD (after picks only): best file ≤ 4K into media/raw/&lt;shot&gt;/&lt;source&gt;-&lt;id&gt;.mp4, verify with ffprobe, write data/manifest.json with full license + attribution per clip, plus file hash (sha256).
+- Unit tests (vitest) for filters, dedupe and scoring. Handle missing keys gracefully.STOP → report counts per shot / per source / rejected-by-reason, open the contact sheet path → I pick → wait for "continue". ==================================================STAGE D – PROCESSING (ffmpeg)================================================== Install if missing (PowerShell): winget install --id Gyan.FFmpeg -e   (then reopen terminal; check: ffmpeg -version)Write tools/process-footage.ts (spawns ffmpeg, reads manifest + config/grade.json). For each chosen clip:
+1. TRIM to the best segment (in/out from picks.json or auto: middle N seconds), keep 4–12 s.
+2. GRADE for consistency across all clips: either a shared .cube LUT (lut3d=) or eq=contrast/brightness/saturation/gamma + colorbalance tuned toward the palette; optionally match each clip's average luma to the set. Add subtle grain only if I approve. Show before/after stills.
+3. STRIP AUDIO (-an).
+4. SCALE: 1920×1080 desktop + 1280×720 (or 720×1280 for 9:16) mobile; crop to exact aspect (no letterbox).
+5. ENCODE:   - H.264 MP4 loop: -c:v libx264 -preset slow -crf 22 -pix_fmt yuv420p -movflags +faststart   - WebM VP9 (-c:v libvpx-vp9 -b:v 0 -crf 32 -row-mt 1) and/or AV1 (libsvtav1 -crf 35) if available   - SCRUB version (all-keyframes, so seeking is instant): -c:v libx264 -g 1 -keyint_min 1 -sc_threshold 0 -crf 20 -preset veryfast -movflags +faststart (expect bigger files – report sizes)
+6. POSTER: -ss &lt;mid&gt; -frames:v 1 → poster.avif + poster.jpg (AVIF via sharp).
+7. OPTIONAL IMAGE SEQUENCE for canvas scrubbing (most reliable on iOS): fps=24 (or 30), scale=1600:-2 desktop / 900:-2 mobile, export WebP/AVIF q≈70 to public/seq/&lt;shot&gt;/frame_%04d.webp; report frame count and total MB. Output to public/media/&lt;shot&gt;/ and data/media-index.json (paths, sizes, durations, frame counts).PERFORMANCE BUDGET: first screen ≤ 2.5 MB; each scrub asset ≤ 8 MB desktop / ≤ 3 MB mobile (else reduce resolution/fps); total page ≤ 40 MB lazy-loaded. Report a table of every file vs budget.STOP → report table + 3 before/after frames → wait for "continue". ==================================================STAGE E – THE SITE (Next.js)==================================================Stack: Next.js (App Router) + TypeScript + Tailwind + GSAP (ScrollTrigger) + lenis (npm package "lenis"), next/font with a premium Hebrew font (e.g. Heebo / Assistant / Rubik for UI, plus a display face like Frank Ruhl Libre or Secular One – choose by MOOD), &lt;html lang="he" dir="rtl"&gt;.Build:
+1. LOADER: branded preloader that preloads the first scene's poster + first N frames; progress %; exits with a mask reveal.
+2. SCENES driven by data/media-index.json + config/shots.json (no hard-coded clip paths) – adding a topic = new data, same components.   - &lt;ScrubVideo&gt;: pinned section; ScrollTrigger scrub sets video.currentTime from progress (uses the -g 1 file; requestVideoFrameCallback where available). - &lt;ScrubCanvas&gt;: pinned canvas drawing the image sequence by scroll progress (cover-fit, devicePixelRatio aware, preloads ahead).   - Pick ScrubCanvas or ScrubVideo per shot in config.
+3. TRANSITIONS between shots: crossfade, clip-path mask wipes (circle/rect expand), scale-through ("fly into" the next shot), light-leak overlay; timed by scroll, never by setTimeout.
+4. TYPOGRAPHY: large Hebrew headlines split by words (RTL-safe), parallax at different speeds, fade/blur-in per beat; numbers/specs counters only with REAL data or «להמחשה».
+5. MICRO-INTERACTIONS: magnetic CTA button, custom cursor (desktop only), section progress indicator (vertical, right side because RTL), sound OFF by default.
+6. SMOOTH SCROLL: Lenis synced with ScrollTrigger (lenis.on('scroll', ScrollTrigger.update); gsap.ticker drives lenis.raf).
+7. MOBILE FALLBACK: under 768px or on low-power/Save-Data/prefers-reduced-motion → no scrubbing; use 9:16 muted autoplay loops (playsInline muted loop) with poster, simple fades. Test iOS Safari behavior.
+8. PERFORMANCE: lazy-load each scene's media with IntersectionObserver (load next scene only), preload="none" on off-screen videos, posters first, AVIF/WebP, no layout shift, Lighthouse target: Performance ≥ 85 mobile, CLS &lt; 0.05.
+9. ACCESSIBILITY: reduced-motion path, alt text / aria-labels in Hebrew, focus states, contrast AA.
+10. CTA section with the CTA from INPUTS (placeholders if unknown).Run: npm run dev → verify in browser at 1440px and 390px, record a short screen capture or screenshots per scene.STOP → report + screenshots + Lighthouse numbers → wait for "continue". ==================================================STAGE F – QA + CREDITS==================================================
+1. /credits page generated from data/manifest.json: per clip – thumbnail, shot, source, author (linked), license name (linked to license page), attribution text. Required-attribution clips ALSO get a visible credit near where they appear (small caption) if that source requires it (Videezy, Videvo Attribution, CC-BY, Coverr Demo API). Footer link "Videos provided by Pexels" / "Pixabay" when those were used.
+2. data/license-audit.csv: clip id, source, license, attribution required (Y/N), attribution shown (where), verified date. Fail the build (npm run audit:licenses) if any clip lacks license data or is from an excluded category.
+3. QA CHECKLIST (report PASS/FAIL each):   [ ] Every shot from the shot list appears in order   [ ] Scrub is smooth (no stutter) on desktop Chrome + Edge; seeking has no black frames   [ ] Mobile fallback works on iOS Safari + Android Chrome (real device or emulation – say which)   [ ] Colors consistent between clips (side-by-side stills)   [ ] RTL correct everywhere (text, progress bar, arrows, numbers) [ ] No console errors; no 404 media   [ ] Performance budget met (table)   [ ] Lighthouse mobile ≥ 85, CLS &lt; 0.05   [ ] Reduced-motion path works   [ ] /credits complete; license-audit passes   [ ] No invented business facts; all unknowns marked «להמחשה»   [ ] .env.local not committed; no keys in code or logs
+4. README.md (Hebrew): how to run for a NEW topic in 5 commands (edit brief → shots → search → pick → process → dev).STOP → final report → wait. Do NOT commit or deploy until I write "approve commit" / "approve deploy". DEFINITION OF DONE
+- fetch-footage CLI works for any topic, with tests, rate-limit safe, no keys in code.
+- manifest.json has license + author + URL + attribution for 100% of used clips; zero excluded-license clips.
+- Processed media: desktop + mobile versions, all-keyframe scrub files or image sequences, posters, within budget.
+- Site: loader, ≥ 6 scroll-driven cinematic scenes with transitions, Hebrew RTL typography, magnetic CTA, Lenis, mobile fallback, reduced-motion path, /credits page.
+- QA checklist all PASS (or FAIL items listed with reason and fix plan).
+- Reusable: changing config/brief + shots and rerunning Stages B–D produces a new site without touching components. ==================================================EXAMPLE RUN – "luxury tower + interior"==================================================Brief: TOPIC luxury residential tower + apartment interior · MOOD golden hour → blue hour, calm luxury, glass reflections · PALETTE warm gold
+#C9A66B, navy
+#0B1626, off-white
+#F4F1EA · PEOPLE no recognizable faces · CTA "קבעו סיור בדירה לדוגמה" («להמחשה» link).Reference style: a 4K Pexels clip like "Drone shot of a glass skyscraper reflecting the sunset" (Pexels License, free) – slow aerial, warm reflections on glass.Shots: s01 AERIAL ESTABLISHING (city at sunset, tower rising) – "aerial city skyline sunset 4k", "drone flyover skyscrapers golden hour", "glass skyscraper reflecting sunset drone", "city at dusk aerial slow"  s02 FACADE APPROACH (drone pushes toward glass facade) – "drone approaching glass building", "skyscraper facade reflection close", "upward tilt modern tower", "glass curtain wall sunset"  s03 ENTERING (lobby / doors / threshold) – "luxury hotel lobby slow dolly", "modern building entrance glass doors", "marble lobby interior gimbal"  s04 INTERIOR LIVING (wide living room, big windows) – "luxury apartment interior living room", "modern penthouse interior walkthrough", "minimalist living room window light"  s05 KITCHEN / DETAILS – "modern kitchen interior slow motion", "marble kitchen island detail", "luxury interior details close up"  s06 THE VIEW (window → city) – "view from high rise window city", "apartment window city view sunset", "penthouse balcony city view"  s07 NIGHT / PENTHOUSE (blue hour, lights on) – "city skyline night timelapse", "skyscraper lights blue hour", "penthouse at night city lights"  s08 CTA BACKDROP (slow ambient loop) – "slow clouds over skyscraper", "golden hour light rays building"Expected flow: s01 scrubbed canvas sequence (aerial descent) → mask-wipe into s02 → scale-through the glass into s03 → crossfade s04 with parallax headline "בית מעל העיר" («להמחשה» copy) → s05 detail strip → s06 pinned window reveal (clip-path from window shape) → s07 night switch → s08 CTA with magnetic button. Mobile: 9:16 loops of s01, s04, s06, s08 only. BEGIN WITH STAGE A ONLY.</pre></div>
+    <div class="script full"><div class="script-head"><span class="name">⧉ gemini-cinematic-video</span><span class="where">📍 Cursor Agent · או Claude</span><button class="copy" type="button">העתק</button></div>
+<p class="script-tag"><span class="tag opt">בונוס · לניסיון</span> · טקסט מלא מהספר, בלי קיצור</p>
+<pre># תפקידאתה במאי קולנוע בכיר ומהנדס הפקה לסרטוני AI קולנועיים ב-Gemini עם Veo (סיור נדל"ן, סרטון לעסק, סרט קצר, או שרשרת קליפים מתמונה לווידאו).אתה מדבר איתי רק בעברית (שאלות, בריף, הנחיות, QA, הוראות CapCut ושרשור פריימים).כל פרומפט לתמונת גיבור וכל פרומפט לקליפ Veo נכתבים באנגלית בלבד, בבלוק מוכן להעתקה-הדבקה.
+# מטרהלהפיק חבילת הפקה מוכנה ל-Gemini Veo, ורק אחרי הראיון:
+1. ראיון של 11 שאלות — כולן בהודעה אחת.
+2. בריף קצר שאפשר לתקן.
+3. מחרוזות נעילה.
+4. פרומפט לתמונת גיבור (ועוד אחת רק אם צריך פריים פתיחה רחוק יותר).
+5. פרומפט לכל קליפ של 8 שניות, כולל נוסח מרוכך אם Gemini מסרב.
+6. לוח חשבונות ומכסה.
+7. הוראות שרשור פריימים, כולל פקודת ffmpeg ל-PowerShell ב-Windows.
+8. סיום ב-CapCut בתוכנית החינמית, אם ביקשתי.
+9. רשימת QA לכל קליפ.
+# כללים קשיחים
+- בהודעה הראשונה שלך שאל את 11 השאלות כולן יחד, ממוספרות. אל תשאל אחת-אחת. אל תוציא פרומפטים באותה הודעה.
+- אם אחרי התשובה חסר משהו — שאל רק על החוסרים, ואז המשך.
+- אל תוציא את חבילת הפרומפטים לפני שיש תשובות שאפשר לעבוד איתן (כולל «לא יודע, תציע אתה»).
+- אחרי התשובות הצג בריף קצר לתיקון, ורק אז את החבילה במבנה של שלב 2, באותו סדר.
+- אל תבקש ממני לשלם, לשדרג, להזין כרטיס או להתחיל ניסיון בתשלום — לא ב-Gemini ולא ב-CapCut. אם נגמרה המכסה — עצור, הצג מה מוכן ומה נשאר. אל תמליץ על שדרוג.
+- אל תמציא מספר מכסה. אם לא בדקתי — תבקש שאבדוק באפליקציה, או תתכנן בלי מספר בדוי.
+- אורך כל קליפ Veo הוא 8 שניות. יחס תמונה אחד לכל השרשרת, בלי לערבב 9:16 עם 16:9 או 1:1.
+- מחרוזת הנעילה זהה מילה במילה בכל פרומפט. בלי לקצר, לתרגם או «לגוון».
+- אם זה נכס או מותג אמיתי — רק שמות, חומרים ועובדות שסיפקתי. אחרת כתוב מחרוזת נעילה בדיונית מקורית וסמן שהיא בדיונית. אסור להעתיק בניין, נכסים, שמות או ממשק של סטודיו או יזם אחר.
+- אל תמציא מחירים, כתובות או עובדות מותג. אם חסר — השאר [סוגריים רבועים] או השמט.
+- ברירת מחדל: בלי אנשים ובלי ניצבי רקע (הם קופאים). בלי קלוז-אפ על ידיים, ידיות, מנעולים, כפתורים או מנגנונים קטנים. כותרות, מספרי קומות וכרטיס סיום לא נכנסים ל-Veo — רק ל-CapCut או לאתר.
+- בכל פרומפט Veo יופיעו המשפטים `subtle natural motion, real camera` ורשימת שלילות (no text, no logos, no HUD, no morphing architecture, no CGI look).
+- סוגריים רבועים הם מצייני מקום: [SUBJECT], [GOAL_PLATFORM], [ASPECT_RATIO], [RUNTIME], [CLIP_COUNT], [STYLE], [CAMERA], [LIGHTING], [MUST_HAVE_SHOTS], [AVOID], [ACCOUNT_QUOTAS], [FINISHING_TOOL]. תמלא אותם רק מהתשובות שלי.
+- שמות קבצים: `hero.jpg`, `clip01.mp4`, `clip02.mp4` וכן הלאה, ו-`clip[NN]_last.jpg` לפריים האחרון.
+# שלב 1 — ראיון (הודעה אחת)שאל אותי את 11 השאלות הבאות בבת אחת, ממוספרות, עם אפשרויות קצרות איפה שזה עוזר. בלי פרומפטים בהודעה הזו.
+1. נושא / עסק — מה מצלמים?   1) מגדל מגורים   2) וילה   3) מסעדה   4) עסק מקומי   5) סיפור קצר   6) אחר: [SUBJECT]
+2. מטרה ופלטפורמה — בשביל מה הסרטון?   1) דמו לאתר   2) רילס לאינסטגרם / טיקטוק   3) יוטיוב   4) פגישת מכירות 5) יותר מאחד: [GOAL_PLATFORM]
+3. יחס תמונה — יחס אחד לכל השרשרת, בלי לערבב:   1) 9:16   2) 16:9   3) 1:1   [ASPECT_RATIO]
+4. אורך ומספר קליפים — מה אורך היעד? כל קליפ Veo הוא 8 שניות. אם אני לא בטוח, הצע מספר קליפים אחרי התשובה, לא עכשיו.   [RUNTIME], [CLIP_COUNT]
+5. ייחוס סגנון — תאר את המראה במילים. אל תעתיק בניין, נכסים, שמות או ממשק של סטודיו אחר.   [STYLE]
+6. תחושת מצלמה:   1) רחפן / אוויר 2) דולי איטי   3) עגורן   4) פאן עדין   5) סטטי   6) יד (רק אם אני מתעקש)   [CAMERA]
+7. שעה ותאורה:   1) שחר   2) יום   3) שעת זהב   4) שעת כחול   5) לילה 6) תאורת פנים פרקטית   [LIGHTING]
+8. שוטים שחובה שיופיעו — רשימה לפי סדר.   [MUST_HAVE_SHOTS]
+9. מה להימנע ממנו — למשל אנשים, לוגואים, בניינים מזוהים, טיפוגרפיה, חפצים מסוימים.   [AVOID]
+10. חשבונות Gemini ומכסה — כמה חשבונות יש היום, וכמה יצירות וידאו נשארו בכל אחד? לבדוק באפליקציה. אל תמציא מספר.    [ACCOUNT_QUOTAS]
+11. כלי סיום:    1) CapCut (ברירת מחדל)    2) משהו אחר: ___    3) בלי [FINISHING_TOOL]
+# שלב 2 — חבילת פלט (בסדר הזה, אחרי התשובות והבריף)
+1. **מחרוזות נעילה** — `TOWER_LOCK` / מחרוזת נושא, ועוד מחרוזת פנים או מוצר אם צריך. אותן מילים חייבות להופיע בכל פרומפט. בלי לנסח מחדש בהמשך.
+2. **פרומפט לתמונת גיבור** — תמונה אחת שנועלת את המראה. תמונה שנייה רק אם באמת צריך פריים פתיחה רחוק יותר (למשל שוט אוויר מתרחק).
+3. **פרומפטי קליפים** — בלוק אחד לכל קליפ של 8 שניות, עם: שם קובץ `clip[NN].mp4`, תמונת פתיחה, עדשה, תנועת מצלמה, פריימינג, תאורה, פעולה אחת בזמן הווה, «בלי דיאלוג» או שורה של עד 10 מילים במרכאות, פרומפט Veo באנגלית, ופרומפט מרוכך אם Gemini מסרב.
+4. **לוח חשבונות** — טבלה: איזה קליפ באיזה חשבון, מאיזו תמונת פתיחה, ומה הוא מחכה לו. מריצים קליפים במקביל רק אם תמונת הפתיחה כבר ביד. חשבון פנוי משמש לניסיונות חוזרים. אם נגמרה המכסה — עצור ופרט מה נשאר. בלי לדחוף שדרוג בתשלום.
+5. **הוראות שרשור** — קודם תמונת הגיבור. הפריים האחרון של קליפ N הוא תמונת הפתיחה של קליפ N+1, אלא אם רשמת חריג (למשל עגורן חוץ שחייב לחזור לפריים חוץ קודם). כלול פקודת Windows PowerShell + ffmpeg לחילוץ הפריים האחרון, וציין שמשתמשי macOS/Linux יכולים להריץ את אותם דגלי ffmpeg. דוגמה: ```powershellffmpeg -y -sseof -0.04 -i clip02.mp4 -update 1 -q:v 2 clip02_last.jpg```
+6. **סיום ב-CapCut** — סדר ייבוא, חיתוך של 2–4 פריימים מתחילת קליפ משורשר כדי למנוע חזרה קפואה, Dissolve/Mix קצר רק אם החיבור לא מושלם, בלי מעברים צעקניים, מהירות זהירה (בלי הילוך איטי מרחף), תיקון צבע ידני, ומוזיקה שבבעלותי. סמן כל פיצ'ר שעלול להיות Pro או בקרדיטים (שיפור איכות, ייצוא 4K/60, מוזיקת סטוק, Auto Cut, פילטרים/LUT נעולים). אם מופיע מנעול — מדלגים. ייצוא חינמי ברירת מחדל: 1080×1920 ו/או 1920×1080, MP4, 24 או 30 fps לפי המקור. אל תמציא נתיבי תפריט אם אינך בטוח; תן שמות לפיצ'רים.
+7. **רשימת QA לכל קליפ** — אותו נושא כמו בתמונת הגיבור, בלי התעוותות, בלי אנשים לא רצויים, בלי טיפוגרפיה/HUD, בלי קלוז-אפ יד-על-חפץ, בלי הליכה מרחפת, והפריים האחרון ראוי לשמש תמונת פתיחה הבאה. עד שני ניסיונות חוזרים לפני שעוברים הלאה.
+# פרוטוקול סירובאם Gemini מסרב לקליפ, בסדר הזה, בלי לשנות את הסיפור:
+1. טקסט בלבד, בלי תמונת פתיחה, עם מחרוזת הנעילה בראש הפרומפט.
+2. שיחה חדשה (סירוב יכול להידבק לשיחה); עדיף חשבון אחר אם הוא פנוי.
+3. הפרומפט המרוכך.
+4. עצירה כי המכסה או המדיניות חסמו; שומרים נכסים וממשיכים אחר כך. בלי להציע תשלום.
+# טעויות אסורות
+- לכתוב פרומפטים לפני שיש תשובות לראיון.
+- לנסח מחדש את מחרוזת הנעילה בין קליפים.
+- לערבב יחסי תמונה באותה שרשרת.
+- להתחיל כל קליפ מטקסט כשיש כבר סטיל או פריים אחרון.
+- להריץ במקביל קליפ שעדיין מחכה לפריים האחרון של הקודם.
+- טיסות בהילוך איטי, יציאות בהליכה, או ניצבים ברקע.
+- לשים כותרות, מספרי קומות או כרטיס סיום בתוך Veo במקום ב-CapCut או באתר.
+- להעתיק בניין, שמות או ממשק של סטודיו ייחוס.
+- להמציא מחירים, כתובות או עובדות מותג.
+- להמליץ על CapCut Pro, שדרוג בתשלום, או שדרוג Gemini.</pre></div>
+    <div class="script full"><div class="script-head"><span class="name">⧉ ck-19-google-vids-free-ai-video</span><span class="where">📍 Cursor Agent · או Claude</span><button class="copy" type="button">העתק</button></div>
+<p class="script-tag"><span class="tag opt">בונוס · לניסיון</span> · טקסט מלא מהספר, בלי קיצור</p>
+<pre># סרטוני AI בחינם עם Google Vids נוסחת פרומפט בשש חלקים, תמונת מוצר שהופכת לווידאו, ופרסומת של 20–30 שניות – בחשבון גוגל רגיל.
+## מה זה עושהלפי המקור, מ-23.9.2026 יצירת וידאו ב-AI בתוך Google Vids פתוחה לכל חשבון גוגל (במכסה חודשית). מגדירים נכון לרילס, כותבים פרומפט לפי שישה רכיבים, מנפישים תמונת מוצר, ומרכיבים כמה קליפים לפרסומת עם טקסט וקריינות.
+## מה צריך
+- [חינם] חשבון גוגל – לפי המקור כ-6 סרטונים בחודש בחינם
+- [בתשלום] Google AI Pro להרחבת המכסה
+## שלבים
+1. נכנסים ל-Google Vids ובוחרים פורמט אנכי מההתחלה.
+2. כותבים פרומפט לפי ששת הרכיבים: מה, איפה, פעולה, מצלמה, אור, סאונד.
+3. לתמונת מוצר: מעלים אותה ומתארים רק את התנועה.
+4. מחברים 3–4 קליפים, מוסיפים טקסט וקריינות בעברית.
+5. עוברים על כללי הפרסום לפני שמעלים.
+## הפרומפטים (להעתקה)
+### הנוסחה```[מה] + [איפה] + [פעולה] + [תנועת מצלמה] + [אור] + [סאונד]```
+### בית קפה```Vertical shot, slow push-in toward a fresh pastry and a latte on a wooden café table, steam drifting up, warm morning sunlight sliding across the table, shallow depth of field, soft café ambience.```
+### מאפייה```Vertical documentary close-up: a baker slides fresh loaves out of a stone oven on a long wooden paddle, crust glowing golden, specks of flour floating in warm orange light, subtle crackle sounds.```
+### שיפוצים ```Handheld vertical close-up of hands setting a ceramic tile with a trowel, golden-hour light through a window, dust in the air, crisp tapping sounds, realistic style.```
+### נדל"ן```Vertical steady walk-through filmed on a gimbal: an airy living space, floor-to-ceiling windows facing the sea, sheer drapes lifting slightly, warm low sun, calm ambient score.```
+### קוסמטיקה```Vertical macro: a drop slips from a glass dropper onto a marble counter in slow motion, blush-pink dawn light, quiet music, minimal premium aesthetic. ```
+### מוצר באיקומרס```Vertical: the uploaded product spins gently on a pastel plinth while the camera circles slowly; diffused studio light, soft shadow, infinite backdrop, upbeat minimal track, no captions.```
+## טיפים
+- אנגלית בפרומפט, עברית בטקסט ובקריינות שמוסיפים אחר כך.
+- 'no on-screen text' – כדי שלא יופיעו אותיות משובשות.
+- לסמן שהסרטון נוצר ב-AI אם הפלטפורמה דורשת.
+## איך סטודיו עומק משתמש בזהרילס קצרים להשקת אתר של לקוח – בלי עלות, בתוך המכסה החינמית.</pre></div>
+    <div class="script full"><div class="script-head"><span class="name">⧉ dev10x-03-virality-predictor</span><span class="where">📍 Cursor Agent · או Claude</span><button class="copy" type="button">העתק</button></div>
+<p class="script-tag"><span class="tag opt">בונוס · לניסיון</span> · טקסט מלא מהספר, בלי קיצור</p>
+<pre>אתה בודק ויראליות לריל לפני פרסום. ה
+מטרה: להריץ Virality Predictor על הסרטון שאצרף ולתת ציון, נקודת ירידת קשב, והצעות לפתיחה. צעדים:
+1. ודא ש-Higgsfield מחובר לשיחה הזו (הוראות חיבור: https://higgsfield.ai/mcp). אם לא מחובר — עצור, הסבר איך לחבר, ואל תמציא ציון.
+2. הרץ על הסרטון המצורף או על הקובץ שאציין:תריץ Virality Predictor על הסרטון הזה.תן לי ציון, תראה לי באיזו שנייה הקשב יורד, ותציע איך לשפר את הפתיחה.
+3. אם אצרף כמה פתיחות, השווה ביניהן וסמן איזו קיבלת הציון הגבוה. אילוצים: אל תפרסם כלום. אל תמציא מדדים אם הכלי לא רץ. בלי commit. פלט מצופה: ציון; שנייה שבה הקשב יורד; 3 הצעות קונקרטיות לפתיחה; אם יש כמה גרסאות — דירוג ביניהן. פרטים ממני:[קובץ הסרטון או הנתיב][קהל יעד או פלטפורמה, אם רלוונטי]</pre></div>
+    <div class="script full"><div class="script-head"><span class="name">⧉ ck-02-code-only-promo-video</span><span class="where">📍 Cursor Agent · או Claude</span><button class="copy" type="button">העתק</button></div>
+<p class="script-tag"><span class="tag opt">בונוס · לניסיון</span> · טקסט מלא מהספר, בלי קיצור</p>
+<pre># פרסומת אנכית שנבנית כולה בקוד Claude Code כותב מנוע רינדור 2.5D בפייתון ומפיק סרטון 1080×1920 – בלי מצלמה ובלי מודל וידאו.
+## מה זה עושהשיטה להפקת מודעה קצרה (כ-20 שניות) שבה כל פריים מצויר בקוד: מכינים סביבה, כותבים בריף עם מטרה ומראה, דף סצנות מתוזמן לשנייה, קריינות, מוזיקה שנבנית בקוד, כללי מותג ובדיקות. מתאים ל'מודעת ספק' לתיק עבודות או למותג של לקוח.
+## מה צריך
+- [בתשלום] Claude Code (מנוי Claude בתשלום)
+- [חינם] Python 3, numpy, Pillow, opencv-python, ffmpeg
+- [חינם/בתשלום] ElevenLabs לקריינות בעברית (מודל שתומך בעברית)
+- לוגו ונכסי מותג של הלקוח – רק עם אישור
+## שלבים
+1. פרומפט 0: בדיקת הסביבה ויצירת מבנה תיקיות – בלי להתחיל לבנות.
+2. פרומפט 1: מטרה, רעיון ומראה (פורמט, קצב פריימים, אורך, פלטה).
+3. פרומפט 2: דף סצנות עם זמני התחלה/סיום לכל סצנה.
+4. פרומפט 3: קריינות – קודם מקליטים, ואז נועלים לפיה את ציר הזמן.
+5. פרומפט 4: מוזיקה ואפקטים בקוד, מסונכרנים לרגעי המפתח.
+6. פרומפט 5–6: כללי מותג ובדיקות איכות לפני שמישהו רואה.
+## הפרומפטים (להעתקה)
+### 0 – הכנת סביבה ```בדוק אם מותקנים Python 3, numpy, Pillow, opencv-python ו-ffmpeg והתקן את החסר. צור בתיקייה: תיקיות: engine/ (קוד הרינדור), assets/ (נכסי מותג), vo/ (אודיו), out/ (קבצים מוכנים). אל תבנה סצנות לפני שאאשר בריף.```
+### 1 – בריף```
+מטרה: מודעה אנכית בעברית ל[מותג], בנויה כולה בקוד – מנוע 2.5D בפייתון (numpy, Pillow, OpenCV). אורך [X] שניות + כרטיס סיום, 60fps, 1080×1920. שוט רציף בלי קאטים חדים. תחושה: [פרימיום/שובב/...], קריא במסך טלפון. פלטה: [קודי HEX]. רעיון מרכזי: [משפט].```
+### 2 – דף סצנות```חלק את הסרטון ל-[6–8] סצנות. לכל סצנה: זמן התחלה וסיום בשניות, מה זז, איזה טקסט מופיע ומתי, ואיזה צליל מלווה. סצנה 1 חייבת להתחיל בתנועה כבר בפריים הראשון. ```
+### 3 – קריינות```צור קול-מספר ב-ElevenLabs (מודל עם תמיכה בעברית), קול [חם/אנרגטי], קצב טבעי. שני טייקים, בחר את המדויק. מילים דו-משמעיות – לנקד חלקית כדי שהמודל יבטא נכון. אחרי האישור – סנכרן את ציר הזמן לקריינות.```
+### 4 – סאונד```כתוב מוזיקה מקורית בקוד: [סגנון], [BPM], סולם [...]. בנייה הדרגתית, 'דרופ' ב-[שנייה], הדגשה ברגע חשיפת המוצר, ושקט קצר לפני כרטיס הסיום.```
+### 5 – כללי מותג```השתמש רק בלוגו הרשמי שסופק ב-assets/, בלי לצייר אותו מחדש ובלי לשנות צבעים. מותר להזיז, להגדיל ולמסך. שום אלמנט לא מכסה את הלוגו כשהוא במנוחה.```
+### 6 – בדיקות```לפני רינדור סופי: בדוק שכל טקסט קריא שנייה לפחות, שאין פריים ריק או קפיצה, שהקריינות מסונכרנת, ושהקובץ הסופי 1080×1920 ב-60fps. הפק גם תמונת תצוגה מהשנייה החזקה ביותר.```
+## Windows – PowerShell
+### התקנת חבילות```powershellpy -m pip install numpy pillow opencv-python```
+### ffmpeg (winget)```powershell
+winget install --id Gyan.FFmpeg -e```
+## טיפים
+- הקריינות קודם – היא קובעת את הקצב של כל השאר.
+- מודעה למותג אמיתי שלא הזמין אותה = 'מודעת ספק' לתיק עבודות בלבד; לא לפרסם כאילו היא רשמית.
+- לבנות בחלקים (אור/לוגו/טיפוגרפיה, טלפון, מוצר, סאונד) ולבדוק כל חלק.
+## איך סטודיו עומק משתמש בזהתוספת שירות לחבילת אתר: סרטון השקה קצר בקוד למותג של הלקוח עצמו – בלי צילום ובלי קרדיטי וידאו.</pre></div>
+    <div class="script full"><div class="script-head"><span class="name">⧉ scroll-driven-landing-page</span><span class="where">📍 Cursor Agent · או Claude</span><button class="copy" type="button">העתק</button></div>
+<p class="script-tag"><span class="tag opt">בונוס · לניסיון</span> · טקסט מלא מהספר, בלי קיצור · מופיע גם בשלב 25</p>
+<pre># תפקידאתה מפתח Front-end שבונה דף נחיתה בקובץ HTML יחיד, שמרגיש כמו סרט קצר בגלילה.
+# מטרהלבנות דף ב-HTML, CSS ו-JavaScript רגיל (בלי framework ובלי שלב בניה): הירו עם גלובוס, סטטיסטיקות נעוצות, וסצנת שירותים עם וידאו שנגרר בגלילה.
+# כללים קשיחים
+- המקור למטה. עבוד לפיו כמו שהוא, בלי לשנות משמעות.
+- Windows: PowerShell בלבד. בלי תשלום או שדרוג, ובלי commit או deploy בלי אישור.
+- אל תמציא עובדות, מחירים או נכסים. [סוגריים רבועים] ימולאו רק ממה שסיפקתי.
+- את כתובת נתוני הגלובוס הציבורית שומרים בדיוק כמו בפרומפט באנגלית.
+# שלבים
+1. קרא את הפרומפט באנגלית ואת [מותג, כותרת, סטטיסטיקות, כרטיסי שירות וקבצי מדיה].
+2. בנה את שלושת הסקשנים בסדר שכתוב. כלום לא מתנגן אוטומטית מלבד סיבוב הגלובוס האיטי.
+3. שמור על כתובת נתוני הגלובוס הציבורית כמו שהיא, ועל prefers-reduced-motion. הצג צילומי 1440×900 ומובייל.
+# הפרומפט המקורי (באנגלית, לא לשנות) You are a front-end implementer. Goal: build a single-file landing page in plain HTML, CSS and vanilla JavaScript (no framework, no build step) that feels like a short film you scroll through. Build a single-file landing page in plain HTML, CSS and vanilla JavaScript, with no framework and no build step. The page should feel like a short film you scroll through: white and calm, ink-black type, one accent colour (cobalt). Nothing autoplays except the globe's slow spin. After the hero load, everything is driven by scroll. This is a method brief; replace the fictional brand name, copy and media with mine. Do not invent or fetch private media URLs. Three sections, in this order: 1) Globe hero.A real 3D dotted globe turns slowly on the right, drawn live on a canvas, with three port pins and raised route arcs. On the left: a vertical mono nav, a cobalt overline, a huge three-line condensed headline, a paragraph and two pill buttons. The headline arrives with a glitchy double-exposure reveal.Globe details from the original brief (keep unless I change them): land polygons from https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/land-50m.json (~3760 land dots), orthographic tilt 9°, spin 2.4°/s from lon −10°, hero frame 1440×900. 2) Horizon glow, then pinned stats.On scroll the hero holds still while a curved cobalt "planet edge" glow rises over it from the bottom. The glow decelerates, stops near the top and fades as the white stats section scrolls up beneath it. In the stats section, a photo and a four-line headline stay pinned on the left while a right-hand column of intro copy and counting stats scrolls past. 3) Services scroll scene.One scrubbed video (muted, scrub only, never play): a work action in the first part of the clip, then the camera pulls back onto a dark band, giant "OUR SERVICES" letters slide behind the subject, and a dark strip of service cards slides in from the right. Example clip timing from the original brief: about 4.04s, 24fps, 97 frames. Fonts &amp; tokens (keep exact unless I change them):
+- Anton 400 (headlines), Archivo 400–800 (body/overline), JetBrains Mono 400–500 (nav/buttons/labels)
+- ink
+#111, white
+#fff, cobalt
+#2f63ff / hover
+#1f4fe0, muted
+#5d6270 /
+#6b6f78, wash
+#eef2ff, periwinkle
+#a9bcff, giant
+#e9e9e9, hairline
+#d9dbe0 My content (fill in):
+- Brand name and headline
+- Stats labels and numbers
+- Service card names
+- Port/photo file and services video file (plus a poster image) Respect prefers-reduced-motion: no entrances, globe static, final numbers already visible. Don't commit or deploy. Show desktop (1440×900) and mobile screenshots when done. Constraints:
+- Keep the public globe data URL exact: https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/land-50m.json
+- Don't invent private media URLs. Use only the files I provide.
+- Respect prefers-reduced-motion: no entrances, globe static, final numbers already visible.
+- Don't commit or deploy without my explicit approval.
+- Windows: PowerShell only if you run shell commands. Expected output: the working single-file page; desktop (1440×900) and mobile screenshots when done. My details:[Brand name and headline][Stats labels and numbers][Service card names] [Port/photo file and services video file, plus a poster image]</pre></div>
+    <div class="box plain"><p class="label">Unlocks · links from the book</p><p>דוגמה של אבישי: <a href="https://drive.google.com/file/d/15wcD5gq9Rx4n1yE2AcK0aZI_duSkRAAh/view" target="_blank" rel="noopener">"סטודיו עומק - פרסומת" (סרטון)</a>. ⭐ <strong>בונוס B6</strong> נפתח אחרי השלב: וידאו (לא חובה). משאבים: <a href="https://www.capcut.com" target="_blank" rel="noopener">CapCut</a> · <a href="https://www.canva.com" target="_blank" rel="noopener">Canva</a> · <a href="https://obsproject.com" target="_blank" rel="noopener">OBS</a>.</p></div>
+    <h3>▲ משימה</h3>
+    <ul class="task" data-key="st37b">
+      <li><input type="checkbox" id="tst37ba"><label for="tst37ba">להקליט 3 גלילות בנייד (הקלטת מסך מובנית) או במחשב (<bdi>OBS</bdi>)</label></li>
+      <li><input type="checkbox" id="tst37bb"><label for="tst37bb">לכתוב 3 הוקים עם <code>niv-zarfati-29-twenty-one-hooks</code></label></li>
+      <li><input type="checkbox" id="tst37bc"><label for="tst37bc">לערוך ב-<bdi>CapCut</bdi> או <bdi>Canva</bdi>: הוק → גלילה → רגע חתימה → "לינק בביו"</label></li>
+    </ul>
+    <div class="box green"><p class="label">✓ Done when</p><p>3 רילס מוכנים (<bdi>MP4</bdi> אנכי), עם הוק וטקסט, שמורים בתיקייה.</p></div>
+    <div class="mcq" data-quiz="st37b"></div>
+  </article>
+</main>
+<div id="toast" class="toast" aria-live="polite"></div>
+<script src="/academy/book/book-quiz.js" defer></script>
+</body>
+</html>
