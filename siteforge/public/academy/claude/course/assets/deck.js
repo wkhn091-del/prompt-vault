@@ -12,6 +12,7 @@
       else{if(n.nodeType===1)n.style.setProperty('--i',k++);f.append(n);cur=null}});
     p.replaceChildren(f)});
   let i=Math.max(0,Math.min(S.length-1,(parseInt(new URLSearchParams(location.search).get('s')||'1',10)||1)-1)),first=true;
+  const seen=new Set([i]);
 
   function parkMedia(slide){
     slide.querySelectorAll('.print img').forEach(im=>{
@@ -50,7 +51,8 @@
     hydrateMedia(S[n]);
     if(S[n+1]) hydrateMedia(S[n+1]);
     const inn=S[n].querySelector('.in');if(inn)inn.scrollTop=0;
-    if(n===S.length-1){try{const idEl=document.querySelector('.top .id');const lid=(idEl&&idEl.textContent.trim())||location.pathname.split('/').pop().replace(/\.html$/i,'');const key='sf-academy-done-claude';const arr=JSON.parse(localStorage.getItem(key)||'[]');if(lid&&!arr.includes(lid)){arr.push(lid);localStorage.setItem(key,JSON.stringify(arr));}const last=S[n];if(last&&!last.querySelector('.sf-next-map')){const a=document.createElement('a');a.className='sf-next-map';a.href='../index.html';a.textContent='השלב הושלם ✓ חזרה למפה (השלב הבא נפתח)';a.style.cssText='display:inline-flex;align-items:center;gap:8px;margin-top:20px;padding:12px 22px;border-radius:999px;background:#ffb35c;color:#1a0f08;font-weight:800;font-size:15px;text-decoration:none;box-shadow:0 8px 24px rgba(255,179,92,.35)';const box=last.querySelector('.medal > div')||last.querySelector('.in');if(box)box.appendChild(a);}}catch{}}}
+    seen.add(n);
+    if(n===S.length-1){try{const last=S[n];const box=last&&(last.querySelector('.medal > div')||last.querySelector('.in'));const oldMsg=last&&last.querySelector('.sf-next-map');if(seen.size>=S.length){const idEl=document.querySelector('.top .id');const lid=(idEl&&idEl.textContent.trim())||location.pathname.split('/').pop().replace(/\.html$/i,'');const key='sf-academy-done-claude';const arr=JSON.parse(localStorage.getItem(key)||'[]');if(lid&&!arr.includes(lid)){arr.push(lid);localStorage.setItem(key,JSON.stringify(arr));}if(oldMsg)oldMsg.remove();if(box){const a=document.createElement('a');a.className='sf-next-map';a.href='../index.html';a.textContent='השלב הושלם ✓ חזרה למפה (השלב הבא נפתח)';a.style.cssText='display:inline-flex;align-items:center;gap:8px;margin-top:20px;padding:12px 22px;border-radius:999px;background:#ffb35c;color:#1a0f08;font-weight:800;font-size:15px;text-decoration:none;box-shadow:0 8px 24px rgba(255,179,92,.35)';box.appendChild(a);}}else if(box&&!oldMsg){const p=document.createElement('p');p.className='sf-next-map';p.textContent='כדי לפתוח את השלב הבא יש לעבור על כל השקופיות במצגת ('+seen.size+'/'+S.length+')';p.style.cssText='margin-top:18px;font-size:14px;color:#ffb35c;font-weight:700';box.appendChild(p);}}catch{}}}
   document.querySelector('.nav .next').onclick=e=>{e.stopPropagation();go(i+1)};document.querySelector('.nav .back').onclick=e=>{e.stopPropagation();go(i-1)};
   addEventListener('keydown',e=>{const lb=document.querySelector('.lb');if(lb.classList.contains('on')){if(e.key==='Escape')lb.classList.remove('on');return}
     if(e.key==='ArrowLeft'||e.key===' '||e.key==='PageDown')go(i+1);if(e.key==='ArrowRight'||e.key==='PageUp')go(i-1);if(e.key==='Home')go(0);if(e.key==='End')go(S.length-1);

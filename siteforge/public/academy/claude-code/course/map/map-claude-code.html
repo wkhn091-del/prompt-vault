@@ -98,7 +98,7 @@ pts.forEach(it=>{
   txt(earned?'✓ MEDAL':'MEDAL',{y:84,'font-family':'"JetBrains Mono",monospace','font-size':10,'font-weight':700,fill:earned?'#ff7a45':'#4a3d34','text-anchor':'middle','letter-spacing':'.18em'},g);
   txt(m.medal.step,{y:100,class:'idt','text-anchor':'middle'},g);return}
  const s=it.s,st=stateOf(s.id),r=st==='cur'?RC:R;
- const A=el('a',{href:'../lessons/'+s.id+'.html',target:'_top'}),g=el('g',{transform:`translate(${it.x},${it.y})`},A);
+ const A=st==='lock'?el('g',{style:'cursor:not-allowed;opacity:.85'}):el('a',{href:'../lessons/'+s.id+'.html',target:'_top'}),g=el('g',{transform:`translate(${it.x},${it.y})`},A);
  if(st==='cur'){el('circle',{r:r+20,fill:'#ffb35c',opacity:.32,filter:'url(#glow)'},g);el('circle',{r:r+12,fill:'none',stroke:'#ffb35c','stroke-opacity':.5,'stroke-width':1.8,'stroke-dasharray':'3 6'},g);}
  el('circle',{r,fill:st==='done'?'url(#gDone)':st==='cur'?'url(#gCur)':'url(#gLock)',stroke:st==='lock'?'#3a2e26':'none','stroke-width':2},g);
  if(st==='done')el('circle',{r:r-6,fill:'none',stroke:'#070605','stroke-opacity':.25,'stroke-width':2},g);
