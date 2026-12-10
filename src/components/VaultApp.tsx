@@ -100,37 +100,34 @@ export function VaultApp() {
   }, []);
 
   useEffect(() => {
-    let cancelled = false;
+    const ctrl = new AbortController();
 
     (async () => {
-      try {
-        const res = await fetch("/api/prompts");
-        const data = await res.json().catch(() => ({}));
-        if (cancelled) return;
-
-        if (!res.ok) {
-          setConfigError(
-            (data as { error?: string }).error ??
-              `Failed to load prompts (${res.status})`,
-          );
-          setPrompts([]);
-          return;
-        }
-
-        setConfigError(null);
-        setPrompts(
-          ((data as { prompts?: PromptDTO[] }).prompts ?? []) as PromptDTO[],
-        );
-      } catch {
-        if (!cancelled) setConfigError("Failed to load prompts (network)");
-      } finally {
-        if (!cancelled) setLoading(false);
+      const { loadPromptsList, readPersistedPrompts } = await import(
+        "@/lib/fetch-prompts"
+      );
+      const cached = readPersistedPrompts();
+      if (cached && cached.length > 0 && !ctrl.signal.aborted) {
+        setPrompts(cached);
+        setLoading(false);
       }
+
+      const result = await loadPromptsList(ctrl.signal);
+      if (ctrl.signal.aborted) return;
+
+      if (result.error) {
+        if (!cached) {
+          setConfigError(result.error);
+          setPrompts([]);
+        }
+      } else {
+        setConfigError(null);
+        setPrompts(result.prompts);
+      }
+      setLoading(false);
     })();
 
-    return () => {
-      cancelled = true;
-    };
+    return () => ctrl.abort();
   }, []);
 
   // /#add → paste modal (admin); /#p=slug → open that prompt

@@ -8,14 +8,51 @@ export type PromptsLoadResult = {
 const TIMEOUT_MS = 6_000;
 const RETRIES = 1;
 const CACHE_TTL_MS = 60_000;
+const STORAGE_KEY = "pv-prompts-cache-v1";
 
 let cachedPrompts: PromptDTO[] | null = null;
 let cachedAt = 0;
 let inflight: Promise<PromptsLoadResult> | null = null;
 
+export function readPersistedPrompts(): PromptDTO[] | null {
+  if (cachedPrompts) return cachedPrompts;
+  if (typeof window === "undefined") return null;
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as { prompts?: PromptDTO[] };
+    if (Array.isArray(parsed?.prompts) && parsed.prompts.length > 0) {
+      cachedPrompts = parsed.prompts;
+      return parsed.prompts;
+    }
+  } catch {
+    /* ignore */
+  }
+  return null;
+}
+
+function persistPrompts(prompts: PromptDTO[]) {
+  if (typeof window === "undefined") return;
+  try {
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify({ prompts, savedAt: Date.now() }),
+    );
+  } catch {
+    /* quota */
+  }
+}
+
 export function invalidatePromptsCache() {
   cachedPrompts = null;
   cachedAt = 0;
+  if (typeof window !== "undefined") {
+    try {
+      localStorage.removeItem(STORAGE_KEY);
+    } catch {
+      /* ignore */
+    }
+  }
 }
 
 async function fetchOnce(signal: AbortSignal): Promise<PromptsLoadResult> {
@@ -78,6 +115,7 @@ export async function loadPromptsList(
         if (!result.error) {
           cachedPrompts = result.prompts;
           cachedAt = Date.now();
+          persistPrompts(result.prompts);
           return result;
         }
         lastError = result.error;

@@ -1,7 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { extractFromPrompt, normalizePromptText } from "@/lib/extract";
-import { getRequestUser, userHasLiveUnlock } from "@/lib/kit-access";
+import { getRequestUser } from "@/lib/kit-access";
+import { userIsAdmin } from "@/lib/admin";
+import { liveSiteKitId } from "@/lib/kit-shop";
+import { loadWallet, walletHasKit } from "@/lib/user-wallet";
 import {
   buildGenericLivePreviewHtml,
   extractBackdropColor,
@@ -87,14 +90,35 @@ export async function GET(req: NextRequest) {
     }
 
     const user = await getRequestUser(req);
+    const wallet = user ? await loadWallet(user) : null;
+    const admin = userIsAdmin(user);
+    const unlockedSlug = (slug: string) => {
+      if (admin) return true;
+      if (!wallet) return false;
+      const liveId = liveSiteKitId(slug);
+      return (
+        walletHasKit(wallet, liveId) ||
+        walletHasKit(wallet, slug) ||
+        walletHasKit(wallet, `live:${slug.trim().toLowerCase()}`)
+      );
+    };
     let filtered: PromptDTO[] = rows.map((row) => {
       const dto = toPublicPromptDTO(row);
-      // Never leak raw Storage URLs for locked premium cards.
-      if (dto.isPremium && !userHasLiveUnlock(user, dto.slug)) {
+      const unlocked = unlockedSlug(dto.slug);
+      const isImage =
+        dto.mediaType === "image" ||
+        Boolean(
+          dto.mediaUrl &&
+            /\.(jpe?g|png|webp|gif|avif)(\?|#|$)/i.test(dto.mediaUrl),
+        );
+      // Gallery teasers: keep public stills so cards never go black.
+      // Videos stay gated via /media after unlock; locked videos → null (poster).
+      if (dto.isPremium && !unlocked) {
+        if (isImage && dto.mediaUrl) return dto;
         return { ...dto, mediaUrl: null };
       }
-      // Unlocked: serve via gated media proxy (hides Storage path until paid).
       if (dto.isPremium && dto.mediaUrl) {
+        if (isImage) return dto;
         return { ...dto, mediaUrl: `/api/prompts/${dto.id}/media` };
       }
       return dto;
@@ -112,7 +136,15 @@ export async function GET(req: NextRequest) {
       );
     }
 
-    return NextResponse.json({ prompts: filtered });
+    return NextResponse.json(
+      { prompts: filtered },
+      {
+        headers: {
+          "Cache-Control":
+            "public, s-maxage=60, stale-while-revalidate=600",
+        },
+      },
+    );
   } catch (e) {
     const message = e instanceof Error ? e.message : "Failed to load prompts";
     return NextResponse.json({ error: message, prompts: [] }, { status: 500 });

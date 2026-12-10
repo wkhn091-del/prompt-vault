@@ -10,7 +10,27 @@ type AdminState = {
   email: string | null;
 };
 
-let state: AdminState = { isAdmin: false, ready: false, email: null };
+const ADMIN_HINT_KEY = "pv-admin-hint-v1";
+
+function readAdminHint(): AdminState {
+  if (typeof window === "undefined") {
+    return { isAdmin: false, ready: false, email: null };
+  }
+  try {
+    const raw = localStorage.getItem(ADMIN_HINT_KEY);
+    if (!raw) return { isAdmin: false, ready: false, email: null };
+    const parsed = JSON.parse(raw) as { isAdmin?: boolean; email?: string | null };
+    return {
+      isAdmin: Boolean(parsed.isAdmin),
+      ready: true,
+      email: parsed.email ?? null,
+    };
+  } catch {
+    return { isAdmin: false, ready: false, email: null };
+  }
+}
+
+let state: AdminState = readAdminHint();
 let fetchedAt = 0;
 let inflight: Promise<void> | null = null;
 let authWired = false;
@@ -27,6 +47,16 @@ function emit(next: AdminState) {
     return;
   }
   state = next;
+  if (typeof window !== "undefined" && next.ready) {
+    try {
+      localStorage.setItem(
+        ADMIN_HINT_KEY,
+        JSON.stringify({ isAdmin: next.isAdmin, email: next.email }),
+      );
+    } catch {
+      /* ignore */
+    }
+  }
   for (const fn of listeners) fn();
 }
 
