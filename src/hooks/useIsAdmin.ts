@@ -31,10 +31,26 @@ export function useIsAdmin(): {
         return;
       }
       try {
+        const supabase = createBrowserClient();
+        const {
+          data: { session },
+        } = await supabase.auth.getSession();
+        const role = session?.user?.app_metadata?.role;
+        if (
+          !cancelled &&
+          (role === "admin" || role === "academy_admin")
+        ) {
+          setEmail(session?.user?.email ?? null);
+          setIsAdmin(true);
+          setReady(true);
+        }
+      } catch {
+        /* ignore */
+      }
+      try {
         const res = await authFetch("/api/me");
         if (!res.ok) {
           if (!cancelled) {
-            setIsAdmin(false);
             setReady(true);
           }
           return;
@@ -50,14 +66,12 @@ export function useIsAdmin(): {
         }
       } catch {
         if (!cancelled) {
-          setIsAdmin(false);
           setReady(true);
         }
       }
     }
 
     async function run() {
-      await refresh();
       try {
         const supabase = createBrowserClient();
         const { data: sub } = supabase.auth.onAuthStateChange(() => {
@@ -67,6 +81,7 @@ export function useIsAdmin(): {
       } catch {
         /* ignore */
       }
+      await refresh();
     }
 
     void run();

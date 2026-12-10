@@ -387,6 +387,7 @@ function KitCard({
   unlocked,
   eager = false,
   adminFree = false,
+  hideShopUi = false,
 }: {
   kit: AnimationKit;
   onOpen: () => void;
@@ -395,10 +396,11 @@ function KitCard({
   unlocked: boolean;
   eager?: boolean;
   adminFree?: boolean;
+  hideShopUi?: boolean;
 }) {
   const [copied, setCopied] = useState(false);
   const price = kit.coinPrice ?? 100;
-  const locked = !unlocked;
+  const locked = !hideShopUi && !unlocked;
 
   async function copyMd(e: React.MouseEvent) {
     e.stopPropagation();
@@ -442,7 +444,9 @@ function KitCard({
         <span className="absolute left-3 top-3 z-10 inline-flex min-w-9 items-center justify-center rounded-[10px] border border-white/20 bg-black/75 px-2.5 py-1 font-mono text-[13px] font-bold tracking-tight text-white backdrop-blur-md">
           #{kit.number}
         </span>
-        <CoinBadge price={price} unlocked={unlocked} adminFree={adminFree} />
+        {!hideShopUi && (
+          <CoinBadge price={price} unlocked={unlocked} adminFree={adminFree} />
+        )}
         {showPoster && kit.posterUrl ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
@@ -506,13 +510,13 @@ function KitCard({
           <h3 className="mt-1 truncate text-[15px] font-semibold tracking-tight text-white">
             {kit.title}
           </h3>
-          <p className="mt-1 text-[11px] text-white/40">
-            {adminFree
-              ? "Unlocked for admin"
-              : unlocked
+          {!hideShopUi && (
+            <p className="mt-1 text-[11px] text-white/40">
+              {unlocked
                 ? "Owned · copy & download free"
                 : "Locked · earn coins in Learn"}
-          </p>
+            </p>
+          )}
         </div>
 
         <div className="flex flex-wrap gap-2">
@@ -900,6 +904,7 @@ export function AnimationsApp() {
                     kit={kit}
                     eager={false}
                     adminFree={isAdmin}
+                    hideShopUi={!adminReady || isAdmin}
                     unlocked={unlocked}
                     onOpen={() => setSelectedKit(kit)}
                     onUnlock={() => tryUnlock(kit)}
