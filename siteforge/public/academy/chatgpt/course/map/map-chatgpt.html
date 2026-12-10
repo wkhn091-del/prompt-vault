@@ -41,7 +41,7 @@ const hexPts=r=>[...Array(6)].map((_,k)=>{const a=Math.PI/180*(60*k+30);return (
 document.getElementById('kicker').textContent=MAP.kicker;
 document.getElementById('title').innerHTML=MAP.title+' <em>'+MAP.titleEm+'</em>';
 document.getElementById('sub').textContent=MAP.sub;
-document.getElementById('stats').innerHTML=MAP.stats.map(s=>`<span class="stat"><b>${s[0]}</b>${s[1]}</span>`).join('');
+document.getElementById('stats').innerHTML=MAP.stats.map(s=>`<span class="stat"><b>${s[0]}</b>${s[1]}</span>`).join('')+`<a class="stat" href="/academy/medals?course=chatgpt" target="_top" style="text-decoration:none;border-color:rgba(255,179,92,.45);color:#ffe0a8"><b>🏅</b>חדר המדליות</a>`;
 document.getElementById('footL').textContent=MAP.foot;
 const order=MAP.modules.flatMap(m=>m.stages.map(s=>s.id));
 const doneSet=new Set((()=>{try{return JSON.parse(localStorage.getItem('sf-academy-done-chatgpt')||'[]')}catch{return[]}})());
@@ -49,6 +49,7 @@ const firstUndone=order.findIndex(id=>!doneSet.has(id));
 const curIdx=firstUndone===-1?order.length:firstUndone;
 const stateOf=id=>{if(doneSet.has(id))return'done';const i=order.indexOf(id);return i<curIdx?'done':i===curIdx?'cur':'lock'};
 const modDone=m=>order.indexOf(m.stages[m.stages.length-1].id)<curIdx;
+try{const pk='siteforge-academy-progress-v1';const st=JSON.parse(localStorage.getItem(pk)||'{}');const cp=st['chatgpt']||{courseId:'chatgpt',completed:[],current:order[curIdx]||order[0],medals:[]};const comp=new Set([...(cp.completed||[]),...doneSet]);const meds=new Set(cp.medals||[]);MAP.modules.forEach(m=>{if(modDone(m))meds.add('medal-'+m.id);});st['chatgpt']={...cp,courseId:'chatgpt',completed:[...comp],current:order[curIdx]||order[order.length-1],medals:[...meds]};localStorage.setItem(pk,JSON.stringify(st));}catch{}
 const W=1440,X0=70,X1=W-70,BAND=300,TOP=40,R=30,RC=38;
 const NB=MAP.modules.length+1, H=TOP+NB*BAND+40;
 svg.setAttribute('width',W);svg.setAttribute('height',H);svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
@@ -91,7 +92,7 @@ pts.forEach(it=>{
   txt('מבחן ותעודה',{y:100,'font-size':20,'font-weight':800,fill:'#ffe0a8','text-anchor':'middle',direction:'rtl'},g);
   txt('טרם הוגדר',{y:124,'font-size':15,fill:'#8a7b70','text-anchor':'middle',direction:'rtl'},g);return}
  if(it.kind==='medal'){const m=it.m,earned=modDone(m),[a,b,c]=TIER[m.medal.tier],id='md'+m.id;
-  const A=el('a',{href:'../lessons/'+m.medal.step+'.html',target:'_top'}),g=el('g',{transform:`translate(${it.x},${it.y})`},A);
+  const A=el('a',{href:'/academy/medals/chatgpt/medal-'+m.id,target:'_top'}),g=el('g',{transform:`translate(${it.x},${it.y})`},A);
   const gg=el('g',{opacity:earned?1:.4},g);
   gg.innerHTML=`<defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c}"/><stop offset=".5" stop-color="${b}"/><stop offset="1" stop-color="${a}"/></linearGradient></defs><polygon points="${hexPts(46)}" fill="url(#${id})"/><circle r="33" fill="#0c0a09" stroke="${c}" stroke-opacity=".5"/><g transform="translate(0 -2) scale(.58)" fill="url(#${id})" stroke="url(#${id})">${ICON[m.medal.icon]||ICON.star}</g>`;
   txt(m.medal.name,{y:66,'font-size':14,'font-weight':700,fill:earned?'#ffe0a8':'#6f6259','text-anchor':'middle',direction:'rtl'},g);

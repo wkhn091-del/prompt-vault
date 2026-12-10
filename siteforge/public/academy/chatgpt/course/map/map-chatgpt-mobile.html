@@ -110,6 +110,7 @@ const firstUndone=order.findIndex(id=>!doneSet.has(id));
 const curIdx=firstUndone===-1?order.length:firstUndone;
 const stateOf=id=>{if(doneSet.has(id))return'done';const i=order.indexOf(id);return i<curIdx?'done':i===curIdx?'cur':'lock';};
 const modDone=m=>order.indexOf(m.stages[m.stages.length-1].id)<curIdx;
+try{const pk='siteforge-academy-progress-v1';const st=JSON.parse(localStorage.getItem(pk)||'{}');const cp=st['chatgpt']||{courseId:'chatgpt',completed:[],current:order[curIdx]||order[0],medals:[]};const comp=new Set([...(cp.completed||[]),...doneSet]);const meds=new Set(cp.medals||[]);MAP.modules.forEach(m=>{if(modDone(m))meds.add('medal-'+m.id);});st['chatgpt']={...cp,courseId:'chatgpt',completed:[...comp],current:order[curIdx]||order[order.length-1],medals:[...meds]};localStorage.setItem(pk,JSON.stringify(st));}catch{}
 
 /* 390px canvas, 16px page padding → 358px track */
 const W=358, XL=52, XR=W-52, CX=W/2, PITCH=108, R=26, RCUR=30;
@@ -226,8 +227,9 @@ MAP.modules.forEach((m)=>{
   }
   if(donePts.length>1) el('path',{d:pathD(donePts),fill:'none',stroke:'url(#gDone)','stroke-width':5.5,'stroke-linecap':'round'},svg);
   nodes.forEach(n=>{
-    const isLocked=n.kind==='stage'?stateOf(n.s.id)==='lock':!modDone(n.m);
-    const a=isLocked?el('g',{style:'cursor:not-allowed;opacity:.85'},svg):el('a',{href:'../lessons/'+(n.kind==='stage'?n.s.id:n.m.medal.step)+'.html',target:'_top'},svg);
+    const isLocked=n.kind==='stage'&&stateOf(n.s.id)==='lock';
+    const href=n.kind==='stage'?'../lessons/'+n.s.id+'.html':'/academy/medals/chatgpt/medal-'+n.m.id;
+    const a=isLocked?el('g',{style:'cursor:not-allowed;opacity:.85'},svg):el('a',{href,target:'_top'},svg);
     if(n.kind==='stage') drawStage(a,n.s,n.x,n.y,stateOf(n.s.id));
     else drawMedal(a,n.m,n.x,n.y);
   });
