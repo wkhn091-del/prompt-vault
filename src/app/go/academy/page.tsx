@@ -4,7 +4,6 @@ import { Suspense, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { PremiumHandoff } from "@/components/PremiumHandoff";
 import { ACADEMY_URL, academyResumePath } from "@/lib/academy-url";
-import { authFetch } from "@/lib/auth-fetch";
 import { createBrowserClient, hasSupabaseEnv } from "@/lib/supabase";
 
 /**
@@ -54,11 +53,20 @@ function GoAcademyInner() {
 
         // Mint an independent session token for SiteForge so Vault & SiteForge
         // never share the same refresh_token (which caused rotation disconnects).
+        // Hard 2s cap so handoff never stalls on cold starts.
         let hash = "";
         try {
-          const ssoRes = await authFetch("/api/auth/academy-sso", {
+          const ctrl = new AbortController();
+          const timer = window.setTimeout(() => ctrl.abort(), 2000);
+          const ssoRes = await fetch("/api/auth/academy-sso", {
             method: "POST",
+            headers: {
+              Authorization: `Bearer ${session.access_token}`,
+            },
+            credentials: "same-origin",
+            signal: ctrl.signal,
           });
+          window.clearTimeout(timer);
           if (ssoRes.ok) {
             const body = (await ssoRes.json()) as { token_hash?: string };
             if (body.token_hash) {

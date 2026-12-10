@@ -104,6 +104,18 @@ function AuthHandoffInner() {
 
       try {
         const supabase = createBrowserClient();
+        // Fast path: if SiteForge already has a live session, enter immediately!
+        const { data: existing } = await supabase.auth.getSession();
+        if (existing.session?.access_token) {
+          try {
+            sessionStorage.removeItem(SSO_KEY);
+            sessionStorage.removeItem(SSO_NEXT_KEY);
+          } catch {
+            /* ignore */
+          }
+          window.location.replace(landOn.startsWith("/") ? landOn : "/");
+          return;
+        }
         const { error } =
           pending.kind === "otp"
             ? await supabase.auth.verifyOtp({
