@@ -7,6 +7,7 @@ import {
   Check,
   Copy,
   Film,
+  Lock,
   Search,
 } from "lucide-react";
 import {
@@ -18,14 +19,14 @@ import {
   type AcademyFormatCard,
   type SiteItem,
 } from "@/lib/sites-library";
-import {
-  copyTextToClipboard,
-  getSiteBody,
-  getSiteCopyText,
-  hasSiteBody,
-  isCopyableScript,
-} from "@/lib/sites-bodies";
 import { MixedBidiText } from "@/lib/mixed-bidi-text";
+import { packAccess, siteStepAssetId } from "@/lib/omek/access-policy";
+import { TIER_LABELS, tierAllows } from "@/lib/omek/taxonomy";
+import type { AccessTier } from "@/lib/omek/types";
+import { AdminTierSwitch } from "./omek/AdminTierSwitch";
+import { copyPlainText, copyProtectedAsset } from "./omek/protected-copy";
+import { UnlockModal } from "./omek/UnlockModal";
+import { useOsViewer } from "./omek/useOsViewer";
 import { ModeSwitcher } from "./ModeSwitcher";
 import { SiteHeader } from "./SiteHeader";
 
@@ -37,36 +38,67 @@ function isDriveAsset(item: SiteItem): boolean {
   return item.kind === "pdf" || item.kind === "zip" || item.kind === "folder";
 }
 
+/**
+ * Body flags computed on the server (page.tsx): 2 = copyable script,
+ * 1 = has a short note, missing = no body. The texts themselves never ship
+ * to the browser — copy pulls them from /api/os/asset/[id] for allowed plans.
+ */
+export type SiteBodyMeta = Record<string, 1 | 2>;
+
+type CopyCtx = {
+  meta: SiteBodyMeta;
+  /** Required plan for this step's pack, and whether the viewer is below it. */
+  required: AccessTier;
+  locked: boolean;
+  onLocked: (tier: AccessTier) => void;
+};
+
+function summaryText(item: SiteItem): string {
+  return `# ${item.title}\n\n${item.summary}`;
+}
+
+/** Copy one step: protected script from the server, Drive link, or the public summary. */
+async function copyStep(
+  item: SiteItem,
+  courseId: string,
+  ctx: CopyCtx,
+): Promise<"ok" | "locked" | "fail"> {
+  const flag = ctx.meta[item.id];
+  const assetLink = isDriveAsset(item) && item.href ? item.href : null;
+  if (flag === 2) {
+    if (ctx.locked) return "locked";
+    const res = await copyProtectedAsset(siteStepAssetId(courseId, item.id));
+    if (res.ok) return "ok";
+    return res.reason === "locked" ? "locked" : "fail";
+  }
+  const ok = await copyPlainText(assetLink ?? summaryText(item));
+  return ok ? "ok" : "fail";
+}
+
 function FormatReader({
   item,
+  courseId,
+  ctx,
   onClose,
   onCopied,
 }: {
   item: SiteItem;
+  courseId: string;
+  ctx: CopyCtx;
   onClose: () => void;
   onCopied: () => void;
 }) {
   const [copied, setCopied] = useState(false);
   const [copyFailed, setCopyFailed] = useState(false);
-  const canCopyScript = isCopyableScript(item.id);
+  const canCopyScript = ctx.meta[item.id] === 2;
   const assetLink = isDriveAsset(item) && item.href ? item.href : null;
-  const body = getSiteCopyText(item);
-  const copyTarget = assetLink && !canCopyScript ? assetLink : body;
 
   async function copy() {
     setCopyFailed(false);
-    const ok = await copyTextToClipboard(copyTarget);
-    if (!ok) {
+    const res = await copyStep(item, courseId, ctx);
+    if (res === "locked") return ctx.onLocked(ctx.required);
+    if (res === "fail") {
       setCopyFailed(true);
-      // Select the script text so Ctrl+C / Cmd+C still works
-      const el = document.getElementById(`format-body-${item.id}`);
-      if (el) {
-        const range = document.createRange();
-        range.selectNodeContents(el);
-        const sel = window.getSelection();
-        sel?.removeAllRanges();
-        sel?.addRange(range);
-      }
       setTimeout(() => setCopyFailed(false), 2500);
       return;
     }
@@ -93,7 +125,9 @@ function FormatReader({
             <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#ff7a45]/60 [direction:ltr] [text-align:right]">
               {assetLink && !canCopyScript
                 ? "קובץ / תיקייה · העתקת קישור"
-                : "בתוך האתר · העתקה מלאה"}
+                : canCopyScript
+                  ? `פורמט מוגן · ${TIER_LABELS[ctx.required]}`
+                  : "בתוך האתר"}
             </p>
             <h2 className="mt-1 text-[17px] font-extrabold leading-snug text-white [font-family:var(--font-heebo),sans-serif] sm:text-[19px]">
               <MixedBidiText text={item.title} />
@@ -109,31 +143,56 @@ function FormatReader({
           </button>
         </div>
         <div className="min-h-0 flex-1 overflow-y-auto px-4 py-4 sm:px-5">
-          <pre
-            id={`format-body-${item.id}`}
-            className="whitespace-pre-wrap break-words text-[13px] leading-relaxed text-white/80 [font-family:var(--font-heebo),ui-sans-serif,sans-serif]"
-            dir="rtl"
-          >
-            {assetLink && !canCopyScript
-              ? `${item.summary}\n\nקישור:\n${assetLink}`
-              : body}
-          </pre>
+          <p className="whitespace-pre-wrap break-words text-[14px] leading-relaxed text-white/75 [font-family:var(--font-heebo),ui-sans-serif,sans-serif]">
+            <MixedBidiText text={item.summary} />
+          </p>
+          {canCopyScript && (
+            <div
+              className={`mt-4 flex items-start gap-2.5 rounded-2xl border px-4 py-3 text-[13px] leading-relaxed [font-family:var(--font-heebo),sans-serif] ${
+                ctx.locked
+                  ? "border-[#d4af7a]/30 bg-[#d4af7a]/[0.07] text-[#f0d9a8]/85"
+                  : "border-[#ff7a45]/20 bg-[#ff7a45]/[0.06] text-[#ffb08a]/90"
+              }`}
+            >
+              <Lock className="mt-0.5 size-4 shrink-0" />
+              {ctx.locked
+                ? `הפורמט המלא נפתח במסלול ${TIER_LABELS[ctx.required]}.`
+                : "הטקסט המלא של הפורמט נשמר בשרת ומועתק ישר ללוח בלחיצה, בלי להיות מוצג כאן."}
+            </div>
+          )}
+          {assetLink && !canCopyScript && (
+            <p className="mt-4 break-all text-[12px] text-white/45 [direction:ltr] [text-align:right]">{assetLink}</p>
+          )}
         </div>
         <div className="border-t border-white/[0.08] p-3 sm:p-4">
           <div className="flex flex-col gap-2 sm:flex-row">
             <button
               type="button"
               onClick={() => void copy()}
-              className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#ff7a45] to-[#ffb35c] px-4 text-[14px] font-bold text-[#1a0e08]"
+              className={`inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-full px-4 text-[14px] font-bold ${
+                canCopyScript && ctx.locked
+                  ? "border border-[#d4af7a]/40 bg-[#d4af7a]/10 text-[#f0d9a8]"
+                  : "bg-gradient-to-r from-[#ff7a45] to-[#ffb35c] text-[#1a0e08]"
+              }`}
             >
-              {copied ? <Check className="size-4" /> : <Copy className="size-4" />}
-              {copied
-                ? "הועתק"
-                : copyFailed
-                  ? "סמן את הטקסט והעתק ידנית (Ctrl+C)"
-                  : assetLink && !canCopyScript
-                    ? "העתק קישור"
-                    : "העתק פורמט"}
+              {canCopyScript && ctx.locked ? (
+                <Lock className="size-4" />
+              ) : copied ? (
+                <Check className="size-4" />
+              ) : (
+                <Copy className="size-4" />
+              )}
+              {canCopyScript && ctx.locked
+                ? `נפתח ב־${TIER_LABELS[ctx.required]}`
+                : copied
+                  ? "הועתק"
+                  : copyFailed
+                    ? "ההעתקה נכשלה, נסו שוב"
+                    : assetLink && !canCopyScript
+                      ? "העתק קישור"
+                      : canCopyScript
+                        ? "העתק פורמט"
+                        : "העתק תקציר"}
             </button>
             {assetLink ? (
               <a
@@ -156,38 +215,43 @@ function FormatReader({
 function StepRow({
   item,
   index,
+  courseId,
+  ctx,
   onCopied,
   onOpen,
 }: {
   item: SiteItem;
   index: number;
+  courseId: string;
+  ctx: CopyCtx;
   onCopied: () => void;
   onOpen: (item: SiteItem) => void;
 }) {
   const [copied, setCopied] = useState(false);
   const [copyFailed, setCopyFailed] = useState(false);
   const [coverBroken, setCoverBroken] = useState(false);
-  const hasBody = hasSiteBody(item.id);
-  const canCopyScript = isCopyableScript(item.id);
+  const hasBody = Boolean(ctx.meta[item.id]);
+  const canCopyScript = ctx.meta[item.id] === 2;
   const assetLink = isDriveAsset(item) && item.href ? item.href : null;
   const coverSrc = stepCoverSrc(item);
-  const copyPayload =
-    assetLink && !canCopyScript ? assetLink : getSiteCopyText(item);
+  const lockedScript = canCopyScript && ctx.locked;
 
   async function copy(e: MouseEvent) {
     e.preventDefault();
     e.stopPropagation();
     setCopyFailed(false);
-    // PDF / ZIP / folder → copy Drive link. Real scripts → copy format body.
+    // Notes without a script open the reader (summary + links).
     if (!canCopyScript && !assetLink) {
       onOpen(item);
       return;
     }
-    const ok = await copyTextToClipboard(copyPayload);
-    if (!ok) {
-      // Clipboard blocked — open reader so the full script/link is visible to select
+    const res = await copyStep(item, courseId, ctx);
+    if (res === "locked") {
+      ctx.onLocked(ctx.required);
+      return;
+    }
+    if (res === "fail") {
       setCopyFailed(true);
-      onOpen(item);
       setTimeout(() => setCopyFailed(false), 2200);
       return;
     }
@@ -250,10 +314,16 @@ function StepRow({
         <button
           type="button"
           onClick={(e) => void copy(e)}
-          className="mt-2.5 inline-flex min-h-[40px] w-full items-center justify-center gap-1.5 rounded-full bg-gradient-to-r from-[#ff7a45] to-[#ffb35c] px-3 py-2 text-[12px] font-bold text-[#1a0e08] sm:w-auto sm:min-h-0 sm:py-1.5 sm:text-[11px]"
+          className={`mt-2.5 inline-flex min-h-[40px] w-full items-center justify-center gap-1.5 rounded-full px-3 py-2 text-[12px] font-bold sm:w-auto sm:min-h-0 sm:py-1.5 sm:text-[11px] ${
+            lockedScript
+              ? "border border-[#d4af7a]/40 bg-[#d4af7a]/10 text-[#f0d9a8]"
+              : "bg-gradient-to-r from-[#ff7a45] to-[#ffb35c] text-[#1a0e08]"
+          }`}
         >
-          {copied ? <Check className="size-3.5" /> : <Copy className="size-3.5" />}
-          {copied
+          {lockedScript ? <Lock className="size-3.5" /> : copied ? <Check className="size-3.5" /> : <Copy className="size-3.5" />}
+          {lockedScript
+            ? `נפתח ב־${TIER_LABELS[ctx.required]}`
+            : copied
             ? "הועתק"
             : copyFailed
               ? "לא הועתק — נסה שוב"
@@ -424,11 +494,35 @@ type NavSection = {
   showAllFormats?: boolean;
 };
 
-export function SitesLibraryApp() {
+export function SitesLibraryApp({ bodyMeta = {} }: { bodyMeta?: SiteBodyMeta }) {
   const [activeId, setActiveId] = useState<string | null>(null);
   const [query, setQuery] = useState("");
   const [toast, setToast] = useState(false);
-  const [reading, setReading] = useState<SiteItem | null>(null);
+  const [reading, setReadingState] = useState<{ item: SiteItem; courseId: string } | null>(null);
+  const [unlockTier, setUnlockTier] = useState<AccessTier | null>(null);
+  const viewer = useOsViewer();
+
+  /** Copy context for a step in a given pack (plan gate + server-side bodies). */
+  function ctxFor(courseId: string): CopyCtx {
+    const required = packAccess(courseId);
+    return {
+      meta: bodyMeta,
+      required,
+      // Until the plan is known, don't show locks; the server still enforces on copy.
+      locked: viewer.ready ? !tierAllows(viewer.tier, required) : false,
+      onLocked: (t) => setUnlockTier(t),
+    };
+  }
+
+  function setReading(item: SiteItem | null, courseId?: string) {
+    if (!item) return setReadingState(null);
+    const cid =
+      courseId ??
+      (item as Partial<AcademyFormatCard>).courseId ??
+      ACADEMY_COURSES.find((c) => c.steps.some((st) => st.id === item.id))?.id ??
+      "";
+    setReadingState({ item, courseId: cid });
+  }
 
   // Deep-link from SiteForge: /websites?q=scriptId&step=scriptId
   useEffect(() => {
@@ -436,16 +530,20 @@ export function SitesLibraryApp() {
     const params = new URLSearchParams(window.location.search);
     const q = params.get("q")?.trim();
     const stepId = params.get("step")?.trim();
-    if (q) setQuery(q);
-    if (!stepId) return;
-    const course = ACADEMY_COURSES.find((c) =>
-      c.steps.some((s) => s.id === stepId),
-    );
-    if (course) {
-      setActiveId(course.id);
-      const step = course.steps.find((s) => s.id === stepId) ?? null;
-      if (step) setReading(step);
-    }
+    // Apply after mount (one tick) so the URL state doesn't render synchronously in the effect.
+    const id = window.setTimeout(() => {
+      if (q) setQuery(q);
+      if (!stepId) return;
+      const course = ACADEMY_COURSES.find((c) =>
+        c.steps.some((s) => s.id === stepId),
+      );
+      if (course) {
+        setActiveId(course.id);
+        const step = course.steps.find((s) => s.id === stepId) ?? null;
+        if (step) setReadingState({ item: step, courseId: course.id });
+      }
+    }, 0);
+    return () => window.clearTimeout(id);
   }, []);
 
   const activeCourse = useMemo(
@@ -841,8 +939,10 @@ export function SitesLibraryApp() {
                         key={step.id}
                         item={step}
                         index={i}
+                        courseId={activeCourse.id}
+                        ctx={ctxFor(activeCourse.id)}
                         onCopied={showToast}
-                        onOpen={setReading}
+                        onOpen={(it) => setReading(it, activeCourse.id)}
                       />
                     ))}
                   </ol>
@@ -866,11 +966,16 @@ export function SitesLibraryApp() {
 
       {reading && (
         <FormatReader
-          item={reading}
+          item={reading.item}
+          courseId={reading.courseId}
+          ctx={ctxFor(reading.courseId)}
           onClose={() => setReading(null)}
           onCopied={showToast}
         />
       )}
+
+      <UnlockModal open={unlockTier !== null} onClose={() => setUnlockTier(null)} tier={unlockTier ?? "pro"} />
+      <AdminTierSwitch />
     </div>
   );
 }

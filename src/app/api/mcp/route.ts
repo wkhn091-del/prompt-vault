@@ -4,6 +4,11 @@ import { z } from "zod";
 import backgrounds from "@/data/backgrounds.json";
 import { auditLog } from "@/lib/audit-log";
 import { verifyMcpBearer } from "@/lib/mcp-oauth";
+import { registerOmekTools } from "@/lib/omek/mcp-tools";
+import { isPersonalToken, verifyPersonalToken } from "@/lib/omek/personal-tokens";
+import { tierForUserId } from "@/lib/omek/tiers";
+import { tierAllows } from "@/lib/omek/taxonomy";
+import type { AccessTier } from "@/lib/omek/types";
 import { toPromptDTO } from "@/lib/prompts";
 import { clientIp, rateLimit } from "@/lib/rate-limit";
 import {
@@ -31,6 +36,19 @@ let mcpRequestScopes: string[] = [];
 
 function canReadPremium(): boolean {
   return mcpRequestScopes.includes("mcp:premium");
+}
+
+/** Omek OS: who is calling (fallback when the tool context carries no authInfo). */
+let mcpRequestCaller: { userId?: string; via?: string } = {};
+
+/** Resolve the caller's Omek OS tier for the new vault tools. */
+async function resolveOmekTier(ctx: unknown): Promise<AccessTier> {
+  const extra = (ctx as { http?: { authInfo?: AuthInfo } } | undefined)?.http?.authInfo
+    ?.extra as { userId?: string; via?: string } | undefined;
+  const caller = extra ?? mcpRequestCaller;
+  if (caller.via === "api_key") return "pro";
+  if (caller.userId) return tierForUserId(caller.userId);
+  return "free";
 }
 
 async function loadPrompts() {
@@ -239,11 +257,14 @@ const mcpHandler = createMcpHandler(
         };
       },
     );
+
+    // Omek OS — unified vault search, build blueprints, ready-to-sell gate.
+    registerOmekTools(server, resolveOmekTier);
   },
   {
     serverInfo: {
       name: "prompt-vault",
-      version: "0.2.0",
+      version: "0.3.0",
       ...({
         title: "Prompt Vault MCP",
         icons: [
@@ -269,14 +290,36 @@ async function verifyToken(
 ): Promise<AuthInfo | undefined> {
   if (!bearerToken) {
     mcpRequestScopes = [];
+    mcpRequestCaller = {};
     return undefined;
+  }
+  // Omek OS personal token (pvt_…): hashed lookup, scopes follow the owner's tier.
+  if (isPersonalToken(bearerToken)) {
+    const userId = await verifyPersonalToken(bearerToken);
+    if (!userId) {
+      mcpRequestScopes = [];
+      mcpRequestCaller = {};
+      return undefined;
+    }
+    const tier = await tierForUserId(userId);
+    const scopes = tierAllows(tier, "pro") ? ["mcp:read", "mcp:premium"] : ["mcp:read"];
+    mcpRequestScopes = scopes;
+    mcpRequestCaller = { userId, via: "personal" };
+    return {
+      token: bearerToken,
+      clientId: "personal_token",
+      scopes,
+      extra: { via: "personal", userId },
+    };
   }
   const verified = verifyMcpBearer(bearerToken);
   if (!verified) {
     mcpRequestScopes = [];
+    mcpRequestCaller = {};
     return undefined;
   }
   mcpRequestScopes = verified.scopes;
+  mcpRequestCaller = { userId: verified.userId, via: verified.via };
   return {
     token: verified.token,
     clientId: verified.clientId,
@@ -446,6 +489,7 @@ async function guarded(req: Request) {
     return withCors(req, await handler(req));
   } finally {
     mcpRequestScopes = [];
+    mcpRequestCaller = {};
   }
 }
 

@@ -14,7 +14,10 @@ type SiteHeaderProps = {
     | "backgrounds"
     | "animations"
     | "mcp"
-    | "login";
+    | "login"
+    | "library"
+    | "forge"
+    | "studio";
   showSearch?: boolean;
   searchValue?: string;
   onSearchChange?: (value: string) => void;
@@ -28,6 +31,9 @@ const LEFT_LINKS = [
   { href: "/websites", label: "Sites", id: "websites" },
   { href: "/animations", label: "Animations", id: "animations" },
   { href: "/backgrounds", label: "Backgrounds", id: "backgrounds" },
+  { href: "/library", label: "Library", id: "library" },
+  { href: "/forge", label: "Forge", id: "forge" },
+  { href: "/studio", label: "Studio", id: "studio" },
   { href: "/go/academy", label: "Studies", id: "learn" },
   { href: "/mcp", label: "MCP", id: "mcp" },
 ] as const;
@@ -69,7 +75,10 @@ export function SiteHeader({
                   (active === "websites" && link.id === "websites") ||
                   (active === "animations" && link.id === "animations") ||
                   (active === "backgrounds" && link.id === "backgrounds") ||
-                  (active === "mcp" && link.id === "mcp");
+                  (active === "mcp" && link.id === "mcp") ||
+                  (active === "library" && link.id === "library") ||
+                  (active === "forge" && link.id === "forge") ||
+                  (active === "studio" && link.id === "studio");
                 return (
                   <Link
                     key={link.id}
@@ -128,7 +137,15 @@ export function SiteHeader({
           </div>
         )}
       </header>
-      <MobileNav active={active === "login" ? "sites" : active} />
+      <MobileNav
+        active={
+          active === "login"
+            ? "sites"
+            : active === "library" || active === "forge" || active === "studio"
+              ? "os"
+              : active
+        }
+      />
     </>
   );
 }

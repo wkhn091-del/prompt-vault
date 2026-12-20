@@ -1,0 +1,1123 @@
+[
+  {
+    "id": "sites-m0",
+    "courseId": "sites",
+    "courseTitle": "SiteForge — קורס 1: אתרים (דפי נחיתה)",
+    "moduleId": "M0",
+    "title": "התחלה מאפס וסביבת עבודה",
+    "lead": "מתחילים מאפס: מחשב מסודר, חשבונות מוגנים, לוח זמנים קבוע, היכרות עם Cursor — ודף אינטרנט ראשון שלך.",
+    "stageTitles": [
+      "חשבונות, תיקיית עבודה ואבטחה",
+      "תוכנית אישית, זמן וראש",
+      "סביבת העבודה: היכרות ראשונה עם Cursor",
+      "אתר פשוט ראשון, תמונות ו-RTL מקומי"
+    ],
+    "stageCount": 4,
+    "academyPath": "/academy/sites/st-1"
+  },
+  {
+    "id": "sites-m1",
+    "courseId": "sites",
+    "courseTitle": "SiteForge — קורס 1: אתרים (דפי נחיתה)",
+    "moduleId": "M1",
+    "title": "פרומפטים, מודלים, מיקוד וסביבת Next.js",
+    "lead": "אחרי שיש Cursor ודף פשוט ראשון, לומדים לדבר עם ה-AI כמו מקצוען — ורק אז מקימים את סביבת ה-Next.js.",
+    "stageTitles": [
+      "פרומפטים, סוגי מודלים ומחולל הפרומפטים",
+      "תיבת פרומפט לבניית אתר: דף נחיתה מול אתר תדמית",
+      "מיקוד פרומפט, שינוי אחד בכל פעם ואפקטים ראשונים",
+      "הקמת סביבת Next.js ב-Cursor ונוהל תקלות"
+    ],
+    "stageCount": 4,
+    "academyPath": "/academy/sites/st-5"
+  },
+  {
+    "id": "sites-m2",
+    "courseId": "sites",
+    "courseTitle": "SiteForge — קורס 1: אתרים (דפי נחיתה)",
+    "moduleId": "M2",
+    "title": "דף נחיתה ראשון",
+    "lead": "רק עכשיו בונים דף נחיתה ראשון עובד לנייד, עם קובץ תוכן אחד וכפתור וואטסאפ — ורק אחרי הבסיס מכניסים פורמטים מוכנים.",
+    "stageTitles": [
+      "פורמט אחד לאתר בסיסי",
+      "מבנה דף נחיתה ממיר",
+      "בנייה ותרגול מונחה עם פורמטים מוכנים",
+      "RTL ונייד, בלי באגים",
+      "כפתור וואטסאפ שעובד"
+    ],
+    "stageCount": 5,
+    "academyPath": "/academy/sites/st-9"
+  },
+  {
+    "id": "sites-m3",
+    "courseId": "sites",
+    "courseTitle": "SiteForge — קורס 1: אתרים (דפי נחיתה)",
+    "moduleId": "M3",
+    "title": "פיתוח אתר אמיתי למכירה",
+    "lead": "מלטשים את דף הנחיתה לרמה שאפשר למכור ב-2,000 ₪: בריף מדויק, המרה, קופי אנושי, Hero ברמת סטודיו, אנימציה רגועה ואשף וואטסאפ.",
+    "stageTitles": [
+      "בריף עיצובי ושאלון מותג",
+      "פסיכולוגיה של המרה",
+      "קופי (טקסטים) שמוכר וטיהור מ\"ריח AI\"",
+      "Hero שעוצר גלילה + שיטת \"העתק-הדבק\"",
+      "אלמנטים: כרטיסים, אייקונים, רקעים ו-Hallmark",
+      "אנימציה רגועה",
+      "אשף וואטסאפ (רגע החתימה)",
+      "3 תיקוני המרה וצ'קליסט 60 שניות"
+    ],
+    "stageCount": 8,
+    "academyPath": "/academy/sites/st-14"
+  },
+  {
+    "id": "sites-m4",
+    "courseId": "sites",
+    "courseTitle": "SiteForge — קורס 1: אתרים (דפי נחיתה)",
+    "moduleId": "M4",
+    "title": "חיבור לשרת, פריסה, טפסים, מהירות ודומיין",
+    "lead": "הדף כבר עובד על המחשב. עכשיו מעלים אותו לענן ולאוויר, מוסיפים טופס לידים מאובטח, מאיצים ומחברים דומיין — כל התקנה עם סקריפט מוכן ל-Cursor.",
+    "stageTitles": [
+      "Git ו-GitHub: שמירת גרסאות בענן",
+      "פריסה ל-Vercel: האתר באוויר ועדכון בלי פחד",
+      "מפתחות API וטופס לידים לשרת",
+      "מהירות, ביצועים וחיסכון בטוקנים",
+      "דומיין אישי והתבנית האישית שלך"
+    ],
+    "stageCount": 5,
+    "academyPath": "/academy/sites/st-22"
+  },
+  {
+    "id": "sites-m5",
+    "courseId": "sites",
+    "courseTitle": "SiteForge — קורס 1: אתרים (דפי נחיתה)",
+    "moduleId": "M5",
+    "title": "גוגל: להופיע ולהימצא",
+    "lead": "אתר שגוגל לא מכיר לא קיים. מכינים אותו טכנית, מחברים ל-Search Console, ומחברים אותו לפרופיל העסק במפות.",
+    "stageTitles": [
+      "SEO בסיסי: meta, ‏sitemap ו-robots",
+      "Google Search Console",
+      "פרופיל עסק בגוגל (מפות)"
+    ],
+    "stageCount": 3,
+    "academyPath": "/academy/sites/st-27"
+  },
+  {
+    "id": "sites-m6",
+    "courseId": "sites",
+    "courseTitle": "SiteForge — קורס 1: אתרים (דפי נחיתה)",
+    "moduleId": "M6",
+    "title": "בדיקה לפני שמראים",
+    "lead": "לפני שבן אדם רואה את האתר — בודקים אותו בעיניים של לקוח סקפטי, מול החוק, ומול צ׳קליסט טכני קבוע.",
+    "stageTitles": [
+      "סינון: הפרומפט שמציג את עצמו כלקוח",
+      "סינון לדף נחיתה",
+      "נגישות וחוק",
+      "QA טכני"
+    ],
+    "stageCount": 4,
+    "academyPath": "/academy/sites/st-30"
+  },
+  {
+    "id": "sites-m7",
+    "courseId": "sites",
+    "courseTitle": "SiteForge — קורס 1: אתרים (דפי נחיתה)",
+    "moduleId": "M7",
+    "title": "עסק אמיתי, מותג ואינסטגרם",
+    "lead": "מבנים יכולת לעסק: רישום כחוק, מחיר והצעה, תנאים בכתב, אתר מותג, אינסטגרם שמראה עבודות, ו-CRM שלא מפספס ליד. זה לא ייעוץ משפטי או חשבונאי.",
+    "stageTitles": [
+      "עוסק מורשה (ברירת המחדל) מול עוסק פטור",
+      "פתיחת עוסק מורשה בפועל, לפי הסדר",
+      "מחיר והצעת מחיר לדף נחיתה",
+      "תנאי עבודה וחוזה פשוט",
+      "אתר המותג שלי (וגם תיק העבודות)",
+      "אינסטגרם עסקי: פרופיל שמוכר",
+      "רילס של אתרים: הקלטת מסך שהופכת לסרטון",
+      "קצב תוכן: 4 שבועות פרסום"
+    ],
+    "stageCount": 9,
+    "academyPath": "/academy/sites/st-34"
+  },
+  {
+    "id": "sites-m8",
+    "courseId": "sites",
+    "courseTitle": "SiteForge — קורס 1: אתרים (דפי נחיתה)",
+    "moduleId": "M8",
+    "title": "דמו לעסק אמיתי, והשער",
+    "lead": "50 עסקים אמיתיים בלי אתר, מחקר בלי להמציא, דמו ב-3 שעות בלינק פרטי — ואז השער: האם בעל עסק היה משלם על זה?",
+    "stageTitles": [
+      "רשימת לידים",
+      "מחקר לפני דמו",
+      "בניית דמו מהיר",
+      "דמו פרטי ולינק בטוח",
+      "🏅 השער: \"AI שופט כשירות\""
+    ],
+    "stageCount": 5,
+    "academyPath": "/academy/sites/st-39"
+  },
+  {
+    "id": "sites-m9",
+    "courseId": "sites",
+    "courseTitle": "SiteForge — קורס 1: אתרים (דפי נחיתה)",
+    "moduleId": "M9",
+    "title": "שיחות, זום וסגירה",
+    "lead": "משפך קבוע: שיחה ← זום ← \"סגור?\" ← מקדמה ← מסירה ← שירות. חודש שטח אחד, יעד של 2 סגירות.",
+    "stageTitles": [
+      "התסריט לשיחה קרה",
+      "התנגדויות: תרגול (אופציונלי)",
+      "יום חיוגים ומעקב",
+      "קביעת זום",
+      "הזום: דמו, אפיון וסגירה",
+      "אחרי ה\"כן\": מקדמה עד מסירה",
+      "🏆 חודש שטח: 2 סגירות ושירות אחרי מכירה"
+    ],
+    "stageCount": 7,
+    "academyPath": "/academy/sites/st-44"
+  },
+  {
+    "id": "sites-b",
+    "courseId": "sites",
+    "courseTitle": "SiteForge — קורס 1: אתרים (דפי נחיתה)",
+    "moduleId": "B",
+    "title": "מסלול בונוס (לא חובה)",
+    "lead": "בונוס = לא חובה. הבוסטר נפתח אחרי השלב שכתוב, ולא חוסם שום שלב. מקסימום בוסטר אחד בשבוע, ורק אחרי שה-KPI השבועי של החיוגים הושג (מ-M8 והלאה). כל id = פורמט קיים באקדמיה. 🎞 מצגת הבונוס: https://docs.google.com/presentati",
+    "stageTitles": [
+      "חיסכון בטוקנים, סקילים ותוספים",
+      "תמונות AI לאתרים ולפוסטים",
+      "אנימציות ואפקטים",
+      "עיצוב ברמת סטודיו",
+      "SEO מתקדם",
+      "וידאו",
+      "פרודוקטיביות",
+      "טעימה מקורס 2"
+    ],
+    "stageCount": 8,
+    "academyPath": "/academy/sites/st-b1"
+  },
+  {
+    "id": "agents-m0",
+    "courseId": "agents",
+    "courseTitle": "SiteForge — קורס בוטים וסוכני AI (לימוד בלבד)",
+    "moduleId": "M0",
+    "title": "יסודות הסוכנים ובטיחות",
+    "lead": "מה זה מודל, סקיל, סוכן, קונקטור ופלאגין — ואיך נותנים לסוכן כלים בלי לסכן סיסמאות.",
+    "stageTitles": [
+      "מודל, סקיל, סוכן, קונקטור ופלאגין: מפת הסטאק",
+      "בטיחות סוכנים ובדיקת סקיל לפני התקנה",
+      "בחירה והתקנה בטוחה של כלי AI אחד בלי לשרוף טוקנים"
+    ],
+    "stageCount": 3,
+    "academyPath": "/academy/agents/st-1"
+  },
+  {
+    "id": "agents-m1",
+    "courseId": "agents",
+    "courseTitle": "SiteForge — קורס בוטים וסוכני AI (לימוד בלבד)",
+    "moduleId": "M1",
+    "title": "אוטומציה ובוט אישי ראשון בלי קוד",
+    "lead": "Make, סוכן מייל שמכין טיוטות, ועוזר אישי ב-Base44 — הדרך הכי קלה להתחיל, לפני Kapso.",
+    "stageTitles": [
+      "אוטומציה ראשונה ב-Make: טופס → סינון → CRM → מייל",
+      "סוכן שבועי במייל: איתור מנויים, טיוטות מעקב וסיכום בוקר",
+      "סוכן WhatsApp אישי ב-Base44 בלי קוד (יומן, Gmail ו-Meet)"
+    ],
+    "stageCount": 3,
+    "academyPath": "/academy/agents/st-4"
+  },
+  {
+    "id": "agents-m2",
+    "courseId": "agents",
+    "courseTitle": "SiteForge — קורס בוטים וסוכני AI (לימוד בלבד)",
+    "moduleId": "M2",
+    "title": "Grok Bot — העוזר שלך במחשב ענן",
+    "lead": "בוט ראשי, Connect Apps ו-MCP, Take Over, שגרות שומרות שבת, וצבא סוכנים בהיררכיה.",
+    "stageTitles": [
+      "היכרות, התקנה, מנוי וכללי בטיחות ב-Grok Bot",
+      "Grok Bot: חיבור אפליקציות, MCP, Take Over ושגרות קבועות",
+      "תכנון צוות בוטים ב-Grok Bot: Metricool, ManyChat ובדיקות איכות",
+      "צבא סוכנים בהיררכיה ב-Grok Bot: מנהלים, אופרטורים וערוץ הנהלה"
+    ],
+    "stageCount": 4,
+    "academyPath": "/academy/agents/st-7"
+  },
+  {
+    "id": "agents-m3",
+    "courseId": "agents",
+    "courseTitle": "SiteForge — קורס בוטים וסוכני AI (לימוד בלבד)",
+    "moduleId": "M3",
+    "title": "סוכן WhatsApp עסקי חוקי (Kapso)",
+    "lead": "API רשמי בלבד, מספר בדיקה, Opt-in וחלון 24 שעות — ובוט תורים עם תזכורות וביקורות.",
+    "stageTitles": [
+      "חיבור WhatsApp Business API רשמי עם Kapso למספר בדיקה",
+      "בניית סוכן קביעת תורים בוואטסאפ עם Kapso",
+      "מערכת משולבת אחת: מענה בוואטסאפ, תזכורות פגישה ובקשת ביקורת בגוגל"
+    ],
+    "stageCount": 3,
+    "academyPath": "/academy/agents/st-11"
+  },
+  {
+    "id": "agents-m4",
+    "courseId": "agents",
+    "courseTitle": "SiteForge — קורס בוטים וסוכני AI (לימוד בלבד)",
+    "moduleId": "M4",
+    "title": "פרויקט הדגל: בוט הצעות מחיר מלא",
+    "lead": "Next.js + 21st.dev + Supabase (עם RLS) + Telegram + Anthropic API + Vercel — צעד אחרי צעד.",
+    "stageTitles": [
+      "אפיון בוט הצעות המחיר",
+      "הקמת פרויקט ב-Cursor / Claude Code ובחירת ממשק מ-21st.dev",
+      "חיבור Supabase ובניית טבלאות להצעות מחיר ולידים",
+      "בדיקת אבטחה קריטית ב-Supabase: מדיניות RLS",
+      "ממשק ניהול חי להצעות המחיר ובדיקת נתונים",
+      "יצירת בוט Telegram דרך BotFather וחיבורו למערכת",
+      "המוח של הבוט: Anthropic API והפקת טיוטת הצעת מחיר לאישור",
+      "בדיקות קצה-לקצה לבוט הצעות המחיר והעלאה ל-Vercel ודומיין"
+    ],
+    "stageCount": 8,
+    "academyPath": "/academy/agents/st-14"
+  },
+  {
+    "id": "agents-m5",
+    "courseId": "agents",
+    "courseTitle": "SiteForge — קורס בוטים וסוכני AI (לימוד בלבד)",
+    "moduleId": "M5",
+    "title": "קונקטורים, סקילים ו-Agent SDK",
+    "lead": "קונקטורים, חיסכון בטוקנים ב-MCP, סקילים וחוקי פרויקט, וסוכן עמיד עם Agent SDK.",
+    "stageTitles": [
+      "ארבעה קונקטורים לסוכן: Perplexity, Firecrawl, Playwright ו-Composio",
+      "ארבעה פלאגינים מתקדמים וחיסכון בטוקנים ב-MCP (Cloudflare Code Mode)",
+      "בניית יכולות עצמאיות ב-Cursor: Rules, Skills, Subagents ו-Hooks",
+      "אוטומציות מתוזמנות, Agent SDK ו-eve: סוכן שעובד על תשתית עמידה"
+    ],
+    "stageCount": 4,
+    "academyPath": "/academy/agents/st-22"
+  },
+  {
+    "id": "agents-m6",
+    "courseId": "agents",
+    "courseTitle": "SiteForge — קורס בוטים וסוכני AI (לימוד בלבד)",
+    "moduleId": "M6",
+    "title": "צוותי סוכנים, מדידה ושער \"הבוט עובד\"",
+    "lead": "צוות סוכנים עם מעקב עלויות, שיפור מדוד ואבטחה, ובסוף — ה-AI שופט שהבוט שלך עובד.",
+    "stageTitles": [
+      "עבודה עם צוותי סוכנים ובקרת עלויות (Ruflo, Harvey, DeepSeek, Arena)",
+      "אופטימיזציית סוכן וביקורת אבטחה (Harness, Autoresearch, Security Review)",
+      "השער: \"AI שופט הבוטים\" (sf-bot-judge) — הבוט שלך עובד?"
+    ],
+    "stageCount": 3,
+    "academyPath": "/academy/agents/st-26"
+  },
+  {
+    "id": "agents-b",
+    "courseId": "agents",
+    "courseTitle": "SiteForge — קורס בוטים וסוכני AI (לימוד בלבד)",
+    "moduleId": "B",
+    "title": "מסלול בונוס (לא חובה)",
+    "lead": "בונוס = לא חובה. נפתח אחרי השלב שכתוב ולא חוסם שום שלב. אותו מבנה כמו כל שלב: מה·למה·איך, איור, עושים / לא עושים וסקריפט מלא. 🎞 מצגת הבונוס: https://docs.google.com/presentation/d/1Ru7JMp4rGnfprJJTH15AsdnJaKtQy2WTpqE4oq",
+    "stageTitles": [
+      "בוט רדאר תוכן לטלגרם: Apify + Sheets + בנייה מחדש בעברית",
+      "סוכנים קוליים ומזכירה חכמה: Bland, Speko ו-ElevenLabs (בגבולות החוק)"
+    ],
+    "stageCount": 2,
+    "academyPath": "/academy/agents/st-b1"
+  },
+  {
+    "id": "claude-m1",
+    "courseId": "claude",
+    "courseTitle": "SiteForge — קורס Claude",
+    "moduleId": "M1",
+    "title": "מאפס: מה זה Claude, כניסה ושיחה ראשונה",
+    "lead": "מאפס: מה זה Claude, כניסה ושיחה ראשונה",
+    "stageTitles": [
+      "מה זה Claude",
+      "איפה Claude זמין",
+      "כניסה לחשבון ואימות",
+      "השיחה הראשונה ומה זה פרומפט",
+      "לא להאמין לכל מילה",
+      "Claude בשפה שלך",
+      "שגיאות וחסימות תוכן"
+    ],
+    "stageCount": 7,
+    "academyPath": "/academy/claude/cla-001"
+  },
+  {
+    "id": "claude-m2",
+    "courseId": "claude",
+    "courseTitle": "SiteForge — קורס Claude",
+    "moduleId": "M2",
+    "title": "שיחות: לנהל, לשתף, לייצא",
+    "lead": "שיחות: לנהל, לשתף, לייצא",
+    "stageTitles": [
+      "למחוק או לשנות שם לשיחה",
+      "שיחות אינקוגניטו",
+      "שיתוף שיחה",
+      "ייצוא הנתונים שלך",
+      "לדווח ולחסום תוכן"
+    ],
+    "stageCount": 5,
+    "academyPath": "/academy/claude/cla-009"
+  },
+  {
+    "id": "claude-m3",
+    "courseId": "claude",
+    "courseTitle": "SiteForge — קורס Claude",
+    "moduleId": "M3",
+    "title": "מודלים, חשיבה ומגבלות",
+    "lead": "מודלים, חשיבה ומגבלות",
+    "stageTitles": [
+      "לבחור מודל, effort וחשיבה",
+      "כש-Claude מחליף מודל או מודל…",
+      "מגבלות שימוש ומגבלות אורך",
+      "Fable בתוכנית שלך",
+      "Usage credits וחבילות שימוש",
+      "תכונות בטא ו-Release notes"
+    ],
+    "stageCount": 6,
+    "academyPath": "/academy/claude/cla-015"
+  },
+  {
+    "id": "claude-m4",
+    "courseId": "claude",
+    "courseTitle": "SiteForge — קורס Claude",
+    "moduleId": "M4",
+    "title": "התאמה אישית",
+    "lead": "התאמה אישית",
+    "stageTitles": [
+      "תכונות ההתאמה האישית",
+      "מראה ותצוגה",
+      "זיכרון וחיפוש בשיחות קודמות",
+      "Skills",
+      "הפסקות, שעות שקט וסיכום חודשי"
+    ],
+    "stageCount": 5,
+    "academyPath": "/academy/claude/cla-022"
+  },
+  {
+    "id": "claude-m5",
+    "courseId": "claude",
+    "courseTitle": "SiteForge — קורס Claude",
+    "moduleId": "M5",
+    "title": "כלים בתוך הצ'אט",
+    "lead": "כלים בתוך הצ'אט",
+    "stageTitles": [
+      "חיפוש ברשת",
+      "Research",
+      "העלאת קבצים ושליחה לאפליקציות…",
+      "יצירה ועריכה של קבצים",
+      "Artifacts ותוכן חזותי",
+      "האם Claude יוצר תמונות",
+      "Claude Docs, Sheets, Whiteboa…",
+      "Claude Science, Personal Fina…"
+    ],
+    "stageCount": 8,
+    "academyPath": "/academy/claude/cla-028"
+  },
+  {
+    "id": "claude-m6",
+    "courseId": "claude",
+    "courseTitle": "SiteForge — קורס Claude",
+    "moduleId": "M6",
+    "title": "Projects",
+    "lead": "Projects",
+    "stageTitles": [
+      "Projects"
+    ],
+    "stageCount": 1,
+    "academyPath": "/academy/claude/cla-037"
+  },
+  {
+    "id": "claude-m7",
+    "courseId": "claude",
+    "courseTitle": "SiteForge — קורס Claude",
+    "moduleId": "M7",
+    "title": "Connectors, Plugins ו-Claude in Chrome",
+    "lead": "Connectors, Plugins ו-Claude in Chrome",
+    "stageTitles": [
+      "Connectors",
+      "Google Workspace, GitHub, Mic…",
+      "Custom connectors ו-MCP מקומי…",
+      "Plugins והמדריך המרכזי",
+      "Claude in Chrome",
+      "Claude Duet, Link by Stripe ו…"
+    ],
+    "stageCount": 6,
+    "academyPath": "/academy/claude/cla-039"
+  },
+  {
+    "id": "claude-m8",
+    "courseId": "claude",
+    "courseTitle": "SiteForge — קורס Claude",
+    "moduleId": "M8",
+    "title": "Claude Cowork",
+    "lead": "Claude Cowork",
+    "stageTitles": [
+      "Cowork",
+      "Cowork בבטחה",
+      "משימות מתוזמנות, הקצאה ופרויק…",
+      "Computer use ודפדפן מובנה ב-C…",
+      "Live artifacts ב-Cowork"
+    ],
+    "stageCount": 5,
+    "academyPath": "/academy/claude/cla-046"
+  },
+  {
+    "id": "claude-m9",
+    "courseId": "claude",
+    "courseTitle": "SiteForge — קורס Claude",
+    "moduleId": "M9",
+    "title": "Claude Desktop, כולל לשונית Code",
+    "lead": "Claude Desktop, כולל לשונית Code",
+    "stageTitles": [
+      "להתקין את Claude Desktop",
+      "Quick entry ופתיחה בקישור",
+      "לשונית Code ב-Desktop, כמו שה…"
+    ],
+    "stageCount": 3,
+    "academyPath": "/academy/claude/cla-052"
+  },
+  {
+    "id": "claude-m10",
+    "courseId": "claude",
+    "courseTitle": "SiteForge — קורס Claude",
+    "moduleId": "M10",
+    "title": "אפליקציית הטלפון (צילומים: אבישי)",
+    "lead": "אפליקציית הטלפון (צילומים: אבישי)",
+    "stageTitles": [
+      "התקנה ועדכון ב-iOS וב-Android",
+      "מצב קולי והכתבה",
+      "ווידג'טים, קיצורים ואפליקציות…",
+      "הרשמה ל-Pro מתוך האפליקציה"
+    ],
+    "stageCount": 4,
+    "academyPath": "/academy/claude/cla-056"
+  },
+  {
+    "id": "claude-m11",
+    "courseId": "claude",
+    "courseTitle": "SiteForge — קורס Claude",
+    "moduleId": "M11",
+    "title": "תוכניות, חיוב ומנוי",
+    "lead": "תוכניות, חיוב ומנוי",
+    "stageTitles": [
+      "Free, Pro, Max, Ultra לפי העמ…",
+      "חיוב, חשבוניות, מס, ביטול והח…",
+      "מתנות וקופונים",
+      "Team ו-Enterprise מנקודת המבט…"
+    ],
+    "stageCount": 4,
+    "academyPath": "/academy/claude/cla-061"
+  },
+  {
+    "id": "claude-m12",
+    "courseId": "claude",
+    "courseTitle": "SiteForge — קורס Claude",
+    "moduleId": "M12",
+    "title": "חשבון, פרטיות, בטיחות ותמיכה",
+    "lead": "חשבון, פרטיות, בטיחות ותמיכה",
+    "stageTitles": [
+      "סשנים פעילים ויציאה מכל המכשי…",
+      "פרטיות ונתונים",
+      "מחיקת חשבון",
+      "בטיחות אישית והונאות",
+      "מדיניות שימוש ותנאים",
+      "פנייה לתמיכה"
+    ],
+    "stageCount": 6,
+    "academyPath": "/academy/claude/cla-066"
+  },
+  {
+    "id": "chatgpt-m1",
+    "courseId": "chatgpt",
+    "courseTitle": "SiteForge — קורס ChatGPT",
+    "moduleId": "M1",
+    "title": "מאפס: מה זה ChatGPT, כניסה ומסך ראשון",
+    "lead": "מאפס: מה זה ChatGPT, כניסה ומסך ראשון",
+    "stageTitles": [
+      "מה זה ChatGPT, בשתי דקות",
+      "פותחים את chatgpt.com",
+      "חשבון",
+      "המסך הראשון והסרגל הצדדי",
+      "השיחה הראשונה שלך",
+      "איך כותבים בקשה טובה",
+      "לא להאמין לכל מילה",
+      "שפת התפריטים בעברית"
+    ],
+    "stageCount": 9,
+    "academyPath": "/academy/chatgpt/gpt-001"
+  },
+  {
+    "id": "chatgpt-m2",
+    "courseId": "chatgpt",
+    "courseTitle": "SiteForge — קורס ChatGPT",
+    "moduleId": "M2",
+    "title": "שיחות: לנהל, למצוא, לשתף, למחוק",
+    "lead": "שיחות: לנהל, למצוא, לשתף, למחוק",
+    "stageTitles": [
+      "שיחה חדשה מול המשך שיחה",
+      "למצוא שיחות, פרויקטים וקבצים",
+      "לארכב ולמחוק שיחה",
+      "לשתף שיחה בקישור",
+      "שיחה זמנית",
+      "שיחות נעולות",
+      "\"Context window full\"",
+      "ייצוא הנתונים שלך"
+    ],
+    "stageCount": 9,
+    "academyPath": "/academy/chatgpt/gpt-011"
+  },
+  {
+    "id": "chatgpt-m3",
+    "courseId": "chatgpt",
+    "courseTitle": "SiteForge — קורס ChatGPT",
+    "moduleId": "M3",
+    "title": "מודלים, חשיבה ומגבלות לפי תוכנית",
+    "lead": "מודלים, חשיבה ומגבלות לפי תוכנית",
+    "stageTitles": [
+      "בוחר המודלים ורמות החשיבה",
+      "Intelligent UI ו-Layout and v…",
+      "כשמודל פורש או משתנה",
+      "מגבלות שימוש",
+      "Go, Plus ו-Pro",
+      "Credits לשימוש גמיש",
+      "למה אני לא רואה פיצ'ר"
+    ],
+    "stageCount": 7,
+    "academyPath": "/academy/chatgpt/gpt-021"
+  },
+  {
+    "id": "chatgpt-m4",
+    "courseId": "chatgpt",
+    "courseTitle": "SiteForge — קורס ChatGPT",
+    "moduleId": "M4",
+    "title": "התאמה אישית: הנחיות, אישיות, זיכרון, Skills",
+    "lead": "התאמה אישית: הנחיות, אישיות, זיכרון, Skills",
+    "stageTitles": [
+      "Custom Instructions",
+      "אישיות ומאפיינים",
+      "זיכרון",
+      "Skills ב-ChatGPT",
+      "לשאול את ChatGPT על עצמו"
+    ],
+    "stageCount": 5,
+    "academyPath": "/academy/chatgpt/gpt-029"
+  },
+  {
+    "id": "chatgpt-m5",
+    "courseId": "chatgpt",
+    "courseTitle": "SiteForge — קורס ChatGPT",
+    "moduleId": "M5",
+    "title": "כלים בתוך הצ'אט: חיפוש, קבצים, תמונות, ניתוח נתונים, בלוקים",
+    "lead": "כלים בתוך הצ'אט: חיפוש, קבצים, תמונות, ניתוח נתונים, בלוקים",
+    "stageTitles": [
+      "חיפוש ברשת",
+      "העלאת קבצים ואודיו",
+      "תמונות כקלט",
+      "יצירת תמונות",
+      "ניתוח נתונים",
+      "Writing blocks ו-Code blocks",
+      "Study mode ו-Flashcards",
+      "מצגות, מסמכים וגיליונות"
+    ],
+    "stageCount": 9,
+    "academyPath": "/academy/chatgpt/gpt-035"
+  },
+  {
+    "id": "chatgpt-m6",
+    "courseId": "chatgpt",
+    "courseTitle": "SiteForge — קורס ChatGPT",
+    "moduleId": "M6",
+    "title": "Projects, Library, Space ומשימות מתוזמנות",
+    "lead": "Projects, Library, Space ומשימות מתוזמנות",
+    "stageTitles": [
+      "Projects",
+      "Projects",
+      "Projects",
+      "Library",
+      "Space",
+      "משימות מתוזמנות",
+      "Teams ומשימות צוות"
+    ],
+    "stageCount": 7,
+    "academyPath": "/academy/chatgpt/gpt-045"
+  },
+  {
+    "id": "chatgpt-m7",
+    "courseId": "chatgpt",
+    "courseTitle": "SiteForge — קורס ChatGPT",
+    "moduleId": "M7",
+    "title": "GPTs (בפרישה), Plugins ואפליקציות מחוברות",
+    "lead": "GPTs (בפרישה), Plugins ואפליקציות מחוברות",
+    "stageTitles": [
+      "GPTs",
+      "להשתמש ב-GPT קיים",
+      "יצירה ועריכה של GPT",
+      "Plugins ב-ChatGPT",
+      "אפליקציות מחוברות",
+      "Google Drive, GitHub, Outlook…",
+      "Developer mode ו-MCP מותאם",
+      "ChatGPT בתוך Slack, Teams, Ex…"
+    ],
+    "stageCount": 8,
+    "academyPath": "/academy/chatgpt/gpt-053"
+  },
+  {
+    "id": "chatgpt-m8",
+    "courseId": "chatgpt",
+    "courseTitle": "SiteForge — קורס ChatGPT",
+    "moduleId": "M8",
+    "title": "Agent, Deep Research, ChatGPT Work ודפדפן",
+    "lead": "Agent, Deep Research, ChatGPT Work ודפדפן",
+    "stageTitles": [
+      "ChatGPT agent",
+      "Deep research",
+      "ChatGPT Work",
+      "דפדפן",
+      "Dots",
+      "ChatGPT Sites",
+      "להשתמש בתוכנית שלך באתרים אחר…"
+    ],
+    "stageCount": 7,
+    "academyPath": "/academy/chatgpt/gpt-062"
+  },
+  {
+    "id": "chatgpt-m9",
+    "courseId": "chatgpt",
+    "courseTitle": "SiteForge — קורס ChatGPT",
+    "moduleId": "M9",
+    "title": "קול, הקלטה ואפליקציות (Windows, מובייל, Mac)",
+    "lead": "קול, הקלטה ואפליקציות (Windows, מובייל, Mac)",
+    "stageTitles": [
+      "ChatGPT Voice",
+      "הכתבה קולית",
+      "Record",
+      "אפליקציית Windows והאפליקציה…",
+      "אפליקציית המובייל",
+      "macOS, Chat Bar וצילומי מסך",
+      "כמה חשבונות, 1-800-ChatGPT, C…"
+    ],
+    "stageCount": 7,
+    "academyPath": "/academy/chatgpt/gpt-070"
+  },
+  {
+    "id": "chatgpt-m10",
+    "courseId": "chatgpt",
+    "courseTitle": "SiteForge — קורס ChatGPT",
+    "moduleId": "M10",
+    "title": "Codex בתוך ChatGPT",
+    "lead": "Codex בתוך ChatGPT",
+    "stageTitles": [
+      "Codex",
+      "Codex באפליקציית הדסקטופ",
+      "מגבלות Codex, איפוסים ושימוש",
+      "Codex Cloud וסקירת PR",
+      "Codex Security ובטיחות"
+    ],
+    "stageCount": 5,
+    "academyPath": "/academy/chatgpt/gpt-078"
+  },
+  {
+    "id": "chatgpt-m11",
+    "courseId": "chatgpt",
+    "courseTitle": "SiteForge — קורס ChatGPT",
+    "moduleId": "M11",
+    "title": "אבטחה, פרטיות ובטיחות",
+    "lead": "אבטחה, פרטיות ובטיחות",
+    "stageTitles": [
+      "Data controls ואימון המודל",
+      "שמירת שיחות וקבצים",
+      "MFA ו-Passkeys",
+      "סשנים פעילים ויציאה מכל המכשי…",
+      "Lockdown Mode ו-Privacy Center",
+      "בטיחות",
+      "מדיניות שימוש וחסימות"
+    ],
+    "stageCount": 7,
+    "academyPath": "/academy/chatgpt/gpt-084"
+  },
+  {
+    "id": "chatgpt-m12",
+    "courseId": "chatgpt",
+    "courseTitle": "SiteForge — קורס ChatGPT",
+    "moduleId": "M12",
+    "title": "חשבון, חיוב ותקלות",
+    "lead": "חשבון, חיוב ותקלות",
+    "stageTitles": [
+      "ניהול מנוי",
+      "שינוי אימייל, שם וסיסמה",
+      "מחיקת חשבון",
+      "תקלות נפוצות ופנייה לתמיכה"
+    ],
+    "stageCount": 4,
+    "academyPath": "/academy/chatgpt/gpt-092"
+  },
+  {
+    "id": "claude-code-m0",
+    "courseId": "claude-code",
+    "courseTitle": "SiteForge — קורס Claude Code",
+    "moduleId": "M0",
+    "title": "מאפס: מה זה ואיך נכנסים",
+    "lead": "מאפס: מה זה ואיך נכנסים",
+    "stageTitles": [
+      "מה זה Claude Code",
+      "צ׳אט claude.ai מול Claude Cod…",
+      "מה זה טרמינל ו-PowerShell",
+      "התקנה ב-Windows",
+      "התחברות לחשבון",
+      "המסך הראשון ו-/help",
+      "שאלה ראשונה על תיקייה",
+      "שינוי ראשון ואישור הרשאה"
+    ],
+    "stageCount": 9,
+    "academyPath": "/academy/claude-code/cc-001"
+  },
+  {
+    "id": "claude-code-m1",
+    "courseId": "claude-code",
+    "courseTitle": "SiteForge — קורס Claude Code",
+    "moduleId": "M1",
+    "title": "שיחה שאתה שולט בה",
+    "lead": "שיחה שאתה שולט בה",
+    "stageTitles": [
+      "איך Claude Code עובד",
+      "הכלים המובנים",
+      "מקלדת ומצב אינטראקטיבי",
+      "פקודות הסלאש",
+      "חלון הקונטקסט",
+      "שימוש, מגבלות ועלות",
+      "Checkpoints ו-/rewind",
+      "ניהול שיחות"
+    ],
+    "stageCount": 9,
+    "academyPath": "/academy/claude-code/cc-011"
+  },
+  {
+    "id": "claude-code-m2",
+    "courseId": "claude-code",
+    "courseTitle": "SiteForge — קורס Claude Code",
+    "moduleId": "M2",
+    "title": "זיכרון והנחיות",
+    "lead": "זיכרון והנחיות",
+    "stageTitles": [
+      "CLAUDE.md ו-/init",
+      "AGENTS.md, rules ו-auto memory",
+      "תיקיית .claude",
+      "Best practices",
+      "ספריית פרומפטים",
+      "מפת ההרחבות",
+      "Output styles",
+      "פרויקט גדול ו-monorepo"
+    ],
+    "stageCount": 9,
+    "academyPath": "/academy/claude-code/cc-021"
+  },
+  {
+    "id": "claude-code-m3",
+    "courseId": "claude-code",
+    "courseTitle": "SiteForge — קורס Claude Code",
+    "moduleId": "M3",
+    "title": "בכל מקום: טרמינל, עורך, דסקטופ, ענן",
+    "lead": "בכל מקום: טרמינל, עורך, דסקטופ, ענן",
+    "stageTitles": [
+      "איפה Claude Code רץ",
+      "VS Code",
+      "JetBrains",
+      "אפליקציית הדסקטופ",
+      "Desktop",
+      "Claude Code בענן",
+      "Remote Control, מובייל ושיתוף",
+      "Chrome, Computer use, Slack…"
+    ],
+    "stageCount": 9,
+    "academyPath": "/academy/claude-code/cc-031"
+  },
+  {
+    "id": "claude-code-m4",
+    "courseId": "claude-code",
+    "courseTitle": "SiteForge — קורס Claude Code",
+    "moduleId": "M4",
+    "title": "הגדרות, הרשאות וממשק",
+    "lead": "הגדרות, הרשאות וממשק",
+    "stageTitles": [
+      "קבצי הגדרות וסדר עדיפות",
+      "כל ההגדרות",
+      "הרשאות",
+      "מצבי הרשאה",
+      "Auto mode",
+      "Sandbox ו-devcontainer",
+      "מודלים, fast mode, advisor, c…",
+      "ממשק"
+    ],
+    "stageCount": 9,
+    "academyPath": "/academy/claude-code/cc-041"
+  },
+  {
+    "id": "claude-code-m5",
+    "courseId": "claude-code",
+    "courseTitle": "SiteForge — קורס Claude Code",
+    "moduleId": "M5",
+    "title": "הרחבות: Skills, Subagents, MCP, Hooks, Plugins",
+    "lead": "הרחבות: Skills, Subagents, MCP, Hooks, Plugins",
+    "stageTitles": [
+      "Skills",
+      "Subagents",
+      "MCP",
+      "Hooks",
+      "Hooks",
+      "Plugins",
+      "Plugins",
+      "Mods"
+    ],
+    "stageCount": 9,
+    "academyPath": "/academy/claude-code/cc-051"
+  },
+  {
+    "id": "claude-code-m6",
+    "courseId": "claude-code",
+    "courseTitle": "SiteForge — קורס Claude Code",
+    "moduleId": "M6",
+    "title": "סוכנים במקביל ואוטומציה",
+    "lead": "סוכנים במקביל ואוטומציה",
+    "stageTitles": [
+      "סוכנים במקביל ו-worktrees",
+      "Agent view, צוותים והודעות בי…",
+      "Workflows",
+      "תזמון ו-goal",
+      "headless ו-CLI reference",
+      "Channels ו-deep links",
+      "תקלות",
+      "להישאר מעודכן"
+    ],
+    "stageCount": 8,
+    "academyPath": "/academy/claude-code/cc-061"
+  },
+  {
+    "id": "claude-code-m7",
+    "courseId": "claude-code",
+    "courseTitle": "SiteForge — קורס Claude Code",
+    "moduleId": "M7",
+    "title": "Pull Requests, סקירות ו-CI",
+    "lead": "Pull Requests, סקירות ו-CI",
+    "stageTitles": [
+      "/ship, /steward ו-Claude Ship",
+      "Code Review",
+      "/code-review מקומי ו-ultrarev…",
+      "PR Steward",
+      "Claude Approvals",
+      "אבטחה בזמן כתיבה וסריקה",
+      "GitHub Actions ו-GHES",
+      "GitLab CI/CD"
+    ],
+    "stageCount": 8,
+    "academyPath": "/academy/claude-code/cc-070"
+  },
+  {
+    "id": "claude-code-m8",
+    "courseId": "claude-code",
+    "courseTitle": "SiteForge — קורס Claude Code",
+    "moduleId": "M8",
+    "title": "Agent SDK",
+    "lead": "Agent SDK",
+    "stageTitles": [
+      "Agent SDK",
+      "SDK",
+      "SDK",
+      "SDK",
+      "SDK",
+      "SDK",
+      "SDK"
+    ],
+    "stageCount": 7,
+    "academyPath": "/academy/claude-code/cc-079"
+  },
+  {
+    "id": "claude-code-m9",
+    "courseId": "claude-code",
+    "courseTitle": "SiteForge — קורס Claude Code",
+    "moduleId": "M9",
+    "title": "ניהול לארגון (ידע, לא חובה למתחיל)",
+    "lead": "ניהול לארגון (ידע, לא חובה למתחיל)",
+    "stageTitles": [
+      "הגדרה לארגון ו-advanced setup",
+      "Managed settings ו-managed MCP",
+      "ספקי ענן",
+      "רשת ארגונית ו-launcher",
+      "Gateways",
+      "ניטור ואנליטיקה",
+      "אבטחה, מידע ו-compliance",
+      "סביבות ענן ו-self-hosted"
+    ],
+    "stageCount": 9,
+    "academyPath": "/academy/claude-code/cc-087"
+  },
+  {
+    "id": "gemini-m1",
+    "courseId": "gemini",
+    "courseTitle": "SiteForge — קורס Gemini",
+    "moduleId": "M1",
+    "title": "צעדים ראשונים ב-Gemini",
+    "lead": "צעדים ראשונים ב-Gemini",
+    "stageTitles": [
+      "מה זה Gemini ומה זה AI יוצר",
+      "פותחים את Gemini בדפדפן ונכנס…",
+      "המסך הראשון והשאלה הראשונה",
+      "צ'אט חדש, חיפוש, הצמדה, שינוי…",
+      "צ'אט זמני",
+      "לבדוק תשובה",
+      "שיתוף וייצוא",
+      "תוכניות ומגבלות"
+    ],
+    "stageCount": 8,
+    "academyPath": "/academy/gemini/gem-001"
+  },
+  {
+    "id": "gemini-m2",
+    "courseId": "gemini",
+    "courseTitle": "SiteForge — קורס Gemini",
+    "moduleId": "M2",
+    "title": "מודלים, קבצים והתאמה אישית",
+    "lead": "מודלים, קבצים והתאמה אישית",
+    "stageTitles": [
+      "מודלים ורמות חשיבה",
+      "מצרפים קבצים ומנתחים",
+      "Drive, Connected Apps ו-Works…",
+      "תיקיית קוד ו-GitHub בצ'אט",
+      "Notebooks",
+      "התאמה אישית וזיכרון",
+      "היסטוריה, פרטיות ומיקום",
+      "שפה, ערכת נושא וקול"
+    ],
+    "stageCount": 8,
+    "academyPath": "/academy/gemini/gem-010"
+  },
+  {
+    "id": "gemini-m3",
+    "courseId": "gemini",
+    "courseTitle": "SiteForge — קורס Gemini",
+    "moduleId": "M3",
+    "title": "מ-Gems ל-Skills",
+    "lead": "מ-Gems ל-Skills",
+    "stageTitles": [
+      "מה קורה ל-Gems",
+      "מה זה Skill ואיך מפעילים אותו",
+      "יוצרים Skill ראשון",
+      "כותבים Skill טוב",
+      "ממירים Gem ל-Skill וייבוא SKI…",
+      "ניהול סקילים",
+      "ייבוא מפלטפורמות AI אחרות"
+    ],
+    "stageCount": 7,
+    "academyPath": "/academy/gemini/gem-019"
+  },
+  {
+    "id": "gemini-m4",
+    "courseId": "gemini",
+    "courseTitle": "SiteForge — קורס Gemini",
+    "moduleId": "M4",
+    "title": "יוצרים: Canvas, תמונה, וידאו, מוזיקה",
+    "lead": "יוצרים: Canvas, תמונה, וידאו, מוזיקה",
+    "stageTitles": [
+      "Canvas למסמכים",
+      "Canvas לאפליקציות וקוד + בטיח…",
+      "יצירה ועריכה של תמונות",
+      "יצירת וידאו",
+      "יצירת מוזיקה",
+      "Audio Overviews",
+      "Storybook",
+      "אווטאר"
+    ],
+    "stageCount": 9,
+    "academyPath": "/academy/gemini/gem-027"
+  },
+  {
+    "id": "gemini-m5",
+    "courseId": "gemini",
+    "courseTitle": "SiteForge — קורס Gemini",
+    "moduleId": "M5",
+    "title": "מחקר, למידה ו-Live",
+    "lead": "מחקר, למידה ו-Live",
+    "stageTitles": [
+      "Deep Research",
+      "כלי למידה",
+      "Gemini Live",
+      "Gemini ב-Chrome",
+      "Daily brief",
+      "Gmail, Calendar, Keep/Tasks…",
+      "YouTube, מפות, טיסות, Photos"
+    ],
+    "stageCount": 7,
+    "academyPath": "/academy/gemini/gem-037"
+  },
+  {
+    "id": "gemini-m6",
+    "courseId": "gemini",
+    "courseTitle": "SiteForge — קורס Gemini",
+    "moduleId": "M6",
+    "title": "משימות ותזמונים (Tasks)",
+    "lead": "משימות ותזמונים (Tasks)",
+    "stageTitles": [
+      "מה זה Tasks ומי מקבל אותו",
+      "ניהול שרשורי משימות",
+      "תזמונים",
+      "הרשאות דפדפן ומחשב מרוחק",
+      "משימות דרך מייל ו-SMS",
+      "רכישות ותשלומים — לזהות ולעצור",
+      "אפליקציות מחוברות נוספות"
+    ],
+    "stageCount": 7,
+    "academyPath": "/academy/gemini/gem-045"
+  },
+  {
+    "id": "gemini-m7",
+    "courseId": "gemini",
+    "courseTitle": "SiteForge — קורס Gemini",
+    "moduleId": "M7",
+    "title": "Gemini בכל מקום ובטיחות",
+    "lead": "Gemini בכל מקום ובטיחות",
+    "stageTitles": [
+      "אפליקציית Gemini ל-Windows",
+      "אפליקציה בטלפון",
+      "Gemini ב-Mac ו-Antigravity",
+      "Messages, אוזניות, שעון, רכב…",
+      "חשבון עבודה/בית ספר ובקרת הור…",
+      "בטיחות",
+      "שגיאות, משוב והורדת נתונים"
+    ],
+    "stageCount": 7,
+    "academyPath": "/academy/gemini/gem-053"
+  },
+  {
+    "id": "gemini-m8",
+    "courseId": "gemini",
+    "courseTitle": "SiteForge — קורס Gemini",
+    "moduleId": "M8",
+    "title": "Google AI Studio: הבסיס",
+    "lead": "Google AI Studio: הבסיס",
+    "stageTitles": [
+      "מה זה Google AI Studio",
+      "כניסה, אזורים וחשבון Workspace",
+      "Playground",
+      "כלים ב-Run settings",
+      "Get code ומפתחות API",
+      "מגבלות ותוכניות ב-AI Studio",
+      "בטיחות ולוגים"
+    ],
+    "stageCount": 7,
+    "academyPath": "/academy/gemini/gem-061"
+  },
+  {
+    "id": "gemini-m9",
+    "courseId": "gemini",
+    "courseTitle": "SiteForge — קורס Gemini",
+    "moduleId": "M9",
+    "title": "Google AI Studio: בונים ומפרסמים",
+    "lead": "Google AI Studio: בונים ומפרסמים",
+    "stageTitles": [
+      "Agents ב-Playground",
+      "Build mode",
+      "Build",
+      "Build לאנדרואיד",
+      "Publish ל-Cloud Run",
+      "Interactions API ו-managed ag…",
+      "Gemini CLI ו-Code Assist"
+    ],
+    "stageCount": 7,
+    "academyPath": "/academy/gemini/gem-069"
+  }
+]

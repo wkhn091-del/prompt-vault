@@ -5,6 +5,7 @@ import {
   Clapperboard,
   GraduationCap,
   ImageIcon,
+  Layers,
   LayoutGrid,
   Plug,
   Wrench,
@@ -13,6 +14,7 @@ import {
 const ITEMS = [
   { href: "/", label: "Home", id: "sites", Icon: LayoutGrid },
   { href: "/tools", label: "Tools", id: "tools", Icon: Wrench },
+  { href: "/library", label: "OS", id: "os", Icon: Layers },
   { href: "/animations", label: "Motion", id: "animations", Icon: Clapperboard },
   { href: "/go/academy", label: "Studies", id: "learn", Icon: GraduationCap },
   { href: "/backgrounds", label: "BG", id: "backgrounds", Icon: ImageIcon },
@@ -28,7 +30,8 @@ type MobileNavProps = {
     | "animations"
     | "mcp"
     | "login"
-    | "learn";
+    | "learn"
+    | "os";
 };
 
 /** iPhone / Android bottom dock — icons + labels, safe-area aware. */

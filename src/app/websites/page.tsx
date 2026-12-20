@@ -1,4 +1,5 @@
 import { SitesLibraryApp } from "@/components/SitesApp";
+import { getSiteBodyMeta } from "@/lib/omek/site-body-meta";
 
 export const metadata = {
   title: "Academy · תקיית האתרים | Prompt Vault",
@@ -6,5 +7,7 @@ export const metadata = {
 };
 
 export default function WebsitesPage() {
-  return <SitesLibraryApp />;
+  // Only flags reach the browser — the format texts stay on the server and are
+  // copied through /api/os/asset/[id] for users whose plan allows them.
+  return <SitesLibraryApp bodyMeta={getSiteBodyMeta()} />;
 }
