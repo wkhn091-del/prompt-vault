@@ -2,7 +2,10 @@
 
 import { useEffect } from "react";
 
-/** Registers the installability service worker (HTTPS / localhost only). */
+/**
+ * Register SW for installability only.
+ * Never force-reload on update — that kicked students back to /login mid-class.
+ */
 export function PwaRegister() {
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -13,15 +16,8 @@ export function PwaRegister() {
       navigator.serviceWorker
         .register("/sw.js")
         .then((reg) => {
-          // Force clients onto the new shell cache (drops stale Copy HTML UI).
-          void reg.update();
-          if (reg.waiting) void reg.waiting.postMessage({ type: "SKIP_WAITING" });
-          navigator.serviceWorker.addEventListener("controllerchange", () => {
-            // One reload after SW swap so hashed Next chunks match the new shell.
-            if (sessionStorage.getItem("pv_sw_reloaded") === "1") return;
-            sessionStorage.setItem("pv_sw_reloaded", "1");
-            window.location.reload();
-          });
+          // Quiet background update — apply on next natural visit, no reload.
+          void reg.update().catch(() => undefined);
         })
         .catch(() => {
           /* best-effort */

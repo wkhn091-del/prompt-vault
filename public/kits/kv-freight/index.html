@@ -1,0 +1,1306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>KV Freight</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+  <style>
+    :root {
+      --ink: #111111;
+      --white: #ffffff;
+      --cobalt: #2f63ff;
+      --cobalt-hover: #1f4fe0;
+      --muted: #5d6270;
+      --muted-2: #6b6f78;
+      --wash: #eef2ff;
+      --periwinkle: #a9bcff;
+      --giant: #e9e9e9;
+      --hairline: #d9dbe0;
+      --uc: 1px;
+      --uv: 1px;
+      --us: 1px;
+      --u: 1px;
+      --hl: 0%;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: auto;
+      background: var(--white);
+      color: var(--ink);
+      font-family: 'Archivo', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      overflow-x: hidden;
+      background: var(--white);
+      color: var(--ink);
+    }
+
+    /* ================= SECTION 1: GLOBE HERO ================= */
+    #hero-wrap {
+      position: relative;
+      height: 165vh;
+      background: var(--white);
+      z-index: 2;
+    }
+
+    #hero {
+      position: sticky;
+      top: 0;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      background: var(--white);
+    }
+
+    #globe-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 4;
+      will-change: opacity;
+    }
+
+    .hero-frame {
+      position: absolute;
+      width: calc(1440 * var(--u));
+      height: calc(900 * var(--u));
+      left: calc(50% - 720 * var(--u));
+      top: calc(50% - 450 * var(--u));
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    .hero-frame .brand-col,
+    .hero-frame .hero-copy,
+    .hero-frame a,
+    .hero-frame button {
+      pointer-events: auto;
+    }
+
+    .brand-col {
+      position: absolute;
+      left: calc(64 * var(--u));
+      top: calc(48 * var(--u));
+      z-index: 15;
+      display: flex;
+      flex-direction: column;
+      gap: calc(52 * var(--u));
+    }
+
+    .kv-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: calc(10 * var(--u));
+      text-decoration: none;
+      color: var(--ink);
+    }
+
+    .v-nav {
+      display: flex;
+      flex-direction: column;
+      gap: calc(14 * var(--u));
+      font-family: 'JetBrains Mono', monospace;
+      font-size: calc(12 * var(--u));
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      align-self: flex-start;
+      /* Only ABOUT / SERVICES — pull flush left; logo stays */
+      margin-left: calc(-36 * var(--u));
+    }
+
+    .v-nav a {
+      position: relative;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s ease;
+      display: inline-block;
+      padding-left: 0;
+    }
+
+    .v-nav a::before {
+      content: '';
+      position: absolute;
+      left: -18px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 0;
+      height: 1.5px;
+      background: var(--cobalt);
+      transition: width 0.22s ease;
+    }
+
+    .v-nav a:hover { color: var(--cobalt); }
+    .v-nav a:hover::before { width: 14px; }
+
+    .hero-copy {
+      position: absolute;
+      left: calc(64 * var(--u));
+      bottom: calc(86 * var(--u));
+      z-index: 12;
+      width: calc(620 * var(--u));
+      will-change: opacity, transform;
+    }
+
+    .overline {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: calc(12.5 * var(--u));
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--cobalt);
+      margin-bottom: calc(18 * var(--u));
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .overline::before {
+      content: '';
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--cobalt);
+      box-shadow: 0 0 10px var(--cobalt);
+    }
+
+    .hero-title {
+      font-family: 'Anton', sans-serif;
+      font-size: calc(114.3 * var(--u));
+      line-height: 0.92;
+      letter-spacing: -0.01em;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin-bottom: calc(24 * var(--u));
+      will-change: clip-path, transform, opacity;
+    }
+
+    .hero-title .line { display: block; position: relative; }
+
+    @keyframes glitchLoad {
+      0% {
+        opacity: 0;
+        transform: translateX(-22px) skewX(-14deg);
+        text-shadow: 7px 0 var(--cobalt), -7px 0 var(--periwinkle);
+        clip-path: inset(0 100% 0 0);
+      }
+      30% {
+        opacity: 1;
+        transform: translateX(10px) skewX(8deg);
+        text-shadow: -6px 0 var(--cobalt), 6px 0 var(--periwinkle);
+        clip-path: inset(0 42% 0 0);
+      }
+      65% {
+        transform: translateX(-5px) skewX(-4deg);
+        text-shadow: 4px 0 var(--cobalt);
+        clip-path: inset(0 12% 0 0);
+      }
+      100% {
+        opacity: 1;
+        transform: translateX(0) skewX(0);
+        text-shadow: none;
+        clip-path: inset(0 0% 0 0);
+      }
+    }
+
+    .glitch-in .line { animation: glitchLoad 0.8s steps(14) forwards; }
+    .glitch-in .line:nth-child(2) { animation-delay: 0.09s; }
+    .glitch-in .line:nth-child(3) { animation-delay: 0.18s; }
+
+    @keyframes glitchStat {
+      0% { opacity: 0; transform: translateX(-12px) skewX(-8deg); filter: blur(2px); }
+      40% { opacity: 1; transform: translateX(4px) skewX(4deg); text-shadow: -3px 0 var(--cobalt); }
+      100% { opacity: 1; transform: none; filter: none; text-shadow: none; }
+    }
+
+    .stat-num.glitch-pop { animation: glitchStat 0.55s steps(8) both; }
+
+    .hero-lede {
+      font-size: calc(17 * var(--u));
+      line-height: 1.56;
+      color: var(--muted);
+      max-width: calc(450 * var(--u));
+      margin-bottom: calc(32 * var(--u));
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: calc(14 * var(--u));
+    }
+
+    .pill-btn {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: calc(12.5 * var(--u));
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: calc(15 * var(--u)) calc(28 * var(--u));
+      border-radius: 999px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      border: 1.5px solid transparent;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pill-primary {
+      background: var(--cobalt);
+      color: var(--white);
+      box-shadow: 0 10px 26px rgba(47, 99, 255, 0.28);
+    }
+    .pill-primary:hover { background: var(--cobalt-hover); transform: translateY(-2px); }
+
+    .pill-secondary {
+      background: var(--white);
+      color: var(--ink);
+      border-color: var(--hairline);
+    }
+    .pill-secondary:hover {
+      border-color: var(--ink);
+      background: var(--wash);
+      transform: translateY(-2px);
+    }
+
+    /* ================= HORIZON GLOW ================= */
+    .hz {
+      position: fixed;
+      left: 50%;
+      bottom: -48vw;
+      width: 175vw;
+      height: 92vw;
+      transform: translateX(-50%) translateY(100%);
+      border-radius: 50%;
+      background: radial-gradient(
+        ellipse at 50% 15%,
+        rgba(47, 99, 255, 0.96) 0%,
+        rgba(169, 188, 255, 0.62) 24%,
+        rgba(238, 242, 255, 0.2) 50%,
+        transparent 72%
+      );
+      filter: blur(26px);
+      pointer-events: none;
+      z-index: 20;
+      opacity: 0;
+      will-change: transform, opacity;
+    }
+
+    /* ================= SECTION 2: STATS ================= */
+    #about {
+      position: relative;
+      z-index: 30;
+      background: var(--white);
+      padding: clamp(88px, 12vh, 144px) max(36px, 4.4vw);
+      border-top: 1px solid var(--hairline);
+    }
+
+    .stats-grid {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+      gap: clamp(40px, 6vw, 110px);
+      align-items: start;
+    }
+
+    .stats-left.sticky {
+      position: sticky;
+      top: 11vh;
+    }
+
+    .port-card {
+      position: relative;
+      width: 100%;
+      max-width: 520px;
+      aspect-ratio: 16 / 10;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #1d3b44;
+      margin-bottom: 36px;
+      box-shadow: 0 24px 50px rgba(17, 17, 17, 0.1);
+    }
+
+    .port-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .port-badge {
+      position: absolute;
+      left: 16px;
+      bottom: 16px;
+      background: rgba(17, 17, 17, 0.78);
+      backdrop-filter: blur(8px);
+      color: var(--white);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      padding: 6px 12px;
+      border-radius: 6px;
+    }
+
+    .stats-headline {
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(46px, 5.4vw, 78px);
+      line-height: 0.94;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .stats-headline span { display: block; }
+    .stats-headline span:last-child { color: var(--cobalt); }
+
+    .stats-right { padding-top: 12px; }
+
+    .stats-intro {
+      font-size: clamp(18px, 1.5vw, 22px);
+      line-height: 1.55;
+      color: var(--ink);
+      font-weight: 500;
+      margin-bottom: 56px;
+    }
+
+    .stat-row {
+      padding: 34px 0;
+      border-bottom: 1px solid var(--hairline);
+      position: relative;
+      --hl: 0%;
+    }
+
+    .stat-row::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -1px;
+      height: 2px;
+      width: var(--hl);
+      background: var(--cobalt);
+      transition: width 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .stat-row.in-view { --hl: 100%; }
+
+    .stat-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 10px;
+    }
+
+    .stat-num {
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(54px, 6vw, 88px);
+      line-height: 1;
+      color: var(--ink);
+    }
+
+    .stat-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--cobalt);
+    }
+
+    .stat-desc {
+      font-size: 15.5px;
+      line-height: 1.5;
+      color: var(--muted);
+      max-width: 480px;
+    }
+
+    /* ================= SECTION 3: SERVICES ================= */
+    #services {
+      position: relative;
+      height: 420vh;
+      background: var(--white);
+      z-index: 32;
+    }
+
+    .srv-sticky {
+      position: sticky;
+      top: 0;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      background: #0c0d10;
+    }
+
+    .giant-srv {
+      position: absolute;
+      top: 8vh;
+      left: 3vw;
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(78px, 14.5vw, 220px);
+      line-height: 0.88;
+      color: var(--giant);
+      white-space: nowrap;
+      pointer-events: none;
+      z-index: 6;
+      mix-blend-mode: darken;
+      will-change: transform;
+      transform: translate3d(0, 0, 0);
+    }
+
+    .srv-video-wrap {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      pointer-events: none;
+      background: #f7f7f7;
+    }
+
+    #srv-video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      /* Keep full container + cab in frame on cover crop */
+      object-position: 18% 36%;
+      display: block;
+      background: #f7f7f7;
+      transform: translateZ(0);
+    }
+
+    .black-band {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      top: 82.9%;
+      background: #0c0d10;
+      z-index: 4;
+      will-change: top;
+      pointer-events: none;
+    }
+
+    .srv-hud {
+      position: absolute;
+      top: 32px;
+      left: max(36px, 4.4vw);
+      right: max(36px, 4.4vw);
+      z-index: 10;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      color: var(--ink);
+      transition: color 0.25s ease;
+    }
+
+    .srv-sticky.is-dark .srv-hud { color: rgba(255, 255, 255, 0.88); }
+
+    .kmh-pill {
+      background: var(--wash);
+      border: 1px solid var(--periwinkle);
+      color: var(--cobalt);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 500;
+    }
+
+    .cards-track {
+      position: absolute;
+      left: 0;
+      bottom: 5.5vh;
+      z-index: 9;
+      display: flex;
+      gap: 22px;
+      padding: 0 max(36px, 4.4vw);
+      transform: translate3d(100vw, 0, 0);
+      will-change: transform;
+    }
+
+    .srv-card {
+      flex: 0 0 auto;
+      width: clamp(270px, 23.5vw, 340px);
+      min-height: 265px;
+      background: #14161c;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.3s ease, transform 0.3s ease;
+    }
+
+    .srv-card:hover {
+      border-color: var(--cobalt);
+      transform: translateY(-6px);
+    }
+
+    .srv-idx {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--periwinkle);
+      letter-spacing: 0.14em;
+      margin-bottom: 18px;
+    }
+
+    .srv-name {
+      font-family: 'Anton', sans-serif;
+      font-size: 34px;
+      line-height: 1.02;
+      text-transform: uppercase;
+      background: linear-gradient(90deg, #ffffff 50%, var(--cobalt) 50%);
+      background-size: 200% 100%;
+      background-position: 100% 0;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      transition: background-position 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      margin-bottom: 14px;
+    }
+
+    .srv-card:hover .srv-name { background-position: 0% 0; }
+
+    .srv-text {
+      font-size: 14.5px;
+      line-height: 1.55;
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    footer {
+      position: relative;
+      z-index: 32;
+      background: #0c0d10;
+      color: rgba(255, 255, 255, 0.65);
+      padding: 48px max(36px, 4.4vw);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+    }
+
+    /* Recorder overlay */
+    #rec-hud {
+      display: none;
+      position: fixed;
+      top: 12px;
+      right: 12px;
+      z-index: 100;
+      background: rgba(17,17,17,0.85);
+      color: #fff;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      letter-spacing: 0.06em;
+      pointer-events: none;
+    }
+    html.rec #rec-hud { display: block; }
+
+    /* Mobile / Portrait */
+    @media (max-width: 900px) {
+      .hero-frame {
+        width: 100vw;
+        height: 100vh;
+        left: 0;
+        top: 0;
+        right: 0;
+      }
+      .brand-col {
+        left: 24px;
+        top: 24px;
+        right: 24px;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .v-nav {
+        flex-direction: row;
+        font-size: 11px;
+        gap: 16px;
+      }
+      .v-nav a::before { display: none; }
+      .hero-copy {
+        left: 24px;
+        bottom: 36px;
+        width: calc(100vw - 48px);
+      }
+      .overline { font-size: 11px; margin-bottom: 12px; }
+      .hero-title { font-size: clamp(48px, 13vw, 78px); margin-bottom: 14px; }
+      .hero-lede { font-size: 14.5px; max-width: 100%; margin-bottom: 22px; }
+      .pill-btn { font-size: 11px; padding: 12px 18px; }
+      .stats-grid { grid-template-columns: 1fr; }
+      .stats-left.sticky { position: relative; top: 0; }
+      .giant-srv { font-size: clamp(56px, 18vw, 120px); top: 14vh; }
+      .srv-card { width: min(280px, 78vw); min-height: 230px; padding: 22px; }
+      .srv-name { font-size: 28px; }
+      .cards-track { bottom: 4vh; gap: 14px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+      .glitch-in .line {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+        clip-path: none !important;
+        text-shadow: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="rec-hud">REC · scroll 0%</div>
+  <div class="hz" id="hz-glow" aria-hidden="true"></div>
+
+  <!-- SECTION 1: GLOBE HERO -->
+  <div id="hero-wrap">
+    <section id="hero">
+      <canvas id="globe-canvas" aria-hidden="true"></canvas>
+      <div class="hero-frame">
+        <div class="brand-col">
+          <a href="#" class="kv-logo" aria-label="KV Freight Home">
+            <svg width="42" height="28" viewBox="0 0 42 28" fill="none" aria-hidden="true">
+              <path d="M2 2H9V12.5L18.5 2H26.5L15.5 13.8L27 26H18.8L9 15.2V26H2V2Z" fill="#111111" />
+              <path d="M25.5 2H32.5L35.2 17.5L38 2H42L37.8 26H32.2L25.5 2Z" fill="#2f63ff" />
+            </svg>
+            <span style="font-family:'JetBrains Mono',monospace;font-weight:500;font-size:13px;letter-spacing:0.14em;">FREIGHT</span>
+          </a>
+          <nav class="v-nav" aria-label="Primary">
+            <a href="#about">ABOUT</a>
+            <a href="#services">SERVICES</a>
+          </nav>
+        </div>
+
+        <div class="hero-copy" id="hero-copy">
+          <div class="overline">ONE NETWORK</div>
+          <h1 class="hero-title glitch-in" id="hero-title">
+            <span class="line">EVERY LEG</span>
+            <span class="line">OF THE</span>
+            <span class="line">ROUTE</span>
+          </h1>
+          <p class="hero-lede">
+            End-to-end maritime, air, and overland freight engineered for zero-blindspot global supply chains.
+          </p>
+          <div class="hero-actions">
+            <a href="#about" class="pill-btn pill-primary">GET A QUOTE</a>
+            <a href="#services" class="pill-btn pill-secondary">OUR SERVICES</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- SECTION 2: STATS -->
+  <section id="about">
+    <div class="stats-grid">
+      <div class="stats-left sticky">
+        <div class="port-card">
+          <img
+            src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261116_131941_31d10ef7-4bff-4a6b-94a7-27e15c950f26.png&w=1200&q=85"
+            alt="Top-down container port terminal"
+            width="1200"
+            height="750"
+          />
+          <span class="port-badge">ROTTERDAM // HUB 01</span>
+        </div>
+        <h2 class="stats-headline">
+          <span>WE MOVE</span>
+          <span>FREIGHT.</span>
+          <span>WE OWN</span>
+          <span>THE OUTCOME.</span>
+        </h2>
+      </div>
+
+      <div class="stats-right">
+        <p class="stats-intro">
+          From deep-water berth scheduling to final-mile customs clearance, KV operates as a single accountable carrier across six continents.
+        </p>
+
+        <div class="stat-row" data-target="2500" data-suffix="+">
+          <div class="stat-top">
+            <span class="stat-num">0+</span>
+            <span class="stat-tag">ACTIVE LANES</span>
+          </div>
+          <p class="stat-desc">Direct port-to-port and multimodal corridors with live telemetry.</p>
+        </div>
+
+        <div class="stat-row" data-target="98.2" data-decimals="1" data-suffix="%">
+          <div class="stat-top">
+            <span class="stat-num">0.0%</span>
+            <span class="stat-tag">ON-TIME ARRIVAL</span>
+          </div>
+          <p class="stat-desc">Verified schedule reliability across FCL, LCL, and priority air cargo.</p>
+        </div>
+
+        <div class="stat-row" data-target="8" data-suffix="+">
+          <div class="stat-top">
+            <span class="stat-num">0+</span>
+            <span class="stat-tag">REGIONAL HUBS</span>
+          </div>
+          <p class="stat-desc">Bonded cross-dock facilities in Rotterdam, Santos, Lagos, and Singapore.</p>
+        </div>
+
+        <div class="stat-row" data-target="60" data-suffix="+">
+          <div class="stat-top">
+            <span class="stat-num">0+</span>
+            <span class="stat-tag">COUNTRIES SERVED</span>
+          </div>
+          <p class="stat-desc">Unified digital customs brokerage and automated tariff compliance.</p>
+        </div>
+
+        <div class="stat-row" data-static="24/7">
+          <div class="stat-top">
+            <span class="stat-num">24/7</span>
+            <span class="stat-tag">CONTROL TOWER</span>
+          </div>
+          <p class="stat-desc">Dedicated freight engineers monitoring every container milestone around the clock.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: SERVICES SCROLL SCENE -->
+  <section id="services">
+    <div class="srv-sticky">
+      <div class="srv-hud">
+        <span>KV // CAPABILITIES</span>
+        <span class="kmh-pill" id="kmh-readout">00 KM/H</span>
+      </div>
+
+      <div class="srv-video-wrap">
+        <video
+          id="srv-video"
+          muted
+          playsinline
+          preload="auto"
+          poster="https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/2307e4bf-be39-42b4-b579-e168aeccabf0.jpg"
+        >
+          <source src="https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/409763c0-95f4-49d3-a601-dc564d55072b.mp4" type="video/mp4" />
+          <source src="https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/b3718419-7a0a-478d-bfb0-0ff8bef7f3f7.mp4" type="video/mp4" />
+        </video>
+      </div>
+
+      <div class="giant-srv" id="giant-srv">OUR SERVICES</div>
+
+      <div class="black-band" id="black-band"></div>
+
+      <div class="cards-track" id="cards-track">
+        <article class="srv-card">
+          <div>
+            <div class="srv-idx">01 // AIR</div>
+            <h3 class="srv-name">AIR FREIGHT</h3>
+            <p class="srv-text">Next-flight-out charters and consolidated global air corridors for time-critical cargo.</p>
+          </div>
+          <span class="stat-tag" style="color:#a9bcff;">EXPRESS &amp; CHARTER →</span>
+        </article>
+
+        <article class="srv-card">
+          <div>
+            <div class="srv-idx">02 // OCEAN</div>
+            <h3 class="srv-name">OCEAN CARGO</h3>
+            <p class="srv-text">Guaranteed space allocation for FCL, LCL, and temperature-controlled reefer containers.</p>
+          </div>
+          <span class="stat-tag" style="color:#a9bcff;">GLOBAL MARITIME →</span>
+        </article>
+
+        <article class="srv-card">
+          <div>
+            <div class="srv-idx">03 // CUSTOMS</div>
+            <h3 class="srv-name">CUSTOMS &amp; TRADE</h3>
+            <p class="srv-text">Pre-arrival digital clearance, HS classification, and bonded duty management.</p>
+          </div>
+          <span class="stat-tag" style="color:#a9bcff;">ZERO BORDER FRICTION →</span>
+        </article>
+
+        <article class="srv-card">
+          <div>
+            <div class="srv-idx">04 // STORAGE</div>
+            <h3 class="srv-name">WAREHOUSING</h3>
+            <p class="srv-text">Port-adjacent fulfillment, automated palletizing, and real-time WMS inventory sync.</p>
+          </div>
+          <span class="stat-tag" style="color:#a9bcff;">BONDED HUBS →</span>
+        </article>
+
+        <article class="srv-card">
+          <div>
+            <div class="srv-idx">05 // HEAVY</div>
+            <h3 class="srv-name">PROJECT CARGO</h3>
+            <p class="srv-text">Out-of-gauge heavy lift engineering, route surveys, and turnkey industrial delivery.</p>
+          </div>
+          <span class="stat-tag" style="color:#a9bcff;">HEAVY LIFT →</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>© 2026 KV FREIGHT GROUP. ALL RIGHTS RESERVED.</span>
+    <span>ROTTERDAM · SANTOS · LAGOS · SINGAPORE</span>
+  </footer>
+
+  <script>
+    if (window.CSS && CSS.registerProperty) {
+      try {
+        CSS.registerProperty({
+          name: '--hl',
+          syntax: '<percentage>',
+          inherits: false,
+          initialValue: '0%'
+        });
+      } catch (e) {}
+    }
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isRec = new URLSearchParams(location.search).has('rec');
+    if (isRec) document.documentElement.classList.add('rec');
+
+    /* ================= LAYOUT MODES + SOLID --u ================= */
+    function updateLayout() {
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const root = document.documentElement;
+      const port = vh >= vw;
+      const land = !port && vh < 560;
+      const hp = port && vw <= 900;
+
+      root.classList.toggle('m-port', port && vw <= 900);
+      root.classList.toggle('m-land', land);
+      root.classList.toggle('m-hp', hp);
+      root.classList.toggle('sticky', true);
+
+      // Concrete px units — CSS min() in custom props was breaking the frame scale
+      const uc = Math.min(vw / 1440, vh / 900);
+      const uv = vh / 900;
+      const us = vw / 1440;
+      let u = uc;
+      if (hp) u = Math.min(us, uv);
+      else if (port && vw <= 900) u = us;
+      else if (land) u = uv;
+
+      root.style.setProperty('--uc', uc + 'px');
+      root.style.setProperty('--uv', uv + 'px');
+      root.style.setProperty('--us', us + 'px');
+      root.style.setProperty('--u', u + 'px');
+    }
+    window.addEventListener('resize', updateLayout);
+    updateLayout();
+
+    /* ================= 1. 3D DOTTED GLOBE ================= */
+    const canvas = document.getElementById('globe-canvas');
+    const ctx = canvas.getContext('2d', { alpha: true });
+
+    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let W = 0, H = 0;
+
+    function resizeCanvas() {
+      W = Math.max(1, window.innerWidth);
+      H = Math.max(1, window.innerHeight);
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.floor(W * dpr);
+      canvas.height = Math.floor(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    window.addEventListener('resize', () => { updateLayout(); resizeCanvas(); });
+    resizeCanvas();
+
+    function pointInRing(lon, lat, ring) {
+      let inside = false;
+      for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+        const xi = ring[i][0], yi = ring[i][1];
+        const xj = ring[j][0], yj = ring[j][1];
+        const intersect = ((yi > lat) !== (yj > lat)) &&
+          (lon < (xj - xi) * (lat - yi) / (yj - yi + 1e-12) + xi);
+        if (intersect) inside = !inside;
+      }
+      return inside;
+    }
+
+    function pointInMultiPolygon(lon, lat, polygons) {
+      for (let p = 0; p < polygons.length; p++) {
+        const poly = polygons[p];
+        if (pointInRing(lon, lat, poly[0])) {
+          let inHole = false;
+          for (let h = 1; h < poly.length; h++) {
+            if (pointInRing(lon, lat, poly[h])) { inHole = true; break; }
+          }
+          if (!inHole) return true;
+        }
+      }
+      return false;
+    }
+
+    let DOTS = [];
+    const goldenAngle = Math.PI * (3 - Math.sqrt(5));
+
+    function buildGlobeDots(landPolygons) {
+      const pts = [];
+      const totalSamples = 12800;
+      for (let i = 0; i < totalSamples; i++) {
+        const y = 1 - (i / (totalSamples - 1)) * 2;
+        const theta = goldenAngle * i;
+        const latDeg = Math.asin(Math.max(-1, Math.min(1, y))) * (180 / Math.PI);
+        const lonDeg = (((theta * 180) / Math.PI) % 360 + 540) % 360 - 180;
+        if (landPolygons && pointInMultiPolygon(lonDeg, latDeg, landPolygons)) {
+          pts.push({ lat: (latDeg * Math.PI) / 180, lon: (lonDeg * Math.PI) / 180 });
+        }
+      }
+      DOTS = pts;
+    }
+
+    fetch('https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/land-50m.json')
+      .then((r) => r.json())
+      .then((world) => {
+        if (window.topojson && world.objects && world.objects.land) {
+          const geo = topojson.feature(world, world.objects.land);
+          const polys = geo.type === 'FeatureCollection'
+            ? geo.features.flatMap((f) => f.geometry.type === 'MultiPolygon' ? f.geometry.coordinates : [f.geometry.coordinates])
+            : geo.geometry.type === 'MultiPolygon' ? geo.geometry.coordinates : [geo.geometry.coordinates];
+          buildGlobeDots(polys);
+        }
+      })
+      .catch(() => {});
+
+    const PORTS = [
+      { name: 'ROTTERDAM', lat: 51.92 * Math.PI / 180, lon: 4.48 * Math.PI / 180 },
+      { name: 'SANTOS', lat: -23.96 * Math.PI / 180, lon: -46.33 * Math.PI / 180 },
+      { name: 'LAGOS', lat: 6.45 * Math.PI / 180, lon: 3.39 * Math.PI / 180 }
+    ];
+    const ROUTES = [[PORTS[0], PORTS[1]], [PORTS[0], PORTS[2]], [PORTS[1], PORTS[2]]];
+
+    let rotLon = -10 * (Math.PI / 180);
+    const tilt = 9 * (Math.PI / 180);
+    let lastTime = performance.now();
+    const startTime = lastTime;
+    let globeOpacity = 1;
+
+    function project(lat, lon, r, cx, cy, alt = 1) {
+      const dLon = lon + rotLon;
+      const cosLat = Math.cos(lat);
+      const x0 = r * alt * cosLat * Math.sin(dLon);
+      const y0 = -r * alt * Math.sin(lat);
+      const z0 = r * alt * cosLat * Math.cos(dLon);
+      const y1 = y0 * Math.cos(tilt) - z0 * Math.sin(tilt);
+      const z1 = y0 * Math.sin(tilt) + z0 * Math.cos(tilt);
+      return { x: cx + x0, y: cy + y1, z: z1 };
+    }
+
+    function renderGlobe(now) {
+      const dt = Math.min(0.05, (now - lastTime) / 1000);
+      lastTime = now;
+
+      if (!reducedMotion) rotLon += (2.4 * Math.PI / 180) * dt;
+
+      ctx.clearRect(0, 0, W, H);
+      ctx.globalAlpha = globeOpacity;
+
+      const isMobile = window.innerWidth <= 900;
+      // Shifted left so the full sphere + arcs stay on-screen (cx + r < W)
+      const cx = isMobile ? W * 0.68 : W * (1020 / 1440);
+      const cy = isMobile ? H * 0.42 : H * (530 / 900);
+      const r = isMobile ? Math.min(W, H) * 0.34 : Math.min(W / 1440, H / 900) * 400;
+
+      // Haze & Rim (original)
+      const grad = ctx.createRadialGradient(cx, cy, r * 0.75, cx, cy, r * 1.14);
+      grad.addColorStop(0, 'rgba(238, 242, 255, 0)');
+      grad.addColorStop(0.75, 'rgba(169, 188, 255, 0.24)');
+      grad.addColorStop(0.92, 'rgba(47, 99, 255, 0.16)');
+      grad.addColorStop(1, 'rgba(47, 99, 255, 0)');
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(cx, cy, r * 1.14, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.strokeStyle = 'rgba(47, 99, 255, 0.2)';
+      ctx.lineWidth = 1.25;
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // Land Dots (original)
+      for (let i = 0; i < DOTS.length; i++) {
+        const p = project(DOTS[i].lat, DOTS[i].lon, r, cx, cy, 1);
+        if (p.z > -r * 0.12) {
+          const alpha = Math.max(0.08, Math.min(0.88, (p.z + r * 0.18) / (r * 1.1)));
+          ctx.fillStyle = `rgba(17, 17, 17, ${alpha * 0.68})`;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.z > 0 ? 1.55 : 0.95, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      // Raised Route Arcs (original)
+      ROUTES.forEach(([a, b]) => {
+        ctx.beginPath();
+        let started = false;
+        const steps = 48;
+        for (let s = 0; s <= steps; s++) {
+          const t = s / steps;
+          const lat = a.lat + (b.lat - a.lat) * t;
+          const lon = a.lon + (b.lon - a.lon) * t;
+          const arch = 1 + Math.sin(t * Math.PI) * 0.14;
+          const p = project(lat, lon, r, cx, cy, arch);
+          if (p.z > 0) {
+            if (!started) {
+              ctx.moveTo(p.x, p.y);
+              started = true;
+            } else {
+              ctx.lineTo(p.x, p.y);
+            }
+          } else {
+            started = false;
+          }
+        }
+        ctx.strokeStyle = '#2f63ff';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+      });
+
+      // Port Pins (original)
+      const pinFade = reducedMotion ? 1 : Math.min(1, Math.max(0, (now - startTime - 300) / 700));
+      PORTS.forEach((port) => {
+        const p = project(port.lat, port.lon, r, cx, cy, 1.01);
+        if (p.z > 0 && pinFade > 0) {
+          ctx.save();
+          ctx.globalAlpha = pinFade * globeOpacity;
+          ctx.fillStyle = 'rgba(47, 99, 255, 0.22)';
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, 9, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = '#2f63ff';
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, 4, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.font = '500 10.5px "JetBrains Mono", monospace';
+          ctx.fillStyle = '#111111';
+          ctx.fillText(port.name, p.x + 10, p.y + 3.5);
+          ctx.restore();
+        }
+      });
+
+      ctx.globalAlpha = 1;
+      requestAnimationFrame(renderGlobe);
+    }
+    requestAnimationFrame(renderGlobe);
+
+    /* ================= 2. SCROLL CHOREOGRAPHY ================= */
+    const heroWrap = document.getElementById('hero-wrap');
+    const heroCopy = document.getElementById('hero-copy');
+    const heroTitle = document.getElementById('hero-title');
+    const hzGlow = document.getElementById('hz-glow');
+    const srvSection = document.getElementById('services');
+    const srvVideo = document.getElementById('srv-video');
+    const blackBand = document.getElementById('black-band');
+    const giantSrv = document.getElementById('giant-srv');
+    const cardsTrack = document.getElementById('cards-track');
+    const kmhReadout = document.getElementById('kmh-readout');
+    const recHud = document.getElementById('rec-hud');
+
+    let VIDEO_DURATION = 4.04;
+    srvVideo.pause();
+    srvVideo.addEventListener('play', () => srvVideo.pause());
+    srvVideo.addEventListener('loadedmetadata', () => {
+      if (srvVideo.duration && isFinite(srvVideo.duration)) {
+        VIDEO_DURATION = srvVideo.duration;
+      }
+    });
+    // Warm the buffer so scrub seeks stay smooth
+    try { srvVideo.load(); } catch (e) {}
+
+    let videoTarget = 0;
+    let videoSmooth = 0;
+    let cardsXTarget = typeof window !== 'undefined' ? window.innerWidth : 0;
+    let cardsXSmooth = cardsXTarget;
+    let giantXTarget = 0;
+    let giantXSmooth = 0;
+    let bandTopTarget = 82.9;
+    let bandTopSmooth = 82.9;
+    let scrubActive = false;
+
+    function easeInOut(t) {
+      return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+    }
+
+    // Hold longer on the frame where the container sits on the truck
+    function mapScrub(p) {
+      const x = Math.max(0, Math.min(1, p));
+      // ease + slight plateau around mid (container settled)
+      const e = easeInOut(x);
+      if (e < 0.42) return e * (0.55 / 0.42);
+      if (e < 0.62) return 0.55 + (e - 0.42) * (0.12 / 0.2);
+      return 0.67 + (e - 0.62) * (0.33 / 0.38);
+    }
+
+    function readScrollState() {
+      const scrollY = window.scrollY || window.pageYOffset;
+      const vh = window.innerHeight;
+      const docH = Math.max(1, document.documentElement.scrollHeight - vh);
+
+      if (isRec) {
+        recHud.textContent = `REC · scroll ${Math.round((scrollY / docH) * 100)}%`;
+      }
+
+      // Horizon glow
+      const wrapperH = heroWrap.offsetHeight;
+      const e = (wrapperH - scrollY) / vh - 0.47;
+      const heroProg = Math.max(0, Math.min(1, 1 - e / 1.18));
+
+      if (heroProg > 0 && heroProg < 1) {
+        const decel = 1 - Math.pow(1 - heroProg, 2.5);
+        const yPct = (1 - decel) * 100;
+        let glowAlpha;
+        if (heroProg < 0.18) glowAlpha = heroProg / 0.18;
+        else if (heroProg > 0.78) glowAlpha = 1 - (heroProg - 0.78) / 0.22;
+        else glowAlpha = 1;
+
+        hzGlow.style.opacity = String(Math.max(0, glowAlpha * 0.98));
+        hzGlow.style.transform = `translateX(-50%) translateY(${yPct}%)`;
+
+        const wipe = Math.min(100, heroProg * 165);
+        heroTitle.style.clipPath = `inset(0 ${wipe}% 0 0)`;
+        heroCopy.style.opacity = String(Math.max(0, 1 - heroProg * 1.85));
+        heroCopy.style.transform = `translateY(${heroProg * -28}px)`;
+        globeOpacity = Math.max(0.15, 1 - heroProg * 0.55);
+      } else {
+        hzGlow.style.opacity = '0';
+        if (heroProg <= 0) {
+          heroTitle.style.clipPath = 'inset(0 0% 0 0)';
+          heroCopy.style.opacity = '1';
+          heroCopy.style.transform = 'translateY(0)';
+          globeOpacity = 1;
+        } else {
+          heroCopy.style.opacity = '0';
+          globeOpacity = 0.15;
+        }
+      }
+
+      // Services: longer scrub runway + smooth targets
+      const srvRect = srvSection.getBoundingClientRect();
+      const srvScrollable = Math.max(1, srvSection.offsetHeight - vh);
+      const scrolledPx = Math.max(0, Math.min(srvScrollable, -srvRect.top));
+      const totalP = scrolledPx / srvScrollable;
+      scrubActive = srvRect.bottom > 0 && srvRect.top < vh;
+
+      if (scrubActive) {
+        const phaseALen = Math.min(2.6 * vh, srvScrollable * 0.72);
+        const pA = Math.max(0, Math.min(1, scrolledPx / phaseALen));
+        const scrub = mapScrub(pA);
+
+        videoTarget = Math.min(VIDEO_DURATION - 0.03, scrub * (VIDEO_DURATION - 0.04));
+
+        const bandP = Math.min(1, scrub / 0.9);
+        bandTopTarget = 82.9 - bandP * (82.9 - 54);
+
+        giantXTarget = -totalP * 18;
+
+        const kmh = Math.round(Math.sin(scrub * Math.PI) * 44);
+        kmhReadout.textContent = `${String(kmh).padStart(2, '0')} KM/H`;
+        document.querySelector('.srv-sticky').classList.toggle('is-dark', scrub > 0.4);
+
+        // Cards arrive once container is on the truck
+        const pB = Math.max(0, Math.min(1, (totalP - 0.55) / 0.42));
+        const pBe = easeInOut(pB);
+        const maxShift = Math.max(0, cardsTrack.scrollWidth - window.innerWidth + 96);
+        cardsXTarget = window.innerWidth * (1 - pBe) - maxShift * pBe;
+      }
+    }
+
+    function lerp(a, b, t) {
+      return a + (b - a) * t;
+    }
+
+    function tickSmooth() {
+      readScrollState();
+
+      // Heavier lerp on video seeks = less scrub stutter
+      videoSmooth = lerp(videoSmooth, videoTarget, scrubActive ? 0.14 : 1);
+      cardsXSmooth = lerp(cardsXSmooth, cardsXTarget, 0.16);
+      giantXSmooth = lerp(giantXSmooth, giantXTarget, 0.14);
+      bandTopSmooth = lerp(bandTopSmooth, bandTopTarget, 0.12);
+
+      if (srvVideo.readyState >= 2 && Math.abs(srvVideo.currentTime - videoSmooth) > 0.02) {
+        try { srvVideo.currentTime = videoSmooth; } catch (err) {}
+      }
+
+      blackBand.style.top = `${bandTopSmooth}%`;
+      giantSrv.style.transform = `translate3d(${giantXSmooth}vw, 0, 0)`;
+      cardsTrack.style.transform = `translate3d(${cardsXSmooth}px, 0, 0)`;
+
+      requestAnimationFrame(tickSmooth);
+    }
+
+    window.addEventListener('scroll', readScrollState, { passive: true });
+    window.addEventListener('resize', () => {
+      cardsXTarget = window.innerWidth;
+      readScrollState();
+    });
+    readScrollState();
+    videoSmooth = videoTarget;
+    requestAnimationFrame(tickSmooth);
+
+    /* ================= 3. STATS COUNT-UP ================= */
+    const statRows = document.querySelectorAll('.stat-row');
+    const statObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const row = entry.target;
+          row.classList.add('in-view');
+          const numEl = row.querySelector('.stat-num');
+
+          if (row.dataset.static) {
+            if (!reducedMotion) numEl.classList.add('glitch-pop');
+            statObserver.unobserve(row);
+            return;
+          }
+
+          const target = parseFloat(row.dataset.target);
+          const decimals = parseInt(row.dataset.decimals || '0', 10);
+          const suffix = row.dataset.suffix || '';
+
+          if (reducedMotion) {
+            numEl.textContent = target.toFixed(decimals) + suffix;
+            statObserver.unobserve(row);
+            return;
+          }
+
+          numEl.classList.add('glitch-pop');
+          const dur = 1200;
+          const t0 = performance.now();
+          function step(now) {
+            const k = Math.min(1, (now - t0) / dur);
+            const ease = 1 - Math.pow(1 - k, 3);
+            numEl.textContent = (target * ease).toFixed(decimals) + suffix;
+            if (k < 1) requestAnimationFrame(step);
+          }
+          requestAnimationFrame(step);
+          statObserver.unobserve(row);
+        });
+      },
+      { threshold: 0.35 }
+    );
+    statRows.forEach((r) => statObserver.observe(r));
+  </script>
+</body>
+</html>

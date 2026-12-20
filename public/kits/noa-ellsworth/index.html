@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Noa Ellsworth</title>
+<meta name="description" content="A point cloud portrait of a botanist, built from 66,000 dots. Move the light.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<style>
+@font-face{font-family:"Geist";src:url("https://fonts.gstatic.com/s/geist/v5/gyByhwUxId8gMEwcGFU.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Geist Mono";src:url("https://fonts.gstatic.com/s/geistmono/v6/or3nQ6H-1_WfwkMZI_qYFrcdmg.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url("https://fonts.gstatic.com/s/instrumentserif/v5/jizBRFtNs2ka5fXjeivQ4LroWlx-6zUTjg.woff2") format("woff2");font-weight:400;font-display:swap}
+:root{
+  --color-night:#0f110d;--color-paper:#f0e5c8;--color-dots:#c9d4b8;--color-tech:#7fa8a3;
+  --color-muted:#7f8a6a;--color-surface:#fff;--color-ink:#111;--color-line:#1111111a;
+  --font-sans:"Geist",ui-sans-serif,system-ui,sans-serif;
+  --font-mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --font-serif:"Instrument Serif",Georgia,"Times New Roman",serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--color-night)}
+body{font-family:var(--font-sans);-webkit-font-smoothing:antialiased}
+.page{
+  position:fixed;inset:0;overflow:hidden;background:var(--color-night);color:var(--color-paper);
+  cursor:crosshair;touch-action:none;
+}
+.page[data-phase="ready"]{cursor:none}
+.page::after{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:6;opacity:.05;filter:invert(1);
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1.7 0 0 0 -0.6'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") repeat;
+}
+.stage{position:absolute;inset:0}
+.stage canvas{width:100%;height:100%;display:block}
+.loader{
+  position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;z-index:5;
+  transition:opacity .5s .15s;
+}
+.page[data-phase="ready"] .loader{opacity:0}
+.loader svg{
+  position:absolute;top:50%;left:50%;width:220px;height:220px;transform:translate(-50%,-50%);overflow:visible;
+}
+.loader circle{fill:color-mix(in srgb,var(--color-paper) 18%,transparent);r:1.6;transition:fill .25s,r .25s}
+.loader circle[data-on]{fill:var(--color-paper);r:2.2}
+.loader .count{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-60%);
+  font-family:var(--font-mono);font-size:34px;letter-spacing:.02em;font-variant-numeric:tabular-nums;
+}
+.loader .label{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,26px);
+  font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.12em;opacity:.5;
+}
+.logo,.name,.tag,.hint{
+  position:absolute;margin:0;opacity:0;z-index:4;
+  transition:opacity .9s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1);
+}
+.page.rm .logo,.page.rm .name,.page.rm .tag,.page.rm .hint,.page.rm .loader{transition:none}
+.logo{
+  font-family:var(--font-serif);font-size:26px;color:inherit;text-decoration:none;
+  top:20px;left:clamp(20px,4vw,64px);
+}
+.page[data-phase="ready"] .logo{opacity:.9}
+.logo:hover,.logo:focus-visible{opacity:1;text-decoration:underline;text-underline-offset:4px}
+.name,.tag{
+  font-family:var(--font-sans);font-weight:400;font-size:clamp(17px,1.6vw,24px);letter-spacing:-.01em;
+  top:50%;transform:translate(0,calc(10px - 50%));
+}
+.name{left:clamp(20px,4vw,64px)}
+.tag{right:clamp(20px,4vw,64px);color:var(--color-muted);transition-delay:.12s}
+.page[data-phase="ready"] .name,.page[data-phase="ready"] .tag{opacity:1;transform:translate(0,-50%)}
+.hint{
+  font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.12em;white-space:nowrap;
+  bottom:22px;left:50%;transform:translate(-50%,10px);transition-delay:.5s;
+}
+.page[data-phase="ready"] .hint{opacity:.45;transform:translate(-50%,0)}
+.pill{
+  position:fixed;bottom:20px;left:20px;z-index:7;background:#fff;color:#111;
+  font-family:var(--font-mono);font-size:12px;letter-spacing:.04em;padding:8px 12px;border-radius:6px;
+  text-decoration:none;box-shadow:0 0 0 1px #1111111a,0 10px 24px -12px #0006;
+  opacity:0;transform:translateY(8px);animation:pillIn .6s cubic-bezier(.22,1,.36,1) 4s forwards;
+}
+.page.rm .pill{animation:none;opacity:1;transform:none}
+@keyframes pillIn{to{opacity:1;transform:translateY(0)}}
+@media (max-width:700px){
+  .name,.tag{font-size:16px;top:72px;transform:translate(0,10px)}
+  .page[data-phase="ready"] .name,.page[data-phase="ready"] .tag{transform:translate(0,0)}
+  .hint{bottom:60px}
+}
+@media (max-width:600px){
+  .pill{padding:6px 9px;font-size:11px;bottom:12px;left:auto;right:12px}
+}
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+<main class="page" data-phase="loading" id="page">
+  <div class="stage" id="stage" aria-hidden="true"></div>
+  <div class="loader" id="loader" role="progressbar" aria-label="Loading the dots" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+    <svg viewBox="-110 -110 220 220" id="ring" aria-hidden="true"></svg>
+    <span class="count" id="count">000</span>
+    <span class="label" id="label">66,000 dots</span>
+  </div>
+  <a class="logo" href="./">Noa.</a>
+  <h1 class="name">Noa Ellsworth</h1>
+  <p class="tag">Grows quiet things with AI</p>
+  <p class="hint">Move the light</p>
+  <a class="pill" href="#" id="pill">How this page was made →</a>
+</main>
+<script type="module" src="./main.js"></script>
+</body>
+</html>

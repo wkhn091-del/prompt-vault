@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="description" content="Tidewell — Tides in Motion. A coastal motion studio scroll story from shore to product." />
+<meta name="theme-color" content="#F1ECEA" />
+<meta property="og:title" content="Tidewell — Tides in Motion" />
+<meta property="og:description" content="From shore to product, built through real process. A coastal motion studio." />
+<meta property="og:type" content="website" />
+<!-- inline SVG favicon: Tidewell mark (circle head + stacked waves) -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%23F1ECEA'/%3E%3Cg fill='none' stroke='%231F2430' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='20' cy='20' r='14'/%3E%3Cpath d='M10 23c2-2.3 4-2.3 6 0s4 2.3 6 0 4-2.3 6 0'/%3E%3C/g%3E%3C/svg%3E" />
+<title>Tidewell — Tides in Motion</title>
+<!-- Warm up the two hosts the story pulls from so first paint of the card -->
+<!-- fan and the sky plate isn't gated on a cold DNS/TLS handshake.        -->
+<link rel="preconnect" href="https://images.higgs.ai" crossorigin />
+<link rel="preconnect" href="https://d8j0ntlcm91z4.cloudfront.net" crossorigin />
+<link rel="dns-prefetch" href="https://images.higgs.ai" />
+<link rel="dns-prefetch" href="https://d8j0ntlcm91z4.cloudfront.net" />
+<style>
+/* ============================================================================
+   TIDEWELL — "TIDES IN MOTION"
+   A single-file, no-library scroll story.
+   Sections:
+     1. NAV      — fixed, logo (SVG) left, links center, View Collections pill
+     2. HERO     — "Tides in Motion" + rising fan of painterly coastal cards
+     3. PROCESS  — "From shore [chip] to product / built through real process"
+     4. SKY      — full-bleed dawn plate + video + floating cream camera
+     5. MANIFESTO— black horizontal track with stickers / labels / pearl / sparkle
+   ============================================================================ */
+
+/* ------------------------------- FONT -------------------------------------- */
+@font-face{
+  font-family:'InterVar';
+  src:url('https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2') format('woff2');
+  font-weight:100 900;
+  font-style:normal;
+  font-display:swap;
+}
+
+/* ------------------------------- TOKENS ------------------------------------ */
+:root{
+  /* palette — warm off-white coastal scheme sampled from the reference frames */
+  --bg:#F1ECEA;          /* page background                    */
+  --ink:#1F2430;         /* primary text / dark pill           */
+  --muted:#9A9298;       /* muted headline words               */
+  --dark:#12141B;        /* manifesto background / solid pill  */
+  --subline:#5B5A62;     /* process subline                    */
+  --skygrey:#8D8893;     /* over-sky small labels              */
+  --mangrey:#6E7180;     /* manifesto ghost words              */
+  --cream:#F4F1EF;       /* light text on dark                 */
+  --peachstk:#F0C3A4;    /* "tidal" sticker                    */
+  --lavstk:#C9C6E6;      /* "and immersive" sticker            */
+  --ctahover:#2E3546;
+
+  /* responsive scaling vars (filled by JS in setVars) */
+  --u:1px;      /* generic unit            */
+  --n:1;        /* nav / chrome scale      */
+  --hfs:96px;   /* hero font size          */
+  --ic:60px;    /* pixel-icon cell block   */
+  --pfs:40px;   /* process headline size   */
+  --sfs:17px;   /* process subline size    */
+  --mfs:72px;   /* manifesto font size     */
+  --camw:260px; /* camera width            */
+  --cw:218px;   /* card width              */
+  --ch:288px;   /* card height             */
+}
+
+/* ------------------------------- RESET ------------------------------------- */
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{background:var(--bg);color:var(--ink);}
+html{scroll-behavior:auto;-webkit-text-size-adjust:100%;}
+body{
+  font-family:'InterVar',system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  font-weight:500;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  overflow-x:hidden;
+}
+img{display:block;max-width:100%;}
+a{color:inherit;text-decoration:none;}
+::selection{background:#C9C6E6;color:#1F2430;}
+
+/* ================================ NAV ====================================== */
+nav#nav{
+  position:fixed;top:0;left:0;right:0;z-index:60;
+  height:calc(var(--n)*86px);
+  padding:0 calc(var(--n)*40px);
+  display:flex;align-items:center;justify-content:space-between;
+  color:var(--ink);
+  transition:color .5s ease;
+  pointer-events:none;
+}
+nav#nav > *{pointer-events:auto;}
+nav#nav.dark{color:var(--cream);}
+
+/* logo (circle head + stacked waves) */
+.logo{
+  display:flex;align-items:center;gap:calc(var(--n)*10px);
+  opacity:0;transform:translateY(-6px);
+  transition:opacity .6s ease,transform .6s ease;
+}
+.logo svg{width:calc(var(--n)*34px);height:calc(var(--n)*34px);display:block;}
+.logo .wordmark{font-weight:700;font-size:calc(var(--n)*19px);letter-spacing:.005em;}
+
+/* center links */
+.navlinks{
+  display:flex;align-items:center;gap:calc(var(--n)*26px);
+  font-size:calc(var(--n)*14.5px);font-weight:500;
+  position:absolute;left:50%;transform:translateX(-50%);
+}
+.navlinks a{
+  color:var(--muted);
+  opacity:0;transform:translateY(-4px);
+  transition:opacity .45s ease,transform .45s ease,color .3s ease;
+}
+.navlinks a.active{color:var(--ink);}
+.navlinks a:hover{color:var(--ink);}
+nav#nav.dark .navlinks a{color:rgba(244,241,239,.55);}
+nav#nav.dark .navlinks a.active,
+nav#nav.dark .navlinks a:hover{color:var(--cream);}
+
+/* View Collections — solid pill, reveals with a left-to-right wipe */
+.viewcol{
+  position:relative;overflow:hidden;
+  display:flex;align-items:center;gap:calc(var(--n)*9px);
+  font-size:calc(var(--n)*14.5px);font-weight:600;
+  padding:calc(var(--n)*11px) calc(var(--n)*20px);
+  border-radius:999px;
+  background:var(--ink);color:var(--cream);
+  clip-path:inset(0 100% 0 0);
+  transition:clip-path .7s cubic-bezier(.76,0,.24,1),background .35s ease,color .35s ease;
+}
+nav#nav.dark .viewcol{background:var(--cream);color:var(--ink);}
+.viewcol:hover{background:var(--ctahover);color:#fff;}
+nav#nav.dark .viewcol:hover{background:#fff;color:#000;}
+.viewcol .arr{transition:transform .4s ease;}
+.viewcol:hover .arr{transform:translateX(4px);}
+
+/* nav reveal (after load) */
+body.ready .logo{opacity:1;transform:none;}
+body.ready .viewcol{clip-path:inset(0 0 0 0);}
+
+@media(max-width:860px){ .navlinks{display:none;} }
+
+/* ================================ STORY ==================================== */
+section#story{position:relative;height:1600vh;z-index:1;}
+
+/* ---- HERO (overlays the sticky stage at the top) ---- */
+.hero{
+  position:absolute;top:0;left:0;width:100%;height:100vh;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  z-index:8;will-change:opacity,transform;
+  padding-top:calc(var(--n)*40px);
+}
+.icons{
+  display:flex;gap:calc(var(--u)*16px);align-items:flex-end;justify-content:center;
+  margin-bottom:calc(var(--u)*30px);height:var(--ic);
+}
+.picon{
+  width:var(--ic);height:var(--ic);
+  display:grid;grid-template-columns:repeat(9,1fr);grid-template-rows:repeat(9,1fr);
+  gap:calc(var(--ic)*.02);
+  opacity:0;transform:scale(.3) translateY(20px);
+  transition:opacity .4s ease,transform .5s cubic-bezier(.34,1.56,.64,1);
+}
+.picon.pop{opacity:1;transform:scale(1) translateY(0);}
+.picon.squash{opacity:0;transform:scaleY(.08) translateY(6px);transition:opacity .35s ease,transform .35s ease;}
+.picon i{background:transparent;border-radius:1px;}
+.picon i.on{background:var(--ink);}
+
+.headline{
+  font-size:var(--hfs);line-height:.95;font-weight:800;letter-spacing:-.03em;
+  text-align:center;color:var(--ink);
+  display:flex;flex-wrap:nowrap;justify-content:center;max-width:96vw;
+}
+.headline .ch{
+  display:inline-block;opacity:0;transform:translateY(.42em) scale(.86);
+  transition:opacity .5s ease,transform .6s cubic-bezier(.22,1,.36,1);
+}
+.headline .ch.sp{width:.3em;}
+.headline .ch.show{opacity:1;transform:none;}
+
+/* paper-plane sprite used in the intro flight */
+.plane{
+  position:fixed;left:0;top:0;width:calc(var(--u)*54px);height:calc(var(--u)*38px);
+  z-index:9;pointer-events:none;opacity:0;
+  background-repeat:no-repeat;will-change:transform,opacity;
+}
+
+/* ---- STAGE (pinned stage that drives the whole story) ---- */
+.stage{
+  position:sticky;top:0;left:0;width:100%;height:100vh;overflow:hidden;z-index:2;
+}
+
+/* ---- PROCESS block ---- */
+.process{
+  position:absolute;left:0;right:0;top:calc(var(--u)*118px);
+  text-align:center;z-index:5;pointer-events:none;
+  opacity:0;will-change:opacity,transform;
+  padding:0 5vw;
+}
+.process .phead{
+  font-size:var(--pfs);line-height:1.08;font-weight:700;letter-spacing:-.02em;color:var(--ink);
+}
+.phead .pline{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:center;
+  gap:0 .34em;
+}
+.phead .w{
+  display:inline-block;opacity:0;transform:translateY(.5em);
+  transition:opacity .5s ease,transform .6s cubic-bezier(.22,1,.36,1);
+}
+.phead .w.mut{color:var(--muted);font-weight:500;}
+.phead .w.ink{color:var(--ink);font-weight:700;}
+.phead .w.show{opacity:1;transform:none;}
+
+/* the sailboat-at-dawn chip (Grid C, top-right quadrant) between "shore" and "to" */
+.phead .chip{
+  width:.86em;height:.86em;border-radius:.2em;
+  background-repeat:no-repeat;background-size:200% 200%;background-position:100% 0%;
+  box-shadow:0 .06em .18em rgba(31,36,48,.28),inset 0 0 0 1px rgba(255,255,255,.5);
+  transform:translateY(.5em) scale(.6);opacity:0;align-self:center;margin:0 .12em;
+  transition:opacity .5s ease,transform .6s cubic-bezier(.34,1.56,.64,1);
+}
+.phead .chip.show{opacity:1;transform:none;}
+
+.psub{
+  margin-top:calc(var(--u)*18px);
+  font-size:var(--sfs);color:var(--subline);font-weight:500;letter-spacing:.005em;
+  opacity:0;transform:translateY(.6em);
+  transition:opacity .5s ease,transform .6s cubic-bezier(.22,1,.36,1);
+}
+.psub.show{opacity:1;transform:none;}
+
+.viewall{
+  display:inline-flex;align-items:center;gap:calc(var(--u)*9px);
+  margin-top:calc(var(--u)*22px);
+  font-size:calc(var(--u)*14.5px);font-weight:600;
+  padding:calc(var(--u)*12px) calc(var(--u)*22px);
+  border-radius:999px;background:var(--ink);color:var(--cream);
+  pointer-events:auto;
+  opacity:0;transform:translateY(.6em);
+  transition:opacity .5s ease,transform .6s cubic-bezier(.22,1,.36,1),background .3s ease;
+}
+.viewall.show{opacity:1;transform:translateY(0);}
+.viewall:hover{background:var(--ctahover);}
+.viewall .arr{transition:transform .4s ease;}
+.viewall:hover .arr{transform:translateX(4px);}
+
+/* ---- CARDS ---- */
+.cards{position:absolute;inset:0;z-index:3;pointer-events:none;}
+.card{
+  position:absolute;left:0;top:0;
+  width:var(--cw);height:var(--ch);
+  border-radius:calc(var(--cw)*.075);
+  background-repeat:no-repeat;background-size:200% 200%;
+  box-shadow:0 calc(var(--cw)*.03) calc(var(--cw)*.09) rgba(31,36,48,.18),
+             inset 0 0 0 1px rgba(255,255,255,.65);
+  will-change:transform,opacity;overflow:hidden;
+  transform-origin:center center;
+}
+.card::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;
+  box-shadow:inset 0 0 0 calc(var(--cw)*.012) rgba(255,255,255,.5);
+}
+
+/* ---- SKY PANEL ---- */
+.sky{
+  position:absolute;inset:0;z-index:7;overflow:hidden;
+  clip-path:circle(0% at 50% 50%);
+  will-change:clip-path;background:#C7CEDC;
+}
+.sky .plate,.sky video{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+}
+.sky video{opacity:.78;}
+.sky .grad{
+  position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(199,206,220,.4) 0%,transparent 40%,transparent 58%,rgba(239,206,190,.55) 100%);
+  mix-blend-mode:soft-light;pointer-events:none;
+}
+.cam{
+  position:absolute;left:50%;top:50%;
+  width:var(--camw);height:calc(var(--camw)/1.094);
+  transform:translate(-50%,-50%);z-index:8;
+  background-repeat:no-repeat;
+  filter:drop-shadow(0 calc(var(--u)*30px) calc(var(--u)*46px) rgba(18,20,27,.26));
+  will-change:transform,opacity;
+}
+/* over-sky micro labels */
+.skw{
+  position:absolute;z-index:9;
+  color:var(--skygrey);font-size:calc(var(--u)*15px);
+  letter-spacing:.24em;text-transform:uppercase;font-weight:600;
+  opacity:0;will-change:opacity;
+}
+.skw .mut{color:#B7B2BB;}
+.skw-tl{left:calc(var(--u)*58px);top:calc(var(--u)*118px);}
+.skw-br{right:calc(var(--u)*58px);bottom:calc(var(--u)*72px);text-align:right;}
+
+/* ---- BLACKOUT (camera lens dives into black -> manifesto) ---- */
+.blackout{position:absolute;inset:0;z-index:12;background:#000;opacity:0;pointer-events:none;will-change:opacity;}
+
+/* ============================== MANIFESTO ================================== */
+section#manifesto{position:relative;height:950vh;background:var(--dark);z-index:3;}
+.mstage{position:sticky;top:0;height:100vh;overflow:hidden;background:var(--dark);}
+.mtrack{
+  position:absolute;top:50%;left:0;transform:translateY(-50%);
+  white-space:nowrap;display:flex;align-items:center;
+  padding:0 14vw;will-change:transform;
+}
+.mline{
+  font-size:var(--mfs);line-height:1;font-weight:800;letter-spacing:-.03em;
+  display:flex;align-items:center;white-space:nowrap;color:var(--cream);
+}
+
+/* generic token reveal */
+.mtok{
+  opacity:0;transform:translateY(.4em) rotate(4deg);
+  transition:opacity .5s ease,transform .6s cubic-bezier(.22,1,.36,1);
+}
+.mtok.show{opacity:1;transform:none;}
+
+.mw{display:inline-block;margin:0 .14em;}
+.mw.g{color:var(--mangrey);}
+.mw.w{color:var(--cream);}
+
+.mlab{
+  display:inline-flex;align-items:center;margin:0 .5em;
+  padding:.55em .85em;border:1px solid rgba(255,255,255,.2);border-radius:999px;
+  font-size:.2em;letter-spacing:.26em;text-transform:uppercase;color:#B8B4C0;font-weight:600;
+  vertical-align:middle;
+}
+
+.mobj{display:inline-block;margin:0 .35em;vertical-align:middle;background-repeat:no-repeat;background-size:contain;}
+
+.mspark{display:inline-block;margin:0 .28em;color:#fff;font-size:.62em;vertical-align:middle;}
+
+/* "tidal" + "and immersive" sticker stack */
+.mstack{display:inline-flex;flex-direction:column;gap:.08em;margin:0 .5em;vertical-align:middle;}
+.mst{
+  padding:.16em .56em;border-radius:.34em;font-size:.25em;font-weight:700;letter-spacing:.01em;
+  box-shadow:0 .12em .3em rgba(0,0,0,.35);
+}
+.mst.tidal{background:var(--peachstk);color:#5A3B2A;transform:rotate(-7deg);align-self:flex-start;}
+.mst.imm{background:var(--lavstk);color:#3A3660;transform:rotate(5deg);align-self:center;}
+
+.mfoot{
+  position:absolute;left:0;right:0;bottom:calc(var(--u)*40px);text-align:center;z-index:6;
+  color:var(--mangrey);font-size:calc(var(--u)*13px);letter-spacing:.28em;text-transform:uppercase;font-weight:600;
+}
+
+/* ============================ CHROME / A11Y =============================== */
+/* Keyboard focus — visible rings that respect the light/dark context.        */
+a:focus-visible,
+.viewcol:focus-visible,
+.viewall:focus-visible{
+  outline:2px solid #7DA3BB;
+  outline-offset:3px;
+  border-radius:999px;
+}
+nav#nav.dark a:focus-visible,
+nav#nav.dark .viewcol:focus-visible{ outline-color:#C9C6E6; }
+
+/* A thin scroll-hint chevron under the hero headline — fades as you scroll.   */
+.scrollhint{
+  position:absolute;left:50%;bottom:calc(var(--u)*34px);
+  transform:translateX(-50%);
+  width:calc(var(--u)*26px);height:calc(var(--u)*26px);
+  z-index:9;opacity:0;pointer-events:none;
+  transition:opacity .6s ease;
+}
+body.ready .scrollhint{opacity:.55;animation:hintBob 2.1s ease-in-out infinite;}
+.scrollhint svg{width:100%;height:100%;display:block;stroke:var(--ink);}
+@keyframes hintBob{
+  0%,100%{transform:translateX(-50%) translateY(0);}
+  50%    {transform:translateX(-50%) translateY(6px);}
+}
+
+/* Soft vignette anchored to the bottom of the hero so the card fan reads as   */
+/* "rising from below the fold", matching the reference frames.                */
+.hero::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:34vh;z-index:-1;
+  background:radial-gradient(120% 90% at 50% 120%, rgba(185,190,205,.22), transparent 70%);
+  pointer-events:none;
+}
+
+/* Manifesto edge fades so words dissolve at the left/right rather than        */
+/* hard-clipping at the viewport border.                                       */
+.mstage::before,
+.mstage::after{
+  content:"";position:absolute;top:0;bottom:0;width:12vw;z-index:7;pointer-events:none;
+}
+.mstage::before{left:0; background:linear-gradient(90deg,var(--dark),transparent);}
+.mstage::after {right:0;background:linear-gradient(270deg,var(--dark),transparent);}
+
+/* ============================ RESPONSIVE ================================== */
+/* The layout is driven almost entirely by the JS scaling vars (--u, --n …),  */
+/* but a few chrome details benefit from explicit breakpoints.                */
+
+/* Large desktop — give the nav a touch more breathing room. */
+@media(min-width:1600px){
+  nav#nav{padding:0 calc(var(--n)*64px);}
+  .navlinks{gap:calc(var(--n)*32px);}
+}
+
+/* Tablet — pull the process block up slightly so the card scatter clears it. */
+@media(max-width:1100px){
+  .process{top:calc(var(--u)*104px);}
+  .skw-tl{left:calc(var(--u)*40px);top:calc(var(--u)*104px);}
+  .skw-br{right:calc(var(--u)*40px);}
+}
+
+/* Phone — nav links collapse (handled above), logo + pill stay. Tighten the  */
+/* manifesto padding so the opening token is reachable, and relax the headline*/
+/* so two short lines never overflow the gutter.                              */
+@media(max-width:860px){
+  nav#nav{padding:0 calc(var(--n)*20px);height:calc(var(--n)*72px);}
+  .logo .wordmark{font-size:calc(var(--n)*17px);}
+  .viewcol{padding:calc(var(--n)*9px) calc(var(--n)*15px);font-size:calc(var(--n)*13px);}
+  .process{top:calc(var(--u)*96px);padding:0 6vw;}
+  .phead .pline{gap:0 .26em;}
+  .psub{margin-top:calc(var(--u)*14px);}
+  .viewall{margin-top:calc(var(--u)*18px);}
+  .mtrack{padding:0 10vw;}
+  .skw{font-size:calc(var(--u)*12px);letter-spacing:.2em;}
+  .skw-tl{top:calc(var(--u)*86px);}
+}
+
+/* Very small / short viewports — shrink the pixel-icon row gap and hero gap   */
+/* so the intro row never wraps.                                              */
+@media(max-width:420px),(max-height:560px){
+  .icons{gap:calc(var(--u)*10px);margin-bottom:calc(var(--u)*20px);}
+  .scrollhint{bottom:calc(var(--u)*22px);}
+}
+
+/* ============================== DATA-SAVER ================================= */
+/* If the viewer has asked their OS to reduce data, skip the heavy video and   */
+/* lean on the still plate instead (JS also checks connection.saveData).       */
+@media (prefers-reduced-data: reduce){
+  .sky video{display:none;}
+}
+
+/* =============================== PRINT ==================================== */
+@media print{
+  nav#nav,.cards,.sky,.blackout,.plane,.scrollhint,section#manifesto{display:none !important;}
+  section#story{height:auto;}
+  .hero{position:relative;height:auto;padding:8vh 0;}
+  .process{position:relative;opacity:1 !important;transform:none !important;top:0;margin-top:6vh;}
+  .process .w,.process .chip,.psub,.viewall{opacity:1 !important;transform:none !important;}
+}
+
+/* =========================== REDUCED MOTION =============================== */
+body.reduced section#story{height:auto;}
+body.reduced section#manifesto{height:auto;}
+body.reduced .hero{position:relative;height:100vh;}
+body.reduced .stage{position:relative;height:auto;min-height:120vh;padding:16vh 0;}
+body.reduced .mstage{position:relative;height:auto;min-height:100vh;}
+body.reduced .sky{position:relative;height:100vh;clip-path:none !important;}
+body.reduced .picon{display:none;}
+body.reduced .plane{display:none;}
+body.reduced .headline .ch{opacity:1;transform:none;}
+body.reduced .process{opacity:1 !important;transform:none !important;position:relative;top:0;margin-bottom:6vh;}
+body.reduced .process .w,
+body.reduced .process .chip,
+body.reduced .psub,
+body.reduced .viewall{opacity:1 !important;transform:none !important;}
+body.reduced video{display:none !important;}
+body.reduced .mtrack{position:relative;transform:none;white-space:normal;flex-wrap:wrap;}
+body.reduced .mline{white-space:normal;flex-wrap:wrap;}
+body.reduced .mtok{opacity:1;transform:none;}
+body.reduced .skw{opacity:1 !important;}
+</style>
+</head>
+<body id="top">
+
+<!-- Static fallback for no-JS environments: the choreography needs scripting, -->
+<!-- but the core message + brand should still read.                           -->
+<noscript>
+  <style>
+    section#story,section#manifesto{height:auto !important;}
+    .hero{position:relative !important;height:auto !important;padding:18vh 0 10vh !important;}
+    .stage,.sky,.cards,.blackout,.plane,.scrollhint,.cam{display:none !important;}
+    .process{position:relative !important;opacity:1 !important;transform:none !important;top:0 !important;margin:0 auto 14vh !important;}
+    .process .w,.process .chip,.psub,.viewall{opacity:1 !important;transform:none !important;}
+    .mstage{position:relative !important;height:auto !important;padding:14vh 0 !important;}
+    .mtrack{position:relative !important;transform:none !important;white-space:normal !important;flex-wrap:wrap !important;padding:0 10vw !important;}
+    .mline{white-space:normal !important;flex-wrap:wrap !important;justify-content:center !important;}
+    .mtok{opacity:1 !important;transform:none !important;}
+    .headline .ch{opacity:1 !important;transform:none !important;}
+    .icons{display:none !important;}
+  </style>
+</noscript>
+
+<!-- ================================ NAV ================================== -->
+<nav id="nav">
+  <a class="logo" href="#top" aria-label="Tidewell home">
+    <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
+      <circle cx="20" cy="20" r="18.5" stroke="currentColor" stroke-width="2"/>
+      <path d="M8 23c2.3-2.6 4.7-2.6 7 0s4.7 2.6 7 0 4.7-2.6 7 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      <path d="M8 16c2.3-2.6 4.7-2.6 7 0s4.7 2.6 7 0 4.7-2.6 7 0" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+    </svg>
+    <span class="wordmark">Tidewell</span>
+  </a>
+  <div class="navlinks" id="navlinks">
+    <a href="#" class="active">Home</a>
+    <a href="#">Our Team</a>
+    <a href="#">Cases</a>
+    <a href="#">Features</a>
+    <a href="#">Pricing</a>
+    <a href="#">Contact</a>
+  </div>
+  <a class="viewcol" href="#">View Collections <span class="arr">→</span></a>
+</nav>
+
+<!-- =============================== STORY ================================= -->
+<section id="story">
+
+  <!-- HERO -->
+  <header class="hero" id="hero">
+    <div class="icons" id="icons" aria-hidden="true"></div>
+    <h1 class="headline" id="headline"></h1>
+    <div class="scrollhint" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M6 9l6 6 6-6"/>
+      </svg>
+    </div>
+  </header>
+
+  <!-- PINNED STAGE -->
+  <div class="stage" id="stage">
+
+    <!-- PROCESS -->
+    <div class="process" id="process">
+      <h2 class="phead" id="phead">
+        <span class="pline">
+          <span class="w mut">From</span>
+          <span class="w ink">shore</span>
+          <span class="w chip" id="chip" aria-hidden="true"></span>
+          <span class="w mut">to</span>
+          <span class="w ink">product</span>
+        </span>
+        <span class="pline">
+          <span class="w ink">built</span>
+          <span class="w mut">through</span>
+          <span class="w ink">real</span>
+          <span class="w ink">process</span>
+        </span>
+      </h2>
+      <p class="psub">Turning concepts into working digital products.</p>
+      <a class="viewall" id="viewall" href="#">View All Collections <span class="arr">→</span></a>
+    </div>
+
+    <!-- CARDS -->
+    <div class="cards" id="cards" aria-hidden="true"></div>
+
+    <!-- SKY -->
+    <div class="sky" id="sky">
+      <img class="plate" id="skyplate" alt="" />
+      <video id="skyvideo" muted loop playsinline preload="auto"></video>
+      <div class="grad"></div>
+      <div class="cam" id="cam" aria-hidden="true"></div>
+      <div class="skw skw-tl" id="skwTL">Not <span class="mut">just</span> visuals</div>
+      <div class="skw skw-br" id="skwBR">Real <span class="mut">products</span> <span class="mut">that</span> run</div>
+    </div>
+
+    <!-- intro plane + lens blackout -->
+    <div class="plane" id="plane" aria-hidden="true"></div>
+    <div class="blackout" id="blackout"></div>
+  </div>
+</section>
+
+<!-- ============================= MANIFESTO ============================== -->
+<section id="manifesto">
+  <div class="mstage" id="mstage">
+    <div class="mtrack" id="mtrack">
+      <div class="mline" id="mline"></div>
+    </div>
+    <div class="mfoot">Tidewell — an atelier of tides</div>
+  </div>
+</section>
+
+<script>
+"use strict";
+/* ============================================================================
+   TIDEWELL — "Tides in Motion"
+   Vanilla JS scroll-driven story. No libraries. Personal / study use.
+   ----------------------------------------------------------------------------
+   SCROLL CHOREOGRAPHY (all progress values are fractions of #story, 0..1,
+   where #story is 1600vh tall so each 0.01 ≈ 16vh of scroll):
+
+     0.000 – 0.055  HERO fades + lifts away. "Tides in Motion" exits.
+     0.060 – 0.160  CARDS travel from the rising FAN into the SCATTER arc
+                    (the "From shore … to product" layout, frames f01/f09).
+     0.150 – 0.220  PROCESS block fades in; words reveal in sequence
+                    (0.150 – 0.340) with the sailboat chip popping between
+                    "shore" and "to".
+     0.240 – 0.340  CARDS gather from scatter into a loose PILE.
+     0.350 – 0.450  PILE resolves into a perspective WHEEL.
+     0.450 – 0.620  WHEEL TURNS (one 1.4π rotation) — the "deck" riffles.
+     0.550 – 0.610  PROCESS block fades back out.
+     0.600 – 0.720  SKY circle-wipes open from centre; dawn video begins at
+                    0.6× rate, opacity .78 over the still plate (frame f03).
+     0.620 – 0.720  CAMERA rises into view and begins a gentle yaw + bob.
+     0.700 – 0.800  Over-sky labels appear: "Not just visuals" (top-left) and
+                    "Real products that run" (bottom-right).
+     0.720 – 0.880  CAMERA yaws left↔right (one full sine).
+     0.880 – 1.000  LENS ZOOM: camera scales ~10× toward the viewer.
+     0.930 – 1.000  BLACKOUT fades in as the lens swallows the frame, handing
+                    off to the black MANIFESTO section.
+
+   MANIFESTO (#manifesto, 950vh, progress pMan 0..1):
+     The horizontal track translates left by (pMan × overflow). Tokens reveal
+     (fade + settle) as their centre crosses 92% of the viewport width, so the
+     line "writes itself" as it scrolls through — grey ghost words, bright
+     white words, pastel "tidal / and immersive" sticker stack, a conch and an
+     iridescent pearl cropped from the sticker sheet, and a ✦ sparkle
+     (frame f05).
+
+   ASSET CROP MAP (normalized [x0,y0,x1,y1]):
+     camera  [.148,.141,.879,.809]  aspect ≈ 1.094
+     plane   [.594,.613,.891,.816]  (from the sticker sheet)
+     conch   [.109,.121,.430,.422]
+     pearl   [.625,.152,.863,.395]
+     capsule [.094,.656,.418,.793]  (reserved)
+
+   CARD → GRID QUADRANT MAP (background-size 200% 200%):
+     0 B-BR  1 A-TR  2 A-BL  3 A-BR  4 B-TL  5 B-TR
+     6 C-TR  7 C-TL  8 B-BL  9 A-TL  10 C-BL 11 C-BR
+   ============================================================================ */
+
+/* ------------------------------- ASSETS ---------------------------------- */
+const PREFIX = 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/';
+const FILES = {
+  gridA:   'hf_20261118_061436_77e1a13d-60a0-4746-bf7b-53b2365609f5.png',
+  gridB:   'hf_20261118_061435_8a1828bc-a149-44ea-80fd-c4c33eef7407.png',
+  gridC:   'hf_20261118_061433_df51e37b-d8b8-40b1-9830-01ea6c20c83d.png',
+  skyplate:'hf_20261118_061434_a222c9d2-715b-44b7-873f-0548d1624211.png',
+  skyvideo:'hf_20261118_065029_a6ae2ebb-cd79-41fd-ae60-6b66fdda04ee.mp4',
+  camera:  'hf_20261118_061547_10365665-40d3-4390-944f-7bcb10dc6d4a.png',
+  stickers:'hf_20261118_061547_979f8673-f904-4102-90a0-6458bce33bc8.png'
+};
+/* proxy delivers resized webp; the mp4 is served DIRECT from CloudFront */
+function proxy(file, w){
+  return 'https://images.higgs.ai/?default=1&output=webp&url=' + encodeURIComponent(PREFIX + file) + '&w=' + w + '&q=85';
+}
+const URLS = {
+  gridA:        proxy(FILES.gridA, 900),
+  gridB:        proxy(FILES.gridB, 900),
+  gridC:        proxy(FILES.gridC, 900),
+  gridCchip:    proxy(FILES.gridC, 300),
+  skyplate:     proxy(FILES.skyplate, 2400),
+  skyvideo:     PREFIX + FILES.skyvideo,          /* DIRECT CloudFront mp4 */
+  camera:       proxy(FILES.camera, 1400),
+  stickerPlane: proxy(FILES.stickers, 1200),
+  sticker:      proxy(FILES.stickers, 700)
+};
+
+/* -------------------------------- UTIL ----------------------------------- */
+const clamp = (v,a,b)=> v<a?a:(v>b?b:v);
+const lerp  = (a,b,t)=> a+(b-a)*t;
+const seg   = (p,a,b)=> clamp((p-a)/(b-a),0,1);
+const eo    = t=> t<.5 ? 4*t*t*t : 1-Math.pow(-2*t+2,3)/2;  /* easeInOutCubic */
+const eOut  = t=> 1-Math.pow(1-t,3);                        /* easeOutCubic   */
+
+/* paint an element with a normalized crop [x0,y0,x1,y1] of an image */
+function spriteCrop(el, box, src){
+  const [x0,y0,x1,y1]=box, dx=x1-x0, dy=y1-y0;
+  el.style.backgroundImage   = 'url("'+src+'")';
+  el.style.backgroundRepeat  = 'no-repeat';
+  el.style.backgroundSize    = (100/dx)+'% '+(100/dy)+'%';
+  const px = dx===1 ? 0 : (x0/(1-dx))*100;
+  const py = dy===1 ? 0 : (y0/(1-dy))*100;
+  el.style.backgroundPosition= px+'% '+py+'%';
+}
+
+/* -------------------------------- STATE ---------------------------------- */
+let W=innerWidth, H=innerHeight, MOBILE=false;
+let cwPx=218, chPx=288, camwPx=260, mfsPx=72;
+const reducedMQ   = matchMedia('(prefers-reduced-motion: reduce)');
+let   REDUCED     = reducedMQ.matches;
+const finePointer = matchMedia('(pointer:fine)').matches;
+
+/* -------------------------------- DOM ------------------------------------ */
+const nav       = document.getElementById('nav');
+const hero      = document.getElementById('hero');
+const process   = document.getElementById('process');
+const cardsWrap = document.getElementById('cards');
+const sky       = document.getElementById('sky');
+const skyplate  = document.getElementById('skyplate');
+const skyvideo  = document.getElementById('skyvideo');
+const cam       = document.getElementById('cam');
+const skwTL     = document.getElementById('skwTL');
+const skwBR     = document.getElementById('skwBR');
+const plane     = document.getElementById('plane');
+const blackout  = document.getElementById('blackout');
+const iconsWrap = document.getElementById('icons');
+const headline  = document.getElementById('headline');
+const chip      = document.getElementById('chip');
+const mtrack    = document.getElementById('mtrack');
+const mline     = document.getElementById('mline');
+
+/* static asset srcs */
+skyplate.src = URLS.skyplate;
+skyvideo.src = URLS.skyvideo;
+spriteCrop(cam,   [.148,.141,.879,.809], URLS.camera);
+spriteCrop(plane, [.594,.613,.891,.816], URLS.stickerPlane);
+chip.style.backgroundImage = 'url("'+URLS.gridCchip+'")';   /* Grid C, top-right */
+
+/* ------------------------------ HEADLINE --------------------------------- */
+const HEAD_TEXT = "Tides in Motion";
+const headChars = [];
+[...HEAD_TEXT].forEach(c=>{
+  const s=document.createElement('span');
+  s.className = 'ch'+(c===' '?' sp':'');
+  s.textContent = c===' ' ? '' : c;
+  headline.appendChild(s);
+  if(c!==' ') headChars.push(s);
+});
+
+/* --------------------------- PIXEL ICONS (9x9) --------------------------- */
+/* seven coastal glyphs; "1" = filled cell */
+const PX = {
+  plane:[
+    "000000001","000000111","000011111","001111111","011111110",
+    "111111000","001110000","000110000","000100000"
+  ],
+  shell:[
+    "000111000","001111100","011101110","111011111","110110111",
+    "111011111","011111110","001111100","000111000"
+  ],
+  boat:[
+    "000010000","000110000","000110000","000110000","000111100",
+    "011111110","111111111","011111110","000000000"
+  ],
+  lighthouse:[
+    "000111000","000101000","000111000","001010100","000111000",
+    "001111100","001101100","011111110","111111111"
+  ],
+  fish:[
+    "000000000","001110011","011111011","111111110","111011111",
+    "111111110","011111011","001110011","000000000"
+  ],
+  wave:[
+    "000000000","000000000","010000010","111000111","011101110",
+    "001111100","111011101","110000011","000000000"
+  ],
+  sun:[
+    "000010000","100010001","010111010","001111100","111111111",
+    "001111100","010111010","100010001","000010000"
+  ]
+};
+const ICON_ORDER = ['plane','shell','boat','lighthouse','fish','wave','sun'];
+const iconEls = [];
+ICON_ORDER.forEach(name=>{
+  const grid=PX[name];
+  const el=document.createElement('div');
+  el.className='picon';
+  for(let r=0;r<9;r++) for(let c=0;c<9;c++){
+    const cell=document.createElement('i');
+    if(grid[r][c]==='1') cell.className='on';
+    el.appendChild(cell);
+  }
+  iconsWrap.appendChild(el);
+  iconEls.push(el);
+});
+
+/* -------------------------------- CARDS ---------------------------------- */
+/* index -> grid letter + quadrant background-position (size is 200% 200%) */
+const CARD_MAP=[
+  {g:'B',p:'100% 100%'}, // 0  B-BR
+  {g:'A',p:'100% 0%'},   // 1  A-TR
+  {g:'A',p:'0% 100%'},   // 2  A-BL
+  {g:'A',p:'100% 100%'}, // 3  A-BR
+  {g:'B',p:'0% 0%'},     // 4  B-TL
+  {g:'B',p:'100% 0%'},   // 5  B-TR
+  {g:'C',p:'100% 0%'},   // 6  C-TR
+  {g:'C',p:'0% 0%'},     // 7  C-TL
+  {g:'B',p:'0% 100%'},   // 8  B-BL
+  {g:'A',p:'0% 0%'},     // 9  A-TL
+  {g:'C',p:'0% 100%'},   // 10 C-BL
+  {g:'C',p:'100% 100%'}  // 11 C-BR
+];
+const GRIDURL={A:URLS.gridA,B:URLS.gridB,C:URLS.gridC};
+const cardEls=[];
+CARD_MAP.forEach(m=>{
+  const el=document.createElement('div');
+  el.className='card';
+  el.style.backgroundImage='url("'+GRIDURL[m.g]+'")';
+  el.style.backgroundPosition=m.p;
+  cardsWrap.appendChild(el);
+  cardEls.push(el);
+});
+
+/* scatter fractions — cards sit around the lower half, clear of the headline */
+const SCATTER=[
+  [.09,.44,-20],[.20,.84,-12],[.80,.82,14],[.40,1.02,-8],[.92,.40,16],[.62,1.04,9]
+];
+const SCATTER_M=[
+  [.12,.40,-18],[.24,.78,-10],[.76,.80,14],[.42,1.02,-8],[.84,.40,16],[.60,1.04,9]
+];
+
+/* ------------------------------ MANIFESTO -------------------------------- */
+/* ordered horizontal tokens — matches the reference slice (f05) exactly:
+   ...Crafting [tidal / and immersive] animation experiences. ✦ (pearl) The ... */
+const MAN_TOKENS=[
+  {t:'w', s:'Designing',   c:'g'},
+  {t:'w', s:'motion',      c:'w'},
+  {t:'lab', s:'motion studio'},
+  {t:'w', s:'that',        c:'g'},
+  {t:'w', s:'moves',       c:'w'},
+  {t:'w', s:'people.',     c:'w'},
+  {t:'lab', s:'since the tide turned'},
+  {t:'obj', k:'conch'},
+  {t:'w', s:'Crafting',    c:'g'},
+  {t:'stack'},
+  {t:'w', s:'animation',   c:'g'},
+  {t:'w', s:'experiences.',c:'w'},
+  {t:'spark'},
+  {t:'obj', k:'pearl'},
+  {t:'w', s:'The',         c:'g'},
+  {t:'w', s:'ocean',       c:'w'},
+  {t:'w', s:'–',           c:'g'},
+  {t:'w', s:'is',          c:'g'},
+  {t:'w', s:'a',           c:'g'},
+  {t:'lab', s:'coast to coast'},
+  {t:'w', s:'atelier…',    c:'w'},
+  {t:'w', s:'through',     c:'g'},
+  {t:'w', s:'art,',        c:'w'},
+  {t:'w', s:'design,',     c:'w'},
+  {t:'w', s:'and',         c:'g'},
+  {t:'w', s:'technology.', c:'w'},
+  {t:'spark'},
+  {t:'lab', s:'est. at the tideline'},
+  {t:'obj', k:'capsule'},
+  {t:'w', s:'Tidewell',    c:'w'},
+  {t:'w', s:'—',           c:'g'},
+  {t:'w', s:'tides',       c:'g'},
+  {t:'w', s:'in',          c:'g'},
+  {t:'w', s:'motion.',     c:'w'}
+];
+const manTokEls=[];
+const CONCH=[.109,.121,.430,.422], PEARL=[.625,.152,.863,.395], CAPSULE=[.094,.656,.418,.793];
+function addMan(el){ el.classList.add('mtok'); mline.appendChild(el); manTokEls.push(el); }
+MAN_TOKENS.forEach(tk=>{
+  if(tk.t==='w'){
+    const s=document.createElement('span'); s.className='mw '+(tk.c==='w'?'w':'g'); s.textContent=tk.s; addMan(s);
+  }else if(tk.t==='lab'){
+    const s=document.createElement('span'); s.className='mlab'; s.textContent=tk.s; addMan(s);
+  }else if(tk.t==='spark'){
+    const s=document.createElement('span'); s.className='mspark'; s.textContent='✦'; addMan(s);
+  }else if(tk.t==='obj'){
+    const d=document.createElement('span'); d.className='mobj'; d.dataset.obj='1';
+    const box = tk.k==='conch'?CONCH : (tk.k==='pearl'?PEARL:CAPSULE);
+    spriteCrop(d, box, URLS.sticker); addMan(d);
+  }else if(tk.t==='stack'){
+    const wEl=document.createElement('span'); wEl.className='mstack';
+    const a=document.createElement('span'); a.className='mst tidal'; a.textContent='tidal’';
+    const b=document.createElement('span'); b.className='mst imm';   b.textContent='and immersive';
+    wEl.appendChild(a); wEl.appendChild(b); addMan(wEl);
+  }
+});
+
+/* ------------------------------- SCALING --------------------------------- */
+function setVars(){
+  W=innerWidth; H=innerHeight;
+  MOBILE = (W<860 && W < H*1.1);
+  const u   = Math.min(W/1440, H/800);
+  const n   = MOBILE ? Math.min(1, W/560) : Math.min(1.25, Math.max(0.62, W/1440));
+  const hfs = MOBILE ? Math.min(W*.12, H*.09)  : Math.min(W*.074, H*.135);
+  const ic  = hfs*.60;
+  const pfs = MOBILE ? Math.min(W*.085, 42)    : Math.min(W*.034, H*.062);
+  const sfs = Math.max(14, pfs*.40);
+  const mfs = MOBILE ? Math.min(W*.11, H*.075) : Math.min(W*.05, H*.1);
+  const camw= MOBILE ? Math.min(W*.62, H*.34)  : Math.min(W*.19, H*.36);
+  const cw  = MOBILE ? Math.min(W*.30, H*.2)   : Math.min(W/1440, H/780)*218;
+  const ch  = cw*1.32;
+
+  const r=document.documentElement.style;
+  r.setProperty('--u', u+'px');
+  r.setProperty('--n', n);
+  r.setProperty('--hfs', hfs+'px');
+  r.setProperty('--ic', ic+'px');
+  r.setProperty('--pfs', pfs+'px');
+  r.setProperty('--sfs', sfs+'px');
+  r.setProperty('--mfs', mfs+'px');
+  r.setProperty('--camw', camw+'px');
+  r.setProperty('--cw', cw+'px');
+  r.setProperty('--ch', ch+'px');
+
+  cwPx=cw; chPx=ch; camwPx=camw; mfsPx=mfs;
+
+  /* size the manifesto image objects relative to the manifesto font */
+  manTokEls.forEach(el=>{
+    if(el.dataset.obj){ const sz=mfsPx*1.1; el.style.width=sz+'px'; el.style.height=sz+'px'; }
+  });
+}
+setVars();
+
+/* -------------------------------- POSES ---------------------------------- */
+/* pose = [cx, cy, rotDeg, scale, opacity]  (center in px) */
+function stepR(R){ return 2*Math.asin(clamp(1.05*cwPx/(2*R),-1,1)); }
+const HIDDEN=()=>[W*.5, H*1.4, 0, .9, 0];
+
+function fanPose(i){
+  if(i>5) return HIDDEN();
+  const R  = MOBILE ? W*1.35 : 1250*W/1440;
+  const cx = MOBILE ? W*.5   : W*.5;
+  const cy = H*.86 + R;
+  const th = (i-2.5)*stepR(R);
+  return [cx + R*Math.sin(th), cy - R*Math.cos(th), th*180/Math.PI, 1, 1];
+}
+function scatterPose(i){
+  if(i>5) return HIDDEN();
+  const s=(MOBILE?SCATTER_M:SCATTER)[i];
+  return [W*s[0], H*s[1], s[2], 1, 1];
+}
+function pilePose(i){
+  const x=W*.5 + ((i%3)-1)*cwPx*.08;
+  const y=H*.62 + ((((i*7)%5))-2)*cwPx*.04;
+  const rot=(i%2?1:-1)*(4+i*1.3);
+  return [x, y, rot, .92, (i>5?0:1)];
+}
+function wheelPose(i, turn){
+  const r=Math.min(W,H)*0.34;
+  const base=(i/12)*Math.PI*2;
+  const ang=base - eo(turn)*Math.PI*1.4;             /* wheel rotates */
+  const cx=W*.5, cy=MOBILE?H*.52:H*.55;
+  const x=cx + r*Math.sin(ang);
+  const y=cy - r*Math.cos(ang)*0.56;                 /* squashed ellipse */
+  const front=Math.cos(ang);
+  const sc=0.72 + 0.34*((front+1)/2);
+  const rot=Math.sin(ang)*16;
+  const op=clamp(0.35 + (front+1)/2, 0, 1);
+  return [x, y, rot, sc, op];
+}
+const lp=(a,b,t)=>[lerp(a[0],b[0],t),lerp(a[1],b[1],t),lerp(a[2],b[2],t),lerp(a[3],b[3],t),lerp(a[4],b[4],t)];
+
+/* composite target pose from story progress p */
+function targetPose(i,p){
+  const toScatter=eo(seg(p,0.06,0.16));
+  const toPile   =eo(seg(p,0.24,0.34));
+  const toWheel  =eo(seg(p,0.35,0.45));
+  const wheelTurn=seg(p,0.45,0.62);
+  let ps=fanPose(i);
+  ps=lp(ps, scatterPose(i), toScatter);
+  ps=lp(ps, pilePose(i),    toPile);
+  ps=lp(ps, wheelPose(i,wheelTurn), toWheel);
+  return ps;
+}
+
+/* -------------------------------- INTRO ---------------------------------- */
+let introDone=false;
+const introStart=performance.now();
+const riseOrder=[2,1,3,0,4,5];         /* centre cards rise first */
+const riseStart={}, RISE_DELAY=170, RISE_DUR=640, RISE_BASE=1150;
+riseOrder.forEach((idx,k)=>{ riseStart[idx]=RISE_BASE + k*RISE_DELAY; });
+
+function introOffsetY(i,now){
+  if(i>5 || REDUCED) return 0;
+  const st=riseStart[i]; if(st===undefined) return 0;
+  const t=clamp((now-introStart-st)/RISE_DUR,0,1);
+  return (1-eOut(t))*H*0.7;
+}
+function introOffsetOp(i,now){
+  if(i>5 || REDUCED) return 1;
+  const st=riseStart[i]; if(st===undefined) return 1;
+  return clamp((now-introStart-st)/260,0,1);
+}
+
+function runIntro(){
+  if(REDUCED){
+    document.body.classList.add('ready');
+    iconEls.forEach(e=>e.style.display='none');
+    headChars.forEach(c=>c.classList.add('show'));
+    manTokEls.forEach(e=>e.classList.add('show'));
+    introDone=true;
+    return;
+  }
+  setTimeout(()=>document.body.classList.add('ready'), 120);
+  document.querySelectorAll('#navlinks a').forEach((a,k)=>
+    setTimeout(()=>{a.style.opacity=1;a.style.transform='none';}, 420+k*70));
+
+  flyPlane();                                         /* Catmull-Rom flight */
+
+  setTimeout(()=>iconEls.forEach((e,k)=>setTimeout(()=>e.classList.add('pop'), k*90)), 2150);
+
+  const morphStart=2850;
+  setTimeout(()=>{
+    headChars.forEach((c,k)=>setTimeout(()=>c.classList.add('show'), k*120));
+    iconEls.forEach((e,k)=>setTimeout(()=>e.classList.add('squash'), 120+k*120));
+  }, morphStart);
+  setTimeout(()=>{ introDone=true; }, morphStart + headChars.length*120 + 600);
+}
+
+/* Catmull-Rom spline through control points */
+function catmull(pts, t){
+  const s=(pts.length-1)*t;
+  let i=Math.floor(s); i=clamp(i,0,pts.length-2);
+  const lt=s-i;
+  const p0=pts[Math.max(0,i-1)], p1=pts[i], p2=pts[i+1], p3=pts[Math.min(pts.length-1,i+2)];
+  const t2=lt*lt, t3=t2*lt;
+  const x=0.5*((2*p1.x)+(-p0.x+p2.x)*lt+(2*p0.x-5*p1.x+4*p2.x-p3.x)*t2+(-p0.x+3*p1.x-3*p2.x+p3.x)*t3);
+  const y=0.5*((2*p1.y)+(-p0.y+p2.y)*lt+(2*p0.y-5*p1.y+4*p2.y-p3.y)*t2+(-p0.y+3*p1.y-3*p2.y+p3.y)*t3);
+  return {x,y};
+}
+function flyPlane(){
+  const r=iconEls[0].getBoundingClientRect();
+  const target={x:r.left+r.width*0.5, y:r.top+r.height*0.5};
+  const pts=[
+    {x:-80,     y:H*0.30},
+    {x:W*0.18,  y:H*0.14},
+    {x:W*0.40,  y:H*0.40},
+    {x:W*0.62,  y:H*0.16},
+    {x:W*0.82,  y:H*0.42},
+    {x:target.x,y:target.y}
+  ];
+  const dur=1600, start=performance.now()+600;
+  plane.style.opacity='0';
+  function anim(now){
+    const t=(now-start)/dur;
+    if(t<0){ requestAnimationFrame(anim); return; }
+    if(t>=1){ plane.style.opacity='0'; return; }
+    const et=eo(clamp(t,0,1));
+    const pos=catmull(pts, et);
+    const ahead=catmull(pts, clamp(et+0.01,0,1));
+    const ang=Math.atan2(ahead.y-pos.y, ahead.x-pos.x)*180/Math.PI;
+    const fade=t>0.82 ? (1-(t-0.82)/0.18) : 1;
+    plane.style.opacity=clamp(fade,0,1);
+    plane.style.transform='translate('+pos.x+'px,'+pos.y+'px) rotate('+ang+'deg)';
+    requestAnimationFrame(anim);
+  }
+  requestAnimationFrame(anim);
+}
+
+/* --------------------------- SCROLL + SMOOTH ----------------------------- */
+let targetScroll=scrollY, smoothScroll=scrollY;
+const CHASE = REDUCED?1:0.08;
+addEventListener('scroll', ()=>{ targetScroll=scrollY; }, {passive:true});
+
+/* desktop wheel smoothing */
+if(finePointer && !REDUCED){
+  let vTarget=scrollY;
+  addEventListener('wheel',(e)=>{
+    if(e.ctrlKey) return;
+    e.preventDefault();
+    const max=document.documentElement.scrollHeight-innerHeight;
+    vTarget=clamp(scrollY + e.deltaY*0.75, 0, max);
+    const step=()=>{
+      const cur=scrollY, nx=cur+(vTarget-cur)*0.12;
+      scrollTo(0,nx);
+      if(Math.abs(vTarget-nx)>0.6) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }, {passive:false});
+}
+
+/* card current poses (inertial) + process reveal targets */
+const cur=cardEls.map((_,i)=>fanPose(i));
+let lastT=performance.now();
+const revealTargets=[...document.querySelectorAll('#process .w'),
+                     document.querySelector('.psub'),
+                     document.getElementById('viewall')];
+
+/* sky video lazy start */
+let videoStarted=false;
+function tryPlayVideo(){
+  if(REDUCED) return;
+  /* respect Save-Data: keep the still plate, skip the heavy mp4 */
+  const conn=navigator.connection||navigator.webkitConnection;
+  if(conn && conn.saveData){ return; }
+  if(!videoStarted){
+    skyvideo.playbackRate=0.6;
+    const pr=skyvideo.play();
+    if(pr&&pr.catch) pr.catch(()=>{});
+    videoStarted=true;
+  }
+  skyvideo.playbackRate=0.6;
+}
+
+/* ------------------------------- RENDER ---------------------------------- */
+function render(now){
+  const dt=Math.min(64, now-lastT); lastT=now;
+
+  smoothScroll += (targetScroll-smoothScroll)*CHASE;
+  if(Math.abs(targetScroll-smoothScroll)<0.3) smoothScroll=targetScroll;
+  const sy=REDUCED?scrollY:smoothScroll;
+
+  const storyEl=document.getElementById('story');
+  const manEl  =document.getElementById('manifesto');
+  const storyMax=Math.max(1, storyEl.offsetHeight-H);
+  const pStory=clamp((sy-storyEl.offsetTop)/storyMax,0,1);
+  const manMax=Math.max(1, manEl.offsetHeight-H);
+  const pMan=clamp((sy-manEl.offsetTop)/manMax,0,1);
+
+  /* HERO fade */
+  const heroFade=eo(seg(pStory,0,0.055));
+  hero.style.opacity=(1-heroFade);
+  hero.style.transform='translateY('+(-heroFade*H*0.18)+'px)';
+
+  /* PROCESS appear / disappear + staged word reveal */
+  const procIn =eo(seg(pStory,0.15,0.22));
+  const procOut=eo(seg(pStory,0.55,0.61));
+  process.style.opacity=procIn*(1-procOut);
+  process.style.transform='translateY('+((1-procIn)*26 + procOut*-20)+'px)';
+  const procReveal=eo(seg(pStory,0.15,0.34));
+  const rN=revealTargets.length;
+  revealTargets.forEach((el,k)=>{ el.classList.toggle('show', procReveal*rN > k+0.3); });
+  chip.classList.toggle('show', procReveal*rN > 2.3);
+
+  /* CARDS inertial toward composite pose */
+  for(let i=0;i<12;i++){
+    const tgt=targetPose(i,pStory);
+    const io =introDone?0:introOffsetY(i,now);
+    const iop=introDone?1:introOffsetOp(i,now);
+    const c=cur[i];
+    if(REDUCED){
+      for(let k=0;k<5;k++) c[k]=tgt[k];
+    }else{
+      const w=0.055+(i%4)*0.008;
+      const k=1-Math.pow(1-w, dt/16.67);
+      for(let m=0;m<5;m++) c[m]=lerp(c[m], tgt[m], k);
+    }
+    const el=cardEls[i];
+    el.style.transform='translate('+(c[0]-cwPx/2)+'px,'+(c[1]-chPx/2+io)+'px) rotate('+c[2]+'deg) scale('+c[3]+')';
+    el.style.opacity=(c[4]*iop);
+  }
+
+  /* SKY grow (gated after the wheel turn) + video */
+  const skyGrow=eo(seg(pStory,0.60,0.72));
+  sky.style.clipPath='circle('+(skyGrow*120)+'% at 50% 50%)';
+  if(skyGrow>0.02) tryPlayVideo();
+
+  /* over-sky labels */
+  const swOp=eo(seg(pStory,0.70,0.80))*(1-eo(seg(pStory,0.90,0.97)));
+  skwTL.style.opacity=swOp; skwBR.style.opacity=swOp;
+
+  /* CAMERA yaw/bob then lens zoom */
+  const camIn =eo(seg(pStory,0.62,0.72));
+  const camMove=seg(pStory,0.72,0.88);
+  const lens  =eo(seg(pStory,0.88,1.0));
+  const yaw=Math.sin(camMove*Math.PI*2)*14;
+  const bob=Math.sin(now*0.0016)*(camIn*18);
+  const camScale=(0.7+0.3*camIn) + lens*9.5;
+  cam.style.transform='translate(-50%,-50%) translateY('+bob+'px) perspective(900px) rotateY('+yaw+'deg) scale('+camScale+')';
+  cam.style.opacity=camIn*(1-eo(seg(pStory,0.965,1.0)));
+
+  /* BLACKOUT */
+  blackout.style.opacity=eo(seg(pStory,0.93,1.0));
+
+  /* NAV dark state over sky + manifesto */
+  const inManifesto=(sy>=manEl.offsetTop-1);
+  nav.classList.toggle('dark', (pStory>0.985) || inManifesto || (skyGrow>0.5 && pStory<0.985));
+
+  /* MANIFESTO horizontal track + token reveal */
+  if(!REDUCED){
+    const dist=Math.max(1, mtrack.scrollWidth-W);
+    mtrack.style.transform='translateY(-50%) translateX('+(-pMan*dist)+'px)';
+    for(let i=0;i<manTokEls.length;i++){
+      const el=manTokEls[i];
+      const cx=el.offsetLeft - pMan*dist + el.offsetWidth/2;
+      if(cx < W*0.92) el.classList.add('show');
+    }
+  }
+
+  requestAnimationFrame(render);
+}
+
+/* --------------------------------- BOOT ---------------------------------- */
+function boot(){
+  setVars();
+  if(REDUCED){
+    document.body.classList.add('reduced');
+    skyvideo.removeAttribute('src');
+  }
+  runIntro();
+  requestAnimationFrame((t)=>{ lastT=t; render(t); });
+}
+addEventListener('resize', ()=>{ setVars(); }, {passive:true});
+if(reducedMQ.addEventListener) reducedMQ.addEventListener('change', e=>{ REDUCED=e.matches; location.reload(); });
+
+if(document.readyState==='complete' || document.readyState==='interactive') boot();
+else addEventListener('DOMContentLoaded', boot);
+</script>
+</body>
+</html>

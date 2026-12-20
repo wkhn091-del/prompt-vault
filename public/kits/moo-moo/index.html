@@ -1,0 +1,1935 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Moo-Moo Oat Milk</title>
+  <link rel="icon" href="data:,">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Inter+Tight:wght@300;400;500&display=swap">
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --ink: #1E2A3A;
+      --cream: #F7FAFF;
+      --c1: #FD855C;
+      --c2: #5B93BA;
+      --c3: #E0607A;
+      --c4: #F4B6CF;
+      --c5: #82C4EC;
+      --c6: #F6D867;
+      --gut: clamp(16px, 2.1vw, 40px);
+
+      --hero: #FBE3A0;
+      --deep: #5B93BA;
+      --pill: #1E2A3A;
+      --sh: #0e1622;
+    }
+
+    body[data-flavour="0"] {
+      --hero: #FBE3A0;
+      --deep: #5B93BA;
+      --pill: #1E2A3A;
+      --sh: #0e1622;
+    }
+    body[data-flavour="1"] {
+      --hero: #FBD3B8;
+      --deep: #F07A4F;
+      --pill: #E8693E;
+      --sh: #1E2A3A;
+    }
+    body[data-flavour="2"] {
+      --hero: #D9B49A;
+      --deep: #8A5A44;
+      --pill: #6B4330;
+      --sh: #1E2A3A;
+    }
+    body[data-flavour="3"] {
+      --hero: #BFDDF2;
+      --deep: #2E5E86;
+      --pill: #2E5E86;
+      --sh: #1E2A3A;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter Tight', sans-serif;
+      color: var(--ink);
+      background: var(--cream);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body.locked {
+      overflow: hidden;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .c1 { color: var(--c1); }
+    .c2 { color: var(--c2); }
+    .c3 { color: var(--c3); }
+    .c4 { color: var(--c4); }
+    .c5 { color: var(--c5); }
+    .c6 { color: var(--c6); }
+    .ink { color: var(--ink); }
+
+    #intro {
+      position: fixed;
+      inset: 0;
+      z-index: 9;
+      background: var(--cream);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .rainbowDebut {
+      font-weight: 300;
+      font-size: clamp(58px, 11.6vw, 224px);
+      line-height: .9;
+      letter-spacing: -.035em;
+      text-transform: uppercase;
+      text-align: center;
+      user-select: none;
+      position: relative;
+      z-index: 2;
+    }
+
+    .rainbowDebut .line {
+      display: block;
+      white-space: nowrap;
+    }
+
+    .rainbowDebut .lettre {
+      display: inline-block;
+      transform: scale(.8);
+      color: var(--cream);
+    }
+    .rainbowDebut .lettre.c1 { color: var(--c1); }
+    .rainbowDebut .lettre.c2 { color: var(--c2); }
+    .rainbowDebut .lettre.c3 { color: var(--c3); }
+    .rainbowDebut .lettre.c4 { color: var(--c4); }
+    .rainbowDebut .lettre.c5 { color: var(--c5); }
+    .rainbowDebut .lettre.c6 { color: var(--c6); }
+    .rainbowDebut .lettre.ink { color: var(--ink); }
+
+    .sideTags {
+      position: absolute;
+      top: 54%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 2 * var(--gut));
+      display: flex;
+      justify-content: space-between;
+      font-size: clamp(14px, 1.3vw, 25px);
+      font-weight: 400;
+      text-transform: uppercase;
+      letter-spacing: .02em;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .sideTags span {
+      padding: 0 6vw;
+      visibility: hidden;
+      opacity: 0;
+      transform: translateY(100%);
+    }
+
+    .innerEtoiles {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .innerEtoiles .etoile {
+      position: absolute;
+      width: clamp(16px, 1.6vw, 30px);
+      height: clamp(16px, 1.6vw, 30px);
+      opacity: 0;
+      transform: translate(-50%, -50%);
+    }
+
+    .innerEtoiles .etoile svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    #wipe {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    #wipe .blob {
+      position: absolute;
+      border-radius: 50%;
+      background: var(--hero);
+      transform: translate(-50%, -50%) scale(0);
+    }
+
+    .header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 8;
+      pointer-events: none;
+    }
+
+    .header .gauche {
+      position: absolute;
+      left: var(--gut);
+      top: clamp(22px, 2.4vw, 46px);
+      font-family: 'Baloo 2', cursive, sans-serif;
+      font-weight: 800;
+      font-size: clamp(30px, 3.1vw, 60px);
+      line-height: 1;
+      color: var(--ink);
+      text-decoration: none;
+      pointer-events: auto;
+      user-select: none;
+    }
+
+    .header .droite {
+      position: absolute;
+      right: var(--gut);
+      top: var(--gut);
+      display: flex;
+      gap: 10px;
+      pointer-events: auto;
+    }
+
+    .header .droite a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #fff;
+      color: var(--ink);
+      text-decoration: none;
+      border-radius: 2em;
+      height: clamp(44px, 3.3vw, 63px);
+      padding: 0 1.25em;
+      font-size: clamp(15px, 1.1vw, 21px);
+      font-weight: 400;
+      white-space: nowrap;
+      transition: transform .3s cubic-bezier(.65, 0, .09, 1.38);
+    }
+
+    .header .droite a:hover {
+      transform: translateY(-2px);
+    }
+
+    .homeFond {
+      background-color: var(--hero);
+      transition: background-color .3s .3s;
+      /* visible: clip was cropping the fixed WebGL carton + straw in iframes */
+      overflow: visible;
+      position: relative;
+    }
+
+    .part1 {
+      height: 400vh;
+      position: relative;
+    }
+
+    .wheel.lotties {
+      position: fixed;
+      top: 0;
+      left: calc(50% - 320vw);
+      width: 640vw;
+      height: 640vw;
+      border-radius: 50%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .step {
+      position: absolute;
+      inset: 0;
+    }
+
+    .stepChild {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+    }
+
+    .half {
+      flex: 0 0 50%;
+      height: 100%;
+      position: relative;
+    }
+
+    .half.g {
+      transform-origin: 0 100%;
+    }
+
+    .half.d {
+      transform-origin: 100% 100%;
+    }
+
+    .introG, .introD {
+      position: absolute;
+      inset: 0;
+    }
+    .introG { transform-origin: 0 100%; }
+    .introD { transform-origin: 100% 100%; }
+
+    .art {
+      position: absolute;
+      inset: 0;
+      background-repeat: no-repeat;
+      background-size: max(100vw, 150vh) auto;
+    }
+
+    .half.g .art {
+      background-position: 0 100%;
+      transform-origin: 0 100%;
+    }
+
+    .half.d .art {
+      background-position: 100% 100%;
+      transform-origin: 100% 100%;
+    }
+
+    @keyframes swayG {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      50% { transform: rotate(1.6deg) scale(1.015); }
+    }
+
+    @keyframes swayD {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      50% { transform: rotate(-1.6deg) scale(1.015); }
+    }
+
+    .step.playing .half.g .art {
+      animation: swayG 4.2s ease-in-out infinite;
+    }
+
+    .step.playing .half.d .art {
+      animation: swayD 4.6s ease-in-out infinite;
+    }
+
+    .mainCanvas {
+      position: fixed;
+      left: 50%;
+      bottom: 0;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .canvasBox {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .canvasBox canvas {
+      display: block;
+    }
+
+    .bulles {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: visible;
+    }
+
+    .bulles circle {
+      fill: none;
+      stroke: var(--ink);
+      stroke-width: 1.6;
+      opacity: 0;
+    }
+
+    .sliderNav {
+      position: fixed;
+      inset: 0;
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .arrows {
+      position: absolute;
+      right: var(--gut);
+      top: calc(var(--gut) + clamp(70px, 6.6vw, 120px));
+      display: flex;
+      flex-direction: column;
+      gap: clamp(12px, 1.1vw, 20px);
+      pointer-events: auto;
+    }
+
+    .btnRond {
+      width: clamp(55px, 4.96vw, 95px);
+      height: clamp(55px, 4.96vw, 95px);
+      border-radius: 50%;
+      background: #fff;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform .35s cubic-bezier(.65, 0, .09, 1.38);
+    }
+
+    .btnRond:hover {
+      transform: scale(1.08);
+    }
+
+    .btnRond svg {
+      width: 30%;
+      height: 30%;
+      display: block;
+    }
+
+    .pillWrap {
+      position: absolute;
+      left: 50%;
+      bottom: clamp(20px, 3.3vh, 30px);
+      pointer-events: auto;
+    }
+
+    a.btnOmbre {
+      font-size: clamp(17px, 1.62vw, 31px);
+      line-height: 2.4;
+      white-space: nowrap;
+      text-decoration: none;
+      display: inline-block;
+      position: relative;
+      cursor: pointer;
+    }
+
+    a.btnOmbre::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 2em;
+      background: var(--sh);
+      transform: translateY(.15em);
+      z-index: -1;
+      transition: background-color .3s;
+    }
+
+    .pillFace {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--pill);
+      color: #fff;
+      border: 1px solid #0e1622;
+      border-radius: 2em;
+      padding: 0 1.3em;
+      transition: transform .1s;
+    }
+
+    a.btnOmbre:hover .pillFace {
+      transform: translateY(.15em);
+    }
+
+    .pillGhost {
+      visibility: hidden;
+    }
+
+    .pillLabel {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    .sectionCercle {
+      height: 100vh;
+      overflow: hidden;
+      position: relative;
+      z-index: 2;
+    }
+
+    .sectionCercle::before {
+      content: '';
+      position: absolute;
+      top: calc(6vw + 30px);
+      left: 0;
+      width: 100%;
+      height: calc(100% - 6vw - 30px);
+      background: var(--cream);
+    }
+
+    .arc {
+      position: absolute;
+      top: 30px;
+      left: 0;
+      width: 100%;
+      height: calc(6vw + 1px);
+      transform-origin: 0 100%;
+      display: block;
+    }
+
+    .ring.innerCercleCartes {
+      position: absolute;
+      top: 0;
+      left: calc(50% - 320vw);
+      width: 640vw;
+      height: 640vw;
+      border-radius: 50%;
+    }
+
+    .cercle {
+      position: absolute;
+      inset: 0;
+    }
+
+    .etape {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .etapeText {
+      flex-direction: column;
+      padding-bottom: 22vh;
+      text-align: center;
+    }
+
+    .etapeText h2 {
+      margin: 0;
+      text-transform: uppercase;
+      font-weight: 300;
+      font-size: clamp(32px, 5.62vw, 108px);
+      line-height: .98;
+      letter-spacing: -.02em;
+    }
+
+    .etapeText p {
+      margin: 44px 0 0;
+      font-size: clamp(16px, 1.45vw, 28px);
+      font-weight: 300;
+    }
+
+    .etapeBenefice {
+      padding-bottom: 16vh;
+    }
+
+    .data {
+      width: max(336px, 23vw);
+      text-align: center;
+    }
+
+    .data .haut {
+      background: var(--deep);
+      color: #fff;
+      text-transform: uppercase;
+      font-weight: 300;
+      font-size: clamp(18px, 1.62vw, 31px);
+      line-height: 2.8;
+      border-radius: .75em;
+      transition: background-color .3s;
+    }
+
+    .data .bas {
+      background: #fff;
+      aspect-ratio: .95;
+      border-radius: .9em;
+      margin-top: 4px;
+      position: relative;
+    }
+
+    .data .bas p {
+      margin: 0;
+      padding: 24px 13% 0;
+      font-size: clamp(15px, 1.15vw, 22px);
+      line-height: 1.3;
+      font-weight: 400;
+    }
+
+    .data .ico {
+      position: absolute;
+      left: 50%;
+      top: 60%;
+      transform: translate(-50%, -50%);
+      width: min(12vw, 200px);
+      height: min(12vw, 200px);
+      display: block;
+    }
+
+    .data .ico .deepFill {
+      fill: var(--deep);
+      transition: fill .3s;
+    }
+
+    .data .ico .deepStroke {
+      stroke: var(--deep);
+      transition: stroke .3s;
+    }
+
+    @keyframes bob {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-8%) rotate(6deg); }
+    }
+
+    @keyframes wig {
+      0%, 100% { transform: rotate(-7deg); }
+      50% { transform: rotate(7deg); }
+    }
+
+    @keyframes steam {
+      0% { transform: translateY(10%); opacity: 0; }
+      40% { opacity: 1; }
+      100% { transform: translateY(-25%); opacity: 0; }
+    }
+
+    .sectionCercle.inView .grain {
+      animation: bob 2.4s ease-in-out infinite;
+    }
+    .sectionCercle.inView .grain.g1 { animation-delay: 0s; }
+    .sectionCercle.inView .grain.g2 { animation-delay: .3s; }
+    .sectionCercle.inView .grain.g3 { animation-delay: .6s; }
+
+    .sectionCercle.inView .wig {
+      animation: wig 3s ease-in-out infinite;
+    }
+
+    .sectionCercle.inView .steam {
+      animation: steam 2.2s ease-in-out infinite;
+    }
+    .sectionCercle.inView .steam.s2 {
+      animation-delay: .5s;
+    }
+
+    .etapeSpe {
+      flex-direction: column;
+      padding-bottom: 42vh;
+      position: relative;
+    }
+
+    .etapeSpe .rainbowFinal {
+      font-weight: 300;
+      font-size: clamp(54px, 10.4vw, 200px);
+      line-height: .9;
+      text-align: center;
+      text-transform: uppercase;
+      margin: 0;
+    }
+
+    .etapeSpe .rainbowFinal .line {
+      display: block;
+    }
+
+    .allBulles {
+      position: absolute;
+      left: 1vw;
+      top: 52%;
+      width: 98vw;
+      height: 60vh;
+      pointer-events: none;
+      overflow: visible;
+    }
+
+    .allBulles circle {
+      fill: none;
+      stroke: var(--ink);
+      stroke-width: 1.5;
+    }
+
+    @media (max-width: 600px) {
+      .part1 {
+        height: 100vh;
+        overflow: hidden;
+      }
+
+      .wheel.lotties,
+      .mainCanvas,
+      .sliderNav {
+        position: absolute;
+      }
+
+      .arrows {
+        top: auto;
+        bottom: calc(clamp(20px, 3.3vh, 30px) + 74px);
+      }
+
+      .header .droite {
+        top: 22px;
+      }
+
+      .header .droite a {
+        height: 40px;
+        font-size: 14px;
+      }
+
+      .sectionCercle {
+        height: auto;
+        overflow: visible;
+      }
+
+      .sectionCercle::before {
+        top: calc(6vw + 30px);
+        height: calc(100% - 6vw - 30px);
+      }
+
+      .arc {
+        transform: scaleY(1) !important;
+      }
+
+      .ring.innerCercleCartes {
+        position: relative;
+        top: auto;
+        left: auto;
+        width: 100%;
+        height: auto;
+        border-radius: 0;
+      }
+
+      .cercle {
+        position: relative;
+        inset: auto;
+        transform: none !important;
+      }
+
+      .etape {
+        position: relative;
+        top: auto;
+        left: auto;
+        transform: none !important;
+        width: 100%;
+        height: auto;
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+
+      .etapeText {
+        padding: 110px 16px 40px;
+      }
+
+      .etapeBenefice {
+        padding: 20px 16px;
+      }
+
+      .etapeBenefice .data {
+        width: 100%;
+        max-width: 340px;
+      }
+
+      .etapeBenefice .ico {
+        width: 120px;
+        height: 120px;
+      }
+
+      .etapeSpe {
+        padding: 80px 16px 40px;
+      }
+
+      .allBulles {
+        display: none;
+      }
+    }
+
+    @media (max-width: 600px) and (orientation: portrait) {
+      .art {
+        background-size: auto 62vh;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .step.playing .half.g .art,
+      .step.playing .half.d .art,
+      .sectionCercle.inView .grain,
+      .sectionCercle.inView .wig,
+      .sectionCercle.inView .steam {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="locked" data-flavour="0">
+  <h1 class="sr-only">Moo-Moo oat milk</h1>
+
+  <div id="intro" aria-hidden="true">
+    <div class="rainbow rainbowDebut">
+      <span class="line">Poured</span>
+      <span class="line">from oat</span>
+      <span class="line">fields</span>
+    </div>
+    <div class="sideTags">
+      <span>OAT</span>
+      <span>MILK</span>
+    </div>
+    <div class="innerEtoiles"></div>
+  </div>
+
+  <div id="wipe" aria-hidden="true"></div>
+
+  <header class="header">
+    <a href="#top" class="gauche">MOO-MOO</a>
+    <nav class="droite" aria-label="Primary">
+      <a href="#top">Flavours</a>
+      <a href="#story">Our oats</a>
+    </nav>
+  </header>
+
+  <main class="homeFond" id="top">
+    <section class="part1" aria-label="Flavour showcase">
+      <div class="wheel lotties"></div>
+
+      <div class="mainCanvas">
+        <div class="canvasBox">
+          <svg class="bulles" aria-hidden="true"></svg>
+        </div>
+      </div>
+
+      <div class="sliderNav">
+        <div class="arrows">
+          <button type="button" class="btnRond heroNext" aria-label="Next flavour">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#1E2A3A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 12h15M13 6l6 6-6 6"/>
+            </svg>
+          </button>
+          <button type="button" class="btnRond heroPrev" aria-label="Previous flavour">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#1E2A3A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 12H5M11 6l-6 6 6 6"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="pillWrap">
+          <a href="#story" class="btnOmbre">
+            <span class="pillFace">
+              <span class="pillGhost">Oat Original</span>
+              <span class="pillLabel">Oat Original</span>
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="sectionCercle" id="story" aria-label="Our oats story">
+      <svg class="arc" viewBox="0 0 1440 87" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 87 C 360 -29 1080 -29 1440 87 Z" fill="#F7FAFF"/>
+      </svg>
+
+      <div class="ring innerCercleCartes">
+        <div class="cercle" style="transform: rotate(0deg);">
+          <div class="etape etapeText">
+            <h2>Moo-Moo? Oat milk?<br>What is all the fuss?</h2>
+            <p>(creamy, no cows involved)</p>
+          </div>
+        </div>
+
+        <div class="cercle" style="transform: rotate(25deg);">
+          <div class="etape etapeBenefice">
+            <div class="data">
+              <div class="haut">Whole oats</div>
+              <div class="bas">
+                <p>Gluten free oats, creamy and never chalky.</p>
+                <svg class="ico" viewBox="0 0 200 200" aria-hidden="true">
+                  <g class="grain g1" style="transform-origin: 70px 110px;">
+                    <ellipse cx="70" cy="110" rx="26" ry="52" transform="rotate(-22 70 110)" class="deepFill"/>
+                    <line x1="70" y1="70" x2="70" y2="150" transform="rotate(-22 70 110)" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+                  </g>
+                  <g class="grain g2" style="transform-origin: 128px 70px;">
+                    <ellipse cx="128" cy="70" rx="26" ry="52" transform="rotate(18 128 70)" class="deepFill"/>
+                    <line x1="128" y1="30" x2="128" y2="110" transform="rotate(18 128 70)" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+                  </g>
+                  <g class="grain g3" style="transform-origin: 138px 150px;">
+                    <ellipse cx="138" cy="150" rx="22" ry="44" transform="rotate(64 138 150)" class="deepFill"/>
+                    <line x1="138" y1="116" x2="138" y2="184" transform="rotate(64 138 150)" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+                  </g>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cercle" style="transform: rotate(50deg);">
+          <div class="etape etapeBenefice">
+            <div class="data">
+              <div class="haut">No added sugar</div>
+              <div class="bas">
+                <p>Naturally sweet from the oats. Nothing sneaky.</p>
+                <svg class="ico" viewBox="0 0 200 200" aria-hidden="true">
+                  <g class="wig" style="transform-origin: 100px 100px;">
+                    <rect x="52" y="52" width="96" height="96" rx="18" fill="none" class="deepStroke" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M78 104 l16 16 30-36" fill="none" class="deepStroke" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                  </g>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cercle" style="transform: rotate(75deg);">
+          <div class="etape etapeBenefice">
+            <div class="data">
+              <div class="haut">Plant powered</div>
+              <div class="bas">
+                <p>Made from plants, tastes like a sunny morning.</p>
+                <svg class="ico" viewBox="0 0 200 200" aria-hidden="true">
+                  <g class="wig" style="transform-origin: 100px 100px;">
+                    <path d="M100 172 C40 140 36 70 100 22 C164 70 160 140 100 172Z" class="deepFill"/>
+                    <path d="M100 160 V52 M100 108 L74 84 M100 132 L128 104" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+                  </g>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cercle" style="transform: rotate(100deg);">
+          <div class="etape etapeBenefice">
+            <div class="data">
+              <div class="haut">Foams like a dream</div>
+              <div class="bas">
+                <p>Steams silky and glossy for lattes at home.</p>
+                <svg class="ico" viewBox="0 0 200 200" aria-hidden="true">
+                  <path d="M42 84 h116 v28 a58 58 0 0 1 -116 0z" class="deepFill"/>
+                  <path d="M158 96 h10 a18 18 0 0 1 0 36 h-14" fill="none" class="deepStroke" stroke-width="8" stroke-linecap="round"/>
+                  <path d="M84 104 c0 -10 16 -10 16 0 c0 -10 16 -10 16 0 c0 12 -16 20 -16 20 c0 0 -16 -8 -16 -20z" fill="#fff"/>
+                  <path class="steam s1 deepStroke" d="M80 66 q-10 -14 0 -28 q10 -14 0 -28" fill="none" stroke-width="5" stroke-linecap="round"/>
+                  <path class="steam s2 deepStroke" d="M112 66 q-10 -14 0 -28 q10 -14 0 -28" fill="none" stroke-width="5" stroke-linecap="round"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cercle" style="transform: rotate(130deg);">
+          <div class="etape etapeSpe">
+            <div class="rainbowFinal">
+              <span class="line">OAT SO</span>
+              <span class="line">GOOD.</span>
+            </div>
+            <svg class="allBulles" viewBox="0 0 1400 600" preserveAspectRatio="none" aria-hidden="true">
+              <circle cx="120" cy="140" r="22"/>
+              <circle cx="260" cy="420" r="10"/>
+              <circle cx="400" cy="90" r="14"/>
+              <circle cx="540" cy="500" r="26"/>
+              <circle cx="700" cy="200" r="9"/>
+              <circle cx="860" cy="460" r="18"/>
+              <circle cx="980" cy="110" r="12"/>
+              <circle cx="1120" cy="380" r="24"/>
+              <circle cx="1260" cy="180" r="10"/>
+              <circle cx="1330" cy="520" r="16"/>
+              <circle cx="620" cy="330" r="7"/>
+              <circle cx="200" cy="300" r="13"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+    gsap.registerPlugin(ScrollTrigger);
+
+    if ('scrollRestoration' in history) {
+      history.scrollRestoration = 'manual';
+    }
+    window.scrollTo(0, 0);
+
+    const W = window.innerWidth;
+    const H = window.innerHeight;
+    const isMobile = W <= 600;
+    const isTouch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const mod = (n, m) => ((n % m) + m) % m;
+
+    const initW = W;
+    window.addEventListener('resize', () => {
+      if (Math.abs(window.innerWidth - initW) > 80) {
+        location.reload();
+      }
+    });
+
+    const proxyUrl = (url, w) =>
+      `https://images.higgs.ai/?default=1&output=webp&url=${encodeURIComponent(url)}&w=${w}&q=90`;
+
+    const LABEL_SHEET_URL = 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261128_094739_47ee9cf8-fcc4-402d-8c88-3b54d8974f45.png';
+
+    const FLAVOURS = [
+      {
+        name: 'Oat Original',
+        band: '#FBE3A0',
+        art: 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261128_094750_a84bfc6b-f01b-410a-85f8-3c966c625801.png'
+      },
+      {
+        name: 'Vanilla',
+        band: '#FBD3B8',
+        art: 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261128_094754_2e6ec8e3-d94e-4b77-bd4d-61281f161d52.png'
+      },
+      {
+        name: 'Chocolate',
+        band: '#D9B49A',
+        art: 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261128_094759_82cf29f3-9ae8-48cb-9d17-e69dba82eb0d.png'
+      },
+      {
+        name: 'Barista',
+        band: '#BFDDF2',
+        art: 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261128_094802_a4a8a4cd-fe3a-45f3-8aaa-7923dd61e3d8.png'
+      }
+    ];
+
+    const wheelEl = document.querySelector('.wheel.lotties');
+    const stepEls = [];
+    for (let i = 0; i < 8; i++) {
+      const f = i % 4;
+      const artSrc = proxyUrl(FLAVOURS[f].art, 2048);
+      const step = document.createElement('div');
+      step.className = 'step';
+      step.style.transform = `rotate(${45 * i}deg)`;
+
+      const stepChild = document.createElement('div');
+      stepChild.className = 'stepChild';
+
+      const halfG = document.createElement('div');
+      halfG.className = 'half g';
+      const artG = document.createElement('div');
+      artG.className = 'art';
+      artG.style.backgroundImage = `url("${artSrc}")`;
+
+      const halfD = document.createElement('div');
+      halfD.className = 'half d';
+      const artD = document.createElement('div');
+      artD.className = 'art';
+      artD.style.backgroundImage = `url("${artSrc}")`;
+
+      if (i === 0) {
+        const introG = document.createElement('div');
+        introG.className = 'introG';
+        introG.appendChild(artG);
+        halfG.appendChild(introG);
+
+        const introD = document.createElement('div');
+        introD.className = 'introD';
+        introD.appendChild(artD);
+        halfD.appendChild(introD);
+      } else {
+        halfG.appendChild(artG);
+        halfD.appendChild(artD);
+      }
+
+      stepChild.appendChild(halfG);
+      stepChild.appendChild(halfD);
+      step.appendChild(stepChild);
+      wheelEl.appendChild(step);
+      stepEls.push(step);
+    }
+
+    const introEl = document.getElementById('intro');
+    const introLines = introEl.querySelectorAll('.rainbowDebut .line');
+    const introLetters = [];
+    introLines.forEach((line) => {
+      const text = line.textContent;
+      line.textContent = '';
+      for (const ch of text) {
+        const span = document.createElement('span');
+        span.className = 'lettre';
+        span.textContent = ch === ' ' ? '\u00A0' : ch;
+        line.appendChild(span);
+        introLetters.push(span);
+      }
+    });
+
+    const etoilesEl = introEl.querySelector('.innerEtoiles');
+    const starSvg = '<svg viewBox="0 0 40 40"><path d="M20 0 C22 14 26 18 40 20 C26 22 22 26 20 40 C18 26 14 22 0 20 C14 18 18 14 20 0Z" fill="#1E2A3A"/></svg>';
+    const bubbleSvg = '<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="none" stroke="#1E2A3A" stroke-width="2.4"/></svg>';
+    const sparkleEls = [];
+    for (let k = 0; k < 12; k++) {
+      const el = document.createElement('div');
+      el.className = 'etoile';
+      el.style.left = `${10 + Math.random() * 80}%`;
+      el.style.top = `${10 + Math.random() * 80}%`;
+      el.innerHTML = k % 3 === 0 ? starSvg : bubbleSvg;
+      etoilesEl.appendChild(el);
+      sparkleEls.push(el);
+    }
+
+    const wipeEl = document.getElementById('wipe');
+    const diag = Math.hypot(W, H);
+    const WIPE_BLOBS = [
+      [0.5, 1.05, 1.1], [0.15, 1, 0.55], [0.85, 1.02, 0.6],
+      [0.32, 0.78, 0.45], [0.7, 0.8, 0.5], [0.05, 0.6, 0.4],
+      [0.95, 0.55, 0.42], [0.5, 0.5, 0.9], [0.25, 0.3, 0.5],
+      [0.78, 0.25, 0.55], [0.5, 0.05, 0.7]
+    ];
+    const wipeBlobEls = WIPE_BLOBS.map(([bx, by, bs]) => {
+      const b = document.createElement('div');
+      b.className = 'blob';
+      const d = diag * bs;
+      b.style.width = `${d}px`;
+      b.style.height = `${d}px`;
+      b.style.left = `${bx * 100}%`;
+      b.style.top = `${by * 100}%`;
+      wipeEl.appendChild(b);
+      return b;
+    });
+
+    const rainbowFinalEl = document.querySelector('.rainbowFinal');
+    let colorIdx = 0;
+    rainbowFinalEl.querySelectorAll('.line').forEach((line) => {
+      const txt = line.textContent;
+      line.textContent = '';
+      for (const ch of txt) {
+        if (ch === ' ') {
+          line.appendChild(document.createTextNode(' '));
+        } else {
+          const sp = document.createElement('span');
+          sp.className = `c${(colorIdx % 6) + 1}`;
+          sp.textContent = ch;
+          line.appendChild(sp);
+          colorIdx++;
+        }
+      }
+    });
+
+    const size = W >= 650 ? Math.min(900, Math.max(650, W / 2)) : 0.9 * W;
+    const margin = (H - size) / 2;
+
+    const canvasBox = document.querySelector('.canvasBox');
+    canvasBox.style.width = `${size}px`;
+    canvasBox.style.height = `${size}px`;
+
+    const bullesSvg = canvasBox.querySelector('.bulles');
+    bullesSvg.setAttribute('viewBox', `0 0 ${size} ${size}`);
+    const openingCircles = [];
+    for (let k = 0; k < 9; k++) {
+      const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      c.setAttribute('r', String(4 + Math.random() * 10));
+      c.setAttribute('cx', String(size / 2));
+      c.setAttribute('cy', String(size / 2));
+      bullesSvg.appendChild(c);
+      openingCircles.push(c);
+    }
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setSize(size, size);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1;
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    canvasBox.prepend(renderer.domElement);
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(40, 1, 1, 200);
+    camera.position.z = W < 650 ? 70 : 84;
+    if (W < 650) camera.position.y = 0.6;
+
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+    scene.add(new THREE.AmbientLight(0xffffff, 0.45));
+    const dirLight = new THREE.DirectionalLight(0xffffff, 0.6);
+    dirLight.position.set(-30, 40, 60);
+    scene.add(dirLight);
+
+    const group = new THREE.Group();
+    const groupMouse = new THREE.Group();
+    const carton = new THREE.Group();
+    scene.add(group);
+    group.add(groupMouse);
+    groupMouse.add(carton);
+
+    const maxAniso = renderer.capabilities.getMaxAnisotropy();
+
+    const paperMat = new THREE.MeshStandardMaterial({
+      color: 0xf6f8fb,
+      roughness: 0.62,
+      metalness: 0,
+      envMapIntensity: 0.9
+    });
+
+    const labelTex = [];
+    const loader = new THREE.TextureLoader();
+    loader.setCrossOrigin('anonymous');
+    const rx = 0.25 * (14 / 34) / (960 / 2160);
+    const baseLabelTex = loader.load(proxyUrl(LABEL_SHEET_URL, 3840), () => {
+      labelTex.forEach((t) => { t.needsUpdate = true; });
+    });
+    baseLabelTex.colorSpace = THREE.SRGBColorSpace;
+    baseLabelTex.anisotropy = maxAniso;
+
+    for (let i = 0; i < 4; i++) {
+      const t = i === 0 ? baseLabelTex : baseLabelTex.clone();
+      t.colorSpace = THREE.SRGBColorSpace;
+      t.anisotropy = maxAniso;
+      t.repeat.set(rx, 0.94);
+      t.offset.set(i * 0.25 + (0.25 - rx) / 2, 0);
+      labelTex.push(t);
+    }
+
+    const labelMat = new THREE.MeshStandardMaterial({
+      map: labelTex[0],
+      roughness: 0.62,
+      metalness: 0,
+      envMapIntensity: 0.9
+    });
+
+    const sideTex = [];
+    function buildSideTexture(bandColor) {
+      const c = document.createElement('canvas');
+      c.width = 256;
+      c.height = 620;
+      const ctx = c.getContext('2d');
+      const draw = () => {
+        ctx.fillStyle = '#f6f8fb';
+        ctx.fillRect(0, 0, 256, 620);
+        ctx.fillStyle = bandColor;
+        ctx.fillRect(0, 620 * 0.358, 256, 620 * 0.079);
+        ctx.fillStyle = '#1E2A3A';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.font = '700 30px "Baloo 2", sans-serif';
+        ctx.fillText('OAT MILK', 128, 620 * 0.41 - 2);
+        ctx.font = '400 20px "Inter Tight", sans-serif';
+        ctx.fillText('Shake well · 1 L', 128, 560);
+      };
+      draw();
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.anisotropy = maxAniso;
+      tex._redraw = () => { draw(); tex.needsUpdate = true; };
+      return tex;
+    }
+
+    for (let i = 0; i < 4; i++) {
+      sideTex.push(buildSideTexture(FLAVOURS[i].band));
+    }
+
+    const sideMat = new THREE.MeshStandardMaterial({
+      map: sideTex[0],
+      roughness: 0.62,
+      metalness: 0,
+      envMapIntensity: 0.9
+    });
+
+    const BW = 14, BH = 34, RH = 6.4;
+    const yb = 13;
+    const yt = yb + RH;
+
+    const bodyGeom = new THREE.BoxGeometry(BW, BH, BW);
+    const bodyMesh = new THREE.Mesh(bodyGeom, [
+      sideMat, sideMat, paperMat, paperMat, labelMat, labelMat
+    ]);
+    bodyMesh.position.y = -4;
+    carton.add(bodyMesh);
+
+    const hw = BW / 2;
+    const roofPositions = new Float32Array([
+      -hw, yb,  hw,   hw, yb,  hw,   hw, yt, 0,
+      -hw, yb,  hw,   hw, yt,  0,   -hw, yt, 0,
+       hw, yb, -hw,  -hw, yb, -hw,  -hw, yt, 0,
+       hw, yb, -hw,  -hw, yt,  0,    hw, yt, 0,
+       hw, yb,  hw,   hw, yb, -hw,   hw, yt, 0,
+      -hw, yb, -hw,  -hw, yb,  hw,  -hw, yt, 0
+    ]);
+    const roofGeom = new THREE.BufferGeometry();
+    roofGeom.setAttribute('position', new THREE.BufferAttribute(roofPositions, 3));
+    roofGeom.computeVertexNormals();
+    const roofMesh = new THREE.Mesh(roofGeom, paperMat);
+    carton.add(roofMesh);
+
+    const finMesh = new THREE.Mesh(new THREE.BoxGeometry(14.2, 2.2, 0.7), paperMat);
+    finMesh.position.y = yt + 1;
+    carton.add(finMesh);
+
+    const slopeNormal = new THREE.Vector3(0, 7, 6.4).normalize();
+    const spoutPos = new THREE.Vector3(0, yb + RH * 0.45, 3.85);
+    const spoutQuat = new THREE.Quaternion().setFromUnitVectors(
+      new THREE.Vector3(0, 1, 0),
+      slopeNormal
+    );
+
+    const capPivot = new THREE.Group();
+    capPivot.position.copy(spoutPos);
+    capPivot.quaternion.copy(spoutQuat);
+    carton.add(capPivot);
+
+    const capMat = new THREE.MeshStandardMaterial({
+      color: 0xf2f4f7,
+      roughness: 0.45,
+      metalness: 0,
+      transparent: true,
+      opacity: 1
+    });
+    const capMesh = new THREE.Mesh(new THREE.CylinderGeometry(2.5, 2.6, 2.4, 40), capMat);
+    capMesh.position.y = 1.2;
+    capPivot.add(capMesh);
+
+    const ringMesh = new THREE.Mesh(new THREE.CylinderGeometry(2.9, 2.9, 0.5, 40), paperMat);
+    ringMesh.position.y = 0.2;
+    capPivot.add(ringMesh);
+
+    // Dark spout well — visible once the cap lifts (reads as a real opening).
+    const holeMat = new THREE.MeshStandardMaterial({
+      color: 0x1a222c,
+      roughness: 0.92,
+      metalness: 0,
+      envMapIntensity: 0.15
+    });
+    const holeMesh = new THREE.Mesh(new THREE.CylinderGeometry(2.15, 2.35, 0.55, 40), holeMat);
+    holeMesh.position.y = -0.05;
+    capPivot.add(holeMesh);
+
+    const strawPivot = new THREE.Group();
+    strawPivot.position.copy(spoutPos);
+    strawPivot.quaternion.copy(spoutQuat);
+    carton.add(strawPivot);
+
+    const strawTilt = new THREE.Group();
+    strawTilt.rotation.z = -0.32;
+    strawTilt.visible = false;
+    strawPivot.add(strawTilt);
+
+    function createStrawTexture() {
+      const c = document.createElement('canvas');
+      c.width = 64;
+      c.height = 512;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, 64, 512);
+      ctx.fillStyle = '#5B93BA';
+      for (let y = -64; y < 576; y += 64) {
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(64, y + 64);
+        ctx.lineTo(64, y + 64 + 24);
+        ctx.lineTo(0, y + 24);
+        ctx.closePath();
+        ctx.fill();
+      }
+      const tex = new THREE.CanvasTexture(c);
+      tex.wrapS = THREE.RepeatWrapping;
+      tex.wrapT = THREE.RepeatWrapping;
+      tex.repeat.set(1, 3);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.anisotropy = maxAniso;
+      return tex;
+    }
+
+    const strawMat = new THREE.MeshStandardMaterial({
+      map: createStrawTexture(),
+      roughness: 0.35,
+      metalness: 0
+    });
+    // Grow from the spout: geometry bottom sits on y=0 so scale.y expands upward.
+    const strawGeo = new THREE.CylinderGeometry(0.62, 0.62, 18, 24);
+    strawGeo.translate(0, 9, 0);
+    const strawMesh = new THREE.Mesh(strawGeo, strawMat);
+    strawTilt.add(strawMesh);
+
+    const open = { p: 0 };
+    function updateOpening() {
+      // Clamp render progress so elastic overshoot doesn't tear the spout.
+      const p = Math.max(0, Math.min(1.12, open.p));
+      const pVis = Math.max(0, Math.min(1, p));
+      capMesh.position.y = 1.2 + 9 * pVis;
+      capMesh.rotation.y = 1.2 * Math.PI * pVis;
+      const op = Math.max(0, Math.min(1, 1 - 1.6 * pVis));
+      capMat.opacity = op;
+      capMesh.visible = op >= 0.01;
+      holeMesh.visible = pVis > 0.08;
+      strawTilt.visible = pVis > 0.02;
+      strawTilt.scale.y = Math.max(0.001, pVis);
+    }
+
+    function swapCartonTextures(idx) {
+      labelMat.map = labelTex[idx];
+      labelMat.needsUpdate = true;
+      sideMat.map = sideTex[idx];
+      sideMat.needsUpdate = true;
+    }
+
+    gsap.ticker.add(() => {
+      updateOpening();
+      renderer.render(scene, camera);
+    });
+
+    let currentSlide = 0;
+    let currentStep = 0;
+    let rotationHome = 0;
+    let switching = false;
+    let storyActive = false;
+    let flyTl = null;
+    let wheelTl = null;
+    let autoplayTimer = null;
+    let lenis = null;
+
+    if (!isTouch && !prefersReduced && typeof Lenis !== 'undefined') {
+      lenis = new Lenis({
+        duration: 1.4,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        // Keep native scrollbar so ScrollTrigger pin + iframe embeds stay in sync.
+        syncTouch: false
+      });
+      window.__mooLenis = lenis;
+      lenis.stop();
+      lenis.on('scroll', ScrollTrigger.update);
+      gsap.ticker.add((time) => {
+        lenis.raf(time * 1000);
+      });
+      gsap.ticker.lagSmoothing(0);
+    }
+
+    function setStrawOpen(openIt) {
+      gsap.killTweensOf(open);
+      if (openIt) {
+        gsap.to(open, { p: 1, duration: 0.7, delay: 0.05, ease: 'elastic.out(1, 0.75)', overwrite: true });
+      } else {
+        gsap.to(open, { p: 0, duration: 0.5, delay: 0.05, ease: 'power4.in', overwrite: true });
+      }
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach((a) => {
+      a.addEventListener('click', (e) => {
+        const href = a.getAttribute('href');
+        const target = href === '#top' ? 0 : document.querySelector(href);
+        if (target !== null) {
+          e.preventDefault();
+          if (lenis) {
+            lenis.scrollTo(target);
+          } else {
+            const top = typeof target === 'number' ? target : target.getBoundingClientRect().top + window.scrollY;
+            window.scrollTo({ top, behavior: prefersReduced ? 'auto' : 'smooth' });
+          }
+        }
+      });
+    });
+
+    let lastScrollY = 0;
+    let wordmarkHidden = false;
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY || document.documentElement.scrollTop;
+      if (y > lastScrollY && y > 40 && !wordmarkHidden) {
+        wordmarkHidden = true;
+        gsap.to('.header .gauche', { y: -100, duration: 0.3, ease: 'power3.in', overwrite: true });
+      } else if (y < lastScrollY && wordmarkHidden) {
+        wordmarkHidden = false;
+        gsap.to('.header .gauche', { y: 0, duration: 0.3, ease: 'power3.out', overwrite: true });
+      }
+      lastScrollY = Math.max(0, y);
+    }, { passive: true });
+
+    if (!isTouch && !prefersReduced) {
+      const qx = gsap.quickTo(groupMouse.position, 'x', { duration: 0.6, ease: 'power3' });
+      const qy = gsap.quickTo(groupMouse.position, 'y', { duration: 0.6, ease: 'power3' });
+      const qry = gsap.quickTo(groupMouse.rotation, 'y', { duration: 0.6, ease: 'power3' });
+      const qrx = gsap.quickTo(groupMouse.rotation, 'x', { duration: 0.6, ease: 'power3' });
+      const qrz = gsap.quickTo(groupMouse.rotation, 'z', { duration: 0.6, ease: 'power3' });
+
+      window.addEventListener('mousemove', (e) => {
+        const nx = e.clientX / W - 0.5;
+        const ny = e.clientY / H - 0.5;
+        qx(2 * nx);
+        qy(-4 * ny);
+        qry(nx / 2);
+        qrx(ny * (Math.PI / 12));
+        qrz(nx / 10);
+      }, { passive: true });
+    }
+
+    function buildFlyOff(stepEl) {
+      if (isMobile || prefersReduced) return;
+      if (flyTl) flyTl.kill();
+      const halfG = stepEl.querySelector('.half.g');
+      const halfD = stepEl.querySelector('.half.d');
+      flyTl = gsap.timeline({
+        scrollTrigger: {
+          trigger: '.part1',
+          start: 'top top',
+          end: 'bottom bottom',
+          scrub: true
+        },
+        defaults: { ease: 'none' }
+      });
+      flyTl.to(halfG, { xPercent: -50, yPercent: -80, rotation: -20 }, 0);
+      flyTl.to(halfD, { xPercent: 50, yPercent: -80, rotation: 20 }, 0);
+    }
+
+    function playBubbles() {
+      if (W <= 768 || prefersReduced) return;
+      scene.updateMatrixWorld(true);
+      const tip = new THREE.Vector3(0, 4, 0);
+      capPivot.updateWorldMatrix(true, false);
+      tip.applyMatrix4(capPivot.matrixWorld);
+      tip.project(camera);
+      const sx = (tip.x * 0.5 + 0.5) * size;
+      const sy = (-tip.y * 0.5 + 0.5) * size;
+
+      openingCircles.forEach((c, k) => {
+        gsap.killTweensOf(c);
+        c.setAttribute('cx', String(sx));
+        c.setAttribute('cy', String(sy));
+        c.setAttribute('r', String(4 + Math.random() * 10));
+        gsap.fromTo(c,
+          { x: 0, y: 0, scale: 0.3, opacity: 0, transformOrigin: 'center' },
+          {
+            x: gsap.utils.random(-80, 80),
+            y: -gsap.utils.random(90, 280),
+            scale: 1,
+            opacity: 1,
+            duration: gsap.utils.random(1.1, 2.0),
+            delay: 0.1 + 0.08 * k,
+            ease: 'power2.out',
+            onComplete: () => {
+              gsap.to(c, { opacity: 0, duration: 0.35 });
+            }
+          }
+        );
+      });
+    }
+
+    function scheduleAutoplay(delayMs) {
+      if (prefersReduced) return;
+      clearTimeout(autoplayTimer);
+      autoplayTimer = setTimeout(() => {
+        if (document.hidden || switching || window.scrollY > 0.15 * H) {
+          scheduleAutoplay(2000);
+          return;
+        }
+        updateCan(1);
+        scheduleAutoplay(3600);
+      }, delayMs);
+    }
+
+    const pillFace = document.querySelector('.pillFace');
+    const pillGhost = pillFace.querySelector('.pillGhost');
+    const pillLabel = pillFace.querySelector('.pillLabel');
+
+    function updateCan(dir) {
+      if (switching) return;
+      switching = true;
+      setTimeout(() => { switching = false; }, 1000);
+
+      currentSlide = mod(currentSlide + dir, 4);
+
+      const oldW = pillFace.getBoundingClientRect().width;
+      const oldBg = getComputedStyle(pillFace).backgroundColor;
+      document.body.dataset.flavour = String(currentSlide);
+      const nextName = FLAVOURS[currentSlide].name;
+      pillGhost.textContent = nextName;
+      pillLabel.textContent = nextName;
+
+      gsap.from(pillFace, {
+        width: oldW,
+        backgroundColor: oldBg,
+        duration: 0.5,
+        ease: 'power4.inOut',
+        clearProps: 'width,backgroundColor'
+      });
+      gsap.fromTo(pillLabel,
+        { autoAlpha: 0 },
+        { autoAlpha: 1, duration: 0.2, delay: 0.2, ease: 'power2.in' }
+      );
+
+      gsap.killTweensOf(carton.rotation);
+      gsap.killTweensOf(carton.position);
+      const spinTl = gsap.timeline({
+        onComplete: () => { carton.rotation.y = 0; }
+      });
+      spinTl.to(carton.rotation, { y: 0.6 * Math.PI * dir, duration: 0.3, ease: 'power2.in' });
+      spinTl.to(carton.rotation, { y: 2 * Math.PI * dir, duration: 1.3, ease: 'elastic.out(0.34, 0.26)' });
+
+      gsap.to(carton.position, {
+        x: -3 * dir,
+        duration: 0.5,
+        yoyo: true,
+        repeat: 1,
+        ease: 'power1.inOut'
+      });
+
+      gsap.delayedCall(0.3, () => {
+        swapCartonTextures(currentSlide);
+      });
+
+      const oldStepEl = stepEls[mod(currentStep, 8)];
+      oldStepEl.classList.remove('playing');
+      if (flyTl) {
+        flyTl.kill();
+        flyTl = null;
+      }
+      gsap.set(oldStepEl.querySelectorAll('.half.g, .half.d'), { clearProps: 'x,y,xPercent,yPercent,rotation' });
+
+      rotationHome -= 45 * dir;
+      currentStep += dir;
+      const newStepEl = stepEls[mod(currentStep, 8)];
+      if (!isTouch && !prefersReduced && !storyActive) {
+        newStepEl.classList.add('playing');
+      }
+      buildFlyOff(newStepEl);
+
+      if (wheelTl) wheelTl.kill();
+      wheelTl = gsap.timeline();
+      wheelTl.to('.wheel.lotties', { rotation: rotationHome + 30 * dir, duration: 0.4, ease: 'power2.in' });
+      wheelTl.to('.wheel.lotties', { rotation: rotationHome, duration: 1.2, ease: 'elastic.out(0.34, 0.26)' });
+    }
+
+    document.querySelector('.heroNext').addEventListener('click', () => {
+      updateCan(1);
+      scheduleAutoplay(3600);
+    });
+    document.querySelector('.heroPrev').addEventListener('click', () => {
+      updateCan(-1);
+      scheduleAutoplay(3600);
+    });
+
+    function setupScrollScenes() {
+      const storyEl = document.querySelector('.sectionCercle');
+
+      if (isMobile) {
+        gsap.set('.arc', { scaleY: 1 });
+        document.querySelectorAll('.etapeBenefice .data').forEach((card) => {
+          const fromX = gsap.utils.random(-20, 20);
+          const fromRot = gsap.utils.random(-5, 5);
+          const toX = gsap.utils.random(-20, 20);
+          const toRot = gsap.utils.random(-5, 5);
+          gsap.fromTo(card,
+            { yPercent: 40, x: fromX, rotation: fromRot },
+            {
+              yPercent: 0,
+              x: toX,
+              rotation: toRot,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: card,
+                start: 'top bottom',
+                end: 'bottom 30%',
+                scrub: true
+              }
+            }
+          );
+        });
+
+        ScrollTrigger.create({
+          trigger: '.sectionCercle',
+          start: 'top bottom',
+          end: 'bottom top',
+          onToggle: (self) => {
+            storyEl.classList.toggle('inView', self.isActive && !prefersReduced);
+          },
+          onEnter: () => setStrawOpen(true),
+          onEnterBack: () => setStrawOpen(true),
+          onLeaveBack: () => setStrawOpen(false),
+          onRefresh: (self) => {
+            if (self.progress > 0) gsap.set(open, { p: 1 });
+          }
+        });
+        return;
+      }
+
+      const targetCanvasY = Math.min(0.58 * size + margin, 0.5 * H - 0.1 * size);
+      const tumbleTl = gsap.timeline({
+        scrollTrigger: {
+          trigger: '.part1',
+          start: 'top top',
+          end: 'bottom bottom',
+          scrub: true
+        },
+        defaults: { ease: 'power1.inOut' }
+      });
+      tumbleTl.to(group.rotation, { x: 1.12 * Math.PI, y: -Math.PI, z: -Math.PI }, 0);
+      tumbleTl.to(canvasBox, { y: targetCanvasY }, 0);
+      tumbleTl.to(group.position, { z: 20 }, 0);
+      tumbleTl.to(camera.position, { y: 8 }, 0);
+
+      buildFlyOff(stepEls[mod(currentStep, 8)]);
+
+      ScrollTrigger.create({
+        start: () => H,
+        end: 'max',
+        onEnter: () => {
+          gsap.to('.pillWrap', { yPercent: 260, duration: 0.4, ease: 'power4.in', overwrite: true });
+          gsap.to('.arrows', { xPercent: 140, duration: 0.4, ease: 'power4.in', overwrite: true });
+        },
+        onLeaveBack: () => {
+          gsap.to('.pillWrap', { yPercent: 0, duration: 0.4, ease: 'power3.out', overwrite: true });
+          gsap.to('.arrows', { xPercent: 0, duration: 0.4, ease: 'power3.out', overwrite: true });
+        }
+      });
+
+      if (!prefersReduced) {
+        gsap.fromTo('.arc',
+          { scaleY: 0 },
+          {
+            scaleY: 1,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: '.sectionCercle',
+              start: () => `top bottom-=${0.06 * W}`,
+              end: 'top top',
+              scrub: true
+            }
+          }
+        );
+      } else {
+        gsap.set('.arc', { scaleY: 1 });
+      }
+
+      const dist = 1.8 * W;
+      const ringST = gsap.to('.ring.innerCercleCartes', {
+        rotation: -130,
+        ease: 'power1.inOut',
+        scrollTrigger: {
+          trigger: '.sectionCercle',
+          start: 'top top',
+          end: `+=${dist}`,
+          scrub: true,
+          pin: true,
+          anticipatePin: 1,
+          onEnter: () => {
+            storyActive = true;
+            if (!prefersReduced) storyEl.classList.add('inView');
+            stepEls[mod(currentStep, 8)].classList.remove('playing');
+          },
+          onLeave: () => {
+            storyEl.classList.remove('inView');
+          },
+          onEnterBack: () => {
+            if (!prefersReduced) storyEl.classList.add('inView');
+          },
+          onLeaveBack: () => {
+            storyActive = false;
+            storyEl.classList.remove('inView');
+            if (!isTouch && !prefersReduced) {
+              stepEls[mod(currentStep, 8)].classList.add('playing');
+            }
+          }
+        }
+      }).scrollTrigger;
+
+      gsap.fromTo(carton.rotation,
+        { y: 0 },
+        {
+          y: 2 * Math.PI,
+          ease: 'power1.inOut',
+          immediateRender: false,
+          scrollTrigger: {
+            trigger: '.sectionCercle',
+            start: 'top top',
+            end: `+=${dist}`,
+            scrub: true,
+            onEnter: () => {
+              playBubbles();
+              setStrawOpen(true);
+            },
+            onEnterBack: () => {
+              setStrawOpen(true);
+            },
+            onLeaveBack: () => {
+              setStrawOpen(false);
+            },
+            // Iframe / Lenis / jump-scroll can skip onEnter — re-sync on refresh.
+            onRefresh: (self) => {
+              if (self.progress > 0.02) gsap.set(open, { p: 1 });
+              else if (self.progress <= 0) gsap.set(open, { p: 0 });
+            }
+          }
+        }
+      );
+
+      gsap.set('.allBulles', { xPercent: 20, yPercent: -50 });
+      gsap.to('.allBulles', {
+        xPercent: 0,
+        ease: 'power1.out',
+        scrollTrigger: {
+          start: () => ringST.start + dist / 2,
+          end: () => ringST.start + dist,
+          scrub: true
+        }
+      });
+    }
+
+    function startHeroEntrance() {
+      if (!isTouch && !prefersReduced) {
+        stepEls[0].classList.add('playing');
+      }
+
+      gsap.fromTo(group.rotation,
+        { x: 0.3 * Math.PI, y: 2 * Math.PI, z: 0.2 * Math.PI },
+        { x: 0, y: 0, z: 0, duration: 1.1, delay: 0.3, ease: 'power2.out' }
+      );
+
+      gsap.to('.mainCanvas', {
+        y: 0,
+        duration: 1.1,
+        delay: 0.3,
+        ease: 'elastic.out(1, 0.75)',
+        onComplete: () => {
+          document.body.classList.remove('locked');
+          if (lenis) lenis.start();
+          ScrollTrigger.refresh();
+          scheduleAutoplay(2000);
+        }
+      });
+
+      gsap.fromTo('.introG',
+        { xPercent: -100, rotation: -40 },
+        { xPercent: 0, rotation: 0, duration: 1.2, delay: 0.8, ease: 'elastic.out(0.8, 0.75)' }
+      );
+      gsap.fromTo('.introD',
+        { xPercent: 100, rotation: 40 },
+        { xPercent: 0, rotation: 0, duration: 1.2, delay: 0.9, ease: 'elastic.out(0.8, 0.75)' }
+      );
+
+      gsap.to('.header', { yPercent: 0, duration: 0.6, delay: 1.1, ease: 'elastic.out(1.1, 0.75)' });
+      gsap.to('.arrows', { xPercent: 0, duration: 0.6, delay: 1.1, ease: 'elastic.out(1.1, 0.75)' });
+      gsap.to('.pillWrap', { yPercent: 0, duration: 0.6, delay: 1.1, ease: 'elastic.out(1.1, 0.75)' });
+    }
+
+    function startIntro() {
+      const RAINBOW = ['c1', 'c2', 'c3', 'c4', 'c5', 'c6', 'ink'];
+
+      introLetters.forEach((letter, i) => {
+        const startAt = 0.8 + 0.07 * i;
+        gsap.delayedCall(startAt, () => {
+          gsap.to(letter, {
+            scale: 1,
+            duration: 0.6,
+            ease: 'elastic.out(2, 0.5)'
+          });
+          RAINBOW.forEach((cls, stepIdx) => {
+            setTimeout(() => {
+              letter.classList.remove(...RAINBOW);
+              letter.classList.add(cls);
+            }, stepIdx * 70);
+          });
+        });
+      });
+
+      gsap.to('.sideTags span', {
+        autoAlpha: 1,
+        y: 0,
+        duration: 1,
+        delay: 1.7,
+        stagger: 0.1,
+        ease: 'elastic.out(0.8, 0.35)'
+      });
+
+      sparkleEls.forEach((el, k) => {
+        gsap.fromTo(el,
+          {
+            y: 200,
+            rotation: gsap.utils.random(-360, 360),
+            scale: 0.5,
+            opacity: 0
+          },
+          {
+            y: 0,
+            rotation: 0,
+            scale: 1 - Math.random() * 0.4,
+            opacity: 1,
+            duration: 1.5,
+            delay: 2.0 + 0.1 * k,
+            ease: 'elastic.out(0.8, 0.35)'
+          }
+        );
+      });
+
+      gsap.to(wipeBlobEls, {
+        scale: 1,
+        duration: 0.55,
+        delay: 3.4,
+        stagger: 0.035,
+        ease: 'power3.out'
+      });
+
+      gsap.delayedCall(4.3, () => {
+        introEl.style.display = 'none';
+        startHeroEntrance();
+        gsap.to(wipeEl, {
+          opacity: 0,
+          duration: 0.25,
+          onComplete: () => wipeEl.remove()
+        });
+      });
+    }
+
+    gsap.set('.mainCanvas', { xPercent: -50, y: prefersReduced ? 0 : H });
+    if (prefersReduced) {
+      introEl.remove();
+      wipeEl.remove();
+      document.body.classList.remove('locked');
+      gsap.set('.header', { yPercent: 0 });
+      gsap.set('.arrows', { xPercent: 0 });
+      gsap.set('.pillWrap', { yPercent: 0, xPercent: -50 });
+      gsap.set('.arc', { scaleY: 1 });
+    } else {
+      gsap.set('.header', { yPercent: -100 });
+      gsap.set('.arrows', { xPercent: 140 });
+      gsap.set('.pillWrap', { xPercent: -50, yPercent: 260 });
+    }
+
+    document.fonts.ready.then(() => {
+      sideTex.forEach((t) => t._redraw());
+      setupScrollScenes();
+      if (!prefersReduced) {
+        startIntro();
+      } else {
+        ScrollTrigger.refresh();
+      }
+      // Vault iframe / delayed layout: remeasure pin + straw triggers.
+      requestAnimationFrame(() => ScrollTrigger.refresh());
+      setTimeout(() => ScrollTrigger.refresh(), 600);
+      setTimeout(() => ScrollTrigger.refresh(), 1600);
+    });
+  </script>
+</body>
+</html>

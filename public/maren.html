@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>MAREN — Timeless Style for Modern You</title>
+  <meta name="description" content="MAREN — timeless style for modern you. Winter 2027 collection." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Inter+Tight:wght@300;400;500&family=Playfair+Display:ital,wght@1,400;1,500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --fw: 1155;
+      --fh: 767;
+      /* UI never crops — fits inside the viewport */
+      --u: min(100vw / var(--fw), 100vh / var(--fh));
+      --text: #fff;
+      --grid: rgba(255, 255, 255, 0.24);
+      --glass: rgba(112, 84, 150, 0.34);
+      --peach: #F4B8A2;
+      --page: #3B2F5C;
+      --sans: "Inter Tight", system-ui, sans-serif;
+      --serif: "Playfair Display", Georgia, serif;
+      --hand: "Caveat", cursive;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #1a1428;
+      color: var(--text);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ---- Full-viewport photo/video (matches ScreenSketch crop) ---- */
+    .media {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      background: var(--page);
+    }
+
+    /*
+      Film-gate: the 1155×767 composition, sized to COVER the screen.
+      Image inside is the 1155×794 top-left draw from the asset.
+      On wide screens we crop the gate's sides — never the top — so the
+      face scale stays close to the reference instead of punching in.
+    */
+    .media-gate {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      height: 100%;
+      width: calc(100vh * var(--fw) / var(--fh));
+      min-width: 100%;
+      transform: translateX(-50%);
+    }
+
+    .media-gate .shot {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: calc(794 / 767 * 100%);
+    }
+
+    .media-gate img,
+    .media-gate video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top left;
+      display: block;
+    }
+
+    .media-gate video {
+      opacity: 0;
+      transition: opacity 0.8s ease;
+      pointer-events: none;
+    }
+
+    .media-gate video.is-ready { opacity: 1; }
+
+    /* Full-bleed grid over the photo */
+    .grid {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .grid span {
+      position: absolute;
+      background: var(--grid);
+    }
+
+    .grid .top {
+      left: 0; right: 0; height: 1px;
+      top: calc(50vh - (var(--fh) * var(--u) / 2) + 58 * var(--u));
+    }
+    .grid .v1 {
+      top: 0; bottom: 0; width: 1px;
+      left: calc(50vw - (var(--fw) * var(--u) / 2) + 200.6 * var(--u));
+    }
+    .grid .v2 {
+      top: 0; bottom: 0; width: 1px;
+      left: calc(50vw - (var(--fw) * var(--u) / 2) + 843.6 * var(--u));
+    }
+    .grid .h {
+      left: 0; right: 0; height: 1px;
+      top: calc(50vh - (var(--fh) * var(--u) / 2) + 405.2 * var(--u));
+    }
+
+    /* Watermark tied to design frame, full width feel */
+    .watermark {
+      position: fixed;
+      left: 50%;
+      bottom: calc(50vh - (var(--fh) * var(--u) / 2) - 20 * var(--u));
+      transform: translateX(-50%);
+      z-index: 1;
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 400;
+      font-size: calc(220 * var(--u));
+      line-height: 0.78;
+      letter-spacing: -0.03em;
+      color: rgba(255, 255, 255, 0.15);
+      white-space: nowrap;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    /* ---- UI design frame: always fully visible ---- */
+    .stage {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      display: grid;
+      place-items: center;
+      pointer-events: none;
+    }
+
+    .frame {
+      position: relative;
+      width: calc(var(--fw) * var(--u));
+      height: calc(var(--fh) * var(--u));
+      pointer-events: none;
+    }
+
+    .frame a, .frame button { pointer-events: auto; }
+
+    .nav {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: calc(58 * var(--u));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 calc(28 * var(--u));
+    }
+
+    .logo {
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 500;
+      font-size: calc(23 * var(--u));
+      letter-spacing: 0.02em;
+      color: var(--text);
+      text-decoration: none;
+      line-height: 1;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: calc(12 * var(--u));
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: calc(11 * var(--u));
+      font-weight: 400;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text);
+      text-decoration: none;
+      padding: 0 calc(12 * var(--u));
+    }
+
+    .nav-links li + li {
+      border-left: 1px solid rgba(255, 255, 255, 0.38);
+    }
+
+    .icon-btn {
+      width: calc(34 * var(--u));
+      height: calc(34 * var(--u));
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.42);
+      background: var(--glass);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      display: grid;
+      place-items: center;
+      color: var(--text);
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .icon-btn svg {
+      width: calc(14 * var(--u));
+      height: calc(14 * var(--u));
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.55;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* Headline — clear of nav, two sans lines + italic accent */
+    .headline {
+      position: absolute;
+      left: calc(36 * var(--u));
+      top: calc(118 * var(--u));
+      width: calc(560 * var(--u));
+      z-index: 4;
+    }
+
+    .headline .line {
+      display: block;
+      font-family: var(--sans);
+      font-weight: 300;
+      font-size: calc(52 * var(--u));
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      color: #fff;
+    }
+
+    .headline .accent {
+      display: block;
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 400;
+      font-size: calc(76 * var(--u));
+      line-height: 1.02;
+      letter-spacing: -0.02em;
+      margin-top: calc(6 * var(--u));
+      color: #fff;
+    }
+
+    .season {
+      position: absolute;
+      right: calc(46 * var(--u));
+      top: calc(90 * var(--u));
+      display: flex;
+      align-items: center;
+      gap: calc(8 * var(--u));
+      font-size: calc(11.5 * var(--u));
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    .star {
+      width: calc(13 * var(--u));
+      height: calc(13 * var(--u));
+      color: var(--peach);
+      flex-shrink: 0;
+    }
+
+    .copy {
+      position: absolute;
+      left: calc(870 * var(--u));
+      top: calc(428 * var(--u));
+      width: calc(240 * var(--u));
+      font-size: calc(12.5 * var(--u));
+      font-weight: 300;
+      line-height: 1.48;
+      color: rgba(255, 255, 255, 0.94);
+    }
+
+    .cta {
+      position: absolute;
+      left: calc(870 * var(--u));
+      top: calc(552 * var(--u));
+      display: flex;
+      align-items: center;
+      gap: calc(10 * var(--u));
+    }
+
+    .pill {
+      appearance: none;
+      border: 0;
+      background: #fff;
+      color: #2a2240;
+      font-family: var(--sans);
+      font-size: calc(12 * var(--u));
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      padding: calc(11 * var(--u)) calc(20 * var(--u));
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .arrow-btn {
+      width: calc(40 * var(--u));
+      height: calc(40 * var(--u));
+      border-radius: 50%;
+      border: 0;
+      background: #fff;
+      color: #2a2240;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .arrow-btn svg {
+      width: calc(15 * var(--u));
+      height: calc(15 * var(--u));
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .new-season {
+      position: absolute;
+      left: calc(36 * var(--u));
+      bottom: calc(42 * var(--u));
+      font-size: calc(11 * var(--u));
+      font-weight: 400;
+      letter-spacing: 0.22em;
+      line-height: 1.55;
+      text-transform: uppercase;
+      z-index: 5;
+    }
+
+    /* Small tilted polaroid — ~11% of design width, like the ScreenSketch */
+    .polaroid {
+      position: absolute;
+      left: calc(168 * var(--u));
+      bottom: calc(72 * var(--u));
+      top: auto;
+      width: calc(118 * var(--u));
+      padding: calc(6 * var(--u)) calc(6 * var(--u)) calc(20 * var(--u));
+      background: #fff;
+      box-shadow:
+        0 calc(10 * var(--u)) calc(24 * var(--u)) rgba(40, 20, 60, 0.38),
+        0 calc(1 * var(--u)) calc(4 * var(--u)) rgba(0, 0, 0, 0.12);
+      transform: rotate(-13deg);
+      transform-origin: center center;
+      z-index: 6;
+      pointer-events: none;
+    }
+
+    .polaroid img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 520 / 650;
+      object-fit: cover;
+      background: #d8d0e0;
+    }
+
+    .polaroid figcaption {
+      margin-top: calc(6 * var(--u));
+      font-family: var(--hand);
+      font-weight: 500;
+      font-size: calc(13 * var(--u));
+      color: #3d3350;
+      text-align: center;
+      line-height: 1;
+    }
+
+    /* Entrance */
+    .anim .nav .logo,
+    .anim .nav-links li,
+    .anim .icon-btn,
+    .anim .headline .line,
+    .anim .headline .accent,
+    .anim .season,
+    .anim .copy,
+    .anim .cta,
+    .anim .new-season,
+    .anim .polaroid,
+    .anim-wm { opacity: 0; }
+
+    .anim.is-in .nav .logo { animation: dropIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.05s forwards; }
+    .anim.is-in .nav-links li:nth-child(1) { animation: dropIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.12s forwards; }
+    .anim.is-in .nav-links li:nth-child(2) { animation: dropIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.18s forwards; }
+    .anim.is-in .nav-links li:nth-child(3) { animation: dropIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.24s forwards; }
+    .anim.is-in .icon-btn:nth-of-type(1) { animation: dropIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.3s forwards; }
+    .anim.is-in .icon-btn:nth-of-type(2) { animation: dropIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.36s forwards; }
+    .anim.is-in .headline .line:nth-child(1) { animation: riseIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.28s forwards; }
+    .anim.is-in .headline .line:nth-child(2) { animation: riseIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.4s forwards; }
+    .anim.is-in .headline .accent { animation: riseIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.55s forwards; }
+    .anim.is-in .season { animation: fadeUp 0.8s ease 0.45s forwards; }
+    .anim.is-in .copy { animation: fadeUp 0.9s ease 0.7s forwards; }
+    .anim.is-in .cta { animation: fadeUp 0.85s ease 0.85s forwards; }
+    .anim.is-in .new-season { animation: fadeUp 0.8s ease 0.75s forwards; }
+    .anim.is-in .polaroid { animation: polaroidIn 1.05s cubic-bezier(0.34, 1.3, 0.64, 1) 0.55s forwards; }
+    .anim-wm.is-in { animation: wmIn 1.2s ease 0.15s forwards; }
+
+    @keyframes dropIn {
+      from { opacity: 0; transform: translateY(calc(-12 * var(--u))); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes riseIn {
+      from { opacity: 0; transform: translateY(calc(28 * var(--u))); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(calc(14 * var(--u))); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes polaroidIn {
+      from { opacity: 0; transform: translateY(calc(-44 * var(--u))) rotate(-22deg); }
+      to { opacity: 1; transform: translateY(0) rotate(-13deg); }
+    }
+    @keyframes wmIn {
+      from { opacity: 0; transform: translateX(-50%) translateY(calc(18 * var(--u))); }
+      to { opacity: 1; transform: translateX(-50%) translateY(0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .media-gate video { display: none !important; }
+      .anim .nav .logo,
+      .anim .nav-links li,
+      .anim .icon-btn,
+      .anim .headline .line,
+      .anim .headline .accent,
+      .anim .season,
+      .anim .copy,
+      .anim .cta,
+      .anim .new-season,
+      .anim .polaroid,
+      .anim-wm {
+        opacity: 1 !important;
+        animation: none !important;
+        transform: none !important;
+      }
+      .anim .polaroid { transform: rotate(-13deg) !important; }
+      .anim-wm { transform: translateX(-50%) !important; }
+    }
+
+    @media (max-width: 760px) and (orientation: portrait) {
+      :root {
+        --fw: 390;
+        --fh: 844;
+        --u: min(100vw / 390, 100vh / 844);
+      }
+
+      .media-gate {
+        width: 100%;
+        height: 100%;
+        left: 0;
+        transform: none;
+      }
+      .media-gate .shot {
+        height: 100%;
+      }
+      .media-gate img,
+      .media-gate video {
+        object-position: 62% 12%;
+      }
+
+      .grid .top { top: calc(52 * var(--u)); }
+      .grid .v1 { left: 16%; }
+      .grid .v2 { left: 78%; }
+      .grid .h { top: 48%; }
+
+      .nav-links { display: none; }
+
+      .headline {
+        left: calc(18 * var(--u));
+        top: calc(96 * var(--u));
+        width: calc(340 * var(--u));
+      }
+      .headline .line { font-size: calc(34 * var(--u)); }
+      .headline .accent { font-size: calc(46 * var(--u)); }
+
+      .season {
+        right: calc(18 * var(--u));
+        top: calc(72 * var(--u));
+        font-size: calc(10 * var(--u));
+      }
+
+      .copy {
+        left: calc(18 * var(--u));
+        top: auto;
+        bottom: calc(168 * var(--u));
+        width: calc(240 * var(--u));
+      }
+
+      .cta {
+        left: calc(18 * var(--u));
+        top: auto;
+        bottom: calc(110 * var(--u));
+      }
+
+      .new-season {
+        left: calc(18 * var(--u));
+        bottom: calc(28 * var(--u));
+      }
+
+      .polaroid {
+        left: auto;
+        right: calc(22 * var(--u));
+        top: auto;
+        bottom: calc(110 * var(--u));
+        width: calc(88 * var(--u));
+        padding: calc(5 * var(--u)) calc(5 * var(--u)) calc(16 * var(--u));
+      }
+
+      .polaroid figcaption {
+        font-size: calc(11 * var(--u));
+      }
+
+      .watermark {
+        font-size: calc(96 * var(--u));
+        bottom: calc(8 * var(--u));
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="media" aria-hidden="true">
+    <div class="media-gate">
+      <div class="shot">
+        <img
+          src="https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/8c8bd1ea-b9f8-4755-b2db-ca972fa9a381.jpg"
+          alt=""
+          width="1522"
+          height="1033"
+          decoding="async"
+        />
+        <video
+          id="heroVid"
+          muted
+          playsinline
+          preload="auto"
+          poster="https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/8c8bd1ea-b9f8-4755-b2db-ca972fa9a381.jpg"
+        >
+          <source src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261023_025313_55b6366d-3ee5-448c-bb62-1baff437ed32.mp4" type="video/mp4" />
+        </video>
+      </div>
+    </div>
+  </div>
+
+  <div class="watermark anim-wm" id="wm" aria-hidden="true">MAREN</div>
+
+  <div class="grid" aria-hidden="true">
+    <span class="top"></span>
+    <span class="v1"></span>
+    <span class="v2"></span>
+    <span class="h"></span>
+  </div>
+
+  <div class="stage">
+    <div class="frame anim" id="frame">
+      <header class="nav">
+        <a class="logo" href="#">MAREN</a>
+        <div class="nav-right">
+          <ul class="nav-links">
+            <li><a href="#">Shop</a></li>
+            <li><a href="#">Editorial</a></li>
+            <li><a href="#">Journal</a></li>
+          </ul>
+          <button class="icon-btn" type="button" aria-label="Wishlist">
+            <svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-9.2A3.8 3.8 0 0 1 12 8.2a3.8 3.8 0 0 1 7 2.6C19 15.6 12 20 12 20z"/></svg>
+          </button>
+          <button class="icon-btn" type="button" aria-label="Bag">
+            <svg viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <h1 class="headline">
+        <span class="line">Timeless</span>
+        <span class="line">Style for</span>
+        <span class="accent">Modern You</span>
+      </h1>
+
+      <div class="season">
+        <svg class="star" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="currentColor" d="M12 1.5l1.6 7.1L20.5 12l-6.9 1.6L12 22.5l-1.6-8.9L3.5 12l6.9-3.4L12 1.5z"/>
+        </svg>
+        <span>Winter 2027</span>
+      </div>
+
+      <p class="copy">
+        Discover fashion that blends comfort, quality, and confidence. Crafted for your everyday moments and life's special ones.
+      </p>
+
+      <div class="cta">
+        <button class="pill" type="button">View Product</button>
+        <button class="arrow-btn" type="button" aria-label="View product">
+          <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+
+      <p class="new-season">New<br />Season<br />Collection</p>
+
+      <figure class="polaroid">
+        <img
+          src="https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/4612f265-40f3-4fc9-af4c-b03c289c2b75.jpg"
+          alt="Editorial polaroid — blonde woman in lilac tee and sunglasses"
+          width="520"
+          height="650"
+          decoding="async"
+        />
+        <figcaption>Stylist T-shirt</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var frame = document.getElementById('frame');
+      var wm = document.getElementById('wm');
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      requestAnimationFrame(function () {
+        frame.classList.add('is-in');
+        wm.classList.add('is-in');
+      });
+
+      if (reduce) return;
+
+      var video = document.getElementById('heroVid');
+      if (!video) return;
+
+      var fadeSec = 1;
+      var looping = false;
+      var clone = null;
+
+      function onReady() {
+        video.classList.add('is-ready');
+        var p = video.play();
+        if (p && p.catch) p.catch(function () {});
+      }
+
+      if (video.readyState >= 2) onReady();
+      else {
+        video.addEventListener('loadeddata', onReady, { once: true });
+        video.addEventListener('canplay', onReady, { once: true });
+      }
+
+      function ensureClone() {
+        if (clone) return clone;
+        clone = video.cloneNode(true);
+        clone.removeAttribute('id');
+        clone.muted = true;
+        clone.playsInline = true;
+        clone.style.opacity = '0';
+        clone.style.transition = 'opacity 0.85s linear';
+        clone.style.pointerEvents = 'none';
+        video.parentNode.appendChild(clone);
+        return clone;
+      }
+
+      video.addEventListener('timeupdate', function () {
+        if (looping || !isFinite(video.duration) || video.duration < fadeSec + 0.2) return;
+        if (video.currentTime < video.duration - fadeSec) return;
+
+        looping = true;
+        var c = ensureClone();
+        c.currentTime = 0;
+        c.style.opacity = '0';
+        var playP = c.play();
+        if (playP && playP.catch) playP.catch(function () {});
+
+        requestAnimationFrame(function () {
+          c.style.opacity = '1';
+          video.style.opacity = '0';
+          video.style.transition = 'opacity 0.85s linear';
+        });
+
+        setTimeout(function () {
+          video.pause();
+          video.currentTime = c.currentTime;
+          video.style.transition = 'none';
+          video.style.opacity = '1';
+          c.style.transition = 'none';
+          c.style.opacity = '0';
+          c.pause();
+          var resume = video.play();
+          if (resume && resume.catch) resume.catch(function () {});
+          requestAnimationFrame(function () {
+            video.style.transition = 'opacity 0.8s ease';
+            c.style.transition = 'opacity 0.85s linear';
+            looping = false;
+          });
+        }, 860);
+      });
+    })();
+  </script>
+</body>
+</html>

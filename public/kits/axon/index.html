@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AXON..</title>
+  <meta name="description" content="AXON is a motion research studio: an open logbook of real-time rendering studies in particles, fluids and signed surfaces.">
+  <script src="https://cdn.jsdelivr.net/npm/three@0.150.1/build/three.min.js"></script>
+  <style>
+    :root {
+      --accent: #aa88ff;
+      --text: #dddddd;
+      --muted: #8a8a8a;
+      --chip: #1c1c1c;
+      --line: #2a2a2a;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #000;
+      font-family: "SF Mono", "Menlo", "Consolas", "Liberation Mono", monospace;
+      font-size: 13px;
+      line-height: 1.35;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+    canvas#bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      display: block;
+    }
+    .ui {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+    }
+    .ui a, .ui .list, .ui .tags, .ui .tag {
+      pointer-events: auto;
+    }
+    .ui .brand,
+    .ui .counter,
+    .ui .tags-wrap,
+    .ui .about {
+      mix-blend-mode: plus-lighter;
+    }
+    .brand {
+      position: absolute;
+      top: 24px;
+      left: 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand svg { width: 40px; height: 40px; flex-shrink: 0; }
+    .brand-title { font-size: 20px; color: #fff; line-height: 1.2; }
+    .brand-sub { font-size: 11px; color: var(--muted); text-transform: uppercase; }
+    .counter {
+      position: absolute;
+      top: 24px;
+      right: 24px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: #0a0a0a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text);
+    }
+    .tags-wrap {
+      position: absolute;
+      top: 120px;
+      left: 24px;
+      width: 320px;
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .tag {
+      background: var(--chip);
+      padding: 5px 9px;
+      color: #cfcfcf;
+      cursor: pointer;
+      border: none;
+      font: inherit;
+      text-transform: uppercase;
+    }
+    .tag.active {
+      background: #e6e6e6;
+      color: #000;
+    }
+    .list {
+      position: absolute;
+      top: 250px;
+      left: 24px;
+      bottom: 0;
+      width: 320px;
+      overflow-y: auto;
+      scrollbar-width: none;
+    }
+    .list::-webkit-scrollbar { display: none; }
+    .card {
+      margin-bottom: 16px;
+      mix-blend-mode: normal;
+    }
+    .card-thumb {
+      display: block;
+      width: 100%;
+      height: 160px;
+      border-radius: 2px;
+      overflow: hidden;
+      background: #111;
+    }
+    .card-thumb video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .card-meta {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.4;
+      mix-blend-mode: plus-lighter;
+    }
+    .about {
+      position: absolute;
+      right: 90px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 380px;
+    }
+    .about h2 {
+      font-size: 13px;
+      color: var(--accent);
+      font-weight: normal;
+      margin-bottom: 10px;
+    }
+    .about p {
+      text-align: justify;
+      margin-bottom: 20px;
+      color: var(--text);
+      text-transform: none;
+    }
+    .about ul {
+      list-style: none;
+      margin-bottom: 20px;
+    }
+    .about li {
+      color: var(--text);
+      margin-bottom: 4px;
+      text-transform: none;
+    }
+    .about .links a {
+      display: block;
+      color: var(--text);
+      text-decoration: underline;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+    @media (max-width: 1100px) {
+      .about {
+        right: 24px;
+        width: 320px;
+      }
+    }
+    @media (max-width: 760px) {
+      .tags-wrap, .list { display: none; }
+      .about {
+        left: 24px;
+        right: 24px;
+        bottom: 24px;
+        top: auto;
+        width: auto;
+        transform: none;
+        text-align: left;
+      }
+      .about p { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="bg"></canvas>
+  <div class="ui">
+    <motion-kami class="brand" style="display:contents">
+      <motion-kami style="position:absolute;top:24px;left:24px;display:flex;align-items:center;gap:12px" class="brand">
+        <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="20" cy="20" r="18.5" stroke="#fff" stroke-width="1.6"/>
+          <path d="M20 6 L22.2 14.8 L31 12.6 L24.4 18.4 L32 20 L24.4 21.6 L31 27.4 L22.2 25.2 L20 34 L17.8 25.2 L9 27.4 L15.6 21.6 L8 20 L15.6 18.4 L9 12.6 L17.8 14.8 Z" fill="#fff"/>
+        </svg>
+        <motion-kami>
+          <motion-kami class="brand-title">AXON</motion-kami>
+          <motion-kami class="brand-sub">Motion research</motion-kami>
+        </motion-kami>
+      </motion-kami>
+    </motion-kami>
+    <div class="counter">07</div>
+    <motion-kami class="tags-wrap">
+      <motion-kami class="tags">
+        <button type="button" class="tag active">All</button>
+        <button type="button" class="tag">Light</button>
+        <button type="button" class="tag">Physics</button>
+        <button type="button" class="tag">Fluids</button>
+        <button type="button" class="tag">Grid</button>
+        <button type="button" class="tag">Audio</button>
+        <button type="button" class="tag">Volumes</button>
+        <button type="button" class="tag">Particles</button>
+        <button type="button" class="tag">Capture</button>
+        <button type="button" class="tag">Render</button>
+      </motion-kami>
+    </motion-kami>
+    <motion-kami class="list">
+      <article class="card">
+        <a class="card-thumb" href="https://pub-86dc5b5484314368ac5436a674b0d919.r2.dev/aaaf/oraciteslArea.mp4" target="_blank" rel="noopener">
+          <video src="https://pub-86dc5b5484314368ac5436a674b0d919.r2.dev/aaaf/oraciteslArea.mp4" autoplay muted loop playsinline preload="metadata"></video>
+        </a>
+        <p class="card-meta">Lattices / zone · Ambient light / study</p>
+      </article>
+      <article class="card">
+        <a class="card-thumb" href="https://pub-86dc5b5484314368ac5436a674b0d919.r2.dev/aaaf/facet-glass-hero.mp4" target="_blank" rel="noopener">
+          <video src="https://pub-86dc5b5484314368ac5436a674b0d919.r2.dev/aaaf/facet-glass-hero.mp4" autoplay muted loop playsinline preload="metadata"></video>
+        </a>
+        <p class="card-meta">Prism / shell · Dispersion hero / render</p>
+      </article>
+      <article class="card">
+        <a class="card-thumb" href="https://pub-86dc5b5484314368ac5436a674b0d919.r2.dev/aaaf/stellarmind-hero.mp4" target="_blank" rel="noopener">
+          <video src="https://pub-86dc5b5484314368ac5436a674b0d919.r2.dev/aaaf/stellarmind-hero.mp4" autoplay muted loop playsinline preload="metadata"></video>
+        </a>
+        <p class="card-meta">Nebular / loop · Procedural hero / sequence</p>
+      </article>
+      <article class="card">
+        <a class="card-thumb" href="https://pub-86dc5b5484314368ac5436a674b0d919.r2.dev/aaaf/thedropthroughArea.mp4" target="_blank" rel="noopener">
+          <video src="https://pub-86dc5b5484314368ac5436a674b0d919.r2.dev/aaaf/thedropthroughArea.mp4" autoplay muted loop playsinline preload="metadata"></video>
+        </a>
+        <p class="card-meta">Fall / forward · Dolly track / study</p>
+      </article>
+    </motion-kami>
+    <aside class="about">
+      <h2>[info]</h2>
+      <p>Studies are published as they are built and may not run on every device.</p>
+      <h2>[aims]</h2>
+      <p>An open logbook of real-time rendering research: surfaces, fluids, fields, and the little tools we build to shape them.
+      It is here to keep the work in view and to give each new project a place to grow.</p>
+      <h2>[exploring]</h2>
+      <ul>
+        <li>• Signed surfaces</li>
+        <li>• Cursor turbulence</li>
+        <li>• Compute passes</li>
+        <li>• Type in 3D space</li>
+      </ul>
+      <h2>[connect]</h2>
+      <div class="links">
+        <a href="#">Index -&gt; AXON</a>
+        <a href="mailto:hello@axonlab.dev">Mail -&gt; hello@axonlab.dev</a>
+      </div>
+    </aside>
+  </div>
+<script>
+(function () {
+  'use strict';
+
+  const MATCAP_URI = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAANMElEQVR42tXbBZPdRhAEYP/dMDMzMzPHYWZmZmZmZk429amqVXNr6flsn53YVVvJk5amt7tnpPdu1apN9O/pp59uL7/8cnvjjTfa22+/3d577732wQcftA8//LB99NFH7eOPPx6az++8805btbn/e+SRR9pzzz3XXnnllSFoQQlYsJ9++mn7/PPP25dfftm++uqr9s0337Rvv/12aN999934/19//XX74osvhjGbTeCPP/74EHhOO4E73c8++2wIKEEL9ocffmg//vhj++mnn9rPP//cfvnll7H57Lr733///TDufxn0bbfd1h5++OGG5i+88EJ79dVX21tvvTXQHKU/+eST4cT7wBP0r7/+2n777bf2+++/tz/++GON5rr7QDEGOwD6vwj+3nvvbY8++mh75pln2osvvthee+212eBt3Ek60T7wP//8s/31119D+/vvv9s///wzNp819wBiTID4zwK/5ZZb2n333TcE7+QF7+TffPPN9u67706e/FTwAhJ8gl7bvwASIMy3yaUheCfP6J566qn2/PPPLzG7999/f9Q8o2NmlfaovD7B90CEEeYz/0YP/NJLL20333xzu+eee9pDDz3Unnjiifbss8+2l156aZ2pH9qvT/D1n/HmMSeAN5o3XHLJJe3GG29sd955Z3vggQfaY489Nppef/pJdRzf6QNg6vSj9w39B0AgmNc6mLeiwV944YXt2muvbdwe9Tl+Tr/Xfk156F9dv55+ANiQ058CIUxYMRDOOeecduWVV7abbrppOP37779/ML4nn3xyyPeV/r35VQCm6L+SAPQgkJx9bFDwp5xySqN7p3/rrbe2u+++uz344IMj/Zmfguf111+f1P8iAFaaAdUTzG0t0iPJ9Qbg/PPPb1dccUW74YYb2u233z7Qn/mp9tYVgCqBlfaAqeywwSnyjDPOaIzv6quvHuh/xx13DHmf/gGg8GGAcwBszBS4XBZYixQcxjoFf/zxx7dzzz23rV69eqC/1Ef/awOgN8GaBWyklr4bywf6rGBNe3AwywbgtNNOaxdccEG7/PLL23XXXdcUPj0AVQLVBOsTX33wmasCa+m70jIAsvUwcNksOOaYY9qZZ57ZLrrookH/awMgWUAarHXAnA9EBj0LVtILKgDWsq6DWCsL9ttvv3biiSe2s88+u1188cVD+rv++uuXAMAEZQElcNKgOqC+6LDQnAzCgt4LVromSJkMaGs6BKxUtM0CcNhhh7WTTz65yf0BoDIgWQAA6oAUQibtfaB/8dE//089EK0UCHlyxIAA4ADsxQHNAnDkkUc2uT8ARAJMUBbwDKAOUAipBKsRVhn02WDqJUgvhQrChnhCnhbNVQGwrn3MymDfffdtRx999BoAyALSoDoAAJ4DPAXGB3oZLGJBL4WVBiHB1/cG5g8A9kCa9rkGAAcccEBjgKeeeuoAABOUBa655prhIchzwF133bWGD5DBIhZYcLkg1JcjPRCLwKgvToypp09qkUAA4FVrnP5BBx00AIABTNAD0GWXXTYUQipBpXB8oMqgZgMsqF4gI8xJoQdh6tVYD0Ta3NuiBF9P39wkFwDsxQGR7wjAXnvtNQLABM8666yhDlAIXXXVVUMmqD7ggSjpcIoFyQhVCotAqO8HezbkvWAFo2+5V98f1tO3hvWsjQH25cBGAPbYY48BAB4AAHWA5wAPQjJBfKDKoGcBL6gZoUphDoTIYe7tcAVi7oVpfXHaB19P31pkGAAc1gjA7rvv3g488MB21FFHDXWA54DzzjtvMML4ABlIh2EBM8SCpESUmpLCIhDiCckOYcMUEAFjUdOnvk43l3nNby3r2oM9jfWA4me33XZrTFAaPOGEE5pSmBHygchAOpxiQTJCL4WaFeZAmPpyZA6I/juDgDL3PUIN3vwAt649kKc92v+qffbZp+26665t//33b4cffng77rjjBiPkA2TgiVA6nGIBL5ARpqRQ/WAOhGSHKok5IALGopbAjUvw+XYJ4OjPmO3H/ux7MMBddtmlyQSHHnroaIRk4IlQOpQNehYkI0xJYTkg1BTZs6EHooIx19xP4Mbl5EN9gFuT/u3H/ux51Z577jkAgAkHH3zw4AORgXQoGzDDngUKI2+IeilUP5gDoabIyobqDQGiglEB6Vvu59RD+wRvHWuiv/2Q6sCAAOC/jPCII44YZSAbMMOeBQojdQEpACFSqH7QgxBjlB2SIns2VCAijYBRAQkoCTYtJ26c8TV461jT+gwQSzF3BEAm4AMeiMhANjj99NNHFvACGUFhpC6oUuj9oIJQ5RAQptgQb5gCImAEkKmW+wnceHPV4K3p9GUqfjWYYACoMpANvBUKC+IFMoK6IFJQHC0XBJSzMPQjibAh3hAg6m8GAkYASQsw9Zo++idw85hT8NaxpvUxk1TtdwRgp512GmQgHVYWxAtkBHVBpKA4qn4gNTLFXg4WgrYUOSWJsCFAVEZM/YAioNSW6/olcGOBak7zW8ea1ncoDNChjQDsuOOOQz0gG4QFvCAZQV1QpVD9YBEIyQ4VhMqGCkRlRDyiMiOATLXc19eYnLo5zW8da2Kj/dA/DxvTIAB23nnn5nNYoDSWETwhRgqKI1khfjAFQuRAY0mR6oQqibBhDojKigBSQelb7utrXE6d3MxvHWs6CPuxPxIeCyEA7LDDDoMZhgUywrHHHttOOumkQQqKo2SFpMYpEOIJSZFAiC+EDdUbeiBsuoIRQALKVMt9fY3LqZOb+RO8PWCn7GXfYynMA7bffvslLFAYqQsihWQFfhBTnAIhxmiRFEtVEtjQA1EZYdMVjAASUKaae+mbwM0FYPNby7r24PQdlP2PD0MCBwAWAAQz1AWRQrICP1gEQs0ONFZ9IWyYA6J6RMCogKQJsLZcT9DGJnBzkp6Tt67DsCdpfMnjMAAEv9122w1scA07IgVZgR8EBKYYEOIJNTtYQLEUSYQNFQiyqEDYaAUjzBBMQElLoGnpo79x5jCXeWvwpOlwpPIlL0RihADQfHZdcXTIIYeMfiA1rg0EkyuWqiTChniDzfSMsNEpMAJIQOlb7iVoYxM4kK2R4B2IfUnnS16JVR/YdtttRynsvffeox9IjT0I5MAYZQcp0sSKpSqJng0ViDCCR1RWBIwKSG0JNE0fTX/jE7i5rYOB1rcXe3N4S94L9jLYZpttBkD4Q/xguSDEFyKJsIE3TAERaYQVAQMzBBJQAkxtuZ5+xhhvHnOa2zrWtL79YOsab4XRPekQCwCACUABDpb0IMQTZAcpUp2gWFIxRhJhwxwQkYYTChhhRgUkoEy13NfXGOPNY07zk6CTtwd7ss/J7wZQPiwQ/NZbbz2wYQ6EGKMUqU5QLMUXKhuqN5BFBSIeMQVGBSSgTLUEnKDNkcDNby3BY6V9zX4zVMviyGCrrbYaGOF6D0KygxSpWFIxRhJhQwySN0QWgKiMcDphRQWDTCKVANO33NPPGGMTuHmtgYEOwV4c0sIvR3sWTIHAExij7OA1mjpBsRRfIImwgTdUWQSIKo3KioAhAC2gBJi+5Z5+Cdo85jM3wK0peAejsFv4DXFlQTICKQSEyAEIUqQ6QbFk4vhCZQNvCBDoB4gqjbACGFUisocWUNKAo9Vr+uhrnPHmMaf5gW5dwdvXsn4jkMqwZgQAaPEEfaRIrPGdQiRR2RBv6IGINAARVgQMzKiAOMWwZKq5p5/+xhmfwK3Bj6xtL8v+hYjAZARpsAdhyy23HKtFcpE9+EKVRAySN0QWU0DELCsYmFEBCShzzX19jTHWPAncOtZ08va1Tr8Tqi9KIoUKgs9kAqgqibDBgpFFgHAKpBGPQMsKBmYEkEglwAQcLZ819/U1xnhzmdP81iJJzFyvX4oJbM4PgOD/4ws9G3hDZAGIyggnElYEDMwIIDJIBSUNOFo+u68laOOduHmtAXz+tN6/ExRM/KCCUJkQX3A/WYKEeiDCCEDwiMoKYDityAQgFZS55r5+Cdo8Aje/tUjSPjbo16KondQ4B8IWW2wxsoFkIosKBGnYkBOprIhEUDXsqKAEmNpyXR99jTHeXOa1hlrF3lfk98JTIMQYqyQ01xinvgEi0uARNlZZETBkjwAShgSYvuWefsYYy3gFDmj7XbHgKwjkEGNMdqhsqLLIE2UYYSxjDSsqGJgBEAEEFAEBZqq5p4++xpnDXOaNIW+UvxnIAhWEKomwoWeEPnnpiknmqGCoJQBCKgJxioIKOLW55r5++htrHgCnVN/ofzli8041kujZAIheGj67X8EwRwWEVAQTCgumb67ro7+gzaH5vEn/biioY0MFIv4wBUZawNDPGGMxyjzmCzB9cz3sS99UpP/ZX49B3ubmgKhg1BZg0nI9wNSWl7VhjrWsuclPfdFTZICINJxSBaMCsraW/j07wgxrWfN/+VekdEzTlRUVkDTB1VbvJeB62kmnm83fEDOsgEGnVcOLWk45rp4aYrP/a3KU5eACQuGp5p4+m5Le/wLcBBGE7BatDgAAAABJRU5ErkJggg==';
+
+  const canvas = document.getElementById('bg');
+  const isMobile = window.matchMedia('(max-width: 760px)').matches || ('ontouchstart' in window && window.innerWidth < 1024);
+  const GRID = isMobile ? 128 : 512;
+  const COUNT = GRID * GRID;
+
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: false, powerPreference: 'high-performance' });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setClearColor(0x000000, 1);
+  renderer.autoClear = true;
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 1000);
+  const camBase = new THREE.Vector3(-1.17, 0, 6);
+  const camTarget = camBase.clone();
+  camera.position.copy(camBase);
+  camera.lookAt(0, 0, 0);
+
+  const group = new THREE.Group();
+  group.position.set(0.343, 0.16, -1);
+  group.rotation.set(
+    THREE.MathUtils.degToRad(-28.4),
+    THREE.MathUtils.degToRad(390),
+    THREE.MathUtils.degToRad(4.92)
+  );
+  group.scale.set(5, 5, 6);
+  scene.add(group);
+
+  let floatType = THREE.HalfFloatType;
+  const testRT = new THREE.WebGLRenderTarget(4, 4, {
+    type: THREE.FloatType,
+    format: THREE.RGBAFormat
+  });
+  renderer.setRenderTarget(testRT);
+  renderer.clear();
+  const gl = renderer.getContext();
+  const canFloat = renderer.capabilities.isWebGL2 || gl.getExtension('OES_texture_float');
+  if (canFloat) floatType = THREE.FloatType;
+  testRT.dispose();
+
+  function makeRT(w, h, type) {
+    return new THREE.WebGLRenderTarget(w, h, {
+      minFilter: THREE.LinearFilter,
+      magFilter: THREE.LinearFilter,
+      format: THREE.RGBAFormat,
+      type: type || floatType,
+      depthBuffer: false,
+      stencilBuffer: false
+    });
+  }
+
+  const simW = GRID;
+  const simH = GRID;
+  let posA = makeRT(simW, simH);
+  let posB = makeRT(simW, simH);
+
+  const velRes = 256;
+  const dyeRes = 512;
+  let velA = makeRT(velRes, velRes);
+  let velB = makeRT(velRes, velRes);
+  let dyeA = makeRT(dyeRes, dyeRes);
+  let dyeB = makeRT(dyeRes, dyeRes);
+  let divRT = makeRT(velRes, velRes);
+  let pressA = makeRT(velRes, velRes);
+  let pressB = makeRT(velRes, velRes);
+  let curlRT = makeRT(velRes, velRes);
+
+  const randData = new Float32Array(simW * simH * 4);
+  for (let i = 0; i < simW * simH; i++) {
+    randData[i * 4] = Math.random();
+    randData[i * 4 + 1] = Math.random();
+    randData[i * 4 + 2] = Math.random();
+    randData[i * 4 + 3] = Math.random();
+  }
+  const randTex = new THREE.DataTexture(randData, simW, simH, THREE.RGBAFormat, THREE.FloatType);
+  randTex.needsUpdate = true;
+
+  const initPosData = new Float32Array(simW * simH * 4);
+  for (let i = 0; i < simW * simH; i++) {
+    const u = (i % simW) / simW;
+    const v = Math.floor(i / simW) / simH;
+    const theta = u * Math.PI * 2;
+    const phi = v * Math.PI;
+    const r = 0.62 + 0.08 * Math.random();
+    const x = r * Math.sin(phi) * Math.cos(theta);
+    const y = r * Math.sin(phi) * Math.sin(theta);
+    const z = r * Math.cos(phi) * 0.35;
+    initPosData[i * 4] = x;
+    initPosData[i * 4 + 1] = y;
+    initPosData[i * 4 + 2] = z;
+    initPosData[i * 4 + 3] = randData[i * 4 + 3];
+  }
+  const initPosTex = new THREE.DataTexture(initPosData, simW, simH, THREE.RGBAFormat, THREE.FloatType);
+  initPosTex.needsUpdate = true;
+
+  const quadScene = new THREE.Scene();
+  const quadCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+  const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2));
+  quadScene.add(quad);
+
+  const commonGLSL = `
+    precision highp float;
+    #define PI 3.14159265359
+    vec4 taylorInvSqrt(vec4 r) { return 1.79284291400159 - 0.85373472095314 * r; }
+    float hash(vec3 p) {
+      p = fract(p * 0.3183099 + 0.1);
+      p *= 17.0;
+      return fract(p.x * p.y * p.z * (p.x + p.y + p.z));
+    }
+    float noise(vec3 p) {
+      vec3 i = floor(p);
+      vec3 f = fract(p);
+      f = f * f * (3.0 - 2.0 * f);
+      return mix(
+        mix(mix(hash(i + vec3(0,0,0)), hash(i + vec3(1,0,0)), f.x),
+            mix(hash(i + vec3(0,1,0)), hash(i + vec3(1,1,0)), f.x), f.y),
+        mix(mix(hash(i + vec3(0,0,1)), hash(i + vec3(1,0,1)), f.x),
+            mix(hash(i + vec3(0,1,1)), hash(i + vec3(1,1,1)), f.x), f.y), f.z);
+    }
+    vec3 curlNoise(vec3 p) {
+      const float e = 0.001;
+      float n1 = noise(p + vec3(0, e, 0)) - noise(p - vec3(0, e, 0));
+      float n2 = noise(p + vec3(0, 0, e)) - noise(p - vec3(0, 0, e));
+      float n3 = noise(p + vec3(e, 0, 0)) - noise(p - vec3(e, 0, 0));
+      float n4 = noise(p + vec3(0, e, 0)) - noise(p - vec3(0, e, 0));
+      float n5 = noise(p + vec3(0, 0, e)) - noise(p - vec3(0, 0, e));
+      float n6 = noise(p + vec3(e, 0, 0)) - noise(p - vec3(e, 0, 0));
+      float a = (n2 - n3) / (2.0 * e);
+      float b = (n5 - n6) / (2.0 * e);
+      float c = (n4 - n1) / (2.0 * e);
+      return vec3(a - b, b - c, c - a);
+    }
+    vec3 qrotate(vec3 v, vec4 q) {
+      return v + 2.0 * cross(q.xyz, cross(q.xyz, v) + q.w * v);
+    }
+    float sdRing(vec3 p) {
+      vec3 q = p;
+      q.z = sqrt(q.z * q.z + 0.0215) - sqrt(0.012);
+      q = qrotate(q, normalize(vec4(0.5, 0.5, 0.5, 0.5)));
+      float l = length(q);
+      if (l > 0.8) return l - 0.7;
+      vec2 tq = vec2(length(q.xz) - 0.22, q.y);
+      float twist = q.y * 2.4 + atan(q.z, q.x) * 0.55;
+      tq.x += 0.06 * sin(twist * 3.0);
+      float tor = length(tq) - 0.055;
+      float opening = smoothstep(0.0, 0.15, q.x + 0.05);
+      return tor * opening + (1.0 - opening) * (l - 0.68);
+    }
+    vec3 sdfGrad(vec3 p) {
+      const float e = 0.0008;
+      float d = sdRing(p);
+      return normalize(vec3(
+        sdRing(p + vec3(e,0,0)) - d,
+        sdRing(p + vec3(0,e,0)) - d,
+        sdRing(p + vec3(0,0,e)) - d
+      ));
+    }
+  `;
+
+  const copyMat = new THREE.ShaderMaterial({
+    uniforms: { uTex: { value: null } },
+    vertexShader: `
+      varying vec2 vUv;
+      void main() { vUv = uv; gl_Position = vec4(position, 1.0); }
+    `,
+    fragmentShader: `
+      precision highp float;
+      uniform sampler2D uTex;
+      varying vec2 vUv;
+      void main() { gl_FragColor = texture2D(uTex, vUv); }
+    `
+  });
+
+  const initSimMat = new THREE.ShaderMaterial({
+    uniforms: {
+      uInit: { value: initPosTex },
+      uRand: { value: randTex },
+      uTime: { value: 0 }
+    },
+    vertexShader: `
+      varying vec2 vUv;
+      void main() { vUv = uv; gl_Position = vec4(position, 1.0); }
+    `,
+    fragmentShader: commonGLSL + `
+      uniform sampler2D uInit;
+      uniform sampler2D uRand;
+      uniform float uTime;
+      varying vec2 vUv;
+      void main() {
+        vec4 init = texture2D(uInit, vUv);
+        vec4 rnd = texture2D(uRand, vUv);
+        vec3 p = init.xyz * (0.85 + 0.3 * rnd.x);
+        float d = sdRing(p);
+        if (abs(d) > 0.08) p *= 0.5 + 0.5 * rnd.y;
+        gl_FragColor = vec4(p, rnd.w);
+      }
+    `
+  });
+
+  const particleSimMat = new THREE.ShaderMaterial({
+    uniforms: {
+      uPos: { value: null },
+      uRand: { value: randTex },
+      uVel: { value: null },
+      uMouse: { value: new THREE.Vector4(0.5, 0.5, 0, 0) },
+      uDt: { value: 1 / 60 },
+      uTime: { value: 0 }
+    },
+    vertexShader: `
+      varying vec2 vUv;
+      void main() { vUv = uv; gl_Position = vec4(position, 1.0); }
+    `,
+    fragmentShader: commonGLSL + `
+      uniform sampler2D uPos;
+      uniform sampler2D uRand;
+      uniform sampler2D uVel;
+      uniform vec4 uMouse;
+      uniform float uDt;
+      uniform float uTime;
+      varying vec2 vUv;
+      void main() {
+        vec4 state = texture2D(uPos, vUv);
+        vec3 pos = state.xyz;
+        float seed = state.w;
+        if (length(pos) > 0.7) pos *= 0.5;
+        vec3 curl = curlNoise(pos * 2.8 + vec3(uTime * 0.08)) * 0.012;
+        pos += curl;
+        float d = sdRing(pos);
+        vec3 n = sdfGrad(pos);
+        float swirl = sin(uTime * 0.9 + seed * 12.0) * 0.004;
+        pos += n * (-d * 0.45);
+        pos += cross(n, vec3(0.0, 1.0, 0.1)) * swirl;
+        pos -= pos * 0.0025;
+        vec2 m = uMouse.xy;
+        float md = length(vUv - m);
+        if (md < 0.12) {
+          vec2 v = texture2D(uVel, m).xy;
+          pos.xy += v * (1.0 - md / 0.12) * 0.035;
+          pos.z += v.y * 0.02;
+        }
+        gl_FragColor = vec4(pos, seed);
+      }
+    `
+  });
+
+  const fluidSplatVelMat = new THREE.ShaderMaterial({
+    uniforms: {
+      uTarget: { value: null },
+      uPoint: { value: new THREE.Vector2(0.5, 0.5) },
+      uPrev: { value: new THREE.Vector2(0.5, 0.5) },
+      uForce: { value: new THREE.Vector2(0, 0) },
+      uRadius: { value: 0.02 }
+    },
+    vertexShader: `
+      varying vec2 vUv;
+      void main() { vUv = uv; gl_Position = vec4(position, 1.0); }
+    `,
+    fragmentShader: `
+      precision highp float;
+      uniform sampler2D uTarget;
+      uniform vec2 uPoint;
+      uniform vec2 uPrev;
+      uniform vec2 uForce;
+      uniform float uRadius;
+      varying vec2 vUv;
+      void main() {
+        vec4 base = texture2D(uTarget, vUv);
+        float dL = length(vUv - uPrev);
+        float dP = length(vUv - uPoint);
+        float d = min(dL, dP);
+        float splat = exp(-d * d / uRadius);
+        base.xy += uForce * splat;
+        gl_FragColor = base;
+      }
+    `
+  });
+
+  const fluidSplatDyeMat = new THREE.ShaderMaterial({
+    uniforms: {
+      uTarget: { value: null },
+      uPoint: { value: new THREE.Vector2(0.5, 0.5) },
+      uColor: { value: new THREE.Vector3(1, 1, 1) },
+      uRadius: { value: 0.015 }
+    },
+    vertexShader: `
+      varying vec2 vUv;
+      void main() { vUv = uv; gl_Position = vec4(position, 1.0); }
+    `,
+    fragmentShader: `
+      precision highp float;
+      uniform sampler2D uTarget;
+      uniform vec2 uPoint;
+      uniform vec3 uColor;
+      uniform float uRadius;
+      varying vec2 vUv;
+      void main() {
+        vec4 base = texture2D(uTarget, vUv);
+        float d = length(vUv - uPoint);
+        float splat = exp(-d * d / uRadius);
+        base.rgb += uColor * splat * 0.35;
+        gl_FragColor = base;
+      }
+    `
+  });
+
+  const advectMat = new THREE.ShaderMaterial({
+    uniforms: {
+      uVelocity: { value: null },
+      uSource: { value: null },
+      uDt: { value: 1 / 60 },
+      uDissipation: { value: 0.98 },
+      uTexel: { value: new THREE.Vector2(1 / velRes, 1 / velRes) }
+    },
+    vertexShader: `
+      varying vec2 vUv;
+      void main() { vUv = uv; gl_Position = vec4(position, 1.0); }
+    `,
+    fragmentShader: `
+      precision highp float;
+      uniform sampler2D uVelocity;
+      uniform sampler2D uSource;
+      uniform float uDt;
+      uniform float uDissipation;
+      uniform vec2 uTexel;
+      varying vec2 vUv;
+      void main() {
+        vec2 vel = texture2D(uVelocity, vUv).xy;
+        vec2 coord = vUv - uDt * vel * uTexel * 8.0;
+        vec4 result = texture2D(uSource, coord);
+        gl_FragColor = result * uDissipation;
+      }
+    `
+  });
+
+  const divergenceMat = new THREE.ShaderMaterial({
+    uniforms: {
+      uVelocity: { value: null },
+      uTexel: { value: new THREE.Vector2(1 / velRes, 1 / velRes) }
+    },
+    vertexShader: `
+      varying vec2 vUv;
+      void main() { vUv = uv; gl_Position = vec4(position, 1.0); }
+    `,
+    fragmentShader: `
+      precision highp float;
+      uniform sampler2D uVelocity;
+      uniform vec2 uTexel;
+      varying vec2 vUv;
+      void main() {
+        float L = texture2D(uVelocity, vUv - vec2(uTexel.x, 0.0)).x;
+        float R = texture2D(uVelocity, vUv + vec2(uTexel.x, 0.0)).x;
+        float B = texture2D(uVelocity, vUv - vec2(0.0, uTexel.y)).y;
+        float T = texture2D(uVelocity, vUv + vec2(0.0, uTexel.y)).y;
+        float div = 0.5 * (R - L + T - B);
+        gl_FragColor = vec4(div, 0.0, 0.0, 1.0);
+      }
+    `
+  });
+
+  const pressureMat = new THREE.ShaderMaterial({
+    uniforms: {
+      uPressure: { value: null },
+      uDivergence: { value: null },
+      uTexel: { value: new THREE.Vector2(1 / velRes, 1 / velRes) }
+    },
+    vertexShader: `
+      varying vec2 vUv;
+      void main() { vUv = uv; gl_Position = vec4(position, 1.0); }
+    `,
+    fragmentShader: `
+      precision highp float;
+      uniform sampler2D uPressure;
+      uniform sampler2D uDivergence;
+      uniform vec2 uTexel;
+      varying vec2 vUv;
+      void main() {
+        float L = texture2D(uPressure, vUv - vec2(uTexel.x, 0.0)).x;
+        float R = texture2D(uPressure, vUv + vec2(uTexel.x, 0.0)).x;
+        float B = texture2D(uPressure, vUv - vec2(0.0, uTexel.y)).x;
+        float T = texture2D(uPressure, vUv + vec2(0.0, uTexel.y)).x;
+        float div = texture2D(uDivergence, vUv).x;
+        float p = (L + R + B + T - div) * 0.25;
+        gl_FragColor = vec4(p, 0.0, 0.0, 1.0);
+      }
+    `
+  });
+
+  const gradSubMat = new THREE.ShaderMaterial({
+    uniforms: {
+      uPressure: { value: null },
+      uVelocity: { value: null },
+      uTexel: { value: new THREE.Vector2(1 / velRes, 1 / velRes) }
+    },
+    vertexShader: `
+      varying vec2 vUv;
+      void main() { vUv = uv; gl_Position = vec4(position, 1.0); }
+    `,
+    fragmentShader: `
+      precision highp float;
+      uniform sampler2D uPressure;
+      uniform sampler2D uVelocity;
+      uniform vec2 uTexel;
+      varying vec2 vUv;
+      void main() {
+        float L = texture2D(uPressure, vUv - vec2(uTexel.x, 0.0)).x;
+        float R = texture2D(uPressure, vUv + vec2(uTexel.x, 0.0)).x;
+        float B = texture2D(uPressure, vUv - vec2(0.0, uTexel.y)).x;
+        float T = texture2D(uPressure, vUv + vec2(0.0, uTexel.y)).x;
+        vec2 vel = texture2D(uVelocity, vUv).xy;
+        vel -= vec2(R - L, T - B) * 0.5;
+        gl_FragColor = vec4(vel, 0.0, 1.0);
+      }
+    `
+  });
+
+  const curlMat = new THREE.ShaderMaterial({
+    uniforms: {
+      uVelocity: { value: null },
+      uTexel: { value: new THREE.Vector2(1 / velRes, 1 / velRes) }
+    },
+    vertexShader: `
+      varying vec2 vUv;
+      void main() { vUv = uv; gl_Position = vec4(position, 1.0); }
+    `,
+    fragmentShader: `
+      precision highp float;
+      uniform sampler2D uVelocity;
+      uniform vec2 uTexel;
+      varying vec2 vUv;
+      void main() {
+        float L = texture2D(uVelocity, vUv - vec2(uTexel.x, 0.0)).y;
+        float R = texture2D(uVelocity, vUv + vec2(uTexel.x, 0.0)).y;
+        float B = texture2D(uVelocity, vUv - vec2(0.0, uTexel.y)).x;
+        float T = texture2D(uVelocity, vUv + vec2(0.0, uTexel.y)).x;
+        float c = (R - L - T + B) * 0.5;
+        gl_FragColor = vec4(c, 0.0, 0.0, 1.0);
+      }
+    `
+  });
+
+  const vorticityMat = new THREE.ShaderMaterial({
+    uniforms: {
+      uVelocity: { value: null },
+      uCurl: { value: null },
+      uCurlStrength: { value: 30 },
+      uDt: { value: 1 / 60 },
+      uTexel: { value: new THREE.Vector2(1 / velRes, 1 / velRes) }
+    },
+    vertexShader: `
+      varying vec2 vUv;
+      void main() { vUv = uv; gl_Position = vec4(position, 1.0); }
+    `,
+    fragmentShader: `
+      precision highp float;
+      uniform sampler2D uVelocity;
+      uniform sampler2D uCurl;
+      uniform float uCurlStrength;
+      uniform float uDt;
+      uniform vec2 uTexel;
+      varying vec2 vUv;
+      void main() {
+        float L = texture2D(uCurl, vUv - vec2(uTexel.x, 0.0)).x;
+        float R = texture2D(uCurl, vUv + vec2(uTexel.x, 0.0)).x;
+        float B = texture2D(uCurl, vUv - vec2(0.0, uTexel.y)).x;
+        float T = texture2D(uCurl, vUv + vec2(0.0, uTexel.y)).x;
+        vec2 force = vec2(abs(T) - abs(B), abs(R) - abs(L));
+        force /= length(force) + 0.0001;
+        force *= texture2D(uCurl, vUv).x * uCurlStrength;
+        vec2 vel = texture2D(uVelocity, vUv).xy;
+        vel += force * uDt;
+        gl_FragColor = vec4(vel, 0.0, 1.0);
+      }
+    `
+  });
+
+  function blit(material, target) {
+    quad.material = material;
+    renderer.setRenderTarget(target);
+    renderer.render(quadScene, quadCam);
+  }
+
+  function swap(a, b) { return [b, a]; }
+
+  quad.material = initSimMat;
+  renderer.setRenderTarget(posA);
+  renderer.render(quadScene, quadCam);
+  renderer.setRenderTarget(null);
+
+  const positions = new Float32Array(COUNT * 3);
+  const uvs = new Float32Array(COUNT * 2);
+  const randoms = new Float32Array(COUNT * 4);
+  let idx = 0;
+  for (let y = 0; y < GRID; y++) {
+    for (let x = 0; x < GRID; x++) {
+      const u = (x + 0.5) / GRID;
+      const v = (y + 0.5) / GRID;
+      uvs[idx * 2] = u;
+      uvs[idx * 2 + 1] = v;
+      positions[idx * 3] = 0;
+      positions[idx * 3 + 1] = 0;
+      positions[idx * 3 + 2] = 0;
+      const ri = (y * GRID + x) * 4;
+      randoms[idx * 4] = randData[ri];
+      randoms[idx * 4 + 1] = randData[ri + 1];
+      randoms[idx * 4 + 2] = randData[ri + 2];
+      randoms[idx * 4 + 3] = randData[ri + 3];
+      idx++;
+    }
+  }
+
+  const geom = new THREE.BufferGeometry();
+  geom.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+  geom.setAttribute('aUv', new THREE.BufferAttribute(uvs, 2));
+  geom.setAttribute('aRandom', new THREE.BufferAttribute(randoms, 4));
+
+  const matcapTex = new THREE.TextureLoader().load(MATCAP_URI);
+  matcapTex.wrapS = matcapTex.wrapT = THREE.ClampToEdgeWrapping;
+
+  const pointMat = new THREE.ShaderMaterial({
+    uniforms: {
+      uPosTex: { value: posA.texture },
+      uMatcap: { value: matcapTex },
+      uTime: { value: 0 },
+      uPixelRatio: { value: renderer.getPixelRatio() }
+    },
+    vertexShader: `
+      attribute vec2 aUv;
+      attribute vec4 aRandom;
+      uniform sampler2D uPosTex;
+      uniform float uTime;
+      uniform float uPixelRatio;
+      varying vec3 vN;
+      varying vec3 vView;
+      varying float vSpark;
+      void main() {
+        vec4 packed = texture2D(uPosTex, aUv);
+        vec3 pos = packed.xyz;
+        vec4 mv = modelViewMatrix * vec4(pos, 1.0);
+        gl_Position = projectionMatrix * mv;
+        vec3 n = normalize(pos + vec3(sin(aRandom.x * 20.0), cos(aRandom.y * 17.0), sin(aRandom.z * 13.0)) * 0.08);
+        vN = normalize(normalMatrix * n);
+        vView = normalize(-mv.xyz);
+        vSpark = 0.65 + 0.35 * aRandom.w;
+        float dist = length(mv.xyz);
+        gl_PointSize = uPixelRatio * (42.0 * vSpark) / max(dist, 0.35);
+      }
+    `,
+    fragmentShader: `
+      precision highp float;
+      uniform sampler2D uMatcap;
+      uniform float uTime;
+      varying vec3 vN;
+      varying vec3 vView;
+      varying float vSpark;
+      void main() {
+        vec2 c = gl_PointCoord * 2.0 - 1.0;
+        if (dot(c, c) > 1.0) discard;
+        vec3 n = normalize(vN);
+        vec3 view = normalize(vView);
+        vec3 r = reflect(-view, n);
+        float m = 2.0 * sqrt(r.x * r.x + r.y * r.y + (r.z + 1.0) * (r.z + 1.0)) + 0.0001;
+        vec2 matUv = r.xy / m + 0.5;
+        vec3 base = texture2D(uMatcap, matUv).rgb;
+        vec3 tint = mix(vec3(0.65, 0.62, 0.68), vec3(0.78, 0.68, 1.0), vSpark);
+        vec3 col = base * tint * 1.15;
+        col = mix(col, col * col, 0.35);
+        float alpha = smoothstep(1.0, 0.2, length(c)) * 0.85;
+        gl_FragColor = vec4(col, alpha);
+      }
+    `,
+    transparent: true,
+    depthTest: true,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending
+  });
+
+  const points = new THREE.Points(geom, pointMat);
+  group.add(points);
+
+  const mouse = { x: 0.5, y: 0.5, px: 0.5, py: 0.5, mx: 0, my: 0, down: false };
+  const mult = isMobile ? 0.6 : 1.0;
+
+  function setPointer(clientX, clientY) {
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    mouse.px = mouse.x;
+    mouse.py = mouse.y;
+    mouse.x = clientX / w;
+    mouse.y = 1 - clientY / h;
+    mouse.mx = (clientX / w) * 2 - 1;
+    mouse.my = -((clientY / h) * 2 - 1);
+  }
+
+  window.addEventListener('pointermove', (e) => {
+    setPointer(e.clientX, e.clientY);
+  }, { passive: true });
+  window.addEventListener('pointerdown', (e) => {
+    mouse.down = true;
+    setPointer(e.clientX, e.clientY);
+    mouse.px = mouse.x;
+    mouse.py = mouse.y;
+  }, { passive: true });
+  window.addEventListener('pointerup', () => { mouse.down = false; }, { passive: true });
+  window.addEventListener('touchmove', (e) => {
+    if (e.touches[0]) setPointer(e.touches[0].clientX, e.touches[0].clientY);
+  }, { passive: true });
+
+  document.querySelectorAll('.tag').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tag').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+    });
+  });
+
+  let startTime = performance.now();
+  let time = 0;
+
+  function runFluid(dt) {
+    const dx = mouse.x - mouse.px;
+    const dy = mouse.y - mouse.py;
+    const len = Math.sqrt(dx * dx + dy * dy);
+    if (len > 0.0002 || mouse.down) {
+      const forceMult = 800 * mult;
+      const radius = 0.001 + len * 12;
+      fluidSplatVelMat.uniforms.uTarget.value = velA.texture;
+      fluidSplatVelMat.uniforms.uPoint.value.set(mouse.x, mouse.y);
+      fluidSplatVelMat.uniforms.uPrev.value.set(mouse.px, mouse.py);
+      fluidSplatVelMat.uniforms.uForce.value.set(dx * forceMult, dy * forceMult);
+      fluidSplatVelMat.uniforms.uRadius.value = radius;
+      blit(fluidSplatVelMat, velB);
+      [velA, velB] = swap(velA, velB);
+
+      fluidSplatDyeMat.uniforms.uTarget.value = dyeA.texture;
+      fluidSplatDyeMat.uniforms.uPoint.value.set(mouse.x, mouse.y);
+      fluidSplatDyeMat.uniforms.uColor.value.set(dx * forceMult * 0.5, -dy * forceMult * 0.5, 1);
+      fluidSplatDyeMat.uniforms.uRadius.value = radius * 0.85;
+      blit(fluidSplatDyeMat, dyeB);
+      [dyeA, dyeB] = swap(dyeA, dyeB);
+    }
+
+    curlMat.uniforms.uVelocity.value = velA.texture;
+    blit(curlMat, curlRT);
+
+    vorticityMat.uniforms.uVelocity.value = velA.texture;
+    vorticityMat.uniforms.uCurl.value = curlRT.texture;
+    vorticityMat.uniforms.uDt.value = dt;
+    blit(vorticityMat, velB);
+    [velA, velB] = swap(velA, velB);
+
+    advectMat.uniforms.uVelocity.value = velA.texture;
+    advectMat.uniforms.uSource.value = velA.texture;
+    advectMat.uniforms.uDt.value = dt;
+    advectMat.uniforms.uDissipation.value = 0.98;
+    advectMat.uniforms.uTexel.value.set(1 / velRes, 1 / velRes);
+    blit(advectMat, velB);
+    [velA, velB] = swap(velA, velB);
+
+    advectMat.uniforms.uVelocity.value = velA.texture;
+    advectMat.uniforms.uSource.value = dyeA.texture;
+    advectMat.uniforms.uDissipation.value = 0.97;
+    advectMat.uniforms.uTexel.value.set(1 / dyeRes, 1 / dyeRes);
+    blit(advectMat, dyeB);
+    [dyeA, dyeB] = swap(dyeA, dyeB);
+
+    divergenceMat.uniforms.uVelocity.value = velA.texture;
+    blit(divergenceMat, divRT);
+
+    copyMat.uniforms.uTex.value = pressA.texture;
+    blit(copyMat, pressB);
+    [pressA, pressB] = swap(pressA, pressB);
+
+    for (let i = 0; i < 5; i++) {
+      pressureMat.uniforms.uPressure.value = pressA.texture;
+      pressureMat.uniforms.uDivergence.value = divRT.texture;
+      blit(pressureMat, pressB);
+      [pressA, pressB] = swap(pressA, pressB);
+    }
+
+    gradSubMat.uniforms.uPressure.value = pressA.texture;
+    gradSubMat.uniforms.uVelocity.value = velA.texture;
+    blit(gradSubMat, velB);
+    [velA, velB] = swap(velA, velB);
+
+    let tmp;
+    tmp = velA; velA = velB; velB = tmp;
+    velA = velB;
+    velB = tmp;
+    gradSubMat.uniforms.uVelocity.value = velA.texture;
+    blit(gradSubMat, velB);
+    [velA, velB] = swap(velA, velB);
+  }
+
+  function runParticles(dt) {
+    particleSimMat.uniforms.uPos.value = posA.texture;
+    particleSimMat.uniforms.uVel.value = velA.texture;
+    particleSimMat.uniforms.uMouse.value.set(mouse.x, mouse.y, 0, 0);
+    particleSimMat.uniforms.uDt.value = dt;
+    particleSimMat.uniforms.uTime.value = time;
+    blit(particleSimMat, posB);
+    [posA, posB] = swap(posA, posB);
+    pointMat.uniforms.uPosTex.value = posA.texture;
+  }
+
+  function resize() {
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+    pointMat.uniforms.uPixelRatio.value = renderer.getPixelRatio();
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  function tick(now) {
+    requestAnimationFrame(tick);
+    const dt = Math.min(1 / 30, (now - (tick.last || now)) / 1000);
+    tick.last = now;
+    time = (now - startTime) / 1000;
+
+    camTarget.set(
+      camBase.x + mouse.mx * -1,
+      camBase.y + mouse.my * 2,
+      camBase.z
+    );
+    camera.position.lerp(camTarget, 0.05);
+    camera.lookAt(0, 0, 0);
+
+    runFluid(1 / 60);
+    runParticles(1 / 60);
+    pointMat.uniforms.uTime.value = time;
+
+    renderer.setRenderTarget(null);
+    renderer.clear();
+    renderer.render(scene, camera);
+  }
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>

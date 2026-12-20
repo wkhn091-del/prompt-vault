@@ -1,0 +1,23 @@
+[
+  {"n":"01","prefix":"וואטסאפ","folder":"03-סוכן-וואטסאפ","title":"בונים את הסוכן - הסרטון המלא","url":"https://aaas.solutions/learn/whatsapp-personal-agent/build-the-agent"},
+  {"n":"02","prefix":"וואטסאפ","folder":"03-סוכן-וואטסאפ","title":"קישורים ומשאבים","url":"https://aaas.solutions/learn/whatsapp-personal-agent/links-and-resources"},
+  {"n":"03","prefix":"וואטסאפ","folder":"03-סוכן-וואטסאפ","title":"הקם את הסוכן ושלח הודעה ראשונה","url":"https://aaas.solutions/learn/whatsapp-personal-agent/first-message"},
+  {"n":"04","prefix":"וואטסאפ","folder":"03-סוכן-וואטסאפ","title":"בדיקה עצמית","url":"https://aaas.solutions/learn/whatsapp-personal-agent/self-check"},
+  {"n":"01","prefix":"הצעות-מחיר","folder":"04-סוכן-הצעות-מחיר","title":"מה בונים ואפיון עם Claude","url":"https://aaas.solutions/learn/course-4014603c/lesson-2863638b"},
+  {"n":"02","prefix":"הצעות-מחיר","folder":"04-סוכן-הצעות-מחיר","title":"פתיחת פרויקט VS Code + Claude Code","url":"https://aaas.solutions/learn/course-4014603c/lesson-2c17b901"},
+  {"n":"03","prefix":"הצעות-מחיר","folder":"04-סוכן-הצעות-מחיר","title":"טמפלייטים מ-21st.dev","url":"https://aaas.solutions/learn/course-4014603c/lesson-9df19fee"},
+  {"n":"04","prefix":"הצעות-מחיר","folder":"04-סוכן-הצעות-מחיר","title":"חיבור Supabase","url":"https://aaas.solutions/learn/course-4014603c/lesson-edcd8f27"},
+  {"n":"05","prefix":"הצעות-מחיר","folder":"04-סוכן-הצעות-מחיר","title":"העיצוב מתעורר לחיים","url":"https://aaas.solutions/learn/course-4014603c/lesson-2f8b3d08"},
+  {"n":"06","prefix":"הצעות-מחיר","folder":"04-סוכן-הצעות-מחיר","title":"יצירת בוט טלגרם","url":"https://aaas.solutions/learn/course-4014603c/lesson-3456d064"},
+  {"n":"07","prefix":"הצעות-מחיר","folder":"04-סוכן-הצעות-מחיר","title":"מוח לבוט - Anthropic API","url":"https://aaas.solutions/learn/course-4014603c/lesson-0fb1aad7"},
+  {"n":"08","prefix":"הצעות-מחיר","folder":"04-סוכן-הצעות-מחיר","title":"בדיקת נתונים וממשק ניהול","url":"https://aaas.solutions/learn/course-4014603c/lesson-8f94a9a2"},
+  {"n":"09","prefix":"הצעות-מחיר","folder":"04-סוכן-הצעות-מחיר","title":"סיום בנייה ובדיקת בוט","url":"https://aaas.solutions/learn/course-4014603c/lesson-72d83dfb"},
+  {"n":"10","prefix":"הצעות-מחיר","folder":"04-סוכן-הצעות-מחיר","title":"העלאה ל-Vercel ודומיין","url":"https://aaas.solutions/learn/course-4014603c/lesson-66269ea6"},
+  {"n":"01","prefix":"גרוק","folder":"05-גרוק-בוט","title":"מה זה Grok Bot התקנה ומנוי","url":"https://aaas.solutions/learn/course-080d5fc0/lesson-f59a6dd7"},
+  {"n":"02","prefix":"גרוק","folder":"05-גרוק-בוט","title":"היכרות עם הממשק והבוט הראשי","url":"https://aaas.solutions/learn/course-080d5fc0/lesson-2a7953ac"},
+  {"n":"03","prefix":"גרוק","folder":"05-גרוק-בוט","title":"תכנון צוות ובוט Metricool","url":"https://aaas.solutions/learn/course-080d5fc0/lesson-5fec5a34"},
+  {"n":"04","prefix":"גרוק","folder":"05-גרוק-בוט","title":"בוט ManyChat והגדרות","url":"https://aaas.solutions/learn/course-080d5fc0/lesson-3aa33a0f"},
+  {"n":"05","prefix":"גרוק","folder":"05-גרוק-בוט","title":"Take Over Connect Apps ו-MCP","url":"https://aaas.solutions/learn/course-080d5fc0/lesson-8f33419d"},
+  {"n":"06","prefix":"גרוק","folder":"05-גרוק-בוט","title":"אוטומציה ManyChat ובוט מדריכים","url":"https://aaas.solutions/learn/course-080d5fc0/lesson-e4fd5691"},
+  {"n":"07","prefix":"גרוק","folder":"05-גרוק-בוט","title":"בדיקה עם סרטון והמדריך המוכן","url":"https://aaas.solutions/learn/course-080d5fc0/lesson-35f84d27"}
+]

@@ -353,11 +353,11 @@ function FormatCard({
         <h3 className="mt-1.5 min-w-0 w-full text-right text-[16px] font-extrabold leading-snug tracking-tight text-white [font-family:var(--font-heebo),sans-serif] sm:text-[19px]">
           <MixedBidiText text={item.title} />
         </h3>
-        <p className="mt-1 min-w-0 w-full line-clamp-2 text-[12px] leading-relaxed text-white/50 [font-family:var(--font-heebo),sans-serif] sm:text-[13px]">
+        <p className="mt-1 min-w-0 w-full line-clamp-3 text-[12px] leading-relaxed text-white/50 [font-family:var(--font-heebo),sans-serif] sm:text-[13px]">
           <MixedBidiText text={item.summary} />
         </p>
         <span className="mt-2.5 inline-flex items-center gap-1.5 text-[12px] font-semibold text-[#ff9a6c]">
-          Open format
+          פתח פורמט
           <ArrowUpRight className="size-3.5 rotate-180" />
         </span>
       </div>
@@ -598,15 +598,13 @@ export function SitesLibraryApp() {
 
       <SiteHeader active="websites" />
 
-      <div className="relative z-50 border-b border-[#ff7a45]/12 bg-black/35 backdrop-blur-xl">
+      <div className="relative z-10 border-b border-[#ff7a45]/12 bg-black/35 backdrop-blur-xl">
         <div className="mx-auto flex max-w-[1400px] items-center gap-3 px-3 py-2 sm:px-6 lg:px-8">
-          <p className="hidden items-center gap-2 text-[12px] text-[#ff9a6c]/70 sm:flex">
+          <ModeSwitcher active="websites" />
+          <p className="ms-auto hidden items-center gap-2 text-[12px] text-[#ff9a6c]/70 sm:flex">
             <Film className="size-3.5" />
             Academy · {ALL_FORMAT_CARDS.length} formats
           </p>
-          <div className="ml-auto min-w-0">
-            <ModeSwitcher active="websites" />
-          </div>
         </div>
       </div>
 

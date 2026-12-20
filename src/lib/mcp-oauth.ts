@@ -25,12 +25,16 @@ function fromB64url(s: string): Buffer {
 }
 
 function oauthSecret(): string {
-  return (
-    process.env.MCP_OAUTH_SECRET?.trim() ||
-    process.env.MCP_API_KEY?.trim() ||
-    process.env.SUPABASE_SERVICE_ROLE_KEY?.trim() ||
-    "dev-only-mcp-oauth-secret-change-me"
-  );
+  const dedicated =
+    process.env.MCP_OAUTH_SECRET?.trim() || process.env.MCP_API_KEY?.trim();
+  if (dedicated) return dedicated;
+  // Never reuse the Supabase service role as an HMAC signing key in production.
+  if (process.env.NODE_ENV === "production" || process.env.VERCEL === "1") {
+    throw new Error(
+      "MCP_OAUTH_SECRET (or MCP_API_KEY) is required in production",
+    );
+  }
+  return "dev-only-mcp-oauth-secret-change-me";
 }
 
 export function mcpPublicOrigin(req?: Request): string {

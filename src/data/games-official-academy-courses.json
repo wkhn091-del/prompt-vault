@@ -9,280 +9,280 @@
       {
         "id": "acd-game-unity-asset-manager-authoring",
         "title": "Unity · Asset Manager Authoring",
-        "summary": "Usage guide for the Unity Asset Manager MCP — creating and versioning assets, uploading files and previews, metadata and field definitions, asset references…",
+        "summary": "מדריך ל־Unity Asset Manager MCP: יצירת נכסים, גרסאות, העלאות, מטא־דאטה והפניות בין נכסים.",
         "href": "https://github.com/Unity-Technologies/industry-ai-workflows/tree/main/Asset_Manager_MCP/skills/asset-manager-authoring",
         "kind": "doc"
       },
       {
         "id": "acd-game-unity-at-scripting",
         "title": "Unity · At Scripting",
-        "summary": "Authoring guide and full API reference for writing Asset Transformer (pxz) Python scripts. Use when writing or debugging pxz code for the local Asset Transfo…",
+        "summary": "מדריך ו־API לכתיבת סקריפטי Asset Transformer (pxz) בפייתון — כתיבה ודיבאג מול ה־MCP המקומי.",
         "href": "https://github.com/Unity-Technologies/industry-ai-workflows/tree/main/Asset_Transformer_MCP/skills/at-scripting",
         "kind": "doc"
       },
       {
         "id": "acd-game-unity-at-upa-scripting",
         "title": "Unity · At Upa Scripting",
-        "summary": "Authoring guide for the Python script body that goes into the Unity Pipeline Automation \"Execute custom script\" action (Asset Transformer). Use when writing…",
+        "summary": "כתיבת סקריפט לפעולת Execute custom script ב־Pipeline Automation (Asset Transformer).",
         "href": "https://github.com/Unity-Technologies/industry-ai-workflows/tree/main/Asset_Transformer_MCP/skills/at-upa-scripting",
         "kind": "doc"
       },
       {
         "id": "acd-game-unity-pipeline-authoring",
         "title": "Unity · Pipeline Authoring",
-        "summary": "Authoring reference for Unity Pipeline Automation pipeline JSON definitions. Use when creating, updating, or debugging pipelines via the Pipeline Automation…",
+        "summary": "מדריך להגדרות Pipeline Automation ב־JSON — יצירה, עדכון ודיבאג של פייפליינים.",
         "href": "https://github.com/Unity-Technologies/industry-ai-workflows/tree/main/Pipeline_Automation_MCP/skills/pipeline-authoring",
         "kind": "doc"
       },
       {
         "id": "acd-game-unity-build-gtk",
         "title": "Unity · Build Gtk",
-        "summary": "Builds graph tools with Unity Graph Toolkit (GTK) on 6.6+, state machines on 6.7+, and importers for runtime assets. Use this skill for graph, node or state…",
+        "summary": "בונה כלי גרפים עם Unity Graph Toolkit: מכונות מצבים, צמתים וייבוא נכסים לזמן ריצה.",
         "href": "https://github.com/Unity-Technologies/skills/tree/main/skills/build-gtk",
         "kind": "doc"
       },
       {
         "id": "acd-game-unity-build-live-game",
         "title": "Unity · Build Live Game",
-        "summary": "Builds and operates a live game backend on Unity Gaming Services. Make sure to use this skill when the user wants sign-in or sign-in checks, trusted server-s…",
+        "summary": "בונה באקאנד למשחק חי על Unity Gaming Services: התחברות, לוגיקת שרת, התקדמות ולוחות מובילים.",
         "href": "https://github.com/Unity-Technologies/skills/tree/main/skills/build-live-game",
         "kind": "doc"
       },
       {
         "id": "acd-game-unity-build-multiplayer-game",
         "title": "Unity · Build Multiplayer Game",
-        "summary": "Builds Unity online multiplayer, from matchmaking to gameplay sync. Make sure to use this skill when the user asks to add online play, host or join games, or…",
+        "summary": "בונה מולטיפלייר אונליין ב־Unity — מ־matchmaking עד סנכרון. מתאים כשמוסיפים רשת או מתקנים lag/desync.",
         "href": "https://github.com/Unity-Technologies/skills/tree/main/skills/build-multiplayer-game",
         "kind": "doc"
       },
       {
         "id": "acd-game-unity-configure-2d-pixel-perfect",
         "title": "Unity · Configure 2d Pixel Perfect",
-        "summary": "Sets up, diagnoses, and fixes pixel perfect 2D rendering with PixelPerfectCamera in URP or Built-in. Use when a retro-style or pixel art 2D game looks blurry…",
+        "summary": "מגדיר ומתקן רינדור 2D פיקסל־פרפקט עם PixelPerfectCamera למשחקי פיקסל ארט חדים.",
         "href": "https://github.com/Unity-Technologies/skills/tree/main/skills/configure-2d-pixel-perfect",
         "kind": "doc"
       },
       {
         "id": "acd-game-unity-craft-game-floors",
         "title": "Unity · Craft Game Floors",
-        "summary": "Makes a Unity game playable and finished: core loop, art style, lighting, juice, sound, menus, saves, look scoring. Use for a first playable version, or one…",
+        "summary": "מביא משחק Unity למצב ניתן־לשחק: לולאה, אמנות, תאורה, juice, סאונד, תפריטים ושמירות.",
         "href": "https://github.com/Unity-Technologies/skills/tree/main/skills/craft-game-floors",
         "kind": "doc"
       },
       {
         "id": "acd-game-unity-create-2d-physics",
         "title": "Unity · Create 2d Physics",
-        "summary": "Creates and fixes Unity 2D physics in both systems, 2D Physics Core and the legacy Rigidbody 2D system. Use when the user asks about any 2D physics task, eve…",
+        "summary": "יוצר ומתקן פיזיקה דו־ממדית ב־Unity — התנגשויות, כוחות ותנועה (Core ו־legacy).",
         "href": "https://github.com/Unity-Technologies/skills/tree/main/skills/create-2d-physics",
         "kind": "doc"
       },
       {
         "id": "acd-game-unity-create-tile-palette-or-rule-tiles",
         "title": "Unity · Create Tile Palette Or Rule Tiles",
-        "summary": "Creates a 2D tile palette from sprites or textures, or makes tiles change based on their neighbours. Use when the user wants a tile palette or tiles that con…",
+        "summary": "יוצר פלטת אריחים 2D או Rule Tiles שמשתנים לפי שכנים — לבניית רמות טילמפ.",
         "href": "https://github.com/Unity-Technologies/skills/tree/main/skills/create-tile-palette-or-rule-tiles",
         "kind": "doc"
       },
       {
         "id": "acd-game-unity-create-ui",
         "title": "Unity · Create Ui",
-        "summary": "Creates, edits, and explains Unity game and editor UI in UI Toolkit, uGUI, or IMGUI, matching the framework the project already uses. Use when the user wants…",
+        "summary": "יוצר ועורך UI למשחק/עורך ב־UI Toolkit, uGUI או IMGUI לפי מה שקיים בפרויקט.",
         "href": "https://github.com/Unity-Technologies/skills/tree/main/skills/create-ui",
         "kind": "doc"
       },
       {
         "id": "acd-game-unity-create-xr",
         "title": "Unity · Create Xr",
-        "summary": "Sets up a Unity project for XR. Use when user asks for XR, OpenXR, Quest graphics or XR rig.",
+        "summary": "מגדיר פרויקט Unity ל־XR / OpenXR / Quest — ריג והגדרות בסיס ל־VR.",
         "href": "https://github.com/Unity-Technologies/skills/tree/main/skills/create-xr",
         "kind": "doc"
       },
       {
         "id": "acd-game-unity-fix-3d-physics-collisions",
         "title": "Unity · Fix 3d Physics Collisions",
-        "summary": "Diagnoses and fixes 3D PhysX collision, trigger, and raycast problems. Use when asked to fix OnCollisionEnter or OnTriggerEnter not firing, objects passing t…",
+        "summary": "מאבחן ומתקן בעיות PhysX תלת־ממד: התנגשויות, טריגרים ורייקאסטים שלא עובדים.",
         "href": "https://github.com/Unity-Technologies/skills/tree/main/skills/fix-3d-physics-collisions",
         "kind": "doc"
       },
       {
         "id": "acd-game-unity-generate-editor-search-query",
         "title": "Unity · Generate Editor Search Query",
-        "summary": "Generates Unity Search queries and opens the Search window to find assets or scene objects. Use when the user asks to find, filter, or list assets, GameObjec…",
+        "summary": "מייצר שאילתות Unity Search לאיתור נכסים ואובייקטים בסצנה מתוך העורך.",
         "href": "https://github.com/Unity-Technologies/skills/tree/main/skills/generate-editor-search-query",
         "kind": "doc"
       },
       {
         "id": "acd-game-unity-implement-in-app-purchases",
         "title": "Unity · Implement In App Purchases",
-        "summary": "Implements, configures, and debugs Unity In-App Purchases, including subscriptions, receipt validation, and direct-to-customer payments via Stripe or Coda. U…",
+        "summary": "מיישם רכישות בתוך האפליקציה ב־Unity — מנויים, אימות קבלות ותשלומים.",
         "href": "https://github.com/Unity-Technologies/skills/tree/main/skills/implement-in-app-purchases",
         "kind": "doc"
       },
       {
         "id": "acd-game-unity-import-and-optimize-cad-models",
         "title": "Unity · Import And Optimize Cad Models",
-        "summary": "Imports and optimizes CAD models and point clouds with Asset Transformer Toolkit (Pixyz). Make sure to use this skill when the user wants to import CAD or po…",
+        "summary": "מייבא ומייעל מודלי CAD וענני נקודות עם Asset Transformer Toolkit (Pixyz).",
         "href": "https://github.com/Unity-Technologies/skills/tree/main/skills/import-and-optimize-cad-models",
         "kind": "doc"
       },
       {
         "id": "acd-game-unity-initialize-ai-navigation",
         "title": "Unity · Initialize Ai Navigation",
-        "summary": "Sets up and configures Unity AI Navigation, including NavMesh surfaces, agents, obstacles, and links. Use when the user asks about navigation meshes, pathfin…",
+        "summary": "מגדיר AI Navigation ב־Unity: NavMesh, סוכנים, מכשולים ומסלולי סיור.",
         "href": "https://github.com/Unity-Technologies/skills/tree/main/skills/initialize-ai-navigation",
         "kind": "doc"
       },
       {
         "id": "acd-game-unity-instrument-game-telemetry",
         "title": "Unity · Instrument Game Telemetry",
-        "summary": "Adds telemetry events to a Unity game with the Insights Events package, covering retention, level difficulty and economy balance. Use to instrument, add, ext…",
+        "summary": "מוסיף טלמטריה למשחק Unity (Insights Events) — שימור, קושי כלכלה ומעבר מ־Firebase/GA4.",
         "href": "https://github.com/Unity-Technologies/skills/tree/main/skills/instrument-game-telemetry",
         "kind": "doc"
       },
       {
         "id": "acd-game-unity-levelplay-unity-integration",
         "title": "Unity · Levelplay Unity Integration",
-        "summary": "Integrates LevelPlay mediation into a Unity game and proposes where ads belong. Make sure to use this skill when the user asks about adding rewarded, interst…",
+        "summary": "משלב LevelPlay mediation ב־Unity ומציע איפה לשים באנרים, interstitial ו־rewarded.",
         "href": "https://github.com/Unity-Technologies/skills/tree/main/skills/levelplay-unity-integration",
         "kind": "doc"
       },
       {
         "id": "acd-game-unity-localize-unity-project",
         "title": "Unity · Localize Unity Project",
-        "summary": "Sets up Unity Localization, including locales, String and Asset Tables, and CJK fonts. Use when the user wants to add languages or translate UI text.",
+        "summary": "מגדיר Unity Localization: שפות, טבלאות מחרוזות/נכסים ופונטי CJK לתרגום UI.",
         "href": "https://github.com/Unity-Technologies/skills/tree/main/skills/localize-unity-project",
         "kind": "doc"
       },
       {
         "id": "acd-game-unity-manage-cloud-build",
         "title": "Unity · Manage Cloud Build",
-        "summary": "Sets up Unity Build Automation build targets and diagnoses failed cloud builds. Make sure to use this skill when the user wants to set up cloud builds for a…",
+        "summary": "מגדיר Unity Build Automation ומאבחן כשלונות cloud build (לא בילדים מקומיים).",
         "href": "https://github.com/Unity-Technologies/skills/tree/main/skills/manage-cloud-build",
         "kind": "doc"
       },
       {
         "id": "acd-game-unity-manage-sprite-atlas",
         "title": "Unity · Manage Sprite Atlas",
-        "summary": "Manages SpriteAtlas assets through a prebuild pipeline, covering master and variant atlases, packing settings, and platform overrides. Use when asked to crea…",
+        "summary": "מנהל SpriteAtlas — master/variant, אריזה והגדרות פלטפורמה לאופטימיזציית ספרייטים.",
         "href": "https://github.com/Unity-Technologies/skills/tree/main/skills/manage-sprite-atlas",
         "kind": "doc"
       },
       {
         "id": "acd-game-unity-migrate-birp-to-urp",
         "title": "Unity · Migrate Birp To Urp",
-        "summary": "Plans, executes, and troubleshoots migration from the Built-in Render Pipeline to URP. Use when asked to convert a project, scene, material, or shader to URP…",
+        "summary": "מתכנן ומבצע מיגרציה מ־Built-in Render Pipeline ל־URP, כולל תיקון חומרים ושיידרים.",
         "href": "https://github.com/Unity-Technologies/skills/tree/main/skills/migrate-birp-to-urp",
         "kind": "doc"
       },
       {
         "id": "acd-game-unity-new-unity-project",
         "title": "Unity · New Unity Project",
-        "summary": "Guides creating a new Unity project, from concept, platforms, and monetization to source control and packages. Use when the user asks to start a new game or…",
+        "summary": "מדריך להקמת פרויקט Unity חדש: קונספט, פלטפורמות, מונטיזציה, source control וחבילות.",
         "href": "https://github.com/Unity-Technologies/skills/tree/main/skills/new-unity-project",
         "kind": "doc"
       },
       {
         "id": "acd-game-unity-optimize-audio",
         "title": "Unity · Optimize Audio",
-        "summary": "Optimizes audio memory, CPU cost, and playback quality through import settings and mixer configuration. Use when asked to reduce audio memory or Audio Mixer…",
+        "summary": "מייעל זיכרון/CPU של אודיו ב־Unity דרך ייבוא, קודקים ו־Audio Mixer.",
         "href": "https://github.com/Unity-Technologies/skills/tree/main/skills/optimize-audio",
         "kind": "doc"
       },
       {
         "id": "acd-game-unity-optimize-text-mesh-pro",
         "title": "Unity · Optimize Text Mesh Pro",
-        "summary": "Optimizes TextMeshPro rendering, memory, and font setup, including font asset stacks, fallback atlases, SDF quality, and worldspace text. Use when the user a…",
+        "summary": "מייעל TextMeshPro: פונטים, fallback ל־CJK, איכות SDF וזיכרון.",
         "href": "https://github.com/Unity-Technologies/skills/tree/main/skills/optimize-text-mesh-pro",
         "kind": "doc"
       },
       {
         "id": "acd-game-unity-optimize-web",
         "title": "Unity · Optimize Web",
-        "summary": "Optimizes Unity WebGL and WebGPU builds for smaller downloads, faster loading, and smoother browser performance. Use when asked to shrink a web build, speed…",
+        "summary": "מייעל בילדי WebGL/WebGPU — הורדה קטנה יותר, טעינה מהירה ופחות תקיעות בדפדפן.",
         "href": "https://github.com/Unity-Technologies/skills/tree/main/skills/optimize-web",
         "kind": "doc"
       },
       {
         "id": "acd-game-unity-project-auditor-fixes",
         "title": "Unity · Project Auditor Fixes",
-        "summary": "Runs a Project Auditor scan on a Unity project and fixes the reported issues in small, reviewable batches. Use when asked to audit a Unity project and fix th…",
+        "summary": "מריץ Project Auditor ומתקן ממצאים בקוד/נכסים/הגדרות במנות קטנות לביקורת.",
         "href": "https://github.com/Unity-Technologies/skills/tree/main/skills/project-auditor-fixes",
         "kind": "doc"
       },
       {
         "id": "acd-game-unity-route-audio-to-mixer-groups",
         "title": "Unity · Route Audio To Mixer Groups",
-        "summary": "Routes Audio Sources into existing Audio Mixer Groups, classifying each source by what it plays. Use when the user asks about cleaning up mixer assignments,…",
+        "summary": "מנתב מקורות אודיו לקבוצות Audio Mixer קיימות לפי סוג הצליל.",
         "href": "https://github.com/Unity-Technologies/skills/tree/main/skills/route-audio-to-mixer-groups",
         "kind": "doc"
       },
       {
         "id": "acd-game-unity-setup-vivox-voice-chat",
         "title": "Unity · Setup Vivox Voice Chat",
-        "summary": "Adds and configures in-game voice and text chat with Unity Vivox. Use when asked to add voice or text chat to a multiplayer game, such as team channels, prox…",
+        "summary": "מוסיף צ׳אט קולי/טקסט במשחק עם Vivox — ערוצי צוות, proximity ו־mute.",
         "href": "https://github.com/Unity-Technologies/skills/tree/main/skills/setup-vivox-voice-chat",
         "kind": "doc"
       },
       {
         "id": "acd-game-unity-shader-graph-create-custom-node",
         "title": "Unity · Shader Graph Create Custom Node",
-        "summary": "Generates custom Shader Graph nodes from HLSL code by reflection. Use when asked for a new Shader Graph node, or to make existing HLSL work as a reflected fu…",
+        "summary": "יוצר צמתי Shader Graph מותאמים מ־HLSL באמצעות reflection.",
         "href": "https://github.com/Unity-Technologies/skills/tree/main/skills/shader-graph-create-custom-node",
         "kind": "doc"
       },
       {
         "id": "acd-game-unity-sprite-editor",
         "title": "Unity · Sprite Editor",
-        "summary": "Edits sprite rectangles, names, borders, pivots, outlines, and slicing in a texture's import data by generating C# Editor scripts. Use when asked to slice a…",
+        "summary": "עורך מלבני ספרייט, pivots וחיתוך בגיליון דרך סקריפטי Editor.",
         "href": "https://github.com/Unity-Technologies/skills/tree/main/skills/sprite-editor",
         "kind": "doc"
       },
       {
         "id": "acd-game-unity-sprite-segment-3x3grid",
         "title": "Unity · Sprite Segment 3x3grid",
-        "summary": "Segments a Sprite texture into a 3x3 grid and outputs a pattern of cells matching the center cell's color. Use when asked to analyze, compare, or document a…",
+        "summary": "מחלק טקסטורת ספרייט לרשת 3x3 ומנתח מבנה/צבע של התאים.",
         "href": "https://github.com/Unity-Technologies/skills/tree/main/skills/sprite-segment-3x3grid",
         "kind": "doc"
       },
       {
         "id": "acd-game-unity-unity-cli",
         "title": "Unity · Unity Cli",
-        "summary": "Controls Unity Editors and projects from the command line, including a running Editor. Make sure to use this skill when the user asks to install or manage Ed…",
+        "summary": "שולט בעורכי Unity ובפרויקטים משורת הפקודה: התקנה, בילד, טסטים ו־API.",
         "href": "https://github.com/Unity-Technologies/skills/tree/main/skills/unity-cli",
         "kind": "doc"
       },
       {
         "id": "acd-game-unity-unity-package-management",
         "title": "Unity · Unity Package Management",
-        "summary": "Adds, removes, upgrades, and finds Unity (UPM) packages from outside the Editor. Use for package installs, checking package IDs and versions, or choosing whi…",
+        "summary": "מוסיף/מסיר/משדרג חבילות UPM מחוץ לעורך — התקנות ובחירת חבילות למשחק.",
         "href": "https://github.com/Unity-Technologies/skills/tree/main/skills/unity-package-management",
         "kind": "doc"
       },
       {
         "id": "acd-game-unity-unity-pipeline",
         "title": "Unity · Unity Pipeline",
-        "summary": "Controls a Unity Editor or dev Player through the com.unity.pipeline package to compile, run tests, evaluate C#, method-reload code, enter Play Mode and capt…",
+        "summary": "שולט בעורך/Player חי דרך com.unity.pipeline: קומפילציה, טסטים, Play Mode וצילומים.",
         "href": "https://github.com/Unity-Technologies/skills/tree/main/skills/unity-pipeline",
         "kind": "doc"
       },
       {
         "id": "acd-game-unity-urp-postprocessing",
         "title": "Unity · Urp Postprocessing",
-        "summary": "Sets up, configures, and debugs URP post-processing with the Volume framework. Use when asked to add or tune effects such as bloom, tonemapping, depth of fie…",
+        "summary": "מגדיר ומדבג פוסט־פרוססינג ב־URP (Volume): bloom, tonemapping, DoF ועוד.",
         "href": "https://github.com/Unity-Technologies/skills/tree/main/skills/urp-postprocessing",
         "kind": "doc"
       },
       {
         "id": "acd-game-unity-validate-urp-render-graph-renderer-feature",
         "title": "Unity · Validate Urp Render Graph Renderer Feature",
-        "summary": "Reviews a Unity 6 URP ScriptableRendererFeature that uses the Render Graph API, checking resource wiring, material binding, execution structure, and best pra…",
+        "summary": "סוקר ScriptableRendererFeature של URP Render Graph ב־Unity 6 לפי best practices.",
         "href": "https://github.com/Unity-Technologies/skills/tree/main/skills/validate-urp-render-graph-renderer-feature",
         "kind": "doc"
       },
       {
         "id": "acd-game-unity-using-unity",
         "title": "Unity · Using Unity",
-        "summary": "Index of Unity's full library of skills and guides, with every skill's description and file. Make sure to use this skill for any Unity game development task,…",
+        "summary": "אינדקס לכל סקילי Unity — נקודת כניסה לפני כתיבת קוד או מענה על שאלות משחק.",
         "href": "https://github.com/Unity-Technologies/unity-agent-plugin/tree/main/skills/using-unity",
         "kind": "doc"
       }
@@ -298,252 +298,252 @@
       {
         "id": "acd-game-meta-quest-hz-android-2d-porting",
         "title": "Meta Quest · Hz Android 2d Porting",
-        "summary": "Guides porting existing Android 2D apps to Meta VR and Horizon OS — input adaptation, panel layout, and design requirements. Use when adapting a mobile Andro…",
+        "summary": "מדריך להסבת אפליקציות Android 2D ל־Meta VR / Horizon OS — קלט, פאנלים ודרישות עיצוב.",
         "href": "https://github.com/meta-quest/agentic-tools/tree/main/skills/hz-android-2d-porting",
         "kind": "doc"
       },
       {
         "id": "acd-game-meta-quest-hz-api-upgrade",
         "title": "Meta Quest · Hz Api Upgrade",
-        "summary": "Upgrades Meta VR apps to newer Horizon OS SDK versions — migration guides, deprecated API replacements, changelog. Use when updating SDK versions or fixing d…",
+        "summary": "משדרג אפליקציות Meta VR לגרסאות Horizon OS SDK חדשות ומחליף APIs מיושנים.",
         "href": "https://github.com/meta-quest/agentic-tools/tree/main/skills/hz-api-upgrade",
         "kind": "doc"
       },
       {
         "id": "acd-game-meta-quest-hz-immersive-designer",
         "title": "Meta Quest · Hz Immersive Designer",
-        "summary": "Guides design of comfortable, intuitive VR/MR experiences for Meta VR and Horizon OS — comfort guidelines, interaction patterns, spatial layout, accessibilit…",
+        "summary": "מדריך עיצוב חוויות VR/MR נוחות ל־Meta — נוחות, אינטראקציה, פריסה מרחבית ונגישות.",
         "href": "https://github.com/meta-quest/agentic-tools/tree/main/skills/hz-immersive-designer",
         "kind": "doc"
       },
       {
         "id": "acd-game-meta-quest-hz-iwsdk-webxr",
         "title": "Meta Quest · Hz Iwsdk Webxr",
-        "summary": "Builds WebXR experiences for Meta VR and Horizon OS using the Immersive Web SDK (IWSDK) — ECS architecture, Three.js integration, spatial UI. Use when creati…",
+        "summary": "בונה חוויות WebXR ל־Meta עם Immersive Web SDK — ECS, Three.js ו־UI מרחבי.",
         "href": "https://github.com/meta-quest/agentic-tools/tree/main/skills/hz-iwsdk-webxr",
         "kind": "doc"
       },
       {
         "id": "acd-game-meta-quest-hz-metavrx-layout-sdk",
         "title": "Meta Quest · Hz Metavrx Layout Sdk",
-        "summary": "Build multi-window Meta Horizon OS experiences with the MetaVrx Layout SDK in Jetpack Compose or React Native. Covers framework selection, setup, anchoring,…",
+        "summary": "בונה multi-window Meta Horizon OS experiences with the MetaVrx Layout SDK in Jetpack Compose or React Native. מתי: apps that need multiple app-owned panels without an…",
         "href": "https://github.com/meta-quest/agentic-tools/tree/main/skills/hz-metavrx-layout-sdk",
         "kind": "doc"
       },
       {
         "id": "acd-game-meta-quest-hz-metavrx-ui-set",
         "title": "Meta Quest · Hz Metavrx Ui Set",
-        "summary": "Builds app UI for Meta VR and Horizon OS with the MetaVrx UI Set, a Jetpack Compose component library and design system. Covers UiSetTheme, buttons, cards, c…",
+        "summary": "בונה app UI for Meta VR and Horizon OS with the MetaVrx UI Set, a Jetpack Compose component library and design system.",
         "href": "https://github.com/meta-quest/agentic-tools/tree/main/skills/hz-metavrx-ui-set",
         "kind": "doc"
       },
       {
         "id": "acd-game-meta-quest-hz-new-project-creation",
         "title": "Meta Quest · Hz New Project Creation",
-        "summary": "Scaffolds new Meta VR and Horizon OS projects after the build path is selected — Standard Android, Meta Spatial SDK, Unity, Unreal, or WebXR. Use when creati…",
+        "summary": "מקים שלד ל־ new Meta VR and Horizon OS projects after the build path is selected — Standard Android, Meta Spatial SDK,…. מתי: creating a new Meta VR app from scratch",
         "href": "https://github.com/meta-quest/agentic-tools/tree/main/skills/hz-new-project-creation",
         "kind": "doc"
       },
       {
         "id": "acd-game-meta-quest-hz-perfetto-debug",
         "title": "Meta Quest · Hz Perfetto Debug",
-        "summary": "Analyzes Meta VR and Horizon OS VR performance using Perfetto traces — frame timing, CPU/GPU bottlenecks, render pass analysis. Use when profiling frame drop…",
+        "summary": "מנתח Meta VR and Horizon OS VR performance using Perfetto traces — frame timing, CPU/GPU bottlenecks, render pass…. מתי: profiling frame drops, jank, or thermal issues…",
         "href": "https://github.com/meta-quest/agentic-tools/tree/main/skills/hz-perfetto-debug",
         "kind": "doc"
       },
       {
         "id": "acd-game-meta-quest-hz-platform-sdk",
         "title": "Meta Quest · Hz Platform Sdk",
-        "summary": "Guides integration of the Horizon Platform SDK for Meta VR and Horizon OS Android/Kotlin apps — achievements, IAP, users, leaderboards, presence, notificatio…",
+        "summary": "מדריך integration of the Horizon Platform SDK for Meta VR and Horizon OS Android/Kotlin apps — achievements, IAP,….",
         "href": "https://github.com/meta-quest/agentic-tools/tree/main/skills/hz-platform-sdk",
         "kind": "doc"
       },
       {
         "id": "acd-game-meta-quest-hz-psdk-integration",
         "title": "Meta Quest · Hz Psdk Integration",
-        "summary": "Guides interactive Horizon Platform SDK (PSDK) integration for Meta VR and Horizon OS Android/Kotlin apps — analyzes the codebase, recommends public platform…",
+        "summary": "מדריך interactive Horizon Platform SDK (PSDK) integration for Meta VR and Horizon OS Android/Kotlin apps — analyzes…. מתי: workflow guidance; use hz-platform-sdk for…",
         "href": "https://github.com/meta-quest/agentic-tools/tree/main/skills/hz-psdk-integration",
         "kind": "doc"
       },
       {
         "id": "acd-game-meta-quest-hz-quest-verify-first",
         "title": "Meta Quest · Hz Quest Verify First",
-        "summary": "MANDATORY pre-flight check before answering any question or writing any code related to Meta Quest VR headsets (Quest 2, Quest 3, Quest 3S, Quest Pro) or app…",
+        "summary": "בדיקת חובה לפני כל תשובה/קוד על Quest — אימות מול מקורות Meta עדכניים במקום זיכרון ישן.",
         "href": "https://github.com/meta-quest/agentic-tools/tree/main/skills/hz-quest-verify-first",
         "kind": "doc"
       },
       {
         "id": "acd-game-meta-quest-hz-react-native-expo",
         "title": "Meta Quest · Hz React Native Expo",
-        "summary": "Build and iterate on React Native apps for Meta VR / Horizon OS with Expo. Covers the fast dev loop — install Expo Go from the Meta Horizon Store, run a Metr…",
+        "summary": "בונה and iterate on React Native apps for Meta VR / Horizon OS with Expo. מתי: build or run a Meta VR app in React Native/Expo, load a JS bundle URL on a…",
         "href": "https://github.com/meta-quest/agentic-tools/tree/main/skills/hz-react-native-expo",
         "kind": "doc"
       },
       {
         "id": "acd-game-meta-quest-hz-simpleperf-debug",
         "title": "Meta Quest · Hz Simpleperf Debug",
-        "summary": "Profiles Meta VR and Horizon OS application CPU performance using simpleperf — workload classification, CPU hotspot recording, kernel overhead measurement. U…",
+        "summary": "מפרופיל Meta VR and Horizon OS application CPU performance using simpleperf — workload classification, CPU hotspot…. מתי: diagnosing whether an app is CPU-bound,…",
         "href": "https://github.com/meta-quest/agentic-tools/tree/main/skills/hz-simpleperf-debug",
         "kind": "doc"
       },
       {
         "id": "acd-game-meta-quest-hz-spatial-sdk",
         "title": "Meta Quest · Hz Spatial Sdk",
-        "summary": "Builds spatial Android apps for Meta VR and Horizon OS with Meta Spatial SDK — ECS architecture, 2D panels, 3D objects, hybrid experiences. Use when creating…",
+        "summary": "בונה אפליקציות spatial ב־Android עם Meta Spatial SDK — ECS, פאנלים דו־ממדיים ואובייקטים תלת־ממד.",
         "href": "https://github.com/meta-quest/agentic-tools/tree/main/skills/hz-spatial-sdk",
         "kind": "doc"
       },
       {
         "id": "acd-game-meta-quest-hz-store-pwa",
         "title": "Meta Quest · Hz Store Pwa",
-        "summary": "Guides shipping a web app to the Meta VR and Horizon OS Store as a PWA/TWA — both 2D windowed panels and immersive WebXR/VR. Covers building the web app (IWS…",
+        "summary": "מדריך shipping a web app to the Meta VR and Horizon OS Store as a PWA/TWA — both 2D windowed panels and immersive…. מתי: any IWSDK/WebXR build, PWA packaging,…",
         "href": "https://github.com/meta-quest/agentic-tools/tree/main/skills/hz-store-pwa",
         "kind": "doc"
       },
       {
         "id": "acd-game-meta-quest-hz-store-submit",
         "title": "Meta Quest · Hz Store Submit",
-        "summary": "Guides end-to-end Meta VR and Horizon OS app submission to the Meta Horizon Store — build validation, store-readiness checks, asset preparation, upload, and…",
+        "summary": "מדריך הגשה ל־Meta Horizon Store: ולידציה, נכסים, העלאה ומעקב אחרי סאבמישן.",
         "href": "https://github.com/meta-quest/agentic-tools/tree/main/skills/hz-store-submit",
         "kind": "doc"
       },
       {
         "id": "acd-game-meta-quest-hz-unity-code-review",
         "title": "Meta Quest · Hz Unity Code Review",
-        "summary": "Reviews Unity code targeting Meta VR and Horizon OS for performance issues, rendering best practices, and common VR pitfalls. Use during code review or when…",
+        "summary": "סוקר Unity code targeting Meta VR and Horizon OS for performance issues, rendering best practices, and common VR….",
         "href": "https://github.com/meta-quest/agentic-tools/tree/main/skills/hz-unity-code-review",
         "kind": "doc"
       },
       {
         "id": "acd-game-meta-quest-hz-unity-device-readiness",
         "title": "Meta Quest · Hz Unity Device Readiness",
-        "summary": "Audits a Unity project for Meta VR Glasses readiness across input and field of view — finds controller-dependent interactions such as OVRInput usage, recomme…",
+        "summary": "מבצע ביקורת על a Unity project for Meta VR Glasses readiness across input and field of view — finds controller-dependent….",
         "href": "https://github.com/meta-quest/agentic-tools/tree/main/skills/hz-unity-device-readiness",
         "kind": "doc"
       },
       {
         "id": "acd-game-meta-quest-hz-unity-face-tracking",
         "title": "Meta Quest · Hz Unity Face Tracking",
-        "summary": "Drive ARKit-blendshape-rigged head/face models in Unity with the wearer's facial expressions on Meta VR via Meta Movement SDK (face tracking + A2E). Use when…",
+        "summary": "מפעיל ARKit-blendshape-rigged head/face models in Unity with the wearer's facial expressions on Meta VR via Meta…. מתי: a user has an FBX with the 52 ARKit blendshapes…",
         "href": "https://github.com/meta-quest/agentic-tools/tree/main/skills/hz-unity-face-tracking",
         "kind": "doc"
       },
       {
         "id": "acd-game-meta-quest-hz-unity-fbx-import",
         "title": "Meta Quest · Hz Unity Fbx Import",
-        "summary": "Ensures complete FBX URLs or absolute paths are used when importing external 3D models into Unity projects targeting Meta VR and Horizon OS. Use when adding…",
+        "summary": "מוודא complete FBX URLs or absolute paths are used when importing external 3D models into Unity projects targeting…. מתי: adding FBX files, 3D models, or external assets.",
         "href": "https://github.com/meta-quest/agentic-tools/tree/main/skills/hz-unity-fbx-import",
         "kind": "doc"
       },
       {
         "id": "acd-game-meta-quest-hz-unity-meta-core-sdk",
         "title": "Meta Quest · Hz Unity Meta Core Sdk",
-        "summary": "Meta XR Core SDK (com.meta.xr.sdk.core) for Unity XR development. Use when setting up VR/MR projects, configuring OVRManager, adding OVRCameraRig, enabling p…",
+        "summary": "«Hz Unity Meta Core Sdk» ב־Meta Quest: Meta XR Core SDK (com.meta.xr.sdk.core) for Unity XR development. מתי: setting up VR/MR projects, configuring OVRManager, adding…",
         "href": "https://github.com/meta-quest/agentic-tools/tree/main/skills/hz-unity-meta-core-sdk",
         "kind": "doc"
       },
       {
         "id": "acd-game-meta-quest-hz-unity-meta-interaction-sdk",
         "title": "Meta Quest · Hz Unity Meta Interaction Sdk",
-        "summary": "Meta XR Interaction SDK (com.meta.xr.sdk.interaction.ovr) in Unity. Use when adding ANY interaction to a Meta VR or Horizon OS scene - grab (hand, distance,…",
+        "summary": "«Hz Unity Meta Interaction Sdk» ב־Meta Quest: Meta XR Interaction SDK (com.meta.xr.sdk.interaction.ovr) in Unity. מתי: adding ANY interaction to a Meta VR or Horizon OS…",
         "href": "https://github.com/meta-quest/agentic-tools/tree/main/skills/hz-unity-meta-interaction-sdk",
         "kind": "doc"
       },
       {
         "id": "acd-game-meta-quest-hz-unity-meta-mixed-reality-utility-kit",
         "title": "Meta Quest · Hz Unity Meta Mixed Reality Utility Kit",
-        "summary": "Meta XR Mixed Reality Utility Kit (MRUK) (com.meta.xr.mrutilitykit) for Unity XR development. Use when working with Scene API data (rooms, walls, floors, fur…",
+        "summary": "«Hz Unity Meta Mixed Reality Utility Kit» ב־Meta Quest: Meta XR Mixed Reality Utility Kit (MRUK) (com.meta.xr.mrutilitykit) for Unity XR development. מתי: working with…",
         "href": "https://github.com/meta-quest/agentic-tools/tree/main/skills/hz-unity-meta-mixed-reality-utility-kit",
         "kind": "doc"
       },
       {
         "id": "acd-game-meta-quest-hz-unity-meta-movement-sdk-retargeting",
         "title": "Meta Quest · Hz Unity Meta Movement Sdk Retargeting",
-        "summary": "Set up and tweak Meta Movement SDK (MSDK) retargeting for a character model. Use this whenever the user wants to retarget a humanoid FBX/prefab for Meta VR b…",
+        "summary": "מגדיר and tweak Meta Movement SDK (MSDK) retargeting for a character model.",
         "href": "https://github.com/meta-quest/agentic-tools/tree/main/skills/hz-unity-meta-movement-sdk-retargeting",
         "kind": "doc"
       },
       {
         "id": "acd-game-meta-quest-hz-unity-meta-quest-ui",
         "title": "Meta Quest · Hz Unity Meta Quest Ui",
-        "summary": "Configures Unity UI for Meta VR and Horizon OS VR development — world-space canvases, TextMesh Pro setup, comfortable sizing, viewing distances, and interact…",
+        "summary": "מגדיר Unity UI for Meta VR and Horizon OS VR development — world-space canvases, TextMesh Pro setup, comfortable….",
         "href": "https://github.com/meta-quest/agentic-tools/tree/main/skills/hz-unity-meta-quest-ui",
         "kind": "doc"
       },
       {
         "id": "acd-game-meta-quest-hz-unity-passthrough-camera-access",
         "title": "Meta Quest · Hz Unity Passthrough Camera Access",
-        "summary": "Meta Quest Passthrough Camera Access (PCA) for Unity — access the forward-facing RGB cameras on Quest 3 / Quest 3S to feed Computer Vision and Machine Learni…",
+        "summary": "«Hz Unity Passthrough Camera Access» ב־Meta Quest: Meta Quest Passthrough Camera Access (PCA) for Unity — access the forward-facing RGB cameras on Quest 3 / Quest 3S…",
         "href": "https://github.com/meta-quest/agentic-tools/tree/main/skills/hz-unity-passthrough-camera-access",
         "kind": "doc"
       },
       {
         "id": "acd-game-meta-quest-hz-unity-placement",
         "title": "Meta Quest · Hz Unity Placement",
-        "summary": "Ensures accurate object placement in Unity projects targeting Meta VR and Horizon OS by using Renderer and Collider bounds when objects are added, moved, or…",
+        "summary": "מוודא accurate object placement in Unity projects targeting Meta VR and Horizon OS by using Renderer and Collider….",
         "href": "https://github.com/meta-quest/agentic-tools/tree/main/skills/hz-unity-placement",
         "kind": "doc"
       },
       {
         "id": "acd-game-meta-quest-hz-unity-platform-sdk",
         "title": "Meta Quest · Hz Unity Platform Sdk",
-        "summary": "Guides integration of the Horizon Platform SDK for Meta VR and Horizon OS Unity/C# apps — achievements, IAP, users, leaderboards, challenges, presence, notif…",
+        "summary": "מדריך integration of the Horizon Platform SDK for Meta VR and Horizon OS Unity/C# apps — achievements, IAP, users,….",
         "href": "https://github.com/meta-quest/agentic-tools/tree/main/skills/hz-unity-platform-sdk",
         "kind": "doc"
       },
       {
         "id": "acd-game-meta-quest-hz-unity-project-analyzer",
         "title": "Meta Quest · Hz Unity Project Analyzer",
-        "summary": "Analyzes, documents, and maintains a living `.agent-docs/` knowledge base for Unity projects targeting Meta VR and Horizon OS. Use when the user asks to scan…",
+        "summary": "מנתח, מתעד ומתחזק a living `.agent-docs/` knowledge base for Unity projects targeting Meta VR and…. מתי: scan project structure, explain how a Unity system works, or…",
         "href": "https://github.com/meta-quest/agentic-tools/tree/main/skills/hz-unity-project-analyzer",
         "kind": "doc"
       },
       {
         "id": "acd-game-meta-quest-hz-unity-sdk-upgrade",
         "title": "Meta Quest · Hz Unity Sdk Upgrade",
-        "summary": "Upgrades Unity projects between Meta XR SDK versions for Meta VR and Horizon OS. Use when moving from Oculus Integration or older com.meta.xr packages, resol…",
+        "summary": "משדרג Unity projects between Meta XR SDK versions for Meta VR and Horizon OS. מתי: moving from Oculus Integration or older com.meta.xr packages, resolving…",
         "href": "https://github.com/meta-quest/agentic-tools/tree/main/skills/hz-unity-sdk-upgrade",
         "kind": "doc"
       },
       {
         "id": "acd-game-meta-quest-hz-unity-tmp-resources",
         "title": "Meta Quest · Hz Unity Tmp Resources",
-        "summary": "Imports and configures TextMesh Pro Essential Resources for Unity projects targeting Meta VR and Horizon OS. Use when setting up TMP UI, fixing missing TMP m…",
+        "summary": "מייבא ומגדיר TextMesh Pro Essential Resources for Unity projects targeting Meta VR and Horizon OS. מתי: setting up TMP UI, fixing missing TMP materials or fonts, or…",
         "href": "https://github.com/meta-quest/agentic-tools/tree/main/skills/hz-unity-tmp-resources",
         "kind": "doc"
       },
       {
         "id": "acd-game-meta-quest-hz-vr-debug",
         "title": "Meta Quest · Hz Vr Debug",
-        "summary": "Debugs Meta VR and Horizon OS VR, MR, and Android applications using the metavr CLI — view logs, capture screenshots, and diagnose common issues. Use when tr…",
+        "summary": "מדבג אפליקציות Meta VR/MR עם metavr CLI — לוגים, צילומים ואבחון קריסות.",
         "href": "https://github.com/meta-quest/agentic-tools/tree/main/skills/hz-vr-debug",
         "kind": "doc"
       },
       {
         "id": "acd-game-meta-quest-hz-xr-simulator-control",
         "title": "Meta Quest · Hz Xr Simulator Control",
-        "summary": "Routes Meta VR and Horizon OS simulator work to the right `metavr` command group, and drives a running Meta XR Simulator via `metavr xrsim` — runtime, device…",
+        "summary": "מנתב Meta VR and Horizon OS simulator work to the right `metavr` command group, and drives a running Meta XR…. מתי: a goal concerns a simulated headset rather than a…",
         "href": "https://github.com/meta-quest/agentic-tools/tree/main/skills/hz-xr-simulator-control",
         "kind": "doc"
       },
       {
         "id": "acd-game-meta-quest-hz-xr-simulator-install-and-configure",
         "title": "Meta Quest · Hz Xr Simulator Install And Configure",
-        "summary": "Installs and configures the Meta XR Simulator for testing Meta VR and Horizon OS apps without a physical device. Use when installing the simulator or integra…",
+        "summary": "«Hz Xr Simulator Install And Configure» ב־Meta Quest: Installs and configures the Meta XR Simulator for testing Meta VR and Horizon OS apps without a physical device.…",
         "href": "https://github.com/meta-quest/agentic-tools/tree/main/skills/hz-xr-simulator-install-and-configure",
         "kind": "doc"
       },
       {
         "id": "acd-game-meta-quest-metavr-cli",
         "title": "Meta Quest · Metavr Cli",
-        "summary": "Provides the complete metavr (Meta VR CLI) reference for Meta VR and Horizon OS development — installation, device setup, command discovery, MCP server mode,…",
+        "summary": "מדריך metavr CLI ל־Meta VR: התקנה, פקודות, MCP, דיפלוי ובדיקות על מכשיר.",
         "href": "https://github.com/meta-quest/agentic-tools/tree/main/skills/metavr-cli",
         "kind": "doc"
       },
       {
         "id": "acd-game-meta-quest-portal",
         "title": "Meta Quest · Portal",
-        "summary": "Build and sideload Android apps for Meta Portal devices (Portal, Portal+, Portal Mini, Portal Go, Portal TV) using metavr. Use when targeting Portal hardware…",
+        "summary": "בונה and sideload Android apps for Meta Portal devices (Portal, Portal+, Portal Mini, Portal Go, Portal TV) using…. מתי: targeting Portal hardware — covers ADB…",
         "href": "https://github.com/meta-quest/agentic-tools/tree/main/skills/portal",
         "kind": "doc"
       }
@@ -559,126 +559,126 @@
       {
         "id": "acd-game-playcanvas-director-capabilities",
         "title": "PlayCanvas · Director Capabilities",
-        "summary": "Runtime capabilities for Director pages - a shared document database, the current viewer, an asset store for uploaded files, and self-republishing - with the…",
+        "summary": "«Director Capabilities» ב־PlayCanvas: Runtime capabilities for Director pages - a shared document database, the current viewer, an asset store for uploaded….",
         "href": "https://github.com/playcanvas/director/tree/main/plugins/playcanvas-director/skills/director-capabilities",
         "kind": "doc"
       },
       {
         "id": "acd-game-playcanvas-director-design",
         "title": "PlayCanvas · Director Design",
-        "summary": "Design guidance and the process for stages - real PlayCanvas apps, scaffolded with create-playcanvas and running on their own dev server, with Director attac…",
+        "summary": "«Director Design» ב־PlayCanvas: Design guidance and the process for stages - real PlayCanvas apps, scaffolded with create-playcanvas and running on….",
         "href": "https://github.com/playcanvas/director/tree/main/plugins/playcanvas-director/skills/director-design",
         "kind": "doc"
       },
       {
         "id": "acd-game-playcanvas-add-effects",
         "title": "PlayCanvas · Add Effects",
-        "summary": "Use when adding visual effects to a PlayCanvas app, to choose between particle systems, shader chunks, runtime meshes, and post-processing.",
+        "summary": "בוחר ומוסיף אפקטים ב־PlayCanvas: חלקיקים, shader chunks, משיים ופוסט־פרוססינג.",
         "href": "https://github.com/playcanvas/skills/tree/main/plugins/playcanvas/skills/add-effects",
         "kind": "doc"
       },
       {
         "id": "acd-game-playcanvas-apply-conventions",
         "title": "PlayCanvas · Apply Conventions",
-        "summary": "Use when writing PlayCanvas Engine code touching transforms, cameras, lights, materials, meshes, bounds, or imports, to apply Engine conventions and avoid le…",
+        "summary": "«Apply Conventions» ב־PlayCanvas — מתאים כשצריך: writing PlayCanvas Engine code touching transforms, cameras, lights,….",
         "href": "https://github.com/playcanvas/skills/tree/main/plugins/playcanvas/skills/apply-conventions",
         "kind": "doc"
       },
       {
         "id": "acd-game-playcanvas-assemble-scene",
         "title": "PlayCanvas · Assemble Scene",
-        "summary": "Use when composing PlayCanvas entity hierarchies from models, colliders, rigid bodies, and scripts, so each object has one semantic root and clear lifecycle.",
+        "summary": "מרכיב היררכיית entities ב־PlayCanvas ממודלים, קוליידרים, גופים וסקריפטים.",
         "href": "https://github.com/playcanvas/skills/tree/main/plugins/playcanvas/skills/assemble-scene",
         "kind": "doc"
       },
       {
         "id": "acd-game-playcanvas-bake-lighting",
         "title": "PlayCanvas · Bake Lighting",
-        "summary": "Use when static PlayCanvas lighting, shadows, or ambient occlusion cost too much per frame and should be baked into lightmaps.",
+        "summary": "«Bake Lighting» ב־PlayCanvas — מתאים כשצריך: static PlayCanvas lighting, shadows, or ambient occlusion cost too much per….",
         "href": "https://github.com/playcanvas/skills/tree/main/plugins/playcanvas/skills/bake-lighting",
         "kind": "doc"
       },
       {
         "id": "acd-game-playcanvas-build-app",
         "title": "PlayCanvas · Build App",
-        "summary": "Use when creating or restructuring a PlayCanvas app with the Engine API, @playcanvas/react, or @playcanvas/web-components, covering bootstrap, input, resize,…",
+        "summary": "בונה או משנה מבנה אפליקציית PlayCanvas — bootstrap, קלט, פיזיקה, לולאת עדכון ו־UI.",
         "href": "https://github.com/playcanvas/skills/tree/main/plugins/playcanvas/skills/build-app",
         "kind": "doc"
       },
       {
         "id": "acd-game-playcanvas-calibrate-model",
         "title": "PlayCanvas · Calibrate Model",
-        "summary": "Use before repeatedly placing GLB models in PlayCanvas to record each asset's uniform scale, grounding offset, pivot compensation, and yaw once.",
+        "summary": "«Calibrate Model» ב־PlayCanvas — מתאים כשצריך: repeatedly placing GLB models in PlayCanvas to record each asset's uniform….",
         "href": "https://github.com/playcanvas/skills/tree/main/plugins/playcanvas/skills/calibrate-model",
         "kind": "doc"
       },
       {
         "id": "acd-game-playcanvas-configure-animation",
         "title": "PlayCanvas · Configure Animation",
-        "summary": "Use before playing, blending, or retargeting GLB animation clips in PlayCanvas, or when diagnosing T-pose, frozen playback, or binding failures.",
+        "summary": "«Configure Animation» ב־PlayCanvas — מתאים כשצריך: playing, blending, or retargeting GLB animation clips in PlayCanvas, or when….",
         "href": "https://github.com/playcanvas/skills/tree/main/plugins/playcanvas/skills/configure-animation",
         "kind": "doc"
       },
       {
         "id": "acd-game-playcanvas-find-examples",
         "title": "PlayCanvas · Find Examples",
-        "summary": "Use when implementing a PlayCanvas feature the project does not use yet, to find and adapt the official example matching the installed version.",
+        "summary": "«Find Examples» ב־PlayCanvas — מתאים כשצריך: implementing a PlayCanvas feature the project does not use yet, to find and….",
         "href": "https://github.com/playcanvas/skills/tree/main/plugins/playcanvas/skills/find-examples",
         "kind": "doc"
       },
       {
         "id": "acd-game-playcanvas-inspect-glb",
         "title": "PlayCanvas · Inspect Glb",
-        "summary": "Use before loading, placing, scaling, or animating GLB models in PlayCanvas to read clips, joints, hierarchy, and compression, and measure exact bounds.",
+        "summary": "«Inspect Glb» ב־PlayCanvas — מתאים כשצריך: loading, placing, scaling, or animating GLB models in PlayCanvas to read….",
         "href": "https://github.com/playcanvas/skills/tree/main/plugins/playcanvas/skills/inspect-glb",
         "kind": "doc"
       },
       {
         "id": "acd-game-playcanvas-inspect-runtime",
         "title": "PlayCanvas · Inspect Runtime",
-        "summary": "Use when reading state from a running PlayCanvas app, to reach its live Application through the Engine devtools hook without changing app code.",
+        "summary": "«Inspect Runtime» ב־PlayCanvas — מתאים כשצריך: reading state from a running PlayCanvas app, to reach its live Application….",
         "href": "https://github.com/playcanvas/skills/tree/main/plugins/playcanvas/skills/inspect-runtime",
         "kind": "doc"
       },
       {
         "id": "acd-game-playcanvas-light-scene",
         "title": "PlayCanvas · Light Scene",
-        "summary": "Use when lighting or rendering a PlayCanvas scene, covering lights, ambient and environment lighting, sky, shadows, tone mapping, exposure, fog, and post-pro…",
+        "summary": "תאורת סצנת PlayCanvas: אורות, סביבה, צללים, tone mapping, ערפל ופוסט־פרוססינג.",
         "href": "https://github.com/playcanvas/skills/tree/main/plugins/playcanvas/skills/light-scene",
         "kind": "doc"
       },
       {
         "id": "acd-game-playcanvas-load-assets",
         "title": "PlayCanvas · Load Assets",
-        "summary": "Use when loading glTF/GLB models or textures in PlayCanvas, choosing Draco or Basis/KTX2 compression, or setting up decoders and preloading.",
+        "summary": "טוען מודלי GLB/טקסטורות ב־PlayCanvas עם Draco/Basis ודחיסה נכונה.",
         "href": "https://github.com/playcanvas/skills/tree/main/plugins/playcanvas/skills/load-assets",
         "kind": "doc"
       },
       {
         "id": "acd-game-playcanvas-override-shader-chunks",
         "title": "PlayCanvas · Override Shader Chunks",
-        "summary": "Use when a PlayCanvas StandardMaterial needs custom shading its properties cannot express, such as stylized looks or vertex displacement, before writing a Sh…",
+        "summary": "«Override Shader Chunks» ב־PlayCanvas — מתאים כשצריך: a PlayCanvas StandardMaterial needs custom shading its properties cannot….",
         "href": "https://github.com/playcanvas/skills/tree/main/plugins/playcanvas/skills/override-shader-chunks",
         "kind": "doc"
       },
       {
         "id": "acd-game-playcanvas-reduce-draw-calls",
         "title": "PlayCanvas · Reduce Draw Calls",
-        "summary": "Use when a PlayCanvas app has too many draw calls or is CPU-bound, before hand-merging meshes or writing custom renderers.",
+        "summary": "מוריד draw calls ב־PlayCanvas כשהאפליקציה CPU-bound — לפני מיזוג ידני של משיים.",
         "href": "https://github.com/playcanvas/skills/tree/main/plugins/playcanvas/skills/reduce-draw-calls",
         "kind": "doc"
       },
       {
         "id": "acd-game-playcanvas-reuse-scripts",
         "title": "PlayCanvas · Reuse Scripts",
-        "summary": "Use before writing PlayCanvas behaviour from scratch, to reuse the scripts and helpers the installed Engine already ships.",
+        "summary": "«Reuse Scripts» ב־PlayCanvas — מתאים כשצריך: writing PlayCanvas behaviour from scratch, to reuse the scripts and helpers….",
         "href": "https://github.com/playcanvas/skills/tree/main/plugins/playcanvas/skills/reuse-scripts",
         "kind": "doc"
       },
       {
         "id": "acd-game-playcanvas-verify-pixels",
         "title": "PlayCanvas · Verify Pixels",
-        "summary": "Use when a PlayCanvas rendering change is meant to leave the image unchanged, to prove it with deterministic captures and pixel comparison.",
+        "summary": "«Verify Pixels» ב־PlayCanvas — מתאים כשצריך: a PlayCanvas rendering change is meant to leave the image unchanged, to prove….",
         "href": "https://github.com/playcanvas/skills/tree/main/plugins/playcanvas/skills/verify-pixels",
         "kind": "doc"
       }
@@ -694,63 +694,63 @@
       {
         "id": "acd-game-nvidia-newton-performance",
         "title": "NVIDIA · Newton Performance",
-        "summary": "Measure or improve the runtime, startup time, memory use, or throughput of a Newton simulation that already behaves correctly, or review a Newton step loop f…",
+        "summary": "מודד ומשפר ביצועי סימולציית Newton שכבר עובדת נכון.",
         "href": "https://github.com/NVIDIA/skills/tree/main/skills/newton-performance",
         "kind": "doc"
       },
       {
         "id": "acd-game-nvidia-newton-usage",
         "title": "NVIDIA · Newton Usage",
-        "summary": "Set up, build, or debug physics simulations with the Newton Python package. Use when installing Newton, choosing simulation components, finding examples, or…",
+        "summary": "מגדיר ומדבג סימולציות פיזיקה עם חבילת Newton בפייתון.",
         "href": "https://github.com/NVIDIA/skills/tree/main/skills/newton-usage",
         "kind": "doc"
       },
       {
         "id": "acd-game-nvidia-omniverse-cad-to-simready",
         "title": "NVIDIA · Omniverse Cad To Simready",
-        "summary": "Coordinate the end-to-end CAD/source-asset to SimReady workflow. Use for broad requests such as CAD to SimReady, source asset to simulation-ready USD, or pro…",
+        "summary": "מתאם the end-to-end CAD/source-asset to SimReady workflow. מתי: broad requests such as CAD to SimReady, source asset to simulation-ready USD,…",
         "href": "https://github.com/NVIDIA/skills/tree/main/skills/omniverse-cad-to-simready",
         "kind": "doc"
       },
       {
         "id": "acd-game-nvidia-omniverse-content-services",
         "title": "NVIDIA · Omniverse Content Services",
-        "summary": "Omniverse Content Services, also discoverable as Omniverse Content Workspace or USD Content Workspace. Use for USD content collaboration as well as content a…",
+        "summary": "«Omniverse Content Services» ב־NVIDIA: Omniverse Content Services, also discoverable as Omniverse Content Workspace or USD Content Workspace. מתי: USD content…",
         "href": "https://github.com/NVIDIA/skills/tree/main/skills/omniverse-content-services",
         "kind": "doc"
       },
       {
         "id": "acd-game-nvidia-omniverse-realtime-viewer",
         "title": "NVIDIA · Omniverse Realtime Viewer",
-        "summary": "Use as the top-level router for Omniverse Realtime Viewer USD apps, XR delivery, SPG GPU processing, stylized rendering, and focused viewer reference documents.",
+        "summary": "«Omniverse Realtime Viewer» ב־NVIDIA — מתאים כשצריך: the top-level router for Omniverse Realtime Viewer USD apps, XR delivery, SPG GPU processing, stylized….",
         "href": "https://github.com/NVIDIA/skills/tree/main/skills/omniverse-realtime-viewer",
         "kind": "doc"
       },
       {
         "id": "acd-game-nvidia-omniverse-usd-performance-tuning",
         "title": "NVIDIA · Omniverse Usd Performance Tuning",
-        "summary": "Diagnose and optimize USD stages for slow loading, high memory, low FPS or validation; preserve asset boundaries and reuse shared definitions.",
+        "summary": "מאבחן ומייעל USD stages for slow loading, high memory, low FPS or validation; preserve asset boundaries and….",
         "href": "https://github.com/NVIDIA/skills/tree/main/skills/omniverse-usd-performance-tuning",
         "kind": "doc"
       },
       {
         "id": "acd-game-nvidia-using-ovnewton",
         "title": "NVIDIA · Using Ovnewton",
-        "summary": "Connect the Newton physics engine to an Omniverse simulation or ovstage with ovnewton. Use when importing a populated ovstage into Newton, stepping its physi…",
+        "summary": "מחבר the Newton physics engine to an Omniverse simulation or ovstage with ovnewton. מתי: importing a populated ovstage into Newton, stepping its physics, synchronizing…",
         "href": "https://github.com/NVIDIA/skills/tree/main/skills/ovnewton-usage",
         "kind": "doc"
       },
       {
         "id": "acd-game-nvidia-physical-ai-physics-selection",
         "title": "NVIDIA · Physical Ai Physics Selection",
-        "summary": "Choose a physics engine and integration for robot learning, manipulation, assembly, differentiable optimization, or other Physical AI simulation. Compare New…",
+        "summary": "בוחר a physics engine and integration for robot learning, manipulation, assembly, differentiable optimization, or…. מתי: simulator comparisons, migration decisions, and…",
         "href": "https://github.com/NVIDIA/skills/tree/main/skills/physical-ai-physics-selection",
         "kind": "doc"
       },
       {
         "id": "acd-game-nvidia-rtx-remix-modding",
         "title": "NVIDIA · Rtx Remix Modding",
-        "summary": "Mod or remaster a game with RTX Remix - open and edit projects, swap textures and models. Connect to the Remix Toolkit App via MCP. Not for non-Remix game in…",
+        "summary": "יוצר מוד/רימסטר למשחק עם RTX Remix — החלפת טקסטורות ומודלים דרך MCP.",
         "href": "https://github.com/NVIDIA/skills/tree/main/skills/rtx-remix-modding",
         "kind": "doc"
       }
@@ -766,35 +766,35 @@
       {
         "id": "acd-game-google-mobile-ads-google-mobile-ads-banner",
         "title": "Google Ads · Google Mobile Ads Banner",
-        "summary": "Provides instructions to implement, integrate, or configure Google Mobile Ads (GMA) banner ads in Android, iOS, or Unity mobile applications. Use when the ta…",
+        "summary": "מיישם באנרים של Google Mobile Ads ב־Android / iOS / Unity.",
         "href": "https://github.com/google/skills/tree/main/skills/ads/google-mobile-ads-banner",
         "kind": "doc"
       },
       {
         "id": "acd-game-google-mobile-ads-google-mobile-ads-get-started",
         "title": "Google Ads · Google Mobile Ads Get Started",
-        "summary": "Provides instructions for integrating the Google Mobile Ads (GMA) SDK. Use this skill when the user wants to get started with, install, integrate, set up, or…",
+        "summary": "מתחיל אינטגרציה של Google Mobile Ads SDK (AdMob/Ad Manager) באפליקציה.",
         "href": "https://github.com/google/skills/tree/main/skills/ads/google-mobile-ads-get-started",
         "kind": "doc"
       },
       {
         "id": "acd-game-google-mobile-ads-google-mobile-ads-interstitial",
         "title": "Google Ads · Google Mobile Ads Interstitial",
-        "summary": "Provides instructions for implementing, integrating, or configuring Google Mobile Ads (GMA) SDK interstitial ads in Android, iOS, or Unity mobile application…",
+        "summary": "מיישם מודעות interstitial של Google Mobile Ads במובייל או Unity.",
         "href": "https://github.com/google/skills/tree/main/skills/ads/google-mobile-ads-interstitial",
         "kind": "doc"
       },
       {
         "id": "acd-game-google-mobile-ads-google-mobile-ads-rewarded",
         "title": "Google Ads · Google Mobile Ads Rewarded",
-        "summary": "Provides instructions for implementing, integrating, or configuring Google Mobile Ads (GMA) SDK rewarded ads in Android, iOS, or Unity mobile applications. U…",
+        "summary": "מיישם מודעות rewarded של Google Mobile Ads במובייל או Unity.",
         "href": "https://github.com/google/skills/tree/main/skills/ads/google-mobile-ads-rewarded",
         "kind": "doc"
       },
       {
         "id": "acd-game-google-mobile-ads-google-mobile-ads-validate",
         "title": "Google Ads · Google Mobile Ads Validate",
-        "summary": "Validates a project's Google Mobile Ads (GMA) SDK integration for iOS, Android, or Unity projects. Use when conducting a full pre-launch audit of an app that…",
+        "summary": "מאמת אינטגרציית GMA לפני השקה — ad units, SKAdNetwork ו־mediation.",
         "href": "https://github.com/google/skills/tree/main/skills/ads/google-mobile-ads-validate",
         "kind": "doc"
       }
@@ -810,21 +810,21 @@
       {
         "id": "acd-game-unreal-create-toolset",
         "title": "Unreal · Create Toolset",
-        "summary": "Use this skill when authoring or extending an Unreal Engine toolset, a class of static, AI-callable functions registered with `ToolsetRegistry` and exposed t…",
+        "summary": "כותב או מרחיב toolset ל־Unreal MCP — פונקציות סטטיות שהסוכן יכול לקרוא.",
         "href": "https://github.com/EpicGames/unreal-engine-skills-for-claude-code-plugin/tree/main/skills/create-toolset",
         "kind": "doc"
       },
       {
         "id": "acd-game-unreal-unreal-mcp",
         "title": "Unreal · Unreal Mcp",
-        "summary": "Use this skill to perform actions inside an Unreal Engine project via a live-editor MCP connection. Trigger when the user wants to change, query, or run some…",
+        "summary": "מבצע פעולות חיות בפרויקט Unreal דרך MCP — סצנה, Blueprint, מטרials ובילדים.",
         "href": "https://github.com/EpicGames/unreal-engine-skills-for-claude-code-plugin/tree/main/skills/unreal-mcp",
         "kind": "doc"
       },
       {
         "id": "acd-game-unreal-unreal-skill",
         "title": "Unreal · Unreal Skill",
-        "summary": "Use this skill when creating, editing, or reviewing an Unreal Engine Agent Skill, a named bundle of instructions registered with the unreal-mcp server (disti…",
+        "summary": "יוצר/עורך Agent Skill של Unreal Engine לרישום בשרת unreal-mcp.",
         "href": "https://github.com/EpicGames/unreal-engine-skills-for-claude-code-plugin/tree/main/skills/unreal-skill",
         "kind": "doc"
       }
@@ -840,14 +840,14 @@
       {
         "id": "acd-game-pmndrs-r3f-docs",
         "title": "pmndrs · Docs",
-        "summary": "Look up the official pmndrs documentation before answering anything about react-three-fiber (R3F), drei or zustand — hooks, components, props, signatures, st…",
+        "summary": "בודק תיעוד רשמי של pmndrs (R3F / drei / zustand) לפני מענה על APIs.",
         "href": "https://github.com/pmndrs/claude-code-plugin/tree/main/skills/docs",
         "kind": "doc"
       },
       {
         "id": "acd-game-pmndrs-r3f-examples",
         "title": "pmndrs · Examples",
-        "summary": "Find a working pmndrs demo before writing a react-three-fiber scene from scratch — caustics, transmission, physics, postprocessing, scroll rigs, GLTF, portal…",
+        "summary": "מוצא דמו עובד של pmndrs לפני כתיבת סצנת R3F מאפס.",
         "href": "https://github.com/pmndrs/claude-code-plugin/tree/main/skills/examples",
         "kind": "doc"
       }

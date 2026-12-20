@@ -2,7 +2,8 @@ import { createServerClient } from "@supabase/ssr";
 import { createClient, type SupabaseClient, type User } from "@supabase/supabase-js";
 import { cookies } from "next/headers";
 import { NextRequest, NextResponse } from "next/server";
-import { hasSupabaseEnv } from "@/lib/supabase";
+import { adminEmails, userIsAdmin } from "@/lib/admin";
+import { hasSupabaseEnv, longLivedAuthCookieOptions } from "@/lib/supabase";
 
 function publicUrl() {
   return process.env.NEXT_PUBLIC_SUPABASE_URL?.trim() || "";
@@ -30,7 +31,11 @@ export async function createServerSupabaseClient(): Promise<SupabaseClient> {
       setAll(cookiesToSet) {
         try {
           cookiesToSet.forEach(({ name, value, options }) => {
-            cookieStore.set(name, value, options);
+            cookieStore.set(
+              name,
+              value,
+              longLivedAuthCookieOptions(options as Record<string, unknown>),
+            );
           });
         } catch {
           /* Called from a Server Component — ignore */
@@ -38,13 +43,6 @@ export async function createServerSupabaseClient(): Promise<SupabaseClient> {
       },
     },
   });
-}
-
-function adminEmails(): string[] {
-  return (process.env.ADMIN_EMAILS || "")
-    .split(",")
-    .map((e) => e.trim().toLowerCase())
-    .filter(Boolean);
 }
 
 function unauthorized(message: string) {
@@ -121,16 +119,13 @@ export async function requireAdmin(
     );
   }
 
-  const admins = adminEmails();
-  if (admins.length === 0) {
-    return unauthorized(
-      "ADMIN_EMAILS is not configured on the server.",
-    );
+  if (adminEmails().length === 0) {
+    return unauthorized("ADMIN_EMAILS is not configured on the server.");
   }
 
-  if (!admins.includes(user.email.toLowerCase())) {
+  if (!userIsAdmin(user)) {
     return unauthorized(
-      `Signed in as ${user.email}, but this email is not in ADMIN_EMAILS.`,
+      `Signed in as ${user.email}, but this account is not an admin.`,
     );
   }
 

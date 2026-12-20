@@ -60,6 +60,13 @@ await expectStatus(
   [401],
 );
 
+await expectStatus(
+  "GET /api/prompts/[id]/media without auth → 401",
+  `${base}/api/prompts/00000000-0000-0000-0000-000000000001/media`,
+  { method: "GET", redirect: "manual" },
+  [401],
+);
+
 // 1) Unauthenticated writes
 await expectStatus(
   "POST /api/prompts without auth → 401/403",

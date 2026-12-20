@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#17171b"/>
+      <stop offset="1" stop-color="#050507"/>
+    </linearGradient>
+    <linearGradient id="t" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#dcdce0"/>
+      <stop offset="1" stop-color="#6a6a72"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="#050507"/>
+  <g opacity=".92">
+    <path d="M80 90 L420 70 L400 560 L60 520 Z" fill="url(#g)" stroke="#3a3a44" stroke-width="2"/>
+    <path d="M440 80 L780 100 L760 340 L430 300 Z" fill="#141418" stroke="#3a3a44" stroke-width="2"/>
+    <path d="M800 90 L1140 60 L1120 300 L790 320 Z" fill="#121218" stroke="#3a3a44" stroke-width="2"/>
+    <path d="M430 320 L770 360 L750 600 L410 560 Z" fill="#15151a" stroke="#3a3a44" stroke-width="2"/>
+    <path d="M790 340 L1130 320 L1110 580 L770 600 Z" fill="#101014" stroke="#3a3a44" stroke-width="2"/>
+  </g>
+  <text x="140" y="220" fill="url(#t)" font-family="Arial,sans-serif" font-size="64" font-weight="600">Designed</text>
+  <text x="140" y="290" fill="url(#t)" font-family="Arial,sans-serif" font-size="64" font-weight="600">in glass.</text>
+  <text x="140" y="340" fill="#8a8a90" font-family="Arial,sans-serif" font-size="18" letter-spacing="4">FACET · REAL-TIME MATERIAL STUDIO</text>
+</svg>

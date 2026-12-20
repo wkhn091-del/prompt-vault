@@ -1,5 +1,6 @@
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
+import { auditLog } from "@/lib/audit-log";
 import {
   isLoopbackRedirect,
   mcpIssuer,
@@ -227,6 +228,10 @@ export async function POST(req: Request) {
   const issuer = mcpIssuer(req);
 
   if (decision === "deny") {
+    auditLog("oauth.deny", {
+      clientId: params.client_id,
+      scope: params.scope,
+    });
     redirect.searchParams.set("error", "access_denied");
     if (params.state) redirect.searchParams.set("state", params.state);
     redirect.searchParams.set("iss", issuer);
@@ -239,6 +244,12 @@ export async function POST(req: Request) {
     ? scopes
     : scopes.filter((s) => s !== "mcp:premium");
   if (granted.length === 0) granted.push("mcp:read");
+
+  auditLog("oauth.authorize", {
+    clientId: params.client_id,
+    signedIn: Boolean(userId),
+    scopes: granted.join(" "),
+  });
 
   const resource =
     params.resource.trim() || `${issuer.replace(/\/$/, "")}/api/mcp`;

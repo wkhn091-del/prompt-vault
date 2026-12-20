@@ -1,0 +1,1270 @@
+שלב 19 — אנימציה רגועה
+
+‎M3 · STAGE 19 / 54 · WEEK 3–4‎
+
+מטרה: תנועה שמרגישה יוקרתית ולא מסיחה.
+
+מקור: מיזוג S044–S047, S057–S058
+
+	
+
+
+
+  
+
+
+
+◆ מה לומדים
+
+‎LEARN · FROM SOURCE v2.1‎
+
+* הסטנדרט של אבישי: עלייה של ‎16px‎, השהיה מדורגת (‎stagger‎) של ‎60ms‎, ‏‎scale 0.97‎ בלחיצה.
+
+* ‎prefers-reduced-motion‎ = מכבדים מי שלא רוצה תנועה.
+
+* פחות זה יותר. אנימציה שמאטה את האתר היא באג.
+
+	
+
+
+
+  
+
+
+
+  טיוטה — לאישור · עושים / לא עושים  
+
+✓ עושים
+
+	✕ לא עושים
+
+	אותו קצב בכל האתר
+
+	לא אנימציה שמסתירה את הכפתור
+
+	‎prefers-reduced-motion‎ תמיד
+
+	לא וידאו כבד רק בשביל תנועה
+
+	פחות זה יותר
+
+	לא תנועה שונה בכל סקציה
+
+	
+
+
+
+⧉ סקריפט ראשי
+
+‎SCRIPT · COPY AS IS‎
+
+‎shita-18-anymtzyh-hvpah-chlkh-bglylh‎ (הטקסט המלא — בכרטיס למטה)
+
+	
+
+
+
+📍 איפה מדביקים: בפאנל הסוכן של Cursor (‎Ctrl+I‎, מצב Agent) כשתיקיית הפרויקט פתוחה — או ב-Claude (לשונית Code באפליקציית Claude desktop, באותה תיקייה). סקריפט שלא נוגע בקבצים אפשר להדביק גם בצ׳אט רגיל של Claude.
+
+‎⧉ SCRIPT · ‎‎shita-18-anymtzyh-hvpah-chlkh-bglylh‎      העתק הכל ↗
+
+	# תפקיד
+
+אתה מפתח Front-end ב-Next.js או React. מטמיע את הרכיב למטה בלי לשנות את הקוד.
+
+ 
+
+# מטרה
+
+להוסיף את `ScrollFadeUp` — הופעה חלקה בגלילה (whileInView) — לקובץ לקוח בסקשן שאציין, עם ה-props שבחתימה.
+
+ 
+
+# כללים קשיחים
+
+- המקור למטה. עבוד לפיו כמו שהוא, בלי לשנות משמעות.
+
+- Windows: PowerShell בלבד. בלי תשלום או שדרוג, ובלי commit או deploy בלי אישור.
+
+- אל תמציא עובדות, מחירים או נכסים. [סוגריים רבועים] ימולאו רק ממה שסיפקתי.
+
+- רכיב לקוח: נשאר `'use client'`. חבילה רק אחרי אישור, ורק אם חסרה: framer-motion.
+
+- prefers-reduced-motion: הפשט אנימציה בלי לשנות את גוף הקוד שסופק, אלא אם ביקשתי.
+
+	 
+
+# איפה לשים
+
+- פרויקט: [תיקיית הפרויקט]
+
+- קובץ: [נתיב, ברירת מחדל components/ScrollFadeUp.tsx]
+
+- מיקום: [סקשן — עטיפה סביב בלוק תוכן בסקשן שאציין]
+
+- תוכן: [הילדים לעטיפה, ו-delay אם רצונתי]
+
+ 
+
+# שלבים
+
+1. ודא שיש package.json של Next.js או React; אחרת עצור.
+
+2. אם חסרה חבילה, הצג, חכה לאישור, ואז ב-PowerShell מתוך [תיקיית הפרויקט]: `npm install framer-motion`
+
+3. צור `ScrollFadeUp.tsx`, הדבק את הקוד כמו שהוא, וייבא לסקשן שציינתי.
+
+4. אם ביקשתי, הרץ `npm run dev`. בלי deploy.
+
+	 
+
+# הקוד המקורי (לא לשנות)
+
+ 
+
+```tsx
+
+'use client';
+
+import { motion } from 'framer-motion';  
+
+import { ReactNode } from 'react';
+
+ 
+
+export default function ScrollFadeUp({ children, delay = 0 }: { children: ReactNode, delay?: number }) {  
+
+  return (  
+
+    <motion.div  
+
+      initial={{ opacity: 0, y: 40 }}  
+
+	      whileInView={{ opacity: 1, y: 0 }}  
+
+      viewport={{ once: true, margin: "-50px" }}  
+
+      transition={{ duration: 0.7, ease: "easeOut", delay }}  
+
+    >  
+
+      {children}  
+
+    </motion.div>  
+
+  );  
+
+}
+
+```
+
+	⧉ הטקסט המלא · הופעה חלקה בגלילה · מקור: האקדמיה / Prompt Vault · מעתיקים הכל, ממלאים את ה-[סוגריים] ומדביקים
+
+	
+
+
+
+‎UNLOCKS · TRY IT‎
+
+נפתחים לניסיון: 
+
+* חבילת האנימציה ‎shita-17-anymtzyh-chshypt-tkst-prymyvm‎ עד ‎shita-26-anymtzyh-mabr-amvd-vylvn‎
+
+* 📁 אנימציה·7, ‏📁 אנימציות לאתרים, ‏📁 ‎motion-kit.zip‎
+
+* ‎prompt-motion-hebrew-animations‎
+
+	
+
+
+
+📍 איפה מדביקים: בפאנל הסוכן של Cursor (‎Ctrl+I‎, מצב Agent) כשתיקיית הפרויקט פתוחה — או ב-Claude (לשונית Code באפליקציית Claude desktop, באותה תיקייה). סקריפט שלא נוגע בקבצים אפשר להדביק גם בצ׳אט רגיל של Claude.
+
+‎⧉ SCRIPT · ‎‎shita-17-anymtzyh-chshypt-tkst-prymyvm‎      העתק הכל ↗
+
+	# תפקיד
+
+אתה מפתח Front-end ב-Next.js או React. מטמיע את הרכיב למטה בלי לשנות את הקוד.
+
+ 
+
+# מטרה
+
+להוסיף את `PremiumTextReveal` — חשיפת טקסט פרימיום מילה-מילה עם stagger — לקובץ לקוח בסקשן שאציין, עם ה-props שבחתימה.
+
+ 
+
+# כללים קשיחים
+
+- המקור למטה. עבוד לפיו כמו שהוא, בלי לשנות משמעות.
+
+- Windows: PowerShell בלבד. בלי תשלום או שדרוג, ובלי commit או deploy בלי אישור.
+
+- אל תמציא עובדות, מחירים או נכסים. [סוגריים רבועים] ימולאו רק ממה שסיפקתי.
+
+- רכיב לקוח: נשאר `'use client'`. חבילה רק אחרי אישור, ורק אם חסרה: framer-motion.
+
+- prefers-reduced-motion: הפשט אנימציה בלי לשנות את גוף הקוד שסופק, אלא אם ביקשתי.
+
+	- הרכיב מפצל לפי רווח. בעברית מעבירים משפט שלם ב-prop, בלי לפצל לאותיות.
+
+ 
+
+# איפה לשים
+
+- פרויקט: [תיקיית הפרויקט]
+
+- קובץ: [נתיב, ברירת מחדל components/PremiumTextReveal.tsx]
+
+- מיקום: [סקשן — כותרת או בלוק טקסט בסקשן שאציין]
+
+- תוכן: [הטקסט ל-prop בשם text]
+
+ 
+
+# שלבים
+
+1. ודא שיש package.json של Next.js או React; אחרת עצור.
+
+2. אם חסרה חבילה, הצג, חכה לאישור, ואז ב-PowerShell מתוך [תיקיית הפרויקט]: `npm install framer-motion`
+
+3. צור `PremiumTextReveal.tsx`, הדבק את הקוד כמו שהוא, וייבא לסקשן שציינתי.
+
+	4. אם ביקשתי, הרץ `npm run dev`. בלי deploy.
+
+ 
+
+# הקוד המקורי (לא לשנות)
+
+ 
+
+```tsx
+
+'use client';
+
+import { motion } from 'framer-motion';
+
+ 
+
+export default function PremiumTextReveal({ text }: { text: string }) {  
+
+  const words = text.split(' ');  
+
+  const container = {  
+
+    hidden: { opacity: 0 },  
+
+	    visible: { opacity: 1, transition: { staggerChildren: 0.1, delayChildren: 0.2 } },  
+
+  };  
+
+  const child = {  
+
+    visible: { opacity: 1, y: 0, transition: { type: 'spring', damping: 12, stiffness: 100 } },  
+
+    hidden: { opacity: 0, y: 50 },  
+
+  };
+
+ 
+
+  return (  
+
+    <motion.div variants={container} initial="hidden" animate="visible" className="flex flex-wrap gap-2 overflow-hidden">  
+
+      {words.map((word, index) => (  
+
+        <motion.span variants={child} key={index} className="inline-block">{word}</motion.span>  
+
+      ))}  
+
+	    </motion.div>  
+
+  );  
+
+}
+
+```
+
+	⧉ הטקסט המלא · חשיפת טקסט פרימיום · מקור: האקדמיה / Prompt Vault · מעתיקים הכל, ממלאים את ה-[סוגריים] ומדביקים
+
+	
+
+
+
+📍 איפה מדביקים: בפאנל הסוכן של Cursor (‎Ctrl+I‎, מצב Agent) כשתיקיית הפרויקט פתוחה — או ב-Claude (לשונית Code באפליקציית Claude desktop, באותה תיקייה). סקריפט שלא נוגע בקבצים אפשר להדביק גם בצ׳אט רגיל של Claude.
+
+‎⧉ SCRIPT · ‎‎shita-19-anymtzyh-mrchp-am-msk-taynh-3d‎      העתק הכל ↗
+
+	# תפקיד
+
+אתה מפתח Front-end ב-Next.js או React. מטמיע את הרכיב למטה בלי לשנות את הקוד.
+
+ 
+
+# מטרה
+
+להוסיף את `Floating3DModel` — מודל תלת-ממד מרחף עם מסך טעינה ב-R3F (torusKnot כמציין מקום עד GLB) — לקובץ לקוח בסקשן שאציין, עם ה-props שבחתימה.
+
+ 
+
+# כללים קשיחים
+
+- המקור למטה. עבוד לפיו כמו שהוא, בלי לשנות משמעות.
+
+- Windows: PowerShell בלבד. בלי תשלום או שדרוג, ובלי commit או deploy בלי אישור.
+
+- אל תמציא עובדות, מחירים או נכסים. [סוגריים רבועים] ימולאו רק ממה שסיפקתי.
+
+- רכיב לקוח: נשאר `'use client'`. חבילה רק אחרי אישור, ורק אם חסרה: @react-three/fiber, @react-three/drei.
+
+- prefers-reduced-motion: הפשט אנימציה בלי לשנות את גוף הקוד שסופק, אלא אם ביקשתי.
+
+	- בקוד כתוב להחליף בעתיד ל-GLB. אל תמציא מודל או כתובת שלא סיפקתי.
+
+ 
+
+# איפה לשים
+
+- פרויקט: [תיקיית הפרויקט]
+
+- קובץ: [נתיב, ברירת מחדל components/Floating3DModel.tsx]
+
+- מיקום: [סקשן — בלוק ויזואלי בסקשן שאציין]
+
+- תוכן: [קובץ GLB אם יש, אחרת המציין שבקוד]
+
+ 
+
+# שלבים
+
+1. ודא שיש package.json של Next.js או React; אחרת עצור.
+
+2. אם חסרה חבילה, הצג, חכה לאישור, ואז ב-PowerShell מתוך [תיקיית הפרויקט]: `npm install @react-three/fiber @react-three/drei`
+
+3. צור `Floating3DModel.tsx`, הדבק את הקוד כמו שהוא, וייבא לסקשן שציינתי.
+
+	4. אם ביקשתי, הרץ `npm run dev`. בלי deploy.
+
+ 
+
+# הקוד המקורי (לא לשנות)
+
+ 
+
+```tsx
+
+'use client';
+
+import { Canvas } from '@react-three/fiber';  
+
+import { OrbitControls, Float, Html, useProgress } from '@react-three/drei';  
+
+import { Suspense } from 'react';
+
+ 
+
+function Loader() {  
+
+  const { progress } = useProgress();  
+
+	  return <Html center><div className="text-xl font-bold">טוען... {progress.toFixed(0)}%</div></Html>;  
+
+}
+
+ 
+
+export default function Floating3DModel() {  
+
+  return (  
+
+    <div className="h-[500px] w-full bg-transparent cursor-grab active:cursor-grabbing">  
+
+      <Canvas camera={{ position: [0, 0, 6] }}>  
+
+        <ambientLight intensity={0.8} />  
+
+        <Suspense fallback={<Loader />}>  
+
+          <Float speed={2} rotationIntensity={1} floatIntensity={2}>  
+
+            {/* כאן תכניס את מודל ה-GLB שלך בעתיד */}  
+
+            <mesh><torusKnotGeometry args={[1, 0.3, 100, 16]} /><meshStandardMaterial color="#E91E63" /></mesh>  
+
+	          </Float>  
+
+        </Suspense>  
+
+        <OrbitControls enableZoom={false} />  
+
+      </Canvas>  
+
+    </div>  
+
+  );  
+
+}
+
+```
+
+	⧉ הטקסט המלא · מרחף עם מסך טעינה 3D · מקור: האקדמיה / Prompt Vault · מעתיקים הכל, ממלאים את ה-[סוגריים] ומדביקים
+
+	
+
+
+
+📍 איפה מדביקים: בפאנל הסוכן של Cursor (‎Ctrl+I‎, מצב Agent) כשתיקיית הפרויקט פתוחה — או ב-Claude (לשונית Code באפליקציית Claude desktop, באותה תיקייה). סקריפט שלא נוגע בקבצים אפשר להדביק גם בצ׳אט רגיל של Claude.
+
+‎⧉ SCRIPT · ‎‎shita-20-anymtzyh-kptvr-mgnty‎      העתק הכל ↗
+
+	# תפקיד
+
+אתה מפתח Front-end ב-Next.js או React. מטמיע את הרכיב למטה בלי לשנות את הקוד.
+
+ 
+
+# מטרה
+
+להוסיף את `MagneticButton` — כפתור מגנטי שנמשך אחרי העכבר — לקובץ לקוח בסקשן שאציין, עם ה-props שבחתימה.
+
+ 
+
+# כללים קשיחים
+
+- המקור למטה. עבוד לפיו כמו שהוא, בלי לשנות משמעות.
+
+- Windows: PowerShell בלבד. בלי תשלום או שדרוג, ובלי commit או deploy בלי אישור.
+
+- אל תמציא עובדות, מחירים או נכסים. [סוגריים רבועים] ימולאו רק ממה שסיפקתי.
+
+- רכיב לקוח: נשאר `'use client'`. חבילה רק אחרי אישור, ורק אם חסרה: framer-motion.
+
+- prefers-reduced-motion: הפשט אנימציה בלי לשנות את גוף הקוד שסופק, אלא אם ביקשתי.
+
+	 
+
+# איפה לשים
+
+- פרויקט: [תיקיית הפרויקט]
+
+- קובץ: [נתיב, ברירת מחדל components/MagneticButton.tsx]
+
+- מיקום: [סקשן — כפתור פעולה בסקשן שאציין]
+
+- תוכן: [הילדים (תוכן הכפתור)]
+
+ 
+
+# שלבים
+
+1. ודא שיש package.json של Next.js או React; אחרת עצור.
+
+2. אם חסרה חבילה, הצג, חכה לאישור, ואז ב-PowerShell מתוך [תיקיית הפרויקט]: `npm install framer-motion`
+
+3. צור `MagneticButton.tsx`, הדבק את הקוד כמו שהוא, וייבא לסקשן שציינתי.
+
+4. אם ביקשתי, הרץ `npm run dev`. בלי deploy.
+
+	 
+
+# הקוד המקורי (לא לשנות)
+
+ 
+
+```tsx
+
+'use client';
+
+import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';  
+
+import { MouseEvent, ReactNode, useRef } from 'react';
+
+ 
+
+export default function MagneticButton({ children }: { children: ReactNode }) {  
+
+  const ref = useRef<HTMLDivElement>(null);  
+
+  const x = useMotionValue(0);  
+
+  const y = useMotionValue(0);  
+
+	    
+
+  const mouseXSpring = useSpring(x, { stiffness: 150, damping: 15, mass: 0.1 });  
+
+  const mouseYSpring = useSpring(y, { stiffness: 150, damping: 15, mass: 0.1 });
+
+ 
+
+  const handleMouseMove = (e: MouseEvent<HTMLDivElement>) => {  
+
+    if (!ref.current) return;  
+
+    const { height, width, left, top } = ref.current.getBoundingClientRect();  
+
+    const middleX = e.clientX - (left + width / 2);  
+
+    const middleY = e.clientY - (top + height / 2);  
+
+    x.set(middleX * 0.3); // עוצמת המגנט  
+
+    y.set(middleY * 0.3);  
+
+  };
+
+	 
+
+  const handleMouseLeave = () => { x.set(0); y.set(0); };
+
+ 
+
+  return (  
+
+    <motion.div ref={ref} onMouseMove={handleMouseMove} onMouseLeave={handleMouseLeave} style={{ x: mouseXSpring, y: mouseYSpring }} className="inline-block cursor-pointer">  
+
+      {children}  
+
+    </motion.div>  
+
+  );  
+
+}
+
+```
+
+	⧉ הטקסט המלא · כפתור מגנטי · מקור: האקדמיה / Prompt Vault · מעתיקים הכל, ממלאים את ה-[סוגריים] ומדביקים
+
+	
+
+
+
+📍 איפה מדביקים: בפאנל הסוכן של Cursor (‎Ctrl+I‎, מצב Agent) כשתיקיית הפרויקט פתוחה — או ב-Claude (לשונית Code באפליקציית Claude desktop, באותה תיקייה). סקריפט שלא נוגע בקבצים אפשר להדביק גם בצ׳אט רגיל של Claude.
+
+‎⧉ SCRIPT · ‎‎shita-21-anymtzyh-apkt-prlks-ltmvnvt‎      העתק הכל ↗
+
+	# תפקיד
+
+אתה מפתח Front-end ב-Next.js או React. מטמיע את הרכיב למטה בלי לשנות את הקוד.
+
+ 
+
+# מטרה
+
+להוסיף את `ParallaxImage` — פרלקס לתמונה בגלילה — לקובץ לקוח בסקשן שאציין, עם ה-props שבחתימה.
+
+ 
+
+# כללים קשיחים
+
+- המקור למטה. עבוד לפיו כמו שהוא, בלי לשנות משמעות.
+
+- Windows: PowerShell בלבד. בלי תשלום או שדרוג, ובלי commit או deploy בלי אישור.
+
+- אל תמציא עובדות, מחירים או נכסים. [סוגריים רבועים] ימולאו רק ממה שסיפקתי.
+
+- רכיב לקוח: נשאר `'use client'`. חבילה רק אחרי אישור, ורק אם חסרה: framer-motion.
+
+- prefers-reduced-motion: הפשט אנימציה בלי לשנות את גוף הקוד שסופק, אלא אם ביקשתי.
+
+	- אל תמציא כתובת תמונה. רק קובץ או נתיב שסיפקתי.
+
+ 
+
+# איפה לשים
+
+- פרויקט: [תיקיית הפרויקט]
+
+- קובץ: [נתיב, ברירת מחדל components/ParallaxImage.tsx]
+
+- מיקום: [סקשן — תמונה רחבה בסקשן שאציין]
+
+- תוכן: [src ו-alt של התמונה]
+
+ 
+
+# שלבים
+
+1. ודא שיש package.json של Next.js או React; אחרת עצור.
+
+2. אם חסרה חבילה, הצג, חכה לאישור, ואז ב-PowerShell מתוך [תיקיית הפרויקט]: `npm install framer-motion`
+
+3. צור `ParallaxImage.tsx`, הדבק את הקוד כמו שהוא, וייבא לסקשן שציינתי.
+
+	4. אם ביקשתי, הרץ `npm run dev`. בלי deploy.
+
+ 
+
+# הקוד המקורי (לא לשנות)
+
+ 
+
+```tsx
+
+'use client';
+
+import { motion, useScroll, useTransform } from 'framer-motion';  
+
+import { useRef } from 'react';
+
+ 
+
+export default function ParallaxImage({ src, alt }: { src: string, alt: string }) {  
+
+  const ref = useRef(null);  
+
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });  
+
+	  const y = useTransform(scrollYProgress, [0, 1], ["-15%", "15%"]); // טווח התזוזה
+
+ 
+
+  return (  
+
+    <div ref={ref} className="overflow-hidden w-full h-[400px] relative rounded-2xl">  
+
+      <motion.img style={{ y }} src={src} alt={alt} className="absolute inset-0 w-full h-[130%] object-cover" />  
+
+    </div>  
+
+  );  
+
+}
+
+```
+
+	⧉ הטקסט המלא · אפקט פרלקס לתמונות · מקור: האקדמיה / Prompt Vault · מעתיקים הכל, ממלאים את ה-[סוגריים] ומדביקים
+
+	
+
+
+
+📍 איפה מדביקים: בפאנל הסוכן של Cursor (‎Ctrl+I‎, מצב Agent) כשתיקיית הפרויקט פתוחה — או ב-Claude (לשונית Code באפליקציית Claude desktop, באותה תיקייה). סקריפט שלא נוגע בקבצים אפשר להדביק גם בצ׳אט רגיל של Claude.
+
+‎⧉ SCRIPT · ‎‎shita-22-anymtzyh-shvrt-tkst-rtzh-aynsvpyt‎      העתק הכל ↗
+
+	# תפקיד
+
+אתה מפתח Front-end ב-Next.js או React. מטמיע את הרכיב למטה בלי לשנות את הקוד.
+
+ 
+
+# מטרה
+
+להוסיף את `InfiniteMarquee` — שורת טקסט רצה בלופ אינסופי — לקובץ לקוח בסקשן שאציין, עם ה-props שבחתימה.
+
+ 
+
+# כללים קשיחים
+
+- המקור למטה. עבוד לפיו כמו שהוא, בלי לשנות משמעות.
+
+- Windows: PowerShell בלבד. בלי תשלום או שדרוג, ובלי commit או deploy בלי אישור.
+
+- אל תמציא עובדות, מחירים או נכסים. [סוגריים רבועים] ימולאו רק ממה שסיפקתי.
+
+- רכיב לקוח: נשאר `'use client'`. חבילה רק אחרי אישור, ורק אם חסרה: framer-motion.
+
+- prefers-reduced-motion: הפשט אנימציה בלי לשנות את גוף הקוד שסופק, אלא אם ביקשתי.
+
+	- בקוד יש uppercase ותנועה על ציר X. אם הטקסט בעברית, השאר אותו ב-prop.
+
+ 
+
+# איפה לשים
+
+- פרויקט: [תיקיית הפרויקט]
+
+- קובץ: [נתיב, ברירת מחדל components/InfiniteMarquee.tsx]
+
+- מיקום: [סקשן — פס או סקשן שאציין]
+
+- תוכן: [הטקסט ל-prop בשם text]
+
+ 
+
+# שלבים
+
+1. ודא שיש package.json של Next.js או React; אחרת עצור.
+
+2. אם חסרה חבילה, הצג, חכה לאישור, ואז ב-PowerShell מתוך [תיקיית הפרויקט]: `npm install framer-motion`
+
+3. צור `InfiniteMarquee.tsx`, הדבק את הקוד כמו שהוא, וייבא לסקשן שציינתי.
+
+	4. אם ביקשתי, הרץ `npm run dev`. בלי deploy.
+
+ 
+
+# הקוד המקורי (לא לשנות)
+
+ 
+
+```tsx
+
+'use client';
+
+import { motion } from 'framer-motion';
+
+ 
+
+export default function InfiniteMarquee({ text }: { text: string }) {  
+
+  return (  
+
+    <div className="overflow-hidden whitespace-nowrap bg-black py-4 flex w-full">  
+
+      <motion.div   
+
+	        animate={{ x: [0, -1000] }}   
+
+        transition={{ repeat: Infinity, ease: "linear", duration: 10 }}  
+
+        className="text-white text-4xl font-bold uppercase shrink-0 px-4"  
+
+      >  
+
+        {text} • {text} • {text} • {text} • {text}  
+
+      </motion.div>  
+
+    </div>  
+
+  );  
+
+}
+
+```
+
+	⧉ הטקסט המלא · שורת טקסט רצה אינסופית · מקור: האקדמיה / Prompt Vault · מעתיקים הכל, ממלאים את ה-[סוגריים] ומדביקים
+
+	
+
+
+
+📍 איפה מדביקים: בפאנל הסוכן של Cursor (‎Ctrl+I‎, מצב Agent) כשתיקיית הפרויקט פתוחה — או ב-Claude (לשונית Code באפליקציית Claude desktop, באותה תיקייה). סקריפט שלא נוגע בקבצים אפשר להדביק גם בצ׳אט רגיל של Claude.
+
+‎⧉ SCRIPT · ‎‎shita-23-anymtzyh-krtys-akbr-tlt-mmdy‎      העתק הכל ↗
+
+	# תפקיד
+
+אתה מפתח Front-end ב-Next.js או React. מטמיע את הרכיב למטה בלי לשנות את הקוד.
+
+ 
+
+# מטרה
+
+להוסיף את `TiltCard` — כרטיס שנוטה בתלת-ממד לפי העכבר — לקובץ לקוח בסקשן שאציין, עם ה-props שבחתימה.
+
+ 
+
+# כללים קשיחים
+
+- המקור למטה. עבוד לפיו כמו שהוא, בלי לשנות משמעות.
+
+- Windows: PowerShell בלבד. בלי תשלום או שדרוג, ובלי commit או deploy בלי אישור.
+
+- אל תמציא עובדות, מחירים או נכסים. [סוגריים רבועים] ימולאו רק ממה שסיפקתי.
+
+- רכיב לקוח: נשאר `'use client'`. חבילה רק אחרי אישור, ורק אם חסרה: framer-motion.
+
+- prefers-reduced-motion: הפשט אנימציה בלי לשנות את גוף הקוד שסופק, אלא אם ביקשתי.
+
+	 
+
+# איפה לשים
+
+- פרויקט: [תיקיית הפרויקט]
+
+- קובץ: [נתיב, ברירת מחדל components/TiltCard.tsx]
+
+- מיקום: [סקשן — כרטיס בסקשן שאציין]
+
+- תוכן: [הילדים (תוכן הכרטיס)]
+
+ 
+
+# שלבים
+
+1. ודא שיש package.json של Next.js או React; אחרת עצור.
+
+2. אם חסרה חבילה, הצג, חכה לאישור, ואז ב-PowerShell מתוך [תיקיית הפרויקט]: `npm install framer-motion`
+
+3. צור `TiltCard.tsx`, הדבק את הקוד כמו שהוא, וייבא לסקשן שציינתי.
+
+4. אם ביקשתי, הרץ `npm run dev`. בלי deploy.
+
+	 
+
+# הקוד המקורי (לא לשנות)
+
+ 
+
+```tsx
+
+'use client';
+
+import { motion, useMotionValue, useTransform } from 'framer-motion';  
+
+import { MouseEvent, ReactNode } from 'react';
+
+ 
+
+export default function TiltCard({ children }: { children: ReactNode }) {  
+
+  const x = useMotionValue(200);  
+
+  const y = useMotionValue(200);
+
+ 
+
+	  const rotateX = useTransform(y, [0, 400], [10, -10]);  
+
+  const rotateY = useTransform(x, [0, 400], [-10, 10]);
+
+ 
+
+  function handleMouse(event: MouseEvent<HTMLDivElement>) {  
+
+    const rect = event.currentTarget.getBoundingClientRect();  
+
+    x.set(event.clientX - rect.left);  
+
+    y.set(event.clientY - rect.top);  
+
+  }
+
+ 
+
+  function handleMouseLeave() {  
+
+    x.set(200); y.set(200); // איפוס למרכז  
+
+  }
+
+	 
+
+  return (  
+
+    <motion.div  
+
+      onMouseMove={handleMouse} onMouseLeave={handleMouseLeave}  
+
+      style={{ rotateX, rotateY, perspective: 1000 }}  
+
+      className="w-full max-w-sm rounded-xl border border-gray-200 shadow-xl bg-white p-8 transition-shadow hover:shadow-2xl"  
+
+    >  
+
+      {children}  
+
+    </motion.div>  
+
+  );  
+
+}
+
+```
+
+	⧉ הטקסט המלא · כרטיס עכבר תלת-ממדי · מקור: האקדמיה / Prompt Vault · מעתיקים הכל, ממלאים את ה-[סוגריים] ומדביקים
+
+	
+
+
+
+📍 איפה מדביקים: בפאנל הסוכן של Cursor (‎Ctrl+I‎, מצב Agent) כשתיקיית הפרויקט פתוחה — או ב-Claude (לשונית Code באפליקציית Claude desktop, באותה תיקייה). סקריפט שלא נוגע בקבצים אפשר להדביק גם בצ׳אט רגיל של Claude.
+
+‎⧉ SCRIPT · ‎‎shita-24-anymtzyh-chshypt-glryh-mdvrgt‎      העתק הכל ↗
+
+	# תפקיד
+
+אתה מפתח Front-end ב-Next.js או React. מטמיע את הרכיב למטה בלי לשנות את הקוד.
+
+ 
+
+# מטרה
+
+להוסיף את `StaggeredGallery` — חשיפת גלריה מדורגת ב-spring כשנכנסת לחלון — לקובץ לקוח בסקשן שאציין, עם ה-props שבחתימה.
+
+ 
+
+# כללים קשיחים
+
+- המקור למטה. עבוד לפיו כמו שהוא, בלי לשנות משמעות.
+
+- Windows: PowerShell בלבד. בלי תשלום או שדרוג, ובלי commit או deploy בלי אישור.
+
+- אל תמציא עובדות, מחירים או נכסים. [סוגריים רבועים] ימולאו רק ממה שסיפקתי.
+
+- רכיב לקוח: נשאר `'use client'`. חבילה רק אחרי אישור, ורק אם חסרה: framer-motion.
+
+- prefers-reduced-motion: הפשט אנימציה בלי לשנות את גוף הקוד שסופק, אלא אם ביקשתי.
+
+	- אל תמציא תמונות. רק נתיבים שסיפקתי.
+
+ 
+
+# איפה לשים
+
+- פרויקט: [תיקיית הפרויקט]
+
+- קובץ: [נתיב, ברירת מחדל components/StaggeredGallery.tsx]
+
+- מיקום: [סקשן — גלריה בסקשן שאציין]
+
+- תוכן: [מערך נתיבי תמונות ב-prop בשם images]
+
+ 
+
+# שלבים
+
+1. ודא שיש package.json של Next.js או React; אחרת עצור.
+
+2. אם חסרה חבילה, הצג, חכה לאישור, ואז ב-PowerShell מתוך [תיקיית הפרויקט]: `npm install framer-motion`
+
+3. צור `StaggeredGallery.tsx`, הדבק את הקוד כמו שהוא, וייבא לסקשן שציינתי.
+
+	4. אם ביקשתי, הרץ `npm run dev`. בלי deploy.
+
+ 
+
+# הקוד המקורי (לא לשנות)
+
+ 
+
+```tsx
+
+'use client';
+
+import { motion } from 'framer-motion';
+
+ 
+
+const container = { hidden: { opacity: 0 }, show: { opacity: 1, transition: { staggerChildren: 0.1 } } };  
+
+const item = { hidden: { opacity: 0, scale: 0.8 }, show: { opacity: 1, scale: 1, transition: { type: "spring" } } };
+
+ 
+
+export default function StaggeredGallery({ images }: { images: string[] }) {  
+
+	  return (  
+
+    <motion.div variants={container} initial="hidden" whileInView="show" viewport={{ once: true }} className="grid grid-cols-2 md:grid-cols-3 gap-4">  
+
+      {images.map((src, i) => (  
+
+        <motion.img key={i} variants={item} src={src} className="w-full h-48 object-cover rounded-lg" />  
+
+      ))}  
+
+    </motion.div>  
+
+  );  
+
+}
+
+```
+
+	⧉ הטקסט המלא · חשיפת גלריה מדורגת · מקור: האקדמיה / Prompt Vault · מעתיקים הכל, ממלאים את ה-[סוגריים] ומדביקים
+
+	
+
+
+
+📍 איפה מדביקים: בפאנל הסוכן של Cursor (‎Ctrl+I‎, מצב Agent) כשתיקיית הפרויקט פתוחה — או ב-Claude (לשונית Code באפליקציית Claude desktop, באותה תיקייה). סקריפט שלא נוגע בקבצים אפשר להדביק גם בצ׳אט רגיל של Claude.
+
+‎⧉ SCRIPT · ‎‎shita-25-anymtzyh-smn-akbr-mvtam-ayshyt‎      העתק הכל ↗
+
+	# תפקיד
+
+אתה מפתח Front-end ב-Next.js או React. מטמיע את הרכיב למטה בלי לשנות את הקוד.
+
+ 
+
+# מטרה
+
+להוסיף את `CustomCursor` — סמן עכבר מותאם אישית שעוקב עם spring — לקובץ לקוח בסקשן שאציין, עם ה-props שבחתימה.
+
+ 
+
+# כללים קשיחים
+
+- המקור למטה. עבוד לפיו כמו שהוא, בלי לשנות משמעות.
+
+- Windows: PowerShell בלבד. בלי תשלום או שדרוג, ובלי commit או deploy בלי אישור.
+
+- אל תמציא עובדות, מחירים או נכסים. [סוגריים רבועים] ימולאו רק ממה שסיפקתי.
+
+- רכיב לקוח: נשאר `'use client'`. חבילה רק אחרי אישור, ורק אם חסרה: framer-motion.
+
+- prefers-reduced-motion: הפשט אנימציה בלי לשנות את גוף הקוד שסופק, אלא אם ביקשתי.
+
+	 
+
+# איפה לשים
+
+- פרויקט: [תיקיית הפרויקט]
+
+- קובץ: [נתיב, ברירת מחדל components/CustomCursor.tsx]
+
+- מיקום: [סקשן — ב-layout או בשורש העמוד]
+
+- תוכן: [אין props בקוד]
+
+ 
+
+# שלבים
+
+1. ודא שיש package.json של Next.js או React; אחרת עצור.
+
+2. אם חסרה חבילה, הצג, חכה לאישור, ואז ב-PowerShell מתוך [תיקיית הפרויקט]: `npm install framer-motion`
+
+3. צור `CustomCursor.tsx`, הדבק את הקוד כמו שהוא, וייבא לסקשן שציינתי.
+
+4. אם ביקשתי, הרץ `npm run dev`. בלי deploy.
+
+	5. הרכיב fixed לשכבת עמוד. ייבא ב-layout, ואל תכפיל סמן במובייל אם לא ביקשתי.
+
+ 
+
+# הקוד המקורי (לא לשנות)
+
+ 
+
+```tsx
+
+'use client';
+
+import { motion, useSpring } from 'framer-motion';  
+
+import { useEffect, useState } from 'react';
+
+ 
+
+export default function CustomCursor() {  
+
+  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });  
+
+  const springConfig = { damping: 25, stiffness: 300, mass: 0.5 };  
+
+	  const cursorX = useSpring(mousePosition.x, springConfig);  
+
+  const cursorY = useSpring(mousePosition.y, springConfig);
+
+ 
+
+  useEffect(() => {  
+
+    const updateMousePosition = (e: globalThis.MouseEvent) => setMousePosition({ x: e.clientX, y: e.clientY });  
+
+    window.addEventListener('mousemove', updateMousePosition);  
+
+    return () => window.removeEventListener('mousemove', updateMousePosition);  
+
+  }, []);
+
+ 
+
+  return (  
+
+    <motion.div  
+
+      className="fixed top-0 left-0 w-8 h-8 rounded-full border-2 border-black pointer-events-none z-50 mix-blend-difference"  
+
+	      style={{ x: cursorX, y: cursorY, translateX: '-50%', translateY: '-50%' }}  
+
+    />  
+
+  );  
+
+}
+
+```
+
+	⧉ הטקסט המלא · סמן עכבר מותאם אישית · מקור: האקדמיה / Prompt Vault · מעתיקים הכל, ממלאים את ה-[סוגריים] ומדביקים
+
+	
+
+
+
+📍 איפה מדביקים: בפאנל הסוכן של Cursor (‎Ctrl+I‎, מצב Agent) כשתיקיית הפרויקט פתוחה — או ב-Claude (לשונית Code באפליקציית Claude desktop, באותה תיקייה). סקריפט שלא נוגע בקבצים אפשר להדביק גם בצ׳אט רגיל של Claude.
+
+‎⧉ SCRIPT · ‎‎shita-26-anymtzyh-mabr-amvd-vylvn‎      העתק הכל ↗
+
+	# תפקיד
+
+אתה מפתח Front-end ב-Next.js או React. מטמיע את הרכיב למטה בלי לשנות את הקוד.
+
+ 
+
+# מטרה
+
+להוסיף את `PageTransition` — מעבר עמוד בסגנון וילון שחור עם initial/animate/exit — לקובץ לקוח בסקשן שאציין, עם ה-props שבחתימה.
+
+ 
+
+# כללים קשיחים
+
+- המקור למטה. עבוד לפיו כמו שהוא, בלי לשנות משמעות.
+
+- Windows: PowerShell בלבד. בלי תשלום או שדרוג, ובלי commit או deploy בלי אישור.
+
+- אל תמציא עובדות, מחירים או נכסים. [סוגריים רבועים] ימולאו רק ממה שסיפקתי.
+
+- רכיב לקוח: נשאר `'use client'`. חבילה רק אחרי אישור, ורק אם חסרה: framer-motion.
+
+- prefers-reduced-motion: הפשט אנימציה בלי לשנות את גוף הקוד שסופק, אלא אם ביקשתי.
+
+	- בקוד יש exit. כדי שירוץ, עטוף מבחוץ ב-AnimatePresence, בלי לשנות את הקוד שסופק.
+
+ 
+
+# איפה לשים
+
+- פרויקט: [תיקיית הפרויקט]
+
+- קובץ: [נתיב, ברירת מחדל components/PageTransition.tsx]
+
+- מיקום: [סקשן — עטיפה סביב תוכן העמוד או ה-layout]
+
+- תוכן: [הילדים (תוכן העמוד)]
+
+ 
+
+# שלבים
+
+1. ודא שיש package.json של Next.js או React; אחרת עצור.
+
+2. אם חסרה חבילה, הצג, חכה לאישור, ואז ב-PowerShell מתוך [תיקיית הפרויקט]: `npm install framer-motion`
+
+3. צור `PageTransition.tsx`, הדבק את הקוד כמו שהוא, וייבא לסקשן שציינתי.
+
+	4. אם ביקשתי, הרץ `npm run dev`. בלי deploy.
+
+ 
+
+# הקוד המקורי (לא לשנות)
+
+ 
+
+```tsx
+
+'use client';
+
+import { motion } from 'framer-motion';  
+
+import { ReactNode } from 'react';
+
+ 
+
+export default function PageTransition({ children }: { children: ReactNode }) {  
+
+  return (  
+
+    <>  
+
+	      <motion.div  
+
+        className="fixed inset-0 z-50 bg-black pointer-events-none origin-bottom"  
+
+        initial={{ scaleY: 1 }}  
+
+        animate={{ scaleY: 0 }}  
+
+        exit={{ scaleY: 1 }}  
+
+        transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}  
+
+      />  
+
+      {children}  
+
+    </>  
+
+  );  
+
+}
+
+```
+
+	⧉ הטקסט המלא · מעבר עמוד וילון · מקור: האקדמיה / Prompt Vault · מעתיקים הכל, ממלאים את ה-[סוגריים] ומדביקים
+
+	
+
+
+
+⧉ כבר מופיעים בספר במלואם: ‎prompt-motion-hebrew-animations‎ ← שלב 12
+
+▲ משימה — מסמנים כל צעד
+
+‎DO · 1 STEPS‎
+
+☐  להוסיף הופעה בגלילה ל-3 סקציות, ולבדוק עם ‎reduced-motion‎ פעיל.
+
+
+
+
+
+‎✓ DONE_WHEN‎
+
+האנימציות עובדות, ו-‎reduced-motion‎ מבטל אותן.
+
+	
+
+
+
+ 
+
+	
+
+
+
+
+
+
+
+⭐ בונוס B3 נפתח אחרי השלב הזה: אנימציות ואפקטים. לא חובה, לא חוסם — מקסימום בוסטר אחד בשבוע. הפירוט — בנספח הבונוס בסוף הספר.
+
+	 
+
+‎RESOURCES‎
+
+* ‎https://motion.dev‎ · ‎https://gsap.com‎ · ‎https://lottiefiles.com‎
+
+	
+
+
+
+◎ חידון
+
+‎QUIZ · 3 QUESTIONS · ANSWERS AT THE END‎
+
+‎Q1  ‎מה עושה ‎prefers-reduced-motion‎?
+
+◯  א.  מאיץ אנימציות
+
+◯  ב.  מוסיף צלילים
+
+◯  ג.  מבטל או מקטין תנועה למי שביקש
+
+‎Q2  ‎מה ה-stagger בשיטה של אבישי?
+
+◯  א.  ‎60ms‎
+
+◯  ב.  2 שניות
+
+◯  ג.  ‎0‎
+
+‎Q3  ‎אנימציה שמאטה טעינת עמוד היא:
+
+◯  א.  חובה
+
+◯  ב.  פיצ'ר
+
+◯  ג.  באג
+
+	
+
+
+

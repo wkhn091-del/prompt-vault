@@ -1,18 +1,20 @@
 "use client";
 
-import { Film } from "lucide-react";
+import { Film, Loader2 } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   kitPosterSrc,
   localLivePreviewHtml,
   localLivePreviewSrc,
 } from "@/lib/live-registry";
+import { isVideoMedia } from "@/lib/media-kind";
 import type { MediaType } from "@/lib/types";
 import {
   releaseVideo,
   requestVideoPlay,
   unloadVideo,
 } from "@/lib/video-play-budget";
+import { LoopHtmlPreview } from "./LoopHtmlPreview";
 import { ScaledLivePreview } from "./ScaledLivePreview";
 
 type MediaPreviewProps = {
@@ -145,6 +147,12 @@ function LoopVideo({
       className={`preview-video-wrap relative h-full w-full overflow-hidden bg-[#0d0d10] select-none ${className}`}
       onContextMenu={(e) => e.preventDefault()}
     >
+      {!playing && !showPoster && (
+        <div className="absolute inset-0 z-0 flex items-center justify-center">
+          <div className="card-media-shimmer absolute inset-0" />
+          <Loader2 className="relative z-[1] size-5 animate-spin text-white/35" />
+        </div>
+      )}
       {showPoster && (
         // eslint-disable-next-line @next/next/no-img-element
         <img
@@ -176,37 +184,125 @@ function LoopVideo({
   );
 }
 
-function StaticLiveCardFace({
-  title,
+function StillImage({
+  src,
+  alt,
   backdropColor,
-  posterUrl,
   className = "",
   priority = false,
+  fallbackSrc,
 }: {
-  title: string;
+  src: string;
+  alt: string;
   backdropColor?: string | null;
-  posterUrl?: string | null;
   className?: string;
   priority?: boolean;
+  /** Second chance (kit poster) so cards never stay pitch black. */
+  fallbackSrc?: string | null;
 }) {
-  const [posterFailed, setPosterFailed] = useState(!posterUrl);
+  const [activeSrc, setActiveSrc] = useState(src);
+  const [loaded, setLoaded] = useState(false);
+  const triedFallback = useRef(false);
+  const imgRef = useRef<HTMLImageElement>(null);
+
+  useEffect(() => {
+    setActiveSrc(src);
+    setLoaded(false);
+    triedFallback.current = false;
+  }, [src]);
+
+  // Cached images often fire onLoad before React hydrates the handler —
+  // without this check they stay opacity-0 forever (empty grey/black cards).
+  useEffect(() => {
+    const img = imgRef.current;
+    if (img && img.complete && img.naturalWidth > 0) {
+      setLoaded(true);
+    }
+  }, [activeSrc]);
 
   return (
     <div
       className={`relative h-full w-full overflow-hidden ${className}`}
       style={{ background: backdropColor || "#141416" }}
     >
-      {!posterFailed && posterUrl ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-          src={posterUrl}
-          alt={title}
-          className="absolute inset-0 h-full w-full object-cover"
-          loading={priority ? "eager" : "lazy"}
-          decoding={priority ? "sync" : "async"}
-          fetchPriority={priority ? "high" : "auto"}
-          draggable={false}
-          onError={() => setPosterFailed(true)}
+      {!loaded && (
+        <div className="absolute inset-0 z-[1] flex items-center justify-center">
+          <div className="card-media-shimmer absolute inset-0" />
+          <Loader2 className="relative z-[1] size-5 animate-spin text-white/35" />
+        </div>
+      )}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        ref={imgRef}
+        src={activeSrc}
+        alt={alt}
+        className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-300 ${
+          loaded ? "opacity-100" : "opacity-0"
+        }`}
+        loading={priority ? "eager" : "lazy"}
+        decoding={priority ? "sync" : "async"}
+        fetchPriority={priority ? "high" : "auto"}
+        draggable={false}
+        onLoad={() => setLoaded(true)}
+        onError={() => {
+          if (
+            !triedFallback.current &&
+            fallbackSrc &&
+            fallbackSrc !== activeSrc
+          ) {
+            triedFallback.current = true;
+            setLoaded(false);
+            setActiveSrc(fallbackSrc);
+            return;
+          }
+          setLoaded(true);
+        }}
+      />
+    </div>
+  );
+}
+
+function StaticLiveCardFace({
+  title,
+  backdropColor,
+  posterUrl,
+  className = "",
+  priority = false,
+  locked = false,
+}: {
+  title: string;
+  backdropColor?: string | null;
+  posterUrl?: string | null;
+  className?: string;
+  priority?: boolean;
+  locked?: boolean;
+}) {
+  const [posterFailed, setPosterFailed] = useState(!posterUrl);
+
+  if (!posterFailed && posterUrl) {
+    return (
+      <StillImage
+        src={posterUrl}
+        alt={title}
+        backdropColor={backdropColor}
+        className={className}
+        priority={priority}
+      />
+    );
+  }
+
+  return (
+    <div
+      className={`relative h-full w-full overflow-hidden ${className}`}
+      style={{ background: backdropColor || "#141416" }}
+    >
+      {locked ? (
+        <div
+          className="absolute inset-0"
+          style={{
+            background: `linear-gradient(145deg, ${backdropColor || "#1a1a1e"} 0%, #0a0a0c 100%)`,
+          }}
+          aria-hidden
         />
       ) : (
         <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 px-4 text-center">
@@ -250,12 +346,7 @@ export function MediaPreview({
     return null;
   }, [previewHtml, slug, liveSrc]);
 
-  const isVideo = Boolean(
-    mediaUrl &&
-      (mediaType === "video" ||
-        /\/media(\?|$)/i.test(mediaUrl) ||
-        /\.(mp4|webm|mov)(\?|#|$)/i.test(mediaUrl)),
-  );
+  const isVideo = isVideoMedia(mediaUrl, mediaType);
   const hasHtmlPreview = Boolean(liveSrc) || Boolean(resolvedHtml);
   // List API omits preview_html — still treat live_preview / known kit slugs as live cards.
   // Premium locked cards strip mediaUrl → fall back to kit poster teaser.
@@ -283,37 +374,73 @@ export function MediaPreview({
     mediaUrl && !isVideo ? mediaUrl : kitPosterUrl;
 
   // Card grid: still image / kit poster — never a live iframe by default.
+  // Locked cards always prefer public kit posters (reliable teaser, no black voids).
+  // Videos on the grid prefer poster stills (avoids black boxes while buffering).
   if (liveMode === "card" && !preferHtml && !demoLoop) {
-    if (mediaUrl && !isVideo) {
+    if (locked && kitPosterUrl) {
       return (
-        <div
-          className={`relative h-full w-full overflow-hidden ${className}`}
-          style={{ background: backdropColor || "#141416" }}
-        >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={mediaUrl}
-            alt={title}
-            className="absolute inset-0 h-full w-full object-cover"
-            loading={priority ? "eager" : "lazy"}
-            decoding={priority ? "sync" : "async"}
-            fetchPriority={priority ? "high" : "auto"}
-            draggable={false}
-          />
-        </div>
+        <StillImage
+          src={kitPosterUrl}
+          alt={title}
+          // Never use site chrome white as empty-state fill (reads as blank card).
+          backdropColor="#141416"
+          className={className}
+          priority={priority || true}
+          fallbackSrc={mediaUrl && !isVideo ? mediaUrl : null}
+        />
       );
     }
-    if (isLiveKitCard && !isVideo) {
+    if (mediaUrl && !isVideo) {
       return (
-        <StaticLiveCardFace
-          title={title}
+        <StillImage
+          src={mediaUrl}
+          alt={title}
           backdropColor={backdropColor}
-          posterUrl={cardStillUrl}
+          className={className}
+          priority={priority}
+          fallbackSrc={kitPosterUrl}
+        />
+      );
+    }
+    if (kitPosterUrl && (isVideo || isLiveKitCard)) {
+      return (
+        <StillImage
+          src={kitPosterUrl}
+          alt={title}
+          backdropColor={backdropColor}
           className={className}
           priority={priority}
         />
       );
     }
+    if (locked || (isLiveKitCard && !isVideo)) {
+      return (
+        <StaticLiveCardFace
+          title={title}
+          backdropColor={backdropColor}
+          posterUrl={cardStillUrl || kitPosterUrl}
+          className={className}
+          priority={priority}
+          locked={locked}
+        />
+      );
+    }
+  }
+
+  // Motionsites-style auto demo reel (director cursor) — opt-in via demoLoop.
+  // Modal "HTML" tab passes demoLoop so the side preview loops like Motionsites.
+  if (shouldShowLiveHtml && demoLoop && (liveSrc || resolvedHtml)) {
+    return (
+      <LoopHtmlPreview
+        src={liveSrc}
+        html={resolvedHtml}
+        title={title}
+        slug={slug}
+        mode={liveMode}
+        eager={liveMode === "modal" || priority}
+        className={className}
+      />
+    );
   }
 
   if (shouldShowLiveHtml && liveSrc) {

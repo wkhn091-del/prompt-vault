@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import { Outfit, Heebo, JetBrains_Mono, Syne } from "next/font/google";
+import { AppEnter } from "@/components/AppEnter";
+import { AuthKeepAlive } from "@/components/AuthKeepAlive";
+import { PwaRegister } from "@/components/PwaRegister";
 import "./globals.css";
 
 const display = Outfit({
@@ -52,7 +55,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         <meta name="robots" content="noindex" />
       </head>
-      <body className="min-h-full bg-black text-white">{children}</body>
+      <body className="min-h-full bg-black text-white">
+        <AppEnter>
+          {children}
+          <AuthKeepAlive />
+          <PwaRegister />
+        </AppEnter>
+      </body>
     </html>
   );
 }

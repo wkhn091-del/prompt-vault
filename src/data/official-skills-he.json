@@ -1,0 +1,658 @@
+{
+  "academy-guide": {
+    "title": "מדריך Claude Academy",
+    "summary": "לפני שעונים על «איך משתמשים ב־Claude» — בודקים קורסים ומדריכים רלוונטיים מ־Claude Academy וממליצים רק על התאמה חזקה."
+  },
+  "algorithmic-art": {
+    "title": "אמנות אלגוריתמית",
+    "summary": "יוצר אמנות גנרטיבית מקורית ב־p5.js עם seed ואקספלורציה של פרמטרים — בלי להעתיק עבודות של אמנים קיימים."
+  },
+  "brand-guidelines": {
+    "title": "מיתוג Anthropic",
+    "summary": "מיישם צבעים וטיפוגרפיה רשמיים של Anthropic על ארטיפקטים שצריכים להיראות «של המותג»."
+  },
+  "canvas-design": {
+    "title": "עיצוב קנבס (PNG/PDF)",
+    "summary": "בונה פוסטרים ועיצובים סטטיים מקוריים כ־PNG/PDF לפי פילוסופיית עיצוב ברורה."
+  },
+  "claude-api": {
+    "title": "Claude API / SDK",
+    "summary": "מקור אמת ל־Claude API ו־Anthropic SDK: מודלים, מחירים, סטרימינג, כלים, MCP, קאשינג ומיגרציה."
+  },
+  "discernment-nudge": {
+    "title": "שאלות ביקורתיות אחרי תשובה",
+    "summary": "אחרי תשובה או טיוטה שהמשתמש עלול לפעול לפיה — מוסיף 2–3 שאלות קצרות שמחדדות שיקול דעת."
+  },
+  "doc-coauthoring": {
+    "title": "כתיבת מסמכים משותפת",
+    "summary": "תהליך מובנה לכתיבה משותפת של מסמכים, הצעות ומפרטים — העברת הקשר, איטרציה ואימות לקוראים."
+  },
+  "docx": {
+    "title": "מסמכי Word",
+    "summary": "יצירה, קריאה ועריכה של קבצי Word (.docx/.dotx) כולל עיצוב מקצועי, תוכן עניינים וכותרות."
+  },
+  "frontend-design": {
+    "title": "עיצוב Frontend",
+    "summary": "מכוון לממשק עם כיוון אסתטי ברור וטיפוגרפיה מכוונת — לא תבנית AI גנרית."
+  },
+  "internal-comms": {
+    "title": "תקשורת פנים־ארגונית",
+    "summary": "כותב עדכוני סטטוס, ניוזלטרים פנימיים, דוחות תקריות ושאר תקשורת פנים בפורמטים ארגוניים."
+  },
+  "mcp-builder": {
+    "title": "בניית שרת MCP",
+    "summary": "מדריך לבניית שרתי MCP איכותיים ב־Python או TypeScript לחיבור שירותים חיצוניים לסוכן."
+  },
+  "pdf": {
+    "title": "עבודה עם PDF",
+    "summary": "קריאה, מיזוג, פיצול, טפסים, OCR וכל פעולה על קבצי PDF."
+  },
+  "pptx": {
+    "title": "מצגות PowerPoint",
+    "summary": "יצירה ועריכה של מצגות PowerPoint מקצועיות."
+  },
+  "skill-creator": {
+    "title": "יצירת סקיל חדש",
+    "summary": "מלווה בבניית סקיל חדש לסוכן: מבנה תיקייה, frontmatter ו־SKILL.md ברור."
+  },
+  "slack-gif-creator": {
+    "title": "GIF ל־Slack",
+    "summary": "יוצר GIF-ים קצרים ומותאמים לשיתוף ב־Slack."
+  },
+  "template-skill": {
+    "title": "תבנית סקיל",
+    "summary": "תבנית בסיס לסקיל חדש — נקודת התחלה להעתקה והתאמה."
+  },
+  "theme-factory": {
+    "title": "מפעל ערכות נושא",
+    "summary": "מייצר ערכות נושא עיצוביות עקביות לארטיפקטים ולממשקים."
+  },
+  "web-artifacts-builder": {
+    "title": "בניית ארטיפקטי ווב",
+    "summary": "בונה ארטיפקטים אינטראקטיביים לאינטרנט לפי בקשת המשתמש."
+  },
+  "webapp-testing": {
+    "title": "בדיקות אפליקציית ווב",
+    "summary": "בודק אפליקציות ווב אוטומטית — זרימות, רגרסיות ווידוא התנהגות."
+  },
+  "xlsx": {
+    "title": "גיליונות Excel",
+    "summary": "יצירה ועריכה של קבצי Excel (.xlsx) — טבלאות, נוסחאות וניתוח נתונים."
+  },
+  "design-mobile-apps": {
+    "title": "עיצוב אפליקציות מובייל",
+    "summary": "מכוון לעיצוב אפליקציות מובייל עם דפוסי UX ופריסות מסך ברורות."
+  },
+  "reddit-automation": {
+    "title": "אוטומציית Reddit",
+    "summary": "עוזר באוטומציה וזרימות עבודה סביב Reddit (מקור קהילתי — לבדוק לפני שימוש)."
+  },
+  "ai-image-generation": {
+    "title": "יצירת תמונות AI",
+    "summary": "מלווה ביצירת תמונות עם מודלי AI — פרומפטים ותהליך עבודה."
+  },
+  "ai-music": {
+    "title": "יצירת מוזיקה AI",
+    "summary": "עוזר לייצר מוזיקה עם כלי AI לפי סגנון ומטרה."
+  },
+  "ai-video-generation": {
+    "title": "יצירת וידאו AI",
+    "summary": "מלווה ביצירת קליפי וידאו עם מודלי AI."
+  },
+  "image-to-video": {
+    "title": "תמונה לווידאו",
+    "summary": "הופך תמונות סטילס לקליפי וידאו מונפשים."
+  },
+  "video-edit": {
+    "title": "עריכת וידאו",
+    "summary": "מסייע בעריכת וידאו — חיתוך, קצב ומבנה קליפ."
+  },
+  "gemini-api-cli": {
+    "title": "Gemini API · CLI",
+    "summary": "עבודה מול Gemini דרך CLI — הגדרה, קריאות API וזרימות פיתוח בטרמינל."
+  },
+  "gemini-api-dev": {
+    "title": "Gemini API · פיתוח",
+    "summary": "מדריך פיתוח ל־Gemini API — אינטגרציה באפליקציות ושימוש במודלים."
+  },
+  "gemini-live-api-dev": {
+    "title": "Gemini Live API",
+    "summary": "פיתוח מול Gemini Live API לשיחות ואינטראקציה בזמן אמת."
+  },
+  "gemini-omni-flash-api": {
+    "title": "Gemini Omni Flash",
+    "summary": "שימוש ב־Gemini Omni Flash API לתרחישים מהירים ורב־מודאליים."
+  },
+  "hyperframes": {
+    "title": "Hyperframes",
+    "summary": "עבודה עם Hyperframes ליצירת וידאו ומסגרות מושן."
+  },
+  "hyperframes-cli": {
+    "title": "Hyperframes CLI",
+    "summary": "הפעלת Hyperframes משורת הפקודה — בנייה והרצה של פרויקטי וידאו."
+  },
+  "hyperframes-registry": {
+    "title": "Hyperframes Registry",
+    "summary": "עבודה מול רגיסטרי של Hyperframes — רכיבים ותבניות מוכנים."
+  },
+  "media-use": {
+    "title": "שימוש במדיה",
+    "summary": "הנחיות לשימוש נכון במדיה (תמונה/וידאו/אודיו) בתוך זרימות סוכן."
+  },
+  "ask-matt": {
+    "title": "שאל את Matt",
+    "summary": "מפעיל את סגנון החשיבה של Matt Pocock — שאלות חדות לפני שרצים לקוד."
+  },
+  "code-review": {
+    "title": "סקירת קוד",
+    "summary": "סוקר קוד בצורה ממוקדת: סיכונים, בהירות ושיפורים לפני מיזוג."
+  },
+  "codebase-design": {
+    "title": "עיצוב מבנה קוד",
+    "summary": "מתכנן ארכיטקטורת קודבייס — גבולות מודולים וארגון שקל לתחזק."
+  },
+  "diagnosing-bugs": {
+    "title": "אבחון באגים",
+    "summary": "תהליך שיטתי לאיתור באגים: השערה, ראיות ותיקון מדויק."
+  },
+  "domain-modeling": {
+    "title": "מידול דומיין",
+    "summary": "מודל את עולם הבעיה לפני הקוד — ישויות, כללים וגבולות."
+  },
+  "grill-me": {
+    "title": "חקירה (Grill Me)",
+    "summary": "«צולה» את הרעיון בשאלות קשות כדי לחשוף חורים לפני מימוש."
+  },
+  "grill-with-docs": {
+    "title": "חקירה עם דוקומנטציה",
+    "summary": "חקירה מבוססת מסמכים — מוודא שההחלטות מגובות בתיעוד אמיתי."
+  },
+  "grilling": {
+    "title": "תהליך Grill",
+    "summary": "זרימת חקירה מלאה לרעיונות ותכנון לפני שכותבים קוד."
+  },
+  "handoff": {
+    "title": "מסירה בין שיחות",
+    "summary": "מכין handoff ברור לשיחה או סוכן הבא — הקשר, החלטות וצעדים פתוחים."
+  },
+  "implement": {
+    "title": "מימוש",
+    "summary": "הופך אפיון או כרטיסים לקוד עובד בצורה ממושמעת."
+  },
+  "improve-codebase-architecture": {
+    "title": "שיפור ארכיטקטורה",
+    "summary": "משפר מבנה קיים בלי שכתוב מלא — חוב טכני, גבולות ומודולריות."
+  },
+  "prototype": {
+    "title": "פרוטוטיפ מהיר",
+    "summary": "בונה אב־טיפוס מהיר לבדיקת רעיון לפני השקעה כבדה."
+  },
+  "research": {
+    "title": "מחקר",
+    "summary": "מחקר ממוקד לבעיה טכנית או מוצרית — מקורות, סיכום והמלצה."
+  },
+  "setup-matt-pocock-skills": {
+    "title": "התקנת סקילים של Matt",
+    "summary": "מגדיר ומחבר את חבילת הסקילים של Matt Pocock לפרויקט."
+  },
+  "tdd": {
+    "title": "TDD",
+    "summary": "פיתוח מונחה בדיקות: אדום → ירוק → ריפקטור בלי לקצר פינות."
+  },
+  "teach": {
+    "title": "הוראה",
+    "summary": "מסביר מושגים טכניים בצורה פדגוגית — שלבים, דוגמאות ותרגול."
+  },
+  "to-spec": {
+    "title": "לאפיון (Spec)",
+    "summary": "הופך רעיון למפרט ברור שניתן לממש ולבדוק."
+  },
+  "to-tickets": {
+    "title": "לכרטיסי עבודה",
+    "summary": "שובר עבודה לכרטיסים קטנים עם קריטריוני סיום."
+  },
+  "triage": {
+    "title": "טריאז׳",
+    "summary": "ממיין באגים ובקשות לפי חומרה והשפעה — מה קודם ומה מחכים."
+  },
+  "wayfinder": {
+    "title": "Wayfinder",
+    "summary": "מנווט בין אפשרויות עבודה ובוחר מסלול נכון לפרויקט."
+  },
+  "airunway-aks-setup": {
+    "title": "Azure · AI Runway / AKS",
+    "summary": "מגדיר סביבת AKS/AI Runway ב־Azure לפריסת עומסי AI."
+  },
+  "appinsights-instrumentation": {
+    "title": "Azure · Application Insights",
+    "summary": "מוסיף אינסטרומנטציה וטלמטריה עם Application Insights."
+  },
+  "azure-ai": {
+    "title": "Azure AI",
+    "summary": "עבודה עם שירותי Azure AI — בחירה, חיבור ודפוסי שימוש."
+  },
+  "azure-aigateway": {
+    "title": "Azure AI Gateway",
+    "summary": "מגדיר ומנהל AI Gateway ב־Azure לניתוב ובקרה על קריאות מודל."
+  },
+  "azure-app-onboard": {
+    "title": "Azure · Onboard אפליקציה",
+    "summary": "תהליך העלאת אפליקציה ל־Azure מקצה לקצה."
+  },
+  "azure-app-onboard-prereq": {
+    "title": "Azure · דרישות מקדימות ל־Onboard",
+    "summary": "בודק ומכין תנאים מוקדמים לפני onboarding של אפליקציה ל־Azure."
+  },
+  "azure-cloud-migrate": {
+    "title": "Azure · מיגרציית ענן",
+    "summary": "מלווה במיגרציה לענן Azure — תכנון, שלבים וסיכונים."
+  },
+  "azure-compliance": {
+    "title": "Azure · Compliance",
+    "summary": "מסייע בעמידה בדרישות תאימות ורגולציה בסביבת Azure."
+  },
+  "azure-compute": {
+    "title": "Azure Compute",
+    "summary": "בחירה והגדרה של משאבי מחשוב ב־Azure (VM, App Service וכו')."
+  },
+  "azure-deploy": {
+    "title": "Azure · פריסה",
+    "summary": "פורס עומסים ל־Azure לפי דפוסי דיפלוי מומלצים."
+  },
+  "azure-diagnostics": {
+    "title": "Azure · אבחון",
+    "summary": "מאבחן בעיות ב־Azure עם לוגים, מדדים וכלי דיאגנוסטיקה."
+  },
+  "azure-enterprise-infra-planner": {
+    "title": "Azure · תכנון תשתית ארגונית",
+    "summary": "מתכנן תשתית Azure ארגונית — רשת, זהות, סביבות וגבולות."
+  },
+  "azure-kubernetes": {
+    "title": "Azure Kubernetes (AKS)",
+    "summary": "עבודה עם AKS — אשכולות, עומסים ותפעול Kubernetes ב־Azure."
+  },
+  "azure-kusto": {
+    "title": "Azure Data Explorer (Kusto)",
+    "summary": "שאילתות וניתוח עם Kusto / Azure Data Explorer."
+  },
+  "azure-messaging": {
+    "title": "Azure Messaging",
+    "summary": "תורים, אירועים והודעות ב־Azure (Service Bus, Event Hubs וכו')."
+  },
+  "azure-prepare": {
+    "title": "Azure · הכנה",
+    "summary": "מכין סביבה וחשבון Azure לפני פריסה או onboarding."
+  },
+  "azure-quotas": {
+    "title": "Azure Quotas",
+    "summary": "בודק ומנהל מכסות (quotas) ב־Azure כדי למנוע חסימות פריסה."
+  },
+  "azure-reliability": {
+    "title": "Azure · אמינות",
+    "summary": "משפר אמינות: זמינות גבוהה, גיבוי והתאוששות באזורי Azure."
+  },
+  "azure-resource-lookup": {
+    "title": "Azure · חיפוש משאבים",
+    "summary": "מוצא ומזהה משאבי Azure לפי שם, סוג או תגיות."
+  },
+  "azure-resource-visualizer": {
+    "title": "Azure · ויזואליזציית משאבים",
+    "summary": "מציג וממפה קשרי משאבים ב־Azure להבנת הארכיטקטורה."
+  },
+  "azure-storage": {
+    "title": "Azure Storage",
+    "summary": "עבודה עם אחסון Azure — Blob, Files ודפוסי גישה."
+  },
+  "azure-upgrade": {
+    "title": "Azure · שדרוג",
+    "summary": "מתכנן ומבצע שדרוגי גרסאות/שירותים ב־Azure בבטחה."
+  },
+  "azure-validate": {
+    "title": "Azure · ולידציה",
+    "summary": "מוודא שהגדרות ופריסות Azure תקינות לפני עלייה לאוויר."
+  },
+  "discover-azure-skills": {
+    "title": "גילוי סקילי Azure",
+    "summary": "עוזר לבחור איזה סקיל Azure מתאים למשימה הנוכחית."
+  },
+  "entra-agent-id": {
+    "title": "Entra · זהות לסוכן",
+    "summary": "מגדיר זהות והרשאות לסוכן מול Microsoft Entra."
+  },
+  "entra-app-registration": {
+    "title": "Entra · רישום אפליקציה",
+    "summary": "רושם אפליקציה ב־Entra ID — app registration, scopes והרשאות."
+  },
+  "microsoft-foundry": {
+    "title": "Microsoft Foundry",
+    "summary": "עבודה עם Microsoft Foundry לפיתוח ופריסת פתרונות AI."
+  },
+  "python-appservice-deploy": {
+    "title": "פריסת Python ל־App Service",
+    "summary": "פורס אפליקציית Python ל־Azure App Service צעד־אחר־צעד."
+  },
+  "lark-approval": {
+    "title": "Lark · אישורים",
+    "summary": "מנהל תהליכי אישור (approval) ב־Lark/Feishu."
+  },
+  "lark-apps": {
+    "title": "Lark · אפליקציות",
+    "summary": "בונה ומחבר אפליקציות מותאמות ב־Lark."
+  },
+  "lark-attendance": {
+    "title": "Lark · נוכחות",
+    "summary": "עבודה עם נוכחות ודיווחי שעות ב־Lark."
+  },
+  "lark-base": {
+    "title": "Lark Base",
+    "summary": "עבודה עם Lark Base — טבלאות נתונים ושדות כמו «מסד קל»."
+  },
+  "lark-calendar": {
+    "title": "Lark · לוח שנה",
+    "summary": "יומן ואירועים ב־Lark — יצירה, עדכון ותיאום פגישות."
+  },
+  "lark-contact": {
+    "title": "Lark · אנשי קשר",
+    "summary": "ניהול אנשי קשר וארגון ב־Lark."
+  },
+  "lark-doc": {
+    "title": "Lark Docs",
+    "summary": "קריאה וכתיבה של מסמכי Lark Docs."
+  },
+  "lark-drive": {
+    "title": "Lark Drive",
+    "summary": "קבצים ותיקיות ב־Lark Drive."
+  },
+  "lark-event": {
+    "title": "Lark Events",
+    "summary": "האזנה וטיפול באירועי webhook/event של Lark."
+  },
+  "lark-im": {
+    "title": "Lark הודעות",
+    "summary": "שליחת הודעות ובוטים בצ׳אט Lark."
+  },
+  "lark-mail": {
+    "title": "Lark Mail",
+    "summary": "עבודה עם דוא״ל בתוך אקוסיסטם Lark."
+  },
+  "lark-markdown": {
+    "title": "Lark Markdown",
+    "summary": "כתיבה והמרה של תוכן Markdown לפורמטים של Lark."
+  },
+  "lark-minutes": {
+    "title": "Lark Minutes",
+    "summary": "סיכומי פגישות ו־Minutes ב־Lark."
+  },
+  "lark-okr": {
+    "title": "Lark OKR",
+    "summary": "ניהול יעדי OKR ב־Lark."
+  },
+  "lark-openapi-explorer": {
+    "title": "Lark OpenAPI Explorer",
+    "summary": "חוקר וקורא ל־OpenAPI של Lark בצורה מודרכת."
+  },
+  "lark-shared": {
+    "title": "Lark · משותף",
+    "summary": "עזרים משותפים לסקילים של Lark — אותנטיקציה ודפוסים חוזרים."
+  },
+  "lark-sheets": {
+    "title": "Lark Sheets",
+    "summary": "גיליונות אלקטרוניים ב־Lark — קריאה וכתיבה של תאים."
+  },
+  "lark-skill-maker": {
+    "title": "Lark · יצירת סקיל",
+    "summary": "עוזר לבנות סקילים חדשים סביב יכולות Lark."
+  },
+  "lark-slides": {
+    "title": "Lark Slides",
+    "summary": "מצגות ב־Lark — יצירה ועדכון שקפים."
+  },
+  "lark-task": {
+    "title": "Lark Tasks",
+    "summary": "משימות ומעקב ביצוע ב־Lark."
+  },
+  "lark-vc": {
+    "title": "Lark שיחות וידאו",
+    "summary": "ניהול פגישות וידאו (VC) ב־Lark."
+  },
+  "lark-vc-agent": {
+    "title": "Lark VC Agent",
+    "summary": "סוכן לפגישות וידאו ב־Lark — סיכום ופעולות נלוות."
+  },
+  "lark-whiteboard": {
+    "title": "Lark Whiteboard",
+    "summary": "עבודה עם לוחות לבנים שיתופיים ב־Lark."
+  },
+  "lark-wiki": {
+    "title": "Lark Wiki",
+    "summary": "ניהול ידע ב־Lark Wiki — דפים ומבנה תוכן."
+  },
+  "lark-workflow-meeting-summary": {
+    "title": "Lark · סיכום ישיבה",
+    "summary": "זרימת עבודה שמסכמת ישיבות ומפיצה תוצרים ב־Lark."
+  },
+  "lark-workflow-standup-report": {
+    "title": "Lark · דוח סטנדאפ",
+    "summary": "מייצר ומפיץ דוחות סטנדאפ יומיים ב־Lark."
+  },
+  "aspnet-core": {
+    "title": "ASP.NET Core",
+    "summary": "פיתוח ושיפור אפליקציות ASP.NET Core לפי דפוסים מומלצים."
+  },
+  "chatgpt-apps": {
+    "title": "אפליקציות ChatGPT",
+    "summary": "בניית אפליקציות/הרחבות לסביבת ChatGPT לפי ההנחיות של OpenAI."
+  },
+  "cli-creator": {
+    "title": "יצירת CLI",
+    "summary": "בונה כלי שורת פקודה נוח — ארגומנטים, עזרה וחוויית שימוש."
+  },
+  "cloudflare-deploy": {
+    "title": "פריסה ל־Cloudflare",
+    "summary": "פורס לאתר/עובדים ב־Cloudflare (Workers/Pages)."
+  },
+  "define-goal": {
+    "title": "הגדרת מטרה",
+    "summary": "מחדד מטרת מוצר או משימה לפני שרצים למימוש."
+  },
+  "figma": {
+    "title": "Figma",
+    "summary": "עבודה כללית מול Figma — קריאה מעיצוב והעברה לקוד."
+  },
+  "figma-code-connect-components": {
+    "title": "Figma Code Connect",
+    "summary": "מחבר קומפוננטות עיצוב ב־Figma לקוד אמיתי דרך Code Connect."
+  },
+  "figma-create-design-system-rules": {
+    "title": "Figma · כללי Design System",
+    "summary": "מגדיר כללים למערכת עיצוב ב־Figma — טוקנים, קומפוננטות ועקביות."
+  },
+  "figma-create-new-file": {
+    "title": "Figma · קובץ חדש",
+    "summary": "יוצר קובץ Figma חדש במבנה נכון לתחילת עבודה."
+  },
+  "figma-generate-design": {
+    "title": "Figma · יצירת עיצוב",
+    "summary": "מייצר מסכים ועיצובים ב־Figma לפי בריף."
+  },
+  "figma-generate-library": {
+    "title": "Figma · ספריית קומפוננטות",
+    "summary": "בונה ספריית קומפוננטות/סטיילים ב־Figma."
+  },
+  "figma-implement-design": {
+    "title": "Figma → קוד",
+    "summary": "מממש עיצוב Figma לקוד — נאמן לפיקסלים ולמערכת הקיימת."
+  },
+  "figma-use": {
+    "title": "שימוש ב־Figma",
+    "summary": "הנחיות שימוש יומיומי ב־Figma עם הסוכן — ניווט, קריאה ועדכון."
+  },
+  "gh-address-comments": {
+    "title": "GitHub · מענה להערות",
+    "summary": "מטפל בהערות PR ב־GitHub — תיקונים ותשובות מסודרות."
+  },
+  "gh-fix-ci": {
+    "title": "GitHub · תיקון CI",
+    "summary": "מאבחן ומתקן כשלי CI ב־GitHub Actions."
+  },
+  "hatch-pet": {
+    "title": "Hatch Pet",
+    "summary": "סקיל משחקי/יצירתי של OpenAI — «גידול» פט אינטראקטיבי."
+  },
+  "imagegen": {
+    "title": "יצירת תמונות",
+    "summary": "מייצר תמונות דרך יכולות image generation של OpenAI."
+  },
+  "jupyter-notebook": {
+    "title": "Jupyter Notebook",
+    "summary": "יוצר ועורך מחברות Jupyter לניתוח נתונים ולניסויים."
+  },
+  "linear": {
+    "title": "Linear",
+    "summary": "עבודה עם Linear — issues, סטטוסים ותכנון ספרינט."
+  },
+  "migrate-to-codex": {
+    "title": "מעבר ל־Codex",
+    "summary": "מלווה במיגרציה לעבודה עם Codex / סקילים של OpenAI."
+  },
+  "netlify-deploy": {
+    "title": "פריסה ל־Netlify",
+    "summary": "פורס אתר ל־Netlify — בילד, דומיין וסביבות."
+  },
+  "notion-knowledge-capture": {
+    "title": "Notion · לכידת ידע",
+    "summary": "לוכד ידע לשיחות ומסמכים ומארגן ב־Notion."
+  },
+  "notion-meeting-intelligence": {
+    "title": "Notion · אינטליגנציית ישיבות",
+    "summary": "מסכם ישיבות ומפיק פעולות ישירות ל־Notion."
+  },
+  "notion-research-documentation": {
+    "title": "Notion · תיעוד מחקר",
+    "summary": "מתעד מחקר ב־Notion במבנה שניתן לשתף ולחפש."
+  },
+  "notion-spec-to-implementation": {
+    "title": "Notion · מספק למימוש",
+    "summary": "הופך מפרט ב־Notion לתוכנית מימוש וכרטיסי עבודה."
+  },
+  "openai-docs": {
+    "title": "תיעוד OpenAI",
+    "summary": "שולף ומסביר מתוך תיעוד OpenAI הרשמי לפני שכותבים קוד מול ה־API."
+  },
+  "playwright": {
+    "title": "Playwright",
+    "summary": "בדיקות E2E ואוטומציית דפדפן עם Playwright."
+  },
+  "playwright-interactive": {
+    "title": "Playwright אינטראקטיבי",
+    "summary": "סשן Playwright אינטראקטיבי — ניווט, צילומים ובדיקות חיות."
+  },
+  "plugin-creator": {
+    "title": "יצירת פלאגין",
+    "summary": "בונה פלאגין/תוסף לסביבת OpenAI לפי המבנה הנדרש."
+  },
+  "render-deploy": {
+    "title": "פריסה ל־Render",
+    "summary": "פורס שירות ל־Render — ווב, וורקרים ומשתני סביבה."
+  },
+  "screenshot": {
+    "title": "צילום מסך",
+    "summary": "מצלם מסכים של אתרים/אפליקציות לתיעוד ובדיקה."
+  },
+  "security-best-practices": {
+    "title": "אבטחה · Best Practices",
+    "summary": "מיישם שיטות אבטחה מומלצות בקוד ובפריסה."
+  },
+  "security-ownership-map": {
+    "title": "אבטחה · מפת בעלות",
+    "summary": "ממפה מי אחראי על מה מבחינת אבטחה במערכת."
+  },
+  "security-threat-model": {
+    "title": "אבטחה · Threat Model",
+    "summary": "בונה מודל איומים — נכסים, תוקפים והגנות."
+  },
+  "sentry": {
+    "title": "Sentry",
+    "summary": "חיבור ומעקב שגיאות עם Sentry — התראות ודיבאג בפרודקשן."
+  },
+  "skill-installer": {
+    "title": "מתקין סקילים",
+    "summary": "מתקין סקילים לסביבת הסוכן לפי ההנחיות של OpenAI."
+  },
+  "speech": {
+    "title": "דיבור (TTS/STT)",
+    "summary": "עבודה עם דיבור — המרת טקסט לדיבור ודיבור לטקסט."
+  },
+  "transcribe": {
+    "title": "תמלול",
+    "summary": "מתמלל אודיו/וידאו לטקסט מדויק."
+  },
+  "vercel-deploy": {
+    "title": "פריסה ל־Vercel (OpenAI)",
+    "summary": "פורס פרויקט ל־Vercel מתוך זרימת הסקילים של OpenAI."
+  },
+  "winui-app": {
+    "title": "WinUI",
+    "summary": "פיתוח אפליקציות Windows עם WinUI."
+  },
+  "yeet": {
+    "title": "Yeet (דיפלוי מהיר)",
+    "summary": "פריסה מהירה ואגרסיבית — סקיל «yeet» של OpenAI; להיזהר בפרודקשן."
+  },
+  "design-taste-frontend": {
+    "title": "טעם עיצובי ל־Frontend",
+    "summary": "נגד עיצוב AI גנרי — בונה דפי נחיתה וממשקים עם כיוון חזק ובדיקה לפני מסירה."
+  },
+  "remotion-best-practices": {
+    "title": "Remotion · Best Practices",
+    "summary": "שיטות עבודה מומלצות לווידאו בקוד עם Remotion — מבנה, ביצועים וקומפוזיציה."
+  },
+  "ui-taste": {
+    "title": "טעם UI",
+    "summary": "משפר טעם עיצובי בממשק — היררכיה, ריווח והחלטות ויזואליות חדות."
+  },
+  "agent-browser": {
+    "title": "Agent Browser",
+    "summary": "שולט בדפדפן עבור הסוכן — ניווט, קליקים ובדיקות מול האתר החי."
+  },
+  "deploy-to-vercel": {
+    "title": "Deploy to Vercel",
+    "summary": "מעלה אתר/אפליקציה ל־Vercel. לא להריץ אוטומטית בקורס מתחילים."
+  },
+  "find-skills": {
+    "title": "חיפוש סקילים",
+    "summary": "מוצא סקילים מתאימים כשמבקשים יכולת חדשה («איך עושים X») ומציג מקורות להתקנה ידנית."
+  },
+  "vercel-cli-with-tokens": {
+    "title": "Vercel CLI עם טוקנים",
+    "summary": "עבודה מול Vercel CLI עם access token. רגיש לאבטחה — לא למתחילים."
+  },
+  "vercel-composition-patterns": {
+    "title": "React Composition Patterns",
+    "summary": "דפוסי קומפוזיציה ב־React שמתרחבים בלי ספגטי של props ו־state."
+  },
+  "vercel-optimize": {
+    "title": "Vercel Optimize",
+    "summary": "מושך נתוני שימוש מחשבון Vercel ומייעץ אופטימיזציה — דורש התחברות."
+  },
+  "vercel-react-best-practices": {
+    "title": "React/Next Best Practices",
+    "summary": "כללי ביצועים ל־React ו־Next.js מצוות Vercel — הסוכן משפר קוד לפיהם."
+  },
+  "vercel-react-native-skills": {
+    "title": "React Native / Expo",
+    "summary": "פיתוח אפליקציות מובייל עם React Native ו־Expo לפי הנחיות Vercel."
+  },
+  "vercel-react-view-transitions": {
+    "title": "View Transitions",
+    "summary": "אנימציות מעבר חלקות בין מסכים ב־React עם View Transitions."
+  },
+  "web-design-guidelines": {
+    "title": "בדיקת עיצוב אתר",
+    "summary": "בודק עיצוב וקוד מול כללי נגישות ו־UX — קורא ומדווח, לא בהכרח בונה."
+  },
+  "writing-guidelines": {
+    "title": "בדיקת כתיבה",
+    "summary": "בודק טקסטים ותיעוד מול כללי סגנון וטון."
+  }
+}

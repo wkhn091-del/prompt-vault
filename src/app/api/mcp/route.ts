@@ -2,6 +2,7 @@ import type { AuthInfo } from "@modelcontextprotocol/server";
 import { createMcpHandler, withMcpAuth } from "mcp-handler";
 import { z } from "zod";
 import backgrounds from "@/data/backgrounds.json";
+import { auditLog } from "@/lib/audit-log";
 import { verifyMcpBearer } from "@/lib/mcp-oauth";
 import { toPromptDTO } from "@/lib/prompts";
 import { clientIp, rateLimit } from "@/lib/rate-limit";
@@ -161,6 +162,10 @@ const mcpHandler = createMcpHandler(
         }
 
         if (prompt.isPremium && !canReadPremium()) {
+          auditLog("mcp.premium_denied", {
+            slug: prompt.slug,
+            scopes: mcpRequestScopes.join(" "),
+          });
           return {
             content: [
               {
@@ -280,14 +285,31 @@ async function verifyToken(
   };
 }
 
+function mcpOriginAllowed(origin: string): boolean {
+  try {
+    const u = new URL(origin);
+    const host = u.hostname;
+    if (host === "127.0.0.1" || host === "localhost") return true;
+    const vault =
+      process.env.NEXT_PUBLIC_APP_URL?.replace(/\/$/, "") ||
+      "https://prompt-vault-tan.vercel.app";
+    const academy =
+      process.env.NEXT_PUBLIC_ACADEMY_URL?.replace(/\/$/, "") ||
+      "https://siteforge-mu-five.vercel.app";
+    if (origin === vault || origin === academy) return true;
+    return false;
+  } catch {
+    return false;
+  }
+}
+
 function mcpCorsHeaders(req: Request): Headers {
   const headers = new Headers();
   const origin = req.headers.get("origin");
-  if (origin) {
+  // No wildcard *. Reflect only allowlisted origins (Vault, Academy, loopback MCP clients).
+  if (origin && mcpOriginAllowed(origin)) {
     headers.set("Access-Control-Allow-Origin", origin);
     headers.set("Vary", "Origin");
-  } else {
-    headers.set("Access-Control-Allow-Origin", "*");
   }
   headers.set("Access-Control-Allow-Methods", "GET, POST, DELETE, OPTIONS");
   headers.set(
@@ -383,7 +405,9 @@ export async function OPTIONS(req: Request) {
 async function guarded(req: Request) {
   const ip = clientIp(req);
   const limited = rateLimit(`mcp:${ip}`, 60, 60_000);
-  if (!limited.ok) {
+  // Soft daily ceiling per IP (AI spend proxy — no paid AI billing yet).
+  const daily = rateLimit(`mcp-day:${ip}`, 800, 86_400_000);
+  if (!limited.ok || !daily.ok) {
     return withCors(
       req,
       new Response(JSON.stringify({ error: "Rate limit exceeded" }), {
@@ -391,7 +415,10 @@ async function guarded(req: Request) {
         headers: {
           "Content-Type": "application/json",
           "Retry-After": String(
-            Math.ceil((limited.resetAt - Date.now()) / 1000),
+            Math.ceil(
+              ((limited.ok ? daily.resetAt : limited.resetAt) - Date.now()) /
+                1000,
+            ),
           ),
         },
       }),

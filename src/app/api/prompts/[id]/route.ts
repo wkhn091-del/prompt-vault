@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
-import { getRequestUser, userHasLiveUnlock } from "@/lib/kit-access";
+import { getRequestUser, userHasLiveUnlockAsync } from "@/lib/kit-access";
 import { toPromptDTO } from "@/lib/prompts";
 import {
   createServiceClient,
@@ -19,15 +19,31 @@ const patchSchema = z
   })
   .strict();
 
+function isTeaserImage(dto: ReturnType<typeof toPromptDTO>): boolean {
+  return (
+    dto.mediaType === "image" ||
+    Boolean(
+      dto.mediaUrl &&
+        /\.(jpe?g|png|webp|gif|avif)(\?|#|$)/i.test(dto.mediaUrl),
+    )
+  );
+}
+
 function gateMediaUrl(
   dto: ReturnType<typeof toPromptDTO>,
   unlocked: boolean,
 ) {
   if (!dto.isPremium) return dto;
   if (!unlocked) {
-    return { ...dto, promptText: "", mediaUrl: null, previewHtml: null };
+    return {
+      ...dto,
+      promptText: "",
+      // Image teasers stay public; videos wait for unlock + poster on card.
+      mediaUrl: isTeaserImage(dto) ? dto.mediaUrl : null,
+      previewHtml: null,
+    };
   }
-  if (dto.mediaUrl) {
+  if (dto.mediaUrl && !isTeaserImage(dto)) {
     return { ...dto, mediaUrl: `/api/prompts/${dto.id}/media` };
   }
   return dto;
@@ -60,7 +76,7 @@ export async function GET(req: NextRequest, ctx: Ctx) {
 
     const row = data as PromptRow;
     const user = await getRequestUser(req);
-    const unlocked = userHasLiveUnlock(user, row.slug);
+    const unlocked = await userHasLiveUnlockAsync(user, row.slug);
     const dto = toPromptDTO(row);
 
     if (row.is_premium && !unlocked) {

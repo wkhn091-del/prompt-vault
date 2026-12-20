@@ -42,7 +42,7 @@ export function SiteHeader({
   return (
     <>
       <header
-        className="sticky top-0 z-40 border-b border-white/[0.06] bg-black/95 backdrop-blur-md"
+        className="sticky top-0 z-[80] border-b border-white/[0.06] bg-black/95 backdrop-blur-md"
         style={{ paddingTop: "env(safe-area-inset-top, 0px)" }}
       >
         <div className="mobile-pad-x mx-auto flex h-[52px] w-full max-w-[1400px] items-center gap-2.5 sm:h-[72px] sm:gap-5 sm:px-6 lg:px-8">

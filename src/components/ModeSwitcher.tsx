@@ -60,7 +60,7 @@ export function ModeSwitcher({ active }: ModeSwitcherProps) {
   }, [open]);
 
   return (
-    <div className="relative z-[50] flex items-center gap-2">
+    <div className="relative z-10 flex items-center gap-2">
       <BackHomeButton />
       <div ref={rootRef} className="relative shrink-0">
         <button
@@ -79,7 +79,7 @@ export function ModeSwitcher({ active }: ModeSwitcherProps) {
         {open && (
           <div
             role="menu"
-            className="absolute right-0 top-[calc(100%+6px)] z-[70] min-w-[148px] overflow-hidden rounded-xl border border-white/[0.1] bg-[#141416] py-1 shadow-[0_16px_40px_-12px_rgba(0,0,0,0.9)]"
+            className="absolute left-0 top-[calc(100%+6px)] z-20 min-w-[148px] overflow-hidden rounded-xl border border-white/[0.1] bg-[#141416] py-1 shadow-[0_16px_40px_-12px_rgba(0,0,0,0.9)]"
           >
             {OPTIONS.map((opt) => (
               <Link

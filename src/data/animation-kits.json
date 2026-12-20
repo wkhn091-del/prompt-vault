@@ -9,7 +9,7 @@
     "zipUrl": "/kits/motion-kit-1/kit.zip",
     "mdUrl": null,
     "coinPrice": 80,
-    "posterUrl": "/kits/motion-kit-1/poster.jpg",
+    "posterUrl": "/kit-posters/motion-kit-1.jpg",
     "posterOnly": true
   },
   {
@@ -22,7 +22,7 @@
     "zipUrl": "/kits/motion-kit-2/kit.zip",
     "mdUrl": null,
     "coinPrice": 100,
-    "posterUrl": "/kits/motion-kit-2/poster.jpg",
+    "posterUrl": "/kit-posters/motion-kit-2.jpg",
     "posterOnly": true
   },
   {
@@ -35,7 +35,7 @@
     "zipUrl": "/kits/ocean-live/kit.zip",
     "mdUrl": null,
     "coinPrice": 120,
-    "posterUrl": "/kits/ocean-live/poster.jpg",
+    "posterUrl": "/kit-posters/ocean-live.jpg",
     "posterOnly": true
   },
   {
@@ -49,7 +49,7 @@
     "mdUrl": null,
     "coinPrice": 200,
     "posterOnly": true,
-    "posterUrl": "/kits/motion-kit-3-scenes/poster.jpg"
+    "posterUrl": "/kit-posters/motion-kit-3-scenes.jpg"
   },
   {
     "id": "motion-kit-3-showcase",
@@ -61,7 +61,7 @@
     "zipUrl": "/kits/motion-kit-3-showcase/kit.zip",
     "mdUrl": null,
     "coinPrice": 160,
-    "posterUrl": "/kits/motion-kit-3-showcase/poster.jpg",
+    "posterUrl": "/kit-posters/motion-kit-3-showcase.jpg",
     "posterOnly": true
   },
   {
@@ -74,7 +74,7 @@
     "zipUrl": "/kits/motion-kit-4/kit.zip",
     "mdUrl": null,
     "coinPrice": 140,
-    "posterUrl": "/kits/motion-kit-4/poster.jpg",
+    "posterUrl": "/kit-posters/motion-kit-4.jpg",
     "posterOnly": true
   },
   {
@@ -87,7 +87,7 @@
     "zipUrl": "/kits/barber-kit/kit.zip",
     "mdUrl": null,
     "coinPrice": 130,
-    "posterUrl": "/kits/barber-kit/poster.jpg",
+    "posterUrl": "/kit-posters/barber-kit.jpg",
     "posterOnly": true
   },
   {
@@ -100,7 +100,7 @@
     "zipUrl": "/kits/barber-room-3d/kit.zip",
     "mdUrl": null,
     "coinPrice": 220,
-    "posterUrl": "/kits/barber-room-3d/poster.jpg",
+    "posterUrl": "/kit-posters/barber-room-3d.jpg",
     "posterOnly": true
   }
 ]

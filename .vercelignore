@@ -1,0 +1,8 @@
+# Root source sandboxes only — do NOT use bare names (they also match public/kits/*)
+/kv-freight
+/jack-portfolio
+/academy-import
+/.tmp-academy-import
+/scripts
+*.mp4
+.git

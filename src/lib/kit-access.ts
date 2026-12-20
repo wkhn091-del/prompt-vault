@@ -1,8 +1,9 @@
 import { createClient, type User } from "@supabase/supabase-js";
 import { createServerClient } from "@supabase/ssr";
 import { NextRequest } from "next/server";
-import { isAdminEmail } from "@/lib/admin";
+import { userIsAdmin } from "@/lib/admin";
 import { liveSiteKitId } from "@/lib/kit-shop";
+import { loadWallet, walletHasKit } from "@/lib/user-wallet";
 
 export async function getRequestUser(
   req: NextRequest,
@@ -33,21 +34,35 @@ export async function getRequestUser(
   return data.user ?? null;
 }
 
+/**
+ * Sync helper for admin-only fast path. Do NOT trust client-writable metadata kits.
+ */
 export function userHasLiveUnlock(
   user: User | null | undefined,
-  slug: string,
+  _slug: string,
 ): boolean {
   if (!user) return false;
-  if (isAdminEmail(user.email)) return true;
-  const kits = user.user_metadata?.unlocked_kits;
-  if (!Array.isArray(kits)) return false;
-  const liveId = liveSiteKitId(slug);
-  const key = slug.trim().toLowerCase();
-  return kits.some(
-    (x) =>
-      typeof x === "string" &&
-      (x === liveId || x === key || x === `live:${key}`),
-  );
+  return userIsAdmin(user);
+}
+
+/** Authoritative unlock check via user_wallet (service role). */
+export async function userHasLiveUnlockAsync(
+  user: User | null | undefined,
+  slug: string,
+): Promise<boolean> {
+  if (!user) return false;
+  if (userIsAdmin(user)) return true;
+  try {
+    const wallet = await loadWallet(user);
+    const liveId = liveSiteKitId(slug);
+    return (
+      walletHasKit(wallet, liveId) ||
+      walletHasKit(wallet, slug) ||
+      walletHasKit(wallet, `live:${slug.trim().toLowerCase()}`)
+    );
+  } catch {
+    return false;
+  }
 }
 
 /** Poster / still teaser — signed-in only, no coin unlock required. */

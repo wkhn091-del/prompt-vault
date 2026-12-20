@@ -46,16 +46,15 @@ function ProviderIcon({ id }: { id: OAuthProviderId }) {
 }
 
 function buttonClass(id: OAuthProviderId): string {
-  // Rectangular — same language as luxury product auth (not pills).
   const base =
-    "inline-flex h-[48px] w-full items-center justify-center gap-3 rounded-[10px] text-[13px] font-medium tracking-[0.01em] transition disabled:opacity-50";
+    "inline-flex h-[52px] w-full items-center justify-center gap-3 rounded-2xl text-[13px] font-medium tracking-[0.01em] transition disabled:opacity-50";
   if (id === "google") {
-    return `${base} border border-[#e8e4dc] bg-[#faf8f5] text-[#1c1917] hover:bg-white`;
+    return `${base} border border-[#e8e4dc]/90 bg-[#faf8f5] text-[#1c1917] hover:bg-white`;
   }
   if (id === "apple") {
     return `${base} border border-white/[0.18] bg-[#111110] text-white hover:border-white/30 hover:bg-[#181816]`;
   }
-  return `${base} border border-white/[0.14] bg-transparent text-white hover:border-white/28 hover:bg-white/[0.04]`;
+  return `${base} border border-white/[0.16] bg-white/[0.03] text-white hover:border-[#d4af7a]/35 hover:bg-white/[0.06]`;
 }
 
 type OAuthProvidersProps = {
@@ -100,9 +99,9 @@ export function OAuthProviders({
   }
 
   return (
-    <div className="space-y-2.5" data-oauth-ready="true">
+    <div className="space-y-3" data-oauth-ready="true">
       {!hideDivider && (
-        <div className="relative py-1 text-center">
+        <div className="relative py-2 text-center">
           <span className="relative z-10 bg-[var(--login-panel-bg,#0c0b0a)] px-3 font-[family-name:var(--font-mono)] text-[10px] uppercase tracking-[0.22em] text-[#d4af7a]/55">
             or continue with
           </span>

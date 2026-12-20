@@ -1,0 +1,2018 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Helio &amp; Co — Solar Hot Sauce</title>
+    <meta
+      name="description"
+      content="Small batch hot sauce crafted with bright heat and deep flavour. Explore Solar and Flare by Helio &amp; Co."
+    />
+    <meta property="og:title" content="Helio &amp; Co — Solar Hot Sauce" />
+    <meta
+      property="og:description"
+      content="Small batch hot sauce crafted with bright heat and deep flavour. Explore Solar and Flare by Helio &amp; Co."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <style>
+      @font-face {
+        font-family: "Anton";
+        font-style: normal;
+        font-weight: 400;
+        font-display: block;
+        src: url("https://fonts.gstatic.com/s/anton/v27/1Ptgg87LROyAm3Kz-C8.woff2")
+          format("woff2");
+      }
+      @font-face {
+        font-family: "Newsreader";
+        font-style: normal;
+        font-weight: 400;
+        font-display: block;
+        src: url("https://fonts.gstatic.com/s/newsreader/v26/cY9VfjOCX1hbuyalUrK49dLafXjalZCsZBsgBgbNJYQ.woff2")
+          format("woff2");
+      }
+      @font-face {
+        font-family: "Archivo Narrow";
+        font-style: normal;
+        font-weight: 600;
+        font-display: block;
+        src: url("https://fonts.gstatic.com/s/archivonarrow/v35/tss5ApVBdCYD5Q7hcxTE1ArZ0Zz8oY2KRmwvKhhv8la6o3ms.woff2")
+          format("woff2");
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background-color: #050000;
+        color: #eeede8;
+        overflow-x: hidden;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      #webgl-stage {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+      }
+
+      #webgl-stage canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+
+      main {
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        pointer-events: none;
+      }
+
+      .section {
+        position: relative;
+        width: 100%;
+        pointer-events: none;
+        overflow: hidden;
+      }
+
+      .font-anton {
+        font-family: "Anton", Impact, sans-serif;
+        font-weight: 400;
+        line-height: 1;
+      }
+
+      .font-newsreader {
+        font-family: "Newsreader", Georgia, serif;
+        font-weight: 400;
+      }
+
+      .font-archivo {
+        font-family: "Archivo Narrow", sans-serif;
+        font-weight: 600;
+      }
+
+      .helio-color-transition {
+        transition: color 0.35s ease, background-color 0.35s ease;
+      }
+
+      .dom-el {
+        position: absolute;
+        white-space: nowrap;
+        user-select: none;
+        text-decoration: none;
+      }
+
+      .dom-interactive {
+        pointer-events: auto;
+        cursor: pointer;
+      }
+
+      .pill-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 9999px;
+        border: 0;
+        text-transform: uppercase;
+        padding: 0;
+      }
+
+      .pill-btn:hover,
+      .nav-link:hover {
+        opacity: 0.88;
+      }
+
+      .word-switch-btn {
+        position: absolute;
+        background: transparent;
+        border: 0;
+        pointer-events: auto;
+        cursor: pointer;
+      }
+
+      .sr-only-copy {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      #veil {
+        position: fixed;
+        inset: 0;
+        z-index: 40;
+        background-color: #050000;
+        opacity: 1;
+        pointer-events: none;
+        transition: opacity 0.6s ease;
+      }
+
+      #veil.hidden {
+        opacity: 0;
+      }
+
+      #cart-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 50;
+        display: none;
+        justify-content: flex-end;
+        background: rgba(10, 9, 5, 0.72);
+      }
+
+      #cart-backdrop.open {
+        display: flex;
+      }
+
+      #cart-drawer {
+        width: 100%;
+        max-width: 28rem;
+        height: 100%;
+        background: #050000;
+        color: #eeede8;
+        border-left: 1px solid #3f4145;
+        padding: 2rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .cart-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-bottom: 1.5rem;
+        border-bottom: 1px solid #3f4145;
+      }
+
+      .cart-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 1.25rem 0;
+        border-bottom: 1px solid #3f4145;
+      }
+
+      .qty-controls {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+      }
+
+      .qty-btn {
+        width: 2rem;
+        height: 2rem;
+        border-radius: 9999px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        font-size: 1rem;
+      }
+    </style>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+        }
+      }
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+  </head>
+  <body>
+    <div id="webgl-stage" aria-hidden="true"></div>
+
+    <main id="app-main">
+      <section class="section" id="section-0" aria-label="Hero">
+        <h1 class="sr-only-copy" id="sr-word">SOLAR</h1>
+        <p class="sr-only-copy" id="sr-copy">
+          Bright heat. Deep flavour. Solar is our signature hot sauce, crafted
+          for people who like things a little hotter.
+        </p>
+
+        <a
+          href="#top"
+          id="dom-logo"
+          class="font-anton helio-color-transition dom-el dom-interactive"
+          >HELIO&amp;CO</a
+        >
+
+        <nav id="dom-nav" aria-label="Primary navigation">
+          <a
+            href="#section-1"
+            data-nav="0"
+            class="font-anton helio-color-transition dom-el dom-interactive nav-link"
+            >SHOP NOW</a
+          >
+          <a
+            href="#section-2"
+            data-nav="1"
+            class="font-anton helio-color-transition dom-el dom-interactive nav-link"
+            >OUR STORY</a
+          >
+          <a
+            href="#section-3"
+            data-nav="2"
+            class="font-anton helio-color-transition dom-el dom-interactive nav-link"
+            >FIND US</a
+          >
+          <a
+            href="#section-3"
+            data-nav="3"
+            class="font-anton helio-color-transition dom-el dom-interactive nav-link"
+            >BLOG</a
+          >
+        </nav>
+
+        <button
+          type="button"
+          id="dom-cart"
+          aria-label="Open shopping cart"
+          class="font-anton helio-color-transition dom-el dom-interactive pill-btn"
+        >
+          CART
+        </button>
+
+        <button
+          type="button"
+          id="dom-word-btn"
+          aria-label="Switch flavour from SOLAR"
+          class="word-switch-btn"
+        ></button>
+
+        <button
+          type="button"
+          id="dom-order-0"
+          class="font-anton helio-color-transition dom-el dom-interactive pill-btn"
+        >
+          ORDER NOW
+        </button>
+      </section>
+
+      <section class="section" id="section-1" aria-label="Slow Burn">
+        <div
+          id="dom-slow"
+          aria-hidden="true"
+          class="font-anton dom-el"
+          style="color: #f7cd50"
+        >
+          SLOW
+        </div>
+        <div
+          id="dom-burn"
+          aria-hidden="true"
+          class="font-anton dom-el"
+          style="color: #f7cd50"
+        >
+          BURN
+        </div>
+        <button
+          type="button"
+          id="dom-order-1"
+          class="font-anton dom-el dom-interactive pill-btn"
+          style="background-color: #f7cd50; color: #050000"
+        >
+          ORDER NOW
+        </button>
+      </section>
+
+      <section class="section" id="section-2" aria-label="Small Batches"></section>
+
+      <section class="section" id="section-3" aria-label="All Good Heat">
+        <div
+          id="dom-allgood"
+          aria-hidden="true"
+          class="font-anton dom-el"
+          style="color: #f7cd50"
+        >
+          ALL GOOD
+        </div>
+        <div
+          id="dom-heat"
+          aria-hidden="true"
+          class="font-anton dom-el"
+          style="color: #f7cd50"
+        >
+          HEAT
+        </div>
+        <button
+          type="button"
+          id="dom-order-3"
+          class="font-anton dom-el dom-interactive pill-btn"
+          style="background-color: #f7cd50; color: #050000"
+        >
+          ORDER NOW
+        </button>
+      </section>
+    </main>
+
+    <div id="veil" aria-hidden="true"></div>
+
+    <div id="cart-backdrop">
+      <aside
+        id="cart-drawer"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Shopping cart"
+      >
+        <div>
+          <div class="cart-header">
+            <h2
+              class="font-anton"
+              style="
+                margin: 0;
+                font-size: 1.875rem;
+                color: #f7cd50;
+                letter-spacing: 0.02em;
+              "
+            >
+              YOUR CART
+            </h2>
+            <button
+              type="button"
+              id="cart-close"
+              aria-label="Close cart"
+              style="
+                background: transparent;
+                border: 0;
+                color: #eeede8;
+                font-size: 1.5rem;
+                cursor: pointer;
+              "
+            >
+              &times;
+            </button>
+          </div>
+
+          <div class="cart-row">
+            <div>
+              <div class="font-anton" style="font-size: 1.5rem; color: #f7cd50">
+                SOLAR
+              </div>
+              <div
+                class="font-newsreader"
+                style="font-size: 0.875rem; color: #8790b0; margin-top: 0.25rem"
+              >
+                Small Batch Hot Sauce · 5 oz · $16
+              </div>
+            </div>
+            <div class="qty-controls">
+              <button
+                type="button"
+                class="qty-btn"
+                data-qty="solar:-1"
+                style="
+                  background: transparent;
+                  border: 1px solid #3f4145;
+                  color: #eeede8;
+                "
+              >
+                -
+              </button>
+              <span
+                id="qty-solar"
+                class="font-anton"
+                style="font-size: 1.125rem; width: 1.25rem; text-align: center"
+                >0</span
+              >
+              <button
+                type="button"
+                class="qty-btn"
+                data-qty="solar:1"
+                style="background: #f7cd50; border: 0; color: #050000"
+              >
+                +
+              </button>
+            </div>
+          </div>
+
+          <div class="cart-row">
+            <div>
+              <div class="font-anton" style="font-size: 1.5rem; color: #f7cd50">
+                FLARE
+              </div>
+              <div
+                class="font-newsreader"
+                style="font-size: 0.875rem; color: #8790b0; margin-top: 0.25rem"
+              >
+                Small Batch Hot Sauce · 5 oz · $16
+              </div>
+            </div>
+            <div class="qty-controls">
+              <button
+                type="button"
+                class="qty-btn"
+                data-qty="flare:-1"
+                style="
+                  background: transparent;
+                  border: 1px solid #3f4145;
+                  color: #eeede8;
+                "
+              >
+                -
+              </button>
+              <span
+                id="qty-flare"
+                class="font-anton"
+                style="font-size: 1.125rem; width: 1.25rem; text-align: center"
+                >0</span
+              >
+              <button
+                type="button"
+                class="qty-btn"
+                data-qty="flare:1"
+                style="background: #f7cd50; border: 0; color: #050000"
+              >
+                +
+              </button>
+            </div>
+          </div>
+
+          <p
+            id="checkout-msg"
+            class="font-newsreader"
+            style="display: none; color: #f7cd50; margin-top: 1.5rem"
+          >
+            Order reserved. Small batch bottles ship within 48 hours.
+          </p>
+        </div>
+
+        <div style="padding-top: 1.5rem; border-top: 1px solid #3f4145">
+          <div
+            style="
+              display: flex;
+              align-items: center;
+              justify-content: space-between;
+              margin-bottom: 1.25rem;
+            "
+          >
+            <span
+              id="cart-subtotal-label"
+              class="font-archivo"
+              style="
+                font-size: 0.75rem;
+                letter-spacing: 0.1em;
+                color: #8790b0;
+              "
+              >SUBTOTAL (0 BOTTLES)</span
+            >
+            <span
+              id="cart-subtotal"
+              class="font-anton"
+              style="font-size: 1.5rem; color: #eeede8"
+              >$0</span
+            >
+          </div>
+          <button
+            type="button"
+            id="cart-checkout"
+            class="font-anton"
+            style="
+              width: 100%;
+              padding: 0.9rem;
+              border-radius: 9999px;
+              border: 0;
+              background: #f7cd50;
+              color: #050000;
+              font-size: 1rem;
+              letter-spacing: 0.02em;
+              cursor: pointer;
+            "
+          >
+            COMPLETE ORDER
+          </button>
+        </div>
+      </aside>
+    </div>
+
+    <script type="module">
+      import * as THREE from "three";
+      import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+
+      const COLORS = {
+        stage: "#050000",
+        mustard: "#f7cd50",
+        slate: "#626a8a",
+        ink: "#eeede8",
+        label: "#8790b0",
+        divider: "#3f4145",
+        badge: "#606485",
+      };
+
+      const FLAVOURS = {
+        solar: {
+          key: "solar",
+          word: "SOLAR",
+          heroBg: "#050000",
+          wordColor: "#f7cd50",
+          copyColor: "#eeede8",
+          badgeFill: "#606485",
+          badgeText: "#f7cd50",
+          navColor: "#626a8a",
+          logoColor: "#f7cd50",
+          pillBg: "#f7cd50",
+          pillText: "#050000",
+          copyLine1:
+            "Bright heat. Deep flavour. Solar is our signature hot sauce,",
+          copyLine2:
+            "crafted for people who like things a little hotter.",
+          // Motionsites original Solar sauce + shared bright wax pair
+          sauceColor: "#f15831",
+          attenuationColor: "#b03214",
+          emissiveColor: "#ff4a18",
+          attenuationDistanceFactor: 3.2,
+          labelInk: "#f7cd50",
+          waxColor: "#8b1018",
+          waxSheen: "#e84848",
+        },
+        flare: {
+          key: "flare",
+          word: "FLARE",
+          heroBg: "#f7cd50",
+          wordColor: "#050000",
+          copyColor: "#050000",
+          badgeFill: "#050000",
+          badgeText: "#f7cd50",
+          navColor: "#3a3420",
+          logoColor: "#050000",
+          pillBg: "#050000",
+          pillText: "#f7cd50",
+          copyLine1:
+            "Golden heat. Sharp habanero. Flare is our sunniest hot sauce,",
+          copyLine2:
+            "made for people who like their mornings a little louder.",
+          // Motionsites original Flare amber sauce; same wax pair as Solar
+          sauceColor: "#ffb020",
+          attenuationColor: "#d98a12",
+          emissiveColor: "#ff9a00",
+          attenuationDistanceFactor: 3.8,
+          labelInk: "#050000",
+          waxColor: "#8b1018",
+          waxSheen: "#e84848",
+        },
+      };
+
+      const ASSETS = {
+        objectSheet:
+          "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261129_065201_5f234c18-f194-4fc7-941a-c358f76ec427.png&w=2048&q=85",
+        labelArt:
+          "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261129_065157_1d27b468-18ed-43be-a2d2-63b0f32f9e67.png&w=2048&q=85",
+        tacoPhoto:
+          "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261129_065207_06042526-4adf-4f97-b070-5680e90b813e.png&w=1400&q=85",
+      };
+
+      const OBJECT_CROPS = [
+        { x: 0.079, y: 0.114, w: 0.358, h: 0.308 },
+        { x: 0.586, y: 0.136, w: 0.341, h: 0.286 },
+        { x: 0.16, y: 0.617, w: 0.213, h: 0.219 },
+        { x: 0.584, y: 0.649, w: 0.324, h: 0.171 },
+      ];
+
+      const FLOATING_OBJECTS = [
+        {
+          section: 0,
+          cell: 0,
+          x: 880,
+          y: 220,
+          width: 205,
+          rot: -2.34,
+          parallax: 1.0,
+          idleFloat: true,
+        },
+        { section: 1, cell: 0, x: 697, y: 177, width: 205, rot: 0.05, parallax: 1.5 },
+        { section: 1, cell: 2, x: 805, y: 166, width: 44, rot: 0, parallax: 1.5 },
+        { section: 1, cell: 2, x: 888, y: 244, width: 50, rot: 1.2, parallax: 1.5 },
+        { section: 1, cell: 2, x: 1248, y: 588, width: 50, rot: 2.0, parallax: 1.5 },
+        { section: 1, cell: 2, x: 1025, y: 669, width: 50, rot: 0.6, parallax: 1.5 },
+        { section: 1, cell: 2, x: 1265, y: 726, width: 52, rot: 2.6, parallax: 1.5 },
+        { section: 1, cell: 1, x: 1084, y: 738, width: 150, rot: 0.1, parallax: 1.5 },
+        { section: 2, cell: 0, x: 812, y: 732, width: 160, rot: 0.1, parallax: 1.5 },
+        { section: 2, cell: 1, x: 1360, y: 664, width: 120, rot: 0.5, parallax: 1.5 },
+        { section: 2, cell: 2, x: 1208, y: 727, width: 44, rot: 0.3, parallax: 1.5 },
+        { section: 3, cell: 0, x: 825, y: 173, width: 180, rot: 3.14, parallax: 1.5 },
+        { section: 3, cell: 0, x: 404, y: 762, width: 290, rot: 3.3, parallax: 1.5 },
+        { section: 3, cell: 2, x: 187, y: 786, width: 32, rot: 0, parallax: 1.5 },
+      ];
+
+      const NAV_LINKS = [
+        { label: "SHOP NOW", x: 490, targetSection: 1 },
+        { label: "OUR STORY", x: 612, targetSection: 2 },
+        { label: "FIND US", x: 744, targetSection: 3 },
+        { label: "BLOG", x: 860, targetSection: 3 },
+      ];
+
+      const BOTTLE_R = 90;
+      const BOTTLE_LEN = 686;
+      const PAGE_Z = -1100;
+      const PROFILE_PTS = [
+        [0, 0.1],
+        [2, 30],
+        [3, 58],
+        [5, 74],
+        [9, 84],
+        [16, 89],
+        [30, 90],
+        [296, 90],
+        [316, 87.5],
+        [336, 83],
+        [356, 78],
+        [376, 71],
+        [416, 59],
+        [456, 47],
+        [496, 40],
+        [536, 34.6],
+        [576, 33],
+        [590, 33.3],
+      ];
+      const WAX_BUMPS = [
+        { center: 0.4, length: 22, width: 0.42 },
+        { center: 1.9, length: 14, width: 0.36 },
+        { center: 3.0, length: 26, width: 0.45 },
+        { center: 4.5, length: 17, width: 0.4 },
+        { center: 5.6, length: 11, width: 0.35 },
+      ];
+
+      const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+      const smoothstep = (e0, e1, x) => {
+        const t = clamp((x - e0) / (e1 - e0), 0, 1);
+        return t * t * (3 - 2 * t);
+      };
+      const easeInCubic = (t) => {
+        const x = clamp(t, 0, 1);
+        return x * x * x;
+      };
+      const easeOutCubic = (t) => {
+        const x = clamp(t, 0, 1);
+        return 1 - Math.pow(1 - x, 3);
+      };
+      const easeInOutCubic = (t) => {
+        const x = clamp(t, 0, 1);
+        return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+      };
+
+      function computeLayoutMetrics(vw, vh) {
+        const safeW = Math.max(1, vw);
+        const safeH = Math.max(1, vh);
+        const isMobile = safeW < 820 || safeW / safeH < 0.9;
+        const designW = isMobile ? 390 : 1440;
+        const designH = isMobile ? 844 : 900;
+        const S = Math.min(safeW / designW, safeH / designH);
+        const OX = (safeW - designW * S) / 2;
+        const OY = (safeH - designH * S) / 2;
+        const camZ = safeH / 2 / Math.tan((9 * Math.PI) / 180);
+        const kz = (camZ - PAGE_Z) / camZ;
+        return { vw: safeW, vh: safeH, isMobile, designW, designH, S, OX, OY, camZ, kz };
+      }
+
+      const designToScreen = (x, y, l) => ({ x: l.OX + x * l.S, y: l.OY + y * l.S });
+      const screenToWorld = (sx, sy, vw, vh, scale = 1) => ({
+        x: (sx - vw / 2) * scale,
+        y: (vh / 2 - sy) * scale,
+      });
+
+      function sampleBottleProfile(step = 2) {
+        const interp = (u) => {
+          if (u <= PROFILE_PTS[0][0]) return PROFILE_PTS[0][1];
+          const last = PROFILE_PTS[PROFILE_PTS.length - 1];
+          if (u >= last[0]) return last[1];
+          for (let i = 0; i < PROFILE_PTS.length - 1; i++) {
+            const [u0, r0] = PROFILE_PTS[i];
+            const [u1, r1] = PROFILE_PTS[i + 1];
+            if (u >= u0 && u <= u1) return r0 + ((r1 - r0) * (u - u0)) / (u1 - u0);
+          }
+          return last[1];
+        };
+        const raw = [];
+        for (let u = 0; u <= 590; u += step) raw.push({ u, r: interp(u) });
+        const twoSigmaSq = 2 * 9 * 9;
+        const win = Math.round(30 / step);
+        return raw.map((s, idx) => {
+          if (s.u < 20) return s;
+          let sumW = 0;
+          let sumR = 0;
+          for (let k = -win; k <= win; k++) {
+            const j = clamp(idx + k, 0, raw.length - 1);
+            const du = (idx - j) * step;
+            const w = Math.exp(-(du * du) / twoSigmaSq);
+            sumW += w;
+            sumR += w * raw[j].r;
+          }
+          return { u: s.u, r: sumR / sumW };
+        });
+      }
+
+      function computeWaxDrip(theta) {
+        let maxDrip = 6;
+        for (const b of WAX_BUMPS) {
+          const dT = Math.atan2(Math.sin(theta - b.center), Math.cos(theta - b.center));
+          const val = b.length * Math.exp(-(dT * dT) / (2 * b.width * b.width));
+          if (val > maxDrip) maxDrip = val;
+        }
+        return maxDrip;
+      }
+
+      function computeWaxRadius(u, startU, neckR) {
+        const bead = 0.9 * Math.exp(-Math.pow((u - (startU + 4)) / 2.2, 2));
+        if (u < 592) {
+          return neckR + 2.6 * Math.min(1, (u - startU) / 7 + 0.25) + bead;
+        }
+        if (u < 600) {
+          const t = (u - 592) / 8;
+          const base = 33.3 + 2.6;
+          const st = t * t * (3 - 2 * t);
+          return base + (39.8 - base) * st + bead * (1 - st);
+        }
+        if (u <= 668) {
+          return 39.8 + 2.6 * Math.sin(((u - 600) / 68) * Math.PI);
+        }
+        const e = clamp((u - 668) / 18, 0, 1);
+        return 39.8 * Math.sqrt(Math.max(0, 1 - 0.92 * e * e));
+      }
+
+      function measureAntonMetrics() {
+        const c = document.createElement("canvas");
+        c.width = 256;
+        c.height = 256;
+        const ctx = c.getContext("2d");
+        ctx.font = "400 100px Anton";
+        const m = ctx.measureText("H");
+        const cap = m.actualBoundingBoxAscent > 10 ? m.actualBoundingBoxAscent : 73.5;
+        const capRatio = cap / 100;
+
+        const box = document.createElement("div");
+        box.style.cssText =
+          "position:fixed;top:-9999px;left:-9999px;visibility:hidden;font-family:Anton,sans-serif;font-weight:400;font-size:100px;line-height:1;white-space:nowrap;";
+        const probe = document.createElement("span");
+        probe.style.cssText = "display:inline-block;width:1px;height:0px;";
+        box.appendChild(probe);
+        box.appendChild(document.createTextNode("H"));
+        document.body.appendChild(box);
+        const boxRect = box.getBoundingClientRect();
+        const probeRect = probe.getBoundingClientRect();
+        document.body.removeChild(box);
+        const domCapCenterRatio =
+          boxRect.height > 0 ? (probeRect.bottom - boxRect.top - cap / 2) / 100 : 0.5;
+        return { capRatio, domCapCenterRatio };
+      }
+
+      function createCanvas(vw, vh, dpr) {
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.max(1, Math.round(vw * dpr));
+        canvas.height = Math.max(1, Math.round(vh * dpr));
+        const ctx = canvas.getContext("2d");
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        return { canvas, ctx };
+      }
+
+      function makeColorTexture(canvas, maxAniso) {
+        const tex = new THREE.CanvasTexture(canvas);
+        tex.colorSpace = THREE.SRGBColorSpace;
+        tex.anisotropy = maxAniso;
+        tex.minFilter = THREE.LinearFilter;
+        tex.magFilter = THREE.LinearFilter;
+        tex.generateMipmaps = false;
+        tex.needsUpdate = true;
+        return tex;
+      }
+
+      function wrapLines(ctx, text, maxW) {
+        const words = text.split(" ");
+        const lines = [];
+        let cur = "";
+        for (const w of words) {
+          const test = cur ? cur + " " + w : w;
+          if (ctx.measureText(test).width > maxW && cur) {
+            lines.push(cur);
+            cur = w;
+          } else {
+            cur = test;
+          }
+        }
+        if (cur) lines.push(cur);
+        return lines;
+      }
+
+      function buildHeroTextures(flavour, layout, metrics, dpr, maxAniso) {
+        const { vw, vh, S, isMobile } = layout;
+
+        const st = createCanvas(vw, vh, dpr);
+        st.ctx.fillStyle = flavour.heroBg;
+        st.ctx.fillRect(0, 0, vw, vh);
+        st.ctx.fillStyle = flavour.copyColor;
+        st.ctx.textAlign = "left";
+        st.ctx.textBaseline = "alphabetic";
+        if (isMobile) {
+          st.ctx.font = `400 ${17 * S}px Newsreader`;
+          const pos = designToScreen(20, 650, layout);
+          const lines = wrapLines(st.ctx, `${flavour.copyLine1} ${flavour.copyLine2}`, 350 * S);
+          lines.forEach((line, i) => st.ctx.fillText(line, pos.x, pos.y + i * 26 * S));
+        } else {
+          st.ctx.font = `400 ${23 * S}px Newsreader`;
+          const p1 = designToScreen(55, 770, layout);
+          const p2 = designToScreen(55, 803, layout);
+          st.ctx.fillText(flavour.copyLine1, p1.x, p1.y);
+          st.ctx.fillText(flavour.copyLine2, p2.x, p2.y);
+        }
+
+        const wd = createCanvas(vw, vh, dpr);
+        const targetW = (isMobile ? 350 : 1209) * S;
+        const center = designToScreen(isMobile ? 195 : 725, isMobile ? 470 : 453, layout);
+        let fs = 400;
+        wd.ctx.font = `400 ${fs}px Anton`;
+        let m = wd.ctx.measureText(flavour.word);
+        fs *= targetW / (m.actualBoundingBoxLeft + m.actualBoundingBoxRight || m.width);
+        wd.ctx.font = `400 ${fs}px Anton`;
+        m = wd.ctx.measureText(flavour.word);
+        fs *= targetW / (m.actualBoundingBoxLeft + m.actualBoundingBoxRight || m.width);
+        wd.ctx.font = `400 ${fs}px Anton`;
+        m = wd.ctx.measureText(flavour.word);
+        const capH = m.actualBoundingBoxAscent || fs * metrics.capRatio;
+        const baseY = center.y + capH / 2;
+        const drawX = center.x - (m.actualBoundingBoxRight - m.actualBoundingBoxLeft) / 2;
+        wd.ctx.fillStyle = "#ffffff";
+        wd.ctx.textAlign = "left";
+        wd.ctx.textBaseline = "alphabetic";
+        wd.ctx.fillText(flavour.word, drawX, baseY);
+
+        const ov = createCanvas(vw, vh, dpr);
+        const bc = designToScreen(isMobile ? 300 : 137, isMobile ? 300 : 252, layout);
+        const r = (isMobile ? 40 : 70) * S;
+        const ir = r * 0.86;
+        ov.ctx.beginPath();
+        for (let i = 0; i < 44; i++) {
+          const ang = (i / 44) * Math.PI * 2 - Math.PI / 2;
+          const rad = i % 2 === 0 ? r : ir;
+          const x = bc.x + Math.cos(ang) * rad;
+          const y = bc.y + Math.sin(ang) * rad;
+          if (i === 0) ov.ctx.moveTo(x, y);
+          else ov.ctx.lineTo(x, y);
+        }
+        ov.ctx.closePath();
+        ov.ctx.fillStyle = flavour.badgeFill;
+        ov.ctx.fill();
+        ov.ctx.fillStyle = flavour.badgeText;
+        ov.ctx.font = `400 ${r * 0.52}px Anton`;
+        ov.ctx.textAlign = "center";
+        ov.ctx.textBaseline = "alphabetic";
+        ov.ctx.fillText("NEW", bc.x, bc.y + r * 0.2);
+
+        return {
+          staticTex: makeColorTexture(st.canvas, maxAniso),
+          wordTex: makeColorTexture(wd.canvas, maxAniso),
+          overlayTex: makeColorTexture(ov.canvas, maxAniso),
+          wordBaselineUv: 1 - baseY / vh,
+          wordCapHeightUv: capH / vh,
+        };
+      }
+
+      function drawOutlineAnton(ctx, text, dx, dy, cap, layout, metrics) {
+        const capPx = cap * layout.S;
+        const fs = capPx / metrics.capRatio;
+        const pos = designToScreen(dx, dy, layout);
+        ctx.save();
+        ctx.font = `400 ${fs}px Anton`;
+        ctx.textAlign = "left";
+        ctx.textBaseline = "alphabetic";
+        ctx.strokeStyle = COLORS.ink;
+        ctx.lineWidth = 1.7 * layout.S;
+        ctx.lineJoin = "round";
+        ctx.miterLimit = 2;
+        ctx.strokeText(text, pos.x, pos.y + capPx / 2);
+        ctx.restore();
+      }
+
+      function buildSection1Texture(layout, metrics, dpr, maxAniso) {
+        const { vw, vh, S, isMobile } = layout;
+        const { canvas, ctx } = createCanvas(vw, vh, dpr);
+        ctx.fillStyle = COLORS.stage;
+        ctx.fillRect(0, 0, vw, vh);
+        const lines = ["YUP, IT", "BITES", "BACK."];
+        const ys = isMobile ? [190, 270, 350] : [222, 412, 603];
+        lines.forEach((t, i) =>
+          drawOutlineAnton(ctx, t, isMobile ? 20 : 55, ys[i], isMobile ? 66 : 163, layout, metrics),
+        );
+        ctx.fillStyle = COLORS.ink;
+        ctx.font = `400 ${(isMobile ? 15 : 23) * S}px Newsreader`;
+        ctx.textAlign = "left";
+        ctx.textBaseline = "alphabetic";
+        const p1 = designToScreen(isMobile ? 20 : 55, isMobile ? 730 : 754, layout);
+        const p2 = designToScreen(isMobile ? 20 : 55, isMobile ? 754 : 789, layout);
+        ctx.fillText("Real chillies. Black pepper. A slow build", p1.x, p1.y);
+        ctx.fillText("of heat that keeps you coming back.", p2.x, p2.y);
+        return makeColorTexture(canvas, maxAniso);
+      }
+
+      function buildSection2Texture(layout, metrics, tacoImg, dpr, maxAniso) {
+        const { vw, vh, S, isMobile } = layout;
+        const { canvas, ctx } = createCanvas(vw, vh, dpr);
+        ctx.fillStyle = COLORS.stage;
+        ctx.fillRect(0, 0, vw, vh);
+        const lines = ["MADE IN SMALL", "BATCHES, FELT", "FOR HOURS."];
+        const ys = isMobile ? [120, 180, 240] : [203, 354, 506];
+        lines.forEach((t, i) =>
+          drawOutlineAnton(ctx, t, isMobile ? 20 : 55, ys[i], isMobile ? 50 : 124, layout, metrics),
+        );
+        ctx.fillStyle = COLORS.ink;
+        ctx.font = `400 ${(isMobile ? 15 : 23) * S}px Newsreader`;
+        ctx.textAlign = "left";
+        ctx.textBaseline = "alphabetic";
+        const p1 = designToScreen(isMobile ? 20 : 55, isMobile ? 300 : 686, layout);
+        const p2 = designToScreen(isMobile ? 20 : 55, isMobile ? 324 : 721, layout);
+        ctx.fillText("Small batches, big flavour. We let time,", p1.x, p1.y);
+        ctx.fillText("real ingredients and patience do the work.", p2.x, p2.y);
+
+        const cw = (isMobile ? 350 : 622) * S;
+        const ch = (isMobile ? 300 : 555) * S;
+        const tl = designToScreen(
+          isMobile ? 20 : 763,
+          (isMobile ? 610 : 453) - (isMobile ? 300 : 555) / 2,
+          layout,
+        );
+        ctx.save();
+        ctx.beginPath();
+        ctx.roundRect(tl.x, tl.y, cw, ch, (isMobile ? 26 : 40) * S);
+        ctx.clip();
+        if (tacoImg && tacoImg.naturalWidth > 0) {
+          const sc = Math.max(cw / tacoImg.naturalWidth, ch / tacoImg.naturalHeight);
+          const dw = tacoImg.naturalWidth * sc;
+          const dh = tacoImg.naturalHeight * sc;
+          ctx.drawImage(tacoImg, tl.x + (cw - dw) / 2, tl.y + (ch - dh) / 2, dw, dh);
+        }
+        ctx.restore();
+        return makeColorTexture(canvas, maxAniso);
+      }
+
+      function buildSection3Texture(layout, metrics, dpr, maxAniso) {
+        const { vw, vh, S, isMobile } = layout;
+        const { canvas, ctx } = createCanvas(vw, vh, dpr);
+        ctx.fillStyle = COLORS.stage;
+        ctx.fillRect(0, 0, vw, vh);
+        const lines = ["NOT YOUR", "AVERAGE", "DRIZZLE."];
+        const ys = isMobile ? [120, 180, 240] : [177, 321, 456];
+        lines.forEach((t, i) =>
+          drawOutlineAnton(ctx, t, isMobile ? 20 : 55, ys[i], isMobile ? 50 : 124, layout, metrics),
+        );
+
+        if (isMobile) {
+          [
+            {
+              t: "REAL INGREDIENTS",
+              b: "No shortcuts. Just pure, bold flavour.",
+              ty: 600,
+              by: 620,
+            },
+            {
+              t: "SMALL BATCHES",
+              b: "Crafted in small batches for maximum taste.",
+              ty: 660,
+              by: 680,
+            },
+            {
+              t: "LASTING HEAT",
+              b: "A slow burn that sticks around.",
+              ty: 720,
+              by: 740,
+            },
+          ].forEach((bl) => {
+            const tp = designToScreen(20, bl.ty, layout);
+            ctx.fillStyle = COLORS.label;
+            ctx.font = `600 ${13 * S}px "Archivo Narrow"`;
+            ctx.letterSpacing = `${1.4 * S}px`;
+            ctx.fillText(bl.t, tp.x, tp.y);
+            const bp = designToScreen(20, bl.by, layout);
+            ctx.fillStyle = COLORS.ink;
+            ctx.font = `400 ${15 * S}px Newsreader`;
+            ctx.letterSpacing = "0px";
+            ctx.fillText(bl.b, bp.x, bp.y);
+          });
+        } else {
+          [
+            {
+              x: 55,
+              t: "REAL INGREDIENTS",
+              l1: "No shortcuts. Just pure,",
+              l2: "bold flavour.",
+            },
+            {
+              x: 477,
+              t: "SMALL BATCHES",
+              l1: "Crafted in small batches",
+              l2: "for maximum taste.",
+            },
+            {
+              x: 825,
+              t: "LASTING HEAT",
+              l1: "A slow burn that",
+              l2: "sticks around.",
+            },
+          ].forEach((bl) => {
+            const tp = designToScreen(bl.x, 587, layout);
+            ctx.fillStyle = COLORS.label;
+            ctx.font = `600 ${13 * S}px "Archivo Narrow"`;
+            ctx.letterSpacing = `${1.4 * S}px`;
+            ctx.fillText(bl.t, tp.x, tp.y);
+            ctx.fillStyle = COLORS.ink;
+            ctx.font = `400 ${16 * S}px Newsreader`;
+            ctx.letterSpacing = "0px";
+            const p1 = designToScreen(bl.x, 618, layout);
+            const p2 = designToScreen(bl.x, 647, layout);
+            ctx.fillText(bl.l1, p1.x, p1.y);
+            ctx.fillText(bl.l2, p2.x, p2.y);
+          });
+          ctx.fillStyle = COLORS.divider;
+          [420, 768].forEach((dx) => {
+            const top = designToScreen(dx, 572, layout);
+            const bot = designToScreen(dx, 664, layout);
+            ctx.fillRect(top.x, top.y, Math.max(1, S), bot.y - top.y);
+          });
+        }
+        return makeColorTexture(canvas, maxAniso);
+      }
+
+      function buildLabelAlphaMaps(labelImg, metrics, maxAniso) {
+        const W = 2048;
+        const H = 1360;
+        const sc = document.createElement("canvas");
+        sc.width = W;
+        sc.height = H;
+        const sCtx = sc.getContext("2d");
+        sCtx.fillStyle = "#000";
+        sCtx.fillRect(0, 0, W, H);
+        sCtx.drawImage(labelImg, 0, 0, W, H);
+        const imgData = sCtx.getImageData(0, 0, W, H);
+        const d = imgData.data;
+        for (let i = 0; i < d.length; i += 4) {
+          const lum = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+          const v = Math.max(0, Math.min(255, ((lum - 10) / 185) * 255));
+          d[i] = d[i + 1] = d[i + 2] = v;
+          d[i + 3] = 255;
+        }
+        sCtx.putImageData(imgData, 0, 0);
+
+        const fc = document.createElement("canvas");
+        fc.width = W;
+        fc.height = H;
+        const fCtx = fc.getContext("2d");
+        fCtx.drawImage(sc, 0, 0);
+        fCtx.fillStyle = "#000000";
+        fCtx.fillRect(655, 274, 736, 392);
+        const fs = 368 / metrics.capRatio;
+        fCtx.font = `400 ${fs}px Anton`;
+        const m = fCtx.measureText("FLARE");
+        const inkW = m.actualBoundingBoxLeft + m.actualBoundingBoxRight || m.width;
+        const sx = (1377 - 669) / inkW;
+        fCtx.save();
+        fCtx.translate(669 + m.actualBoundingBoxLeft * sx, 652);
+        fCtx.scale(sx, 1);
+        fCtx.fillStyle = "#ffffff";
+        fCtx.textAlign = "left";
+        fCtx.textBaseline = "alphabetic";
+        fCtx.fillText("FLARE", 0, 0);
+        fCtx.restore();
+
+        const solarAlpha = new THREE.CanvasTexture(sc);
+        solarAlpha.colorSpace = THREE.NoColorSpace;
+        solarAlpha.anisotropy = maxAniso;
+        solarAlpha.needsUpdate = true;
+
+        const flareAlpha = new THREE.CanvasTexture(fc);
+        flareAlpha.colorSpace = THREE.NoColorSpace;
+        flareAlpha.anisotropy = maxAniso;
+        flareAlpha.needsUpdate = true;
+        return { solarAlpha, flareAlpha };
+      }
+
+      function buildShadowTexture() {
+        const size = 256;
+        const c = document.createElement("canvas");
+        c.width = size;
+        c.height = size;
+        const ctx = c.getContext("2d");
+        ctx.save();
+        ctx.translate(size / 2, size / 2);
+        ctx.scale(1, 0.25);
+        const g = ctx.createRadialGradient(0, 0, 0, 0, 0, size / 2);
+        g.addColorStop(0, "rgba(0,0,0,0.85)");
+        g.addColorStop(0.55, "rgba(0,0,0,0.35)");
+        g.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(0, 0, size / 2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+        const tex = new THREE.CanvasTexture(c);
+        tex.colorSpace = THREE.SRGBColorSpace;
+        tex.needsUpdate = true;
+        return tex;
+      }
+
+      function createBottleRig(shadowTex) {
+        const profile = sampleBottleProfile(2);
+        const baseGroup = new THREE.Group();
+        const orientGroup = new THREE.Group();
+        orientGroup.rotation.z = -Math.PI / 2;
+        const rollGroup = new THREE.Group();
+        orientGroup.add(rollGroup);
+        baseGroup.add(orientGroup);
+
+        const saucePts = [new THREE.Vector2(0, 12)];
+        profile.forEach((s) => {
+          if (s.u >= 12 && s.u <= 586) {
+            saucePts.push(new THREE.Vector2(Math.max(0.01, s.r - 2.2), s.u));
+          }
+        });
+        saucePts.push(new THREE.Vector2(0, 586));
+        const sauceMat = new THREE.MeshPhysicalMaterial({
+          color: new THREE.Color(FLAVOURS.solar.sauceColor),
+          transmission: 0.96,
+          roughness: 0.06,
+          metalness: 0,
+          ior: 1.38,
+          thickness: 2 * BOTTLE_R,
+          attenuationColor: new THREE.Color(FLAVOURS.solar.attenuationColor),
+          attenuationDistance: 3.2 * BOTTLE_R,
+          specularIntensity: 1,
+          envMapIntensity: 0.35,
+          emissive: new THREE.Color(FLAVOURS.solar.emissiveColor),
+          emissiveIntensity: 0.4,
+        });
+        sauceMat.onBeforeCompile = (shader) => {
+          shader.fragmentShader = shader.fragmentShader.replace(
+            "#include <emissivemap_fragment>",
+            "#include <emissivemap_fragment>\\ntotalEmissiveRadiance *= pow( clamp( dot( normal, normalize( vViewPosition ) ), 0.0, 1.0 ), 2.6 );",
+          );
+        };
+        const sauceMesh = new THREE.Mesh(new THREE.LatheGeometry(saucePts, 128), sauceMat);
+        sauceMesh.renderOrder = 1;
+        rollGroup.add(sauceMesh);
+
+        const glassPts = [];
+        for (let i = 0; i <= 18; i++) {
+          const r = (i / 18) * 58;
+          glassPts.push(new THREE.Vector2(r, 3 + 14 * Math.pow(1 - (r / 58) ** 2, 1.4)));
+        }
+        profile.forEach((s) => {
+          if (s.u > 3) glassPts.push(new THREE.Vector2(s.r, s.u));
+        });
+        glassPts.push(new THREE.Vector2(profile[profile.length - 1].r, 600));
+        glassPts.push(new THREE.Vector2(0, 600));
+        const glassMesh = new THREE.Mesh(
+          new THREE.LatheGeometry(glassPts, 128),
+          new THREE.MeshPhysicalMaterial({
+            color: 0x000000,
+            roughness: 0.02,
+            metalness: 0,
+            transparent: true,
+            opacity: 1,
+            blending: THREE.AdditiveBlending,
+            envMapIntensity: 0.55,
+            depthWrite: false,
+          }),
+        );
+        glassMesh.renderOrder = 2;
+        rollGroup.add(glassMesh);
+
+        const getNeckR = (u) => {
+          if (u >= 590) return 33.3;
+          if (u <= 0) return 0.1;
+          const idx = Math.min(profile.length - 2, Math.floor(u / 2));
+          const p0 = profile[idx];
+          const p1 = profile[idx + 1];
+          return p0.r + ((p1.r - p0.r) * (u - p0.u)) / Math.max(0.001, p1.u - p0.u);
+        };
+        const angleSteps = 160;
+        const uSteps = 60;
+        const rows = uSteps + 2;
+        const cols = angleSteps + 1;
+        const pos = new Float32Array(rows * cols * 3);
+        const uvs = new Float32Array(rows * cols * 2);
+        const idxArr = [];
+        for (let a = 0; a < cols; a++) {
+          const th = (a / angleSteps) * Math.PI * 2;
+          const sT = Math.sin(th);
+          const cT = Math.cos(th);
+          const startU = 590 - computeWaxDrip(th);
+          const r0 = getNeckR(startU);
+          pos[a * 3] = r0 * sT;
+          pos[a * 3 + 1] = startU;
+          pos[a * 3 + 2] = r0 * cT;
+          uvs[a * 2] = a / angleSteps;
+          uvs[a * 2 + 1] = 0;
+          for (let j = 0; j <= uSteps; j++) {
+            const frac = j / uSteps;
+            const u = startU + frac * (686 - startU);
+            const r = j === uSteps ? 0 : computeWaxRadius(u, startU, getNeckR(u));
+            const k = (j + 1) * cols + a;
+            pos[k * 3] = r * sT;
+            pos[k * 3 + 1] = u;
+            pos[k * 3 + 2] = r * cT;
+            uvs[k * 2] = a / angleSteps;
+            uvs[k * 2 + 1] = frac;
+          }
+        }
+        for (let r = 0; r < rows - 1; r++) {
+          for (let a = 0; a < angleSteps; a++) {
+            const i0 = r * cols + a;
+            const i1 = i0 + 1;
+            const i2 = (r + 1) * cols + a;
+            const i3 = i2 + 1;
+            idxArr.push(i0, i1, i2, i1, i3, i2);
+          }
+        }
+        const waxGeo = new THREE.BufferGeometry();
+        waxGeo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+        waxGeo.setAttribute("uv", new THREE.BufferAttribute(uvs, 2));
+        waxGeo.setIndex(idxArr);
+        waxGeo.computeVertexNormals();
+        // Two-tone wax: Motionsites base + bright drip sheen
+        function buildWaxMap(baseHex, sheenHex) {
+          const c = document.createElement("canvas");
+          c.width = 256;
+          c.height = 512;
+          const ctx = c.getContext("2d");
+          const g = ctx.createLinearGradient(0, 0, 0, 512);
+          g.addColorStop(0, sheenHex);
+          g.addColorStop(0.22, baseHex);
+          g.addColorStop(0.55, baseHex);
+          g.addColorStop(0.78, sheenHex);
+          g.addColorStop(1, baseHex);
+          ctx.fillStyle = g;
+          ctx.fillRect(0, 0, 256, 512);
+          // Irregular lighter streaks so the second colour actually reads
+          ctx.globalAlpha = 0.35;
+          ctx.fillStyle = sheenHex;
+          for (let i = 0; i < 14; i++) {
+            const x = (i * 37) % 256;
+            ctx.beginPath();
+            ctx.ellipse(x, 80 + (i * 53) % 400, 18 + (i % 5) * 4, 50 + (i % 4) * 12, 0.3, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.globalAlpha = 1;
+          const tex = new THREE.CanvasTexture(c);
+          tex.colorSpace = THREE.SRGBColorSpace;
+          tex.wrapS = THREE.RepeatWrapping;
+          tex.wrapT = THREE.ClampToEdgeWrapping;
+          return tex;
+        }
+        const waxMap = buildWaxMap(FLAVOURS.solar.waxColor, FLAVOURS.solar.waxSheen);
+        const waxMat = new THREE.MeshPhysicalMaterial({
+          map: waxMap,
+          color: new THREE.Color(FLAVOURS.solar.waxColor),
+          roughness: 0.42,
+          metalness: 0,
+          clearcoat: 0.55,
+          clearcoatRoughness: 0.28,
+          sheen: 0.55,
+          sheenRoughness: 0.45,
+          sheenColor: new THREE.Color(FLAVOURS.solar.waxSheen),
+          envMapIntensity: 0.55,
+        });
+        const waxMesh = new THREE.Mesh(waxGeo, waxMat);
+        waxMesh.renderOrder = 3;
+        rollGroup.add(waxMesh);
+
+        const labelMat = new THREE.MeshStandardMaterial({
+          color: new THREE.Color(FLAVOURS.solar.labelInk),
+          transparent: true,
+          roughness: 0.45,
+          metalness: 0,
+          depthWrite: false,
+          polygonOffset: true,
+          polygonOffsetFactor: -1,
+          polygonOffsetUnits: -1,
+        });
+        const labelMesh = new THREE.Mesh(
+          new THREE.CylinderGeometry(
+            BOTTLE_R + 0.8,
+            BOTTLE_R + 0.8,
+            230,
+            128,
+            1,
+            true,
+            (-125 * Math.PI) / 180,
+            (250 * Math.PI) / 180,
+          ),
+          labelMat,
+        );
+        labelMesh.position.y = 165;
+        labelMesh.renderOrder = 4;
+        rollGroup.add(labelMesh);
+
+        const shadowMesh = new THREE.Mesh(
+          new THREE.PlaneGeometry(1, 1),
+          new THREE.MeshBasicMaterial({
+            map: shadowTex,
+            transparent: true,
+            opacity: 0.5,
+            depthWrite: false,
+          }),
+        );
+        shadowMesh.renderOrder = 0;
+
+        return {
+          baseGroup,
+          rollGroup,
+          shadowMesh,
+          applyFlavour(key, alphaMaps) {
+            const f = FLAVOURS[key];
+            sauceMat.color.set(f.sauceColor);
+            sauceMat.attenuationColor.set(f.attenuationColor);
+            sauceMat.attenuationDistance = f.attenuationDistanceFactor * BOTTLE_R;
+            sauceMat.emissive.set(f.emissiveColor);
+            labelMat.color.set(f.labelInk);
+            // Swap two-tone wax pair so Solar ≠ Flare
+            const prev = waxMat.map;
+            waxMat.map = buildWaxMap(f.waxColor, f.waxSheen);
+            waxMat.color.set(f.waxColor);
+            waxMat.sheenColor.set(f.waxSheen);
+            waxMat.needsUpdate = true;
+            if (prev && prev !== waxMat.map) prev.dispose();
+            if (alphaMaps) {
+              labelMat.alphaMap = key === "solar" ? alphaMaps.solarAlpha : alphaMaps.flareAlpha;
+              labelMat.needsUpdate = true;
+            }
+          },
+        };
+      }
+
+      const loadImage = (url) =>
+        new Promise((res, rej) => {
+          const img = new Image();
+          img.crossOrigin = "anonymous";
+          img.onload = () => res(img);
+          img.onerror = rej;
+          img.src = url;
+        });
+
+      const isSoftwareGl = (() => {
+        try {
+          const gl = document.createElement("canvas").getContext("webgl2");
+          if (!gl) return true;
+          const ext = gl.getExtension("WEBGL_debug_renderer_info");
+          const gpu = String(gl.getParameter(ext ? ext.UNMASKED_RENDERER_WEBGL : gl.RENDERER) || "");
+          gl.getExtension("WEBGL_lose_context")?.loseContext();
+          return /SwiftShader|llvmpipe|softpipe|Software|Basic Render/i.test(gpu);
+        } catch {
+          return false;
+        }
+      })();
+
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let vw = window.innerWidth;
+      let vh = window.innerHeight;
+      let layout = computeLayoutMetrics(vw, vh);
+      let antonMetrics = { capRatio: 0.735, domCapCenterRatio: 0.5 };
+
+      const cart = { solar: 0, flare: 0 };
+      let currentFlavour = "solar";
+      let targetFlavour = "solar";
+      const domFlavours = {
+        logo: "solar",
+        nav0: "solar",
+        nav1: "solar",
+        nav2: "solar",
+        nav3: "solar",
+        cartPill: "solar",
+        orderPill: "solar",
+      };
+
+      const elLogo = document.getElementById("dom-logo");
+      const elNavLinks = [...document.querySelectorAll("[data-nav]")];
+      const elCart = document.getElementById("dom-cart");
+      const elWordBtn = document.getElementById("dom-word-btn");
+      const elOrder0 = document.getElementById("dom-order-0");
+      const elSlow = document.getElementById("dom-slow");
+      const elBurn = document.getElementById("dom-burn");
+      const elOrder1 = document.getElementById("dom-order-1");
+      const elAllGood = document.getElementById("dom-allgood");
+      const elHeat = document.getElementById("dom-heat");
+      const elOrder3 = document.getElementById("dom-order-3");
+
+      function applyDomColors() {
+        elLogo.style.color = FLAVOURS[domFlavours.logo].logoColor;
+        elNavLinks.forEach((a, i) => {
+          a.style.color = FLAVOURS[domFlavours["nav" + i]].navColor;
+        });
+        const cf = FLAVOURS[domFlavours.cartPill];
+        elCart.style.backgroundColor = cf.pillBg;
+        elCart.style.color = cf.pillText;
+        const of = FLAVOURS[domFlavours.orderPill];
+        elOrder0.style.backgroundColor = of.pillBg;
+        elOrder0.style.color = of.pillText;
+      }
+
+      function positionDom() {
+        const { isMobile, S, vh: H } = layout;
+        document.querySelectorAll(".section").forEach((s) => {
+          s.style.height = H + "px";
+        });
+
+        const placeAnton = (el, cap, cx, cy, alignRight = false) => {
+          const capPx = cap * S;
+          const fs = capPx / antonMetrics.capRatio;
+          const pos = designToScreen(cx, cy, layout);
+          el.style.left = pos.x + "px";
+          el.style.top = pos.y - fs * antonMetrics.domCapCenterRatio + "px";
+          el.style.fontSize = fs + "px";
+          el.style.transform = alignRight ? "translateX(-100%)" : "";
+        };
+
+        const placePill = (el, dx, dy, dw, dh, cap, centered = false) => {
+          const w = dw * S;
+          const h = dh * S;
+          const pos = designToScreen(dx, dy, layout);
+          const capPx = cap * S;
+          const fs = capPx / antonMetrics.capRatio;
+          const delta = (2 * antonMetrics.domCapCenterRatio - 1) * fs;
+          el.style.left = (centered ? pos.x - w / 2 : pos.x) + "px";
+          el.style.top = pos.y - h / 2 + "px";
+          el.style.width = w + "px";
+          el.style.height = h + "px";
+          el.style.fontSize = fs + "px";
+          el.style.letterSpacing = "0.02em";
+          el.style.paddingBottom = delta > 0 ? delta + "px" : "";
+          el.style.paddingTop = delta < 0 ? -delta + "px" : "";
+        };
+
+        placeAnton(elLogo, isMobile ? 20 : 34, isMobile ? 20 : 56, isMobile ? 34 : 58);
+        document.getElementById("dom-nav").style.display = isMobile ? "none" : "block";
+        if (!isMobile) {
+          NAV_LINKS.forEach((n, i) => placeAnton(elNavLinks[i], 17, n.x, 58));
+        }
+        placePill(elCart, isMobile ? 300 : 1270, isMobile ? 34 : 58, isMobile ? 70 : 114, isMobile ? 34 : 48, isMobile ? 10 : 14);
+        placePill(elOrder0, isMobile ? 20 : 1225, isMobile ? 760 : 775, isMobile ? 130 : 159, isMobile ? 42 : 52, isMobile ? 12 : 15);
+
+        const wW = (isMobile ? 350 : 1209) * S;
+        const wH = 0.4 * wW;
+        const wc = designToScreen(isMobile ? 195 : 725, isMobile ? 470 : 453, layout);
+        elWordBtn.style.left = wc.x - wW / 2 + "px";
+        elWordBtn.style.top = wc.y - wH / 2 + "px";
+        elWordBtn.style.width = wW + "px";
+        elWordBtn.style.height = wH + "px";
+
+        placeAnton(elSlow, isMobile ? 66 : 163, isMobile ? 370 : 1338, isMobile ? 585 : 222, true);
+        placeAnton(elBurn, isMobile ? 66 : 160, isMobile ? 370 : 1388, isMobile ? 662 : 417, true);
+        placePill(elOrder1, isMobile ? 20 : 840, isMobile ? 800 : 676, isMobile ? 130 : 160, isMobile ? 42 : 52, isMobile ? 12 : 15, !isMobile);
+
+        placeAnton(elAllGood, isMobile ? 54 : 132, isMobile ? 370 : 1384, isMobile ? 330 : 244, true);
+        placeAnton(elHeat, isMobile ? 54 : 139, isMobile ? 370 : 1036, isMobile ? 392 : 401, isMobile);
+        placePill(elOrder3, isMobile ? 20 : 1226, isMobile ? 795 : 616, isMobile ? 130 : 158, isMobile ? 42 : 50, isMobile ? 12 : 15);
+
+        applyDomColors();
+      }
+
+      const elBackdrop = document.getElementById("cart-backdrop");
+      const syncCartUI = (checkedOut = false) => {
+        const total = cart.solar + cart.flare;
+        elCart.textContent = total > 0 ? `CART (${total})` : "CART";
+        document.getElementById("qty-solar").textContent = String(cart.solar);
+        document.getElementById("qty-flare").textContent = String(cart.flare);
+        document.getElementById("cart-subtotal-label").textContent = `SUBTOTAL (${total} ${total === 1 ? "BOTTLE" : "BOTTLES"})`;
+        document.getElementById("cart-subtotal").textContent = "$" + total * 16;
+        document.getElementById("checkout-msg").style.display = checkedOut ? "block" : "none";
+        document.getElementById("cart-checkout").disabled = total === 0;
+      };
+      elCart.addEventListener("click", () => elBackdrop.classList.add("open"));
+      document.getElementById("cart-close").addEventListener("click", () => elBackdrop.classList.remove("open"));
+      elBackdrop.addEventListener("click", (e) => {
+        if (e.target === elBackdrop) elBackdrop.classList.remove("open");
+      });
+      [elOrder0, elOrder1, elOrder3].forEach((b) =>
+        b.addEventListener("click", () => {
+          cart[currentFlavour]++;
+          syncCartUI(false);
+          elBackdrop.classList.add("open");
+        }),
+      );
+      document.querySelectorAll("[data-qty]").forEach((b) =>
+        b.addEventListener("click", () => {
+          const [flav, d] = b.dataset.qty.split(":");
+          cart[flav] = Math.max(0, cart[flav] + Number(d));
+          syncCartUI(false);
+        }),
+      );
+      document.getElementById("cart-checkout").addEventListener("click", () => {
+        cart.solar = 0;
+        cart.flare = 0;
+        syncCartUI(true);
+      });
+
+      const renderer = new THREE.WebGLRenderer({
+        antialias: true,
+        powerPreference: "high-performance",
+      });
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      renderer.toneMapping = THREE.NoToneMapping;
+      renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(vw, vh);
+      if (isSoftwareGl) renderer.transmissionResolutionScale = 0.5;
+      document.getElementById("webgl-stage").appendChild(renderer.domElement);
+
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color(COLORS.stage);
+      const camera = new THREE.PerspectiveCamera(18, vw / vh, 10, 20000);
+      camera.position.set(0, 0, layout.camZ);
+
+      const pmrem = new THREE.PMREMGenerator(renderer);
+      scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+      pmrem.dispose();
+
+      const dirLight = new THREE.DirectionalLight(0xffffff, 1.55);
+      dirLight.position.set(-0.6, 1, 0.9);
+      scene.add(dirLight);
+      scene.add(new THREE.AmbientLight(0xffffff, 0.35));
+
+      const planeGeo = new THREE.PlaneGeometry(1, 1);
+      const placeholder = new THREE.DataTexture(new Uint8Array([20, 18, 11, 255]), 1, 1);
+      placeholder.needsUpdate = true;
+      const heroMat = new THREE.ShaderMaterial({
+        uniforms: {
+          tA: { value: placeholder },
+          tB: { value: placeholder },
+          wA: { value: placeholder },
+          wB: { value: placeholder },
+          oA: { value: placeholder },
+          oB: { value: placeholder },
+          cwA: { value: new THREE.Color("#f7cd50") },
+          cwB: { value: new THREE.Color("#050000") },
+          pw: { value: 0 },
+          wordBaselineUv: { value: 0.35 },
+          wordCapHeightUv: { value: 0.4 },
+        },
+        vertexShader:
+          "varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",
+        fragmentShader: `
+          uniform sampler2D tA; uniform sampler2D tB;
+          uniform sampler2D wA; uniform sampler2D wB;
+          uniform sampler2D oA; uniform sampler2D oB;
+          uniform vec3 cwA; uniform vec3 cwB;
+          uniform float pw; uniform float wordBaselineUv; uniform float wordCapHeightUv;
+          varying vec2 vUv;
+          void main() {
+            vec2 uv = vUv;
+            float PI = 3.14159265359;
+            float wave = 0.045 * sin(uv.y * 7.0 + pw * 2.0 * PI) + 0.025 * sin(uv.y * 15.0 - pw * 9.0);
+            float edge = mix(1.12, -0.12, pw) + wave * smoothstep(0.0, 0.15, pw) * smoothstep(1.0, 0.85, pw);
+            float onNew = step(edge, uv.x);
+            float near = exp(-pow((uv.x - edge) / 0.16, 2.0));
+            float s = sin((uv.y - wordBaselineUv) / max(0.001, wordCapHeightUv) * 2.0 * PI + 1.2);
+            float bend = 0.07 * near * s * smoothstep(0.0, 0.12, pw) * smoothstep(1.0, 0.88, pw);
+            vec2 uvOld = vec2(uv.x + pw * 0.30 + bend, uv.y);
+            float mOld = (uvOld.x >= 0.0 && uvOld.x <= 1.0) ? texture2D(wA, uvOld).a : 0.0;
+            vec2 uvNew = vec2(uv.x - (1.0 - pw) * 0.22 + bend, uv.y);
+            float mNew = (uvNew.x >= 0.0 && uvNew.x <= 1.0) ? texture2D(wB, uvNew).a : 0.0;
+            vec3 col = mix(texture2D(tA, uv).rgb, texture2D(tB, uv).rgb, onNew);
+            col = mix(col, cwA, mOld * (1.0 - onNew));
+            col = mix(col, cwB, mNew * onNew);
+            vec4 ov = mix(texture2D(oA, uv), texture2D(oB, uv), onNew);
+            col = mix(col, ov.rgb, ov.a);
+            gl_FragColor = vec4(col, 1.0);
+            #include <colorspace_fragment>
+          }
+        `,
+        transparent: false,
+      });
+
+      const secMats = [null, new THREE.MeshBasicMaterial(), new THREE.MeshBasicMaterial(), new THREE.MeshBasicMaterial()];
+      const secPlanes = [
+        new THREE.Mesh(planeGeo, heroMat),
+        new THREE.Mesh(planeGeo, secMats[1]),
+        new THREE.Mesh(planeGeo, secMats[2]),
+        new THREE.Mesh(planeGeo, secMats[3]),
+      ];
+      secPlanes.forEach((p) => {
+        p.position.z = PAGE_Z;
+        scene.add(p);
+      });
+
+      const bottleRig = createBottleRig(buildShadowTexture());
+      scene.add(bottleRig.baseGroup);
+      bottleRig.shadowMesh.position.z = -1097;
+      scene.add(bottleRig.shadowMesh);
+
+      const lenis =
+        !reducedMotion && window.Lenis
+          ? new window.Lenis({
+              lerp: 0.085,
+              wheelMultiplier: 0.9,
+              smoothWheel: true,
+              autoRaf: false,
+            })
+          : null;
+
+      elLogo.addEventListener("click", (e) => {
+        e.preventDefault();
+        if (lenis) lenis.scrollTo(0);
+        else window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
+      });
+      elNavLinks.forEach((a, i) =>
+        a.addEventListener("click", (e) => {
+          e.preventDefault();
+          const y = NAV_LINKS[i].targetSection * layout.vh;
+          if (lenis) lenis.scrollTo(y);
+          else window.scrollTo({ top: y, behavior: reducedMotion ? "auto" : "smooth" });
+        }),
+      );
+
+      const maxAniso = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+      let heroTexA = null;
+      let heroTexB = null;
+      let sec1Tex = null;
+      let sec2Tex = null;
+      let sec3Tex = null;
+      let labelAlphaMaps = null;
+      let tacoImg = null;
+      const floatingObjs = [];
+
+      let switching = false;
+      let switchStartTime = 0;
+      let swappedInSwitch = false;
+      let lastSwitchEnd = performance.now();
+      let firstFrame = false;
+      const domCrossed = new Set();
+
+      function syncHeroUniforms(fA, fB, pw) {
+        heroMat.uniforms.tA.value = heroTexA.staticTex;
+        heroMat.uniforms.wA.value = heroTexA.wordTex;
+        heroMat.uniforms.oA.value = heroTexA.overlayTex;
+        heroMat.uniforms.cwA.value.set(FLAVOURS[fA].wordColor);
+        heroMat.uniforms.tB.value = heroTexB.staticTex;
+        heroMat.uniforms.wB.value = heroTexB.wordTex;
+        heroMat.uniforms.oB.value = heroTexB.overlayTex;
+        heroMat.uniforms.cwB.value.set(FLAVOURS[fB].wordColor);
+        heroMat.uniforms.pw.value = pw;
+        heroMat.uniforms.wordBaselineUv.value = heroTexA.wordBaselineUv;
+        heroMat.uniforms.wordCapHeightUv.value = heroTexA.wordCapHeightUv;
+      }
+
+      function rebuildTextures() {
+        const dpr = isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 2);
+        [heroTexA, heroTexB].forEach((h) => {
+          if (h) {
+            h.staticTex.dispose();
+            h.wordTex.dispose();
+            h.overlayTex.dispose();
+          }
+        });
+        sec1Tex?.dispose();
+        sec2Tex?.dispose();
+        sec3Tex?.dispose();
+
+        heroTexA = buildHeroTextures(FLAVOURS[currentFlavour], layout, antonMetrics, dpr, maxAniso);
+        const nf = switching ? targetFlavour : currentFlavour;
+        heroTexB = buildHeroTextures(FLAVOURS[nf], layout, antonMetrics, dpr, maxAniso);
+        syncHeroUniforms(currentFlavour, nf, 0);
+
+        sec1Tex = buildSection1Texture(layout, antonMetrics, dpr, maxAniso);
+        sec2Tex = buildSection2Texture(layout, antonMetrics, tacoImg, dpr, maxAniso);
+        sec3Tex = buildSection3Texture(layout, antonMetrics, dpr, maxAniso);
+        secMats[1].map = sec1Tex;
+        secMats[1].needsUpdate = true;
+        secMats[2].map = sec2Tex;
+        secMats[2].needsUpdate = true;
+        secMats[3].map = sec3Tex;
+        secMats[3].needsUpdate = true;
+        secPlanes.forEach((p) => p.scale.set(layout.vw * layout.kz, layout.vh * layout.kz, 1));
+      }
+
+      function triggerSwitch() {
+        if (switching || reducedMotion) return;
+        targetFlavour = currentFlavour === "solar" ? "flare" : "solar";
+        switching = true;
+        swappedInSwitch = false;
+        domCrossed.clear();
+        switchStartTime = performance.now();
+        const dpr = isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 2);
+        if (heroTexB) {
+          heroTexB.staticTex.dispose();
+          heroTexB.wordTex.dispose();
+          heroTexB.overlayTex.dispose();
+        }
+        heroTexB = buildHeroTextures(FLAVOURS[targetFlavour], layout, antonMetrics, dpr, maxAniso);
+        syncHeroUniforms(currentFlavour, targetFlavour, 0);
+      }
+
+      elWordBtn.addEventListener("click", triggerSwitch);
+
+      window.addEventListener("resize", () => {
+        vw = window.innerWidth;
+        vh = window.innerHeight;
+        layout = computeLayoutMetrics(vw, vh);
+        camera.aspect = vw / vh;
+        camera.position.z = layout.camZ;
+        camera.updateProjectionMatrix();
+        renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setSize(vw, vh);
+        positionDom();
+        rebuildTextures();
+      });
+
+      Promise.all([
+        document.fonts.load('400 100px "Anton"'),
+        document.fonts.load('400 24px "Newsreader"'),
+        document.fonts.load('600 14px "Archivo Narrow"'),
+      ]).then(async () => {
+        antonMetrics = measureAntonMetrics();
+        positionDom();
+
+        const [sheetImg, labelImg, tImg] = await Promise.all([
+          loadImage(ASSETS.objectSheet).catch(() => null),
+          loadImage(ASSETS.labelArt).catch(() => null),
+          loadImage(ASSETS.tacoPhoto).catch(() => null),
+        ]);
+        tacoImg = tImg;
+
+        if (labelImg) {
+          labelAlphaMaps = buildLabelAlphaMaps(labelImg, antonMetrics, maxAniso);
+          bottleRig.applyFlavour(currentFlavour, labelAlphaMaps);
+        }
+
+        if (sheetImg) {
+          const sheetTex = new THREE.Texture(sheetImg);
+          sheetTex.colorSpace = THREE.SRGBColorSpace;
+          sheetTex.anisotropy = maxAniso;
+          sheetTex.needsUpdate = true;
+          const objMat = new THREE.MeshBasicMaterial({
+            map: sheetTex,
+            alphaTest: 0.5,
+            transparent: false,
+          });
+          const cellGeos = OBJECT_CROPS.map((c) => {
+            const g = new THREE.PlaneGeometry(1, 1);
+            const uv = g.attributes.uv;
+            uv.setXY(0, c.x, 1 - c.y);
+            uv.setXY(1, c.x + c.w, 1 - c.y);
+            uv.setXY(2, c.x, 1 - (c.y + c.h));
+            uv.setXY(3, c.x + c.w, 1 - (c.y + c.h));
+            uv.needsUpdate = true;
+            return g;
+          });
+          FLOATING_OBJECTS.forEach((spec, idx) => {
+            const mesh = new THREE.Mesh(cellGeos[spec.cell], objMat);
+            mesh.position.z = -1098;
+            scene.add(mesh);
+            floatingObjs.push({
+              mesh,
+              spec,
+              aspect: OBJECT_CROPS[spec.cell].h / OBJECT_CROPS[spec.cell].w,
+              phase: idx * 1.7 + 0.4,
+            });
+          });
+        }
+
+        rebuildTextures();
+        if (!isSoftwareGl) renderer.compile(scene, camera);
+
+        function tick(now) {
+          if (lenis) lenis.raf(now);
+          const scrollY = lenis ? lenis.animatedScroll : window.scrollY;
+          const sc = clamp(scrollY / Math.max(1, layout.vh), 0, 3);
+          const tSec = now * 0.001;
+
+          if (sc >= 0.25) lastSwitchEnd = now;
+          else if (
+            !reducedMotion &&
+            !switching &&
+            document.visibilityState === "visible" &&
+            now - lastSwitchEnd >= 4000
+          ) {
+            triggerSwitch();
+          }
+
+          for (let i = 0; i < 4; i++) {
+            secPlanes[i].position.y = -(i * layout.vh - scrollY) * layout.kz;
+          }
+
+          const bLen = (layout.isMobile ? 330 : 864) * layout.S;
+          const bScale = bLen / BOTTLE_LEN;
+          const bCenter = designToScreen(layout.isMobile ? 195 : 735, layout.isMobile ? 470 : 450, layout);
+          const baseX = bCenter.x - bLen / 2;
+          const baseY = bCenter.y;
+          const zBottle = BOTTLE_R * bScale + 30;
+          const mag = layout.camZ / (layout.camZ - zBottle);
+
+          const tilt = -0.087 * (1 - smoothstep(0, 0.9, sc));
+          const roll = 0.55 + sc * Math.PI;
+          const yaw = 0.7 * smoothstep(2.25, 3.0, sc);
+
+          let offsetX = 0;
+          let bVisible = true;
+          let wipePw = 0;
+          let finished = false;
+          if (switching) {
+            const el = (now - switchStartTime) / 1000;
+            const slide = layout.vw * 0.5 + 0.8 * bLen;
+            if (el < 0.43) offsetX = -slide * easeInCubic(el / 0.43);
+            else if (el < 0.9) {
+              offsetX = -slide;
+              bVisible = false;
+            } else if (el < 1.35) {
+              offsetX = slide * (1 - easeOutCubic((el - 0.9) / 0.45));
+            }
+
+            if (el >= 0.23) wipePw = el >= 1.07 ? 1 : easeInOutCubic((el - 0.23) / 0.84);
+            heroMat.uniforms.pw.value = wipePw;
+
+            if (el >= 0.43 && !swappedInSwitch) {
+              swappedInSwitch = true;
+              bottleRig.applyFlavour(targetFlavour, labelAlphaMaps);
+            }
+            if (el >= 1.35) {
+              switching = false;
+              finished = true;
+              currentFlavour = targetFlavour;
+              lastSwitchEnd = now;
+              const dpr = isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 2);
+              if (heroTexA) {
+                heroTexA.staticTex.dispose();
+                heroTexA.wordTex.dispose();
+                heroTexA.overlayTex.dispose();
+              }
+              heroTexA = buildHeroTextures(FLAVOURS[currentFlavour], layout, antonMetrics, dpr, maxAniso);
+              syncHeroUniforms(currentFlavour, currentFlavour, 0);
+            }
+          }
+
+          bottleRig.baseGroup.visible = bVisible;
+          const bw = screenToWorld(baseX + offsetX, baseY, layout.vw, layout.vh, 1 / mag);
+          bottleRig.baseGroup.position.set(bw.x, bw.y, zBottle);
+          bottleRig.baseGroup.scale.setScalar(bScale / mag);
+          bottleRig.baseGroup.rotation.set(0, yaw, tilt);
+          bottleRig.rollGroup.rotation.y = roll;
+
+          bottleRig.shadowMesh.visible = bVisible;
+          if (bVisible) {
+            const kzSh = (layout.camZ + 1097) / layout.camZ;
+            const sw = screenToWorld(
+              bCenter.x + offsetX + 10 * layout.S,
+              bCenter.y + 0.95 * BOTTLE_R * bScale,
+              layout.vw,
+              layout.vh,
+              kzSh,
+            );
+            bottleRig.shadowMesh.position.set(sw.x, sw.y, -1097);
+            bottleRig.shadowMesh.scale.set(
+              bLen * (1.05 - 0.3 * (yaw / 0.7)) * kzSh,
+              1.2 * BOTTLE_R * bScale * kzSh,
+              1,
+            );
+          }
+
+          const kzObj = (layout.camZ + 1098) / layout.camZ;
+          for (const it of floatingObjs) {
+            const s = it.spec;
+            let ox;
+            let oy;
+            let ow;
+            if (layout.isMobile) {
+              if (s.section === 0) {
+                const p = designToScreen(230, 330, layout);
+                ox = p.x;
+                oy = p.y;
+                ow = 120 * layout.S;
+              } else if (s.section === 3) {
+                const p =
+                  s.y < 300
+                    ? designToScreen(295, 108, layout)
+                    : s.cell === 0
+                      ? designToScreen(302, 785, layout)
+                      : designToScreen(208, 804, layout);
+                ox = p.x;
+                oy = p.y;
+                ow = (s.y < 300 ? 82 : s.cell === 0 ? 96 : 18) * layout.S;
+              } else {
+                const p = designToScreen((s.x / 1440) * 390, (s.y / 900) * 844, layout);
+                ox = p.x;
+                oy = p.y;
+                ow = s.width * (330 / 864) * layout.S;
+              }
+            } else {
+              const p = designToScreen(s.x, s.y, layout);
+              ox = p.x;
+              oy = p.y;
+              ow = s.width * layout.S;
+            }
+            const d = scrollY - s.section * layout.vh;
+            let sy = oy + s.section * layout.vh - scrollY - d * (s.parallax - 1);
+            let rot = s.rot + (s.parallax === 1.5 ? d * 0.00045 : 0);
+            if (s.idleFloat && !reducedMotion) {
+              sy += Math.sin(tSec * 0.9 + it.phase) * 3;
+              rot += Math.sin(tSec * 0.6 + it.phase) * 0.02;
+            }
+            const vis = sy >= -300 && sy <= layout.vh + 300;
+            it.mesh.visible = vis;
+            if (vis) {
+              const wp = screenToWorld(ox, sy, layout.vw, layout.vh, kzObj);
+              it.mesh.position.set(wp.x, wp.y, -1098);
+              it.mesh.scale.set(ow * kzObj, ow * kzObj * it.aspect, 1);
+              it.mesh.rotation.z = rot;
+            }
+          }
+
+          renderer.render(scene, camera);
+
+          if (switching && wipePw > 0) {
+            const edge = 1.12 + (-0.12 - 1.12) * wipePw;
+            let changed = false;
+            const chk = (k, cx) => {
+              if (!domCrossed.has(k) && edge <= cx / Math.max(1, layout.vw)) {
+                domCrossed.add(k);
+                domFlavours[k] = targetFlavour;
+                changed = true;
+              }
+            };
+            chk("logo", designToScreen(layout.isMobile ? 55 : 115, 0, layout).x);
+            chk(
+              "cartPill",
+              designToScreen(layout.isMobile ? 300 : 1270, 0, layout).x +
+                ((layout.isMobile ? 70 : 114) * layout.S) / 2,
+            );
+            chk(
+              "orderPill",
+              designToScreen(layout.isMobile ? 20 : 1225, 0, layout).x +
+                ((layout.isMobile ? 130 : 159) * layout.S) / 2,
+            );
+            NAV_LINKS.forEach((n, i) => chk("nav" + i, designToScreen(n.x + 32, 0, layout).x));
+            if (changed) applyDomColors();
+          }
+
+          if (finished) {
+            Object.keys(domFlavours).forEach((k) => {
+              domFlavours[k] = currentFlavour;
+            });
+            applyDomColors();
+            const f = FLAVOURS[currentFlavour];
+            document.getElementById("sr-word").textContent = f.word;
+            document.getElementById("sr-copy").textContent = `${f.copyLine1} ${f.copyLine2}`;
+            elWordBtn.setAttribute("aria-label", `Switch flavour from ${f.word}`);
+          }
+
+          if (!firstFrame) {
+            firstFrame = true;
+            lastSwitchEnd = now;
+            requestAnimationFrame(() => document.getElementById("veil").classList.add("hidden"));
+          }
+
+          requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+      });
+    </script>
+  </body>
+</html>

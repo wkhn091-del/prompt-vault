@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "skills": {
+    "design-taste-frontend": {
+      "source": "Adidinahon/skills",
+      "commit": "a826a982bba4d7af4404355bad1a822a85401977",
+      "sourceType": "github",
+      "skillPath": "skills/design-taste-frontend/SKILL.md",
+      "computedHash": "8d4b9b1493be7c0569c8782e610c96062419afaa9900ad158175edd3120a0936"
+    }
+  }
+}

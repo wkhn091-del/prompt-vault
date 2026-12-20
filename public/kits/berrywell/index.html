@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="en" class="pre">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Berrywell — Berry Bowl</title>
+  <link rel="icon" href="data:,">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=League+Gothic&display=block">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Gothic&display=block">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaushan+Script&display=block">
+
+  <style>
+    :root {
+      --c: #C8577A;
+      --accent: #FFD3DF;
+      --ink: #fff;
+      --sheet: url("https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261127_020356_0c1f1f62-b6fd-48a1-9a0b-ac9d3fa08718.png&w=2600&q=85");
+      --u: min(calc(100vw / 1440), calc(100svh / 900));
+      --f: var(--u);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: var(--c);
+      color: var(--ink);
+      font-family: "Manrope", system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow: hidden;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button {
+      border: none;
+      background: transparent;
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    html.pre .logo,
+    html.pre .links a,
+    html.pre .icons .ic,
+    html.pre .para,
+    html.pre .w,
+    html.pre .bowl,
+    html.pre .info > *,
+    html.pre .buy > * {
+      opacity: 0;
+    }
+
+    .hero {
+      position: relative;
+      width: 100vw;
+      height: 100svh;
+      overflow: hidden;
+      touch-action: pan-y;
+      user-select: none;
+    }
+
+    /* 1. Background layers */
+    .bg {
+      position: absolute;
+      inset: 0;
+      background: var(--bc);
+      pointer-events: none;
+    }
+
+    .bg::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        ellipse calc(760 * var(--f)) calc(620 * var(--f)) at calc(50% - 40 * var(--f)) calc(50% - 10 * var(--f)),
+        color-mix(in srgb, var(--bc), #fff 16%) 0%,
+        color-mix(in srgb, var(--bc), #fff 7%) 38%,
+        transparent 72%
+      );
+    }
+
+    /* 2. Logo */
+    .logo {
+      position: absolute;
+      left: calc(58 * var(--u));
+      top: calc(26 * var(--u));
+      width: calc(170 * var(--u));
+      height: calc(82 * var(--u));
+      display: block;
+      z-index: 10;
+    }
+
+    .logo svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      overflow: visible;
+    }
+
+    /* 3. Nav */
+    .links {
+      position: absolute;
+      left: calc(50% - 3 * var(--u));
+      top: calc(63 * var(--u));
+      transform: translate(-50%, -50%);
+      display: flex;
+      gap: calc(46 * var(--u));
+      font-weight: 500;
+      font-size: max(12px, calc(17.5 * var(--u)));
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      z-index: 10;
+    }
+
+    .links a {
+      display: block;
+      padding: 4px 0;
+      min-width: 24px;
+      min-height: 24px;
+      text-align: center;
+    }
+
+    /* 4. Icons */
+    .icons {
+      position: absolute;
+      right: calc(65 * var(--u));
+      top: calc(43 * var(--u));
+      display: flex;
+      gap: calc(15 * var(--u));
+      z-index: 10;
+    }
+
+    .ic {
+      position: relative;
+      width: max(28px, calc(42 * var(--u)));
+      height: max(28px, calc(42 * var(--u)));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ic svg {
+      width: 44%;
+      height: 44%;
+      display: block;
+    }
+
+    .ic.user {
+      background: color-mix(in srgb, var(--c), #3a0a1c 42%);
+    }
+
+    .ic.cart {
+      background: #fff;
+      color: color-mix(in srgb, var(--c), #000 12%);
+    }
+
+    .ic .badge {
+      position: absolute;
+      right: -2%;
+      top: -2%;
+      min-width: max(15px, calc(15 * var(--u)));
+      height: max(15px, calc(15 * var(--u)));
+      padding: 0 3px;
+      border-radius: 99px;
+      background: #E8333F;
+      color: #fff;
+      font-weight: 700;
+      font-size: max(11px, calc(10 * var(--u)));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+    }
+
+    /* 5. Stage */
+    .stage {
+      display: contents;
+    }
+
+    .bloom {
+      position: absolute;
+      left: calc(50% - 43 * var(--f));
+      top: calc(50% - 5 * var(--f));
+      width: calc(840 * var(--f));
+      height: calc(840 * var(--f));
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: radial-gradient(
+        circle,
+        color-mix(in srgb, var(--c), #fff 32%) 0%,
+        color-mix(in srgb, var(--c), #fff 22%) 45%,
+        transparent 70%
+      );
+      filter: blur(calc(30 * var(--f)));
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .frame {
+      position: absolute;
+      left: calc(50% - 720 * var(--f));
+      top: calc(50% - 450 * var(--f));
+      width: calc(1440 * var(--f));
+      height: calc(900 * var(--f));
+      pointer-events: none;
+    }
+
+    .w {
+      position: absolute;
+      font-family: "League Gothic", "Arial Narrow", sans-serif;
+      font-weight: 400;
+      text-transform: uppercase;
+      color: #fff;
+      line-height: 0.78;
+      white-space: nowrap;
+      letter-spacing: calc(-3 * var(--f));
+    }
+
+    .w i {
+      display: inline-block;
+      font-style: normal;
+      transform-origin: 0 50%;
+      transform: scaleX(0.835);
+    }
+
+    .w1 {
+      left: calc(301 * var(--f));
+      top: calc(150 * var(--f));
+      font-size: calc(276 * var(--f));
+      z-index: 1;
+    }
+
+    .w2 {
+      left: calc(733 * var(--f));
+      top: calc(392 * var(--f));
+      font-size: calc(303 * var(--f));
+      z-index: 3;
+    }
+
+    .prods {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+    }
+
+    .bowl {
+      position: absolute;
+      background-image: var(--sheet);
+      background-repeat: no-repeat;
+      background-size: 389.33% auto;
+      visibility: hidden;
+      will-change: transform;
+      filter: drop-shadow(0 calc(22 * var(--f)) calc(26 * var(--f)) rgba(40, 10, 30, .26));
+    }
+
+    .bowl.on {
+      visibility: visible;
+    }
+
+    .bowl.big {
+      left: calc(318 * var(--f));
+      top: calc(282 * var(--f));
+      width: calc(455 * var(--f));
+      height: calc(445 * var(--f));
+      z-index: 2;
+      transform: rotate(-12deg);
+    }
+
+    .bowl.small {
+      left: calc(641 * var(--f));
+      top: calc(185 * var(--f));
+      width: calc(358 * var(--f));
+      height: calc(350 * var(--f));
+      z-index: 1;
+      transform: rotate(-8deg);
+    }
+
+    .bowl.big.s0   { background-position: 6.30% 13.19%; }
+    .bowl.big.s1   { background-position: 49.62% 13.32%; }
+    .bowl.big.s2   { background-position: 93.09% 13.32%; }
+    .bowl.small.s0 { background-position: 6.68% 87.50%; }
+    .bowl.small.s1 { background-position: 49.46% 87.50%; }
+    .bowl.small.s2 { background-position: 93.01% 87.77%; }
+
+    /* 6. Lower */
+    .lower {
+      display: contents;
+    }
+
+    .para {
+      position: absolute;
+      left: calc(58 * var(--u));
+      top: calc(156 * var(--u));
+      width: calc(226 * var(--u));
+      margin: 0;
+      font-weight: 500;
+      font-size: max(11px, calc(14 * var(--u)));
+      line-height: 1.33;
+      color: var(--accent);
+      z-index: 10;
+    }
+
+    .info {
+      position: absolute;
+      left: calc(100vw - 320 * var(--u));
+      bottom: calc(68 * var(--u));
+      width: calc(290 * var(--u));
+      z-index: 10;
+    }
+
+    .back {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 24px;
+      min-width: 32px;
+      font-weight: 500;
+      font-size: max(11px, calc(11 * var(--u)));
+      opacity: 0.92;
+      margin-top: -6px;
+      margin-bottom: calc(12 * var(--u) - 6px);
+    }
+
+    .name {
+      margin: 0;
+      font-weight: 500;
+      font-size: max(20px, calc(38 * var(--u)));
+      line-height: 1.13;
+      letter-spacing: -0.02em;
+    }
+
+    .name span {
+      display: block;
+    }
+
+    .spec {
+      margin: calc(12 * var(--u)) 0 0;
+      font-weight: 500;
+      font-size: max(11px, calc(15.3 * var(--u)));
+      white-space: nowrap;
+    }
+
+    .pills {
+      display: flex;
+      gap: calc(11 * var(--u));
+      margin-top: calc(14 * var(--u));
+    }
+
+    .pill {
+      border: 1px solid rgba(255, 255, 255, .75);
+      border-radius: 99px;
+      font-weight: 500;
+      font-size: max(11px, calc(14 * var(--u)));
+      padding: calc(6 * var(--u)) calc(16 * var(--u));
+      min-height: 24px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .buy {
+      position: absolute;
+      left: calc(64 * var(--u));
+      bottom: calc(73 * var(--u));
+      display: flex;
+      align-items: center;
+      z-index: 10;
+    }
+
+    .price {
+      font-weight: 600;
+      font-size: max(22px, calc(45 * var(--u)));
+      letter-spacing: -0.02em;
+      width: calc(188 * var(--u));
+    }
+
+    .step {
+      display: flex;
+      align-items: center;
+      gap: calc(27 * var(--u));
+    }
+
+    .sb {
+      width: max(24px, calc(27 * var(--u)));
+      height: max(24px, calc(27 * var(--u)));
+      border: 1.5px solid rgba(255, 255, 255, .8);
+      border-radius: calc(6 * var(--u));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sb svg {
+      width: 58%;
+      height: 58%;
+      display: block;
+    }
+
+    .qty {
+      font-weight: 500;
+      font-size: max(14px, calc(24 * var(--u)));
+      min-width: 1ch;
+      text-align: center;
+    }
+
+    .cta {
+      margin-left: calc(51 * var(--u));
+      background: #fff;
+      border-radius: 99px;
+      height: max(36px, calc(47 * var(--u)));
+      padding: 0 calc(41 * var(--u));
+      font-weight: 600;
+      font-size: max(13px, calc(17 * var(--u)));
+      color: color-mix(in srgb, var(--c), #000 14%);
+      transition: transform .35s cubic-bezier(.2, .8, .2, 1);
+      white-space: nowrap;
+    }
+
+    .cta:hover {
+      transform: scale(1.04);
+    }
+
+    /* §6 Stacked layout: phones, portrait tablets, short landscape */
+    @media (max-width: 820px), (orientation: portrait) and (max-aspect-ratio: 100/115), (orientation: landscape) and (max-height: 500px) {
+      :root {
+        --m: min(calc(100vw / 430), calc(100svh / 760));
+        --u: var(--m);
+        --f: min(calc(100vw * 0.92 / 885), calc(100svh * 0.5 / 540));
+      }
+
+      html, body {
+        overflow-y: auto;
+        overflow-x: hidden;
+      }
+
+      .hero {
+        display: flex;
+        flex-direction: column;
+        height: auto;
+        min-height: 100svh;
+        padding: 0 calc(22 * var(--m)) calc(28 * var(--m));
+      }
+
+      .logo {
+        left: calc(18 * var(--m));
+        top: calc(12 * var(--m));
+        width: calc(118 * var(--m));
+        height: calc(58 * var(--m));
+      }
+
+      .icons {
+        right: calc(18 * var(--m));
+        top: calc(22 * var(--m));
+        gap: calc(10 * var(--m));
+      }
+
+      .ic {
+        width: max(32px, calc(38 * var(--m)));
+        height: max(32px, calc(38 * var(--m)));
+      }
+
+      .links {
+        position: static;
+        transform: none;
+        justify-content: center;
+        margin-top: calc(80 * var(--m));
+        gap: calc(20 * var(--m));
+        font-size: max(12px, calc(14 * var(--m)));
+      }
+
+      .stage {
+        display: block;
+        position: relative;
+        height: calc(595 * var(--f));
+        margin: calc(8 * var(--m)) calc(-22 * var(--m)) 0;
+      }
+
+      .frame {
+        left: calc(50% - 745 * var(--f));
+        top: calc(-150 * var(--f));
+      }
+
+      .bloom {
+        left: calc(50% - 68 * var(--f));
+        top: calc(295 * var(--f));
+      }
+
+      .lower {
+        display: flex;
+        flex-direction: column;
+        position: relative;
+        z-index: 10;
+      }
+
+      .info {
+        position: static;
+        width: auto;
+        order: 1;
+      }
+
+      .name {
+        font-size: max(22px, calc(32 * var(--m)));
+      }
+
+      .name span {
+        display: inline;
+      }
+
+      .spec {
+        white-space: normal;
+      }
+
+      .buy {
+        position: static;
+        order: 2;
+        margin-top: calc(20 * var(--m));
+        flex-wrap: wrap;
+        row-gap: 12px;
+      }
+
+      .price {
+        width: auto;
+        font-size: max(22px, calc(34 * var(--m)));
+        margin-right: calc(26 * var(--m));
+      }
+
+      .cta {
+        margin-left: auto;
+      }
+
+      .para {
+        position: static;
+        width: auto;
+        order: 3;
+        margin-top: calc(16 * var(--m));
+        font-size: max(12px, calc(13.5 * var(--m)));
+        max-width: 34em;
+      }
+    }
+
+    @media (orientation: landscape) and (max-height: 500px) {
+      :root {
+        --m: min(calc(100vw / 900), calc(100svh / 400));
+        --f: min(calc(100vw * 0.62 / 885), calc(100svh * 0.78 / 540));
+      }
+
+      .links {
+        margin-top: calc(22 * var(--m));
+      }
+
+      .stage {
+        height: calc(590 * var(--f));
+      }
+
+      .lower {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: end;
+        column-gap: calc(24 * var(--m));
+      }
+
+      .info {
+        grid-column: 1;
+        grid-row: 1;
+      }
+
+      .buy {
+        grid-column: 2;
+        grid-row: 1;
+        margin-top: 0;
+      }
+
+      .para {
+        grid-column: 1 / -1;
+        grid-row: 2;
+      }
+    }
+
+    /* §11 Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      html.pre .logo,
+      html.pre .links a,
+      html.pre .icons .ic,
+      html.pre .para,
+      html.pre .w,
+      html.pre .bowl,
+      html.pre .info > *,
+      html.pre .buy > * {
+        opacity: 1 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="hero" id="home">
+    <!-- 1. Background layers -->
+    <div class="bg" id="bgA" style="--bc: #C8577A;"></div>
+    <div class="bg" id="bgB" style="--bc: #E8A07A; opacity: 0;"></div>
+
+    <!-- 2. Logo -->
+    <a class="logo" href="#home" aria-label="Berrywell home">
+      <svg viewBox="0 0 170 82" overflow="visible" aria-hidden="true">
+        <g fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round">
+          <path d="M18 22 L11 15"/>
+          <path d="M33 13 L31 4"/>
+          <path d="M52 12 L56 3"/>
+          <path d="M70 17 L78 10"/>
+          <path d="M108 72 L101 79"/>
+          <path d="M128 70 L131 79"/>
+          <path d="M147 64 L155 70"/>
+        </g>
+        <text x="4" y="58" transform="rotate(-5 80 50)" fill="#fff" font-family="'Kaushan Script', cursive" font-size="40">Berrywell</text>
+      </svg>
+    </a>
+
+    <!-- 3. Nav -->
+    <nav class="links" aria-label="Main">
+      <a href="#home">Home</a>
+      <a href="#bowls">Bowls</a>
+      <a href="#story">Story</a>
+      <a href="#visit">Visit</a>
+      <a href="#build">Build</a>
+    </nav>
+
+    <!-- 4. Icons -->
+    <div class="icons">
+      <button type="button" class="ic user" aria-label="Account">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <circle cx="12" cy="8" r="4"/>
+          <path d="M4.5 20c1.2-3.6 4-5.5 7.5-5.5s6.3 1.9 7.5 5.5"/>
+        </svg>
+      </button>
+      <button type="button" class="ic cart" aria-label="Basket, 2 items">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3.5 9h17l-1.6 10.2a1.5 1.5 0 0 1-1.5 1.3H6.6a1.5 1.5 0 0 1-1.5-1.3z"/>
+          <path d="M8 9l2.5-5M16 9l-2.5-5M9 13v4M12 13v4M15 13v4"/>
+        </svg>
+        <span class="badge">2</span>
+      </button>
+    </div>
+
+    <!-- 5. Stage -->
+    <div class="stage">
+      <div class="bloom" id="bloom"></div>
+      <div class="frame" id="frame">
+        <div class="w w1" id="w1"><i>Berry</i></div>
+
+        <div class="prods">
+          <div class="bowl small s0 on" role="img" aria-label="Raspberry acai bowl"></div>
+          <div class="bowl big s0 on" role="img" aria-label="Raspberry acai bowl"></div>
+
+          <div class="bowl small s1" role="img" aria-label="Peach mango bowl"></div>
+          <div class="bowl big s1" role="img" aria-label="Peach mango bowl"></div>
+
+          <div class="bowl small s2" role="img" aria-label="Ube taro bowl"></div>
+          <div class="bowl big s2" role="img" aria-label="Ube taro bowl"></div>
+        </div>
+
+        <div class="w w2" id="w2"><i>Bowl</i></div>
+      </div>
+    </div>
+
+    <!-- 6. Lower -->
+    <div class="lower">
+      <p class="para">We craft nutrient-packed bowls with real fruit, superfoods and bold flavor — because better energy tastes amazing.</p>
+
+      <div class="info">
+        <a class="back" href="#bowls">Back</a>
+        <h1 class="name"><span>Berry Bowl /</span> <span>Ruby</span></h1>
+        <p class="spec">Raspberry + Acai + Banana + Granola</p>
+        <div class="pills">
+          <span class="pill">Vegan</span>
+          <span class="pill">Fresh fruit</span>
+        </div>
+      </div>
+
+      <div class="buy">
+        <span class="price">$14.99</span>
+        <div class="step">
+          <button type="button" class="sb" id="minus" aria-label="Fewer">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+              <path d="M4 8h8"/>
+            </svg>
+          </button>
+          <span class="qty" id="qty" aria-live="polite">2</span>
+          <button type="button" class="sb" id="plus" aria-label="More">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+              <path d="M4 8h8M8 4v8"/>
+            </svg>
+          </button>
+        </div>
+        <button type="button" class="cta">Buy Now</button>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (() => {
+      const SHEET_URL = "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261127_020356_0c1f1f62-b6fd-48a1-9a0b-ac9d3fa08718.png&w=2600&q=85";
+
+      const SLIDES = [
+        { color: "#C8577A", accent: "#FFD3DF" },
+        { color: "#E8A07A", accent: "#FFF4EA" },
+        { color: "#9C84C8", accent: "#F3ECFF" }
+      ];
+
+      const root = document.documentElement;
+      const hero = document.querySelector(".hero");
+      const bgA = document.getElementById("bgA");
+      const bgB = document.getElementById("bgB");
+      const bloom = document.getElementById("bloom");
+      const frame = document.getElementById("frame");
+      const w1 = document.getElementById("w1");
+      const w2 = document.getElementById("w2");
+
+      const bowls = [0, 1, 2].map((i) => ({
+        small: document.querySelector(`.bowl.small.s${i}`),
+        big: document.querySelector(`.bowl.big.s${i}`)
+      }));
+
+      const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const stackedMQ = window.matchMedia(
+        "(max-width: 820px), (orientation: portrait) and (max-aspect-ratio: 100/115), (orientation: landscape) and (max-height: 500px)"
+      );
+      const isStacked = () => stackedMQ.matches;
+
+      const fpx = () => frame.getBoundingClientRect().width / 1440;
+
+      // §7 Motion primitives
+      function decay(k, T) {
+        const eT = Math.exp(-k * T);
+        const denom = 1 - eT;
+        return (t) => (Math.exp(-k * t) - eT) / denom;
+      }
+
+      function sample(el, durationMs, delayMs, buildFrame) {
+        const step = 20;
+        const T = durationMs / 1000;
+        const frames = [];
+        for (let ms = 0; ms < durationMs; ms += step) {
+          const t = ms / 1000;
+          const f = buildFrame(t, T);
+          f.offset = ms / durationMs;
+          frames.push(f);
+        }
+        const last = buildFrame(T, T);
+        last.offset = 1;
+        frames.push(last);
+
+        return el.animate(frames, {
+          duration: durationMs,
+          delay: delayMs,
+          easing: "linear",
+          fill: "both"
+        });
+      }
+
+      function fade(el, delay, duration, y) {
+        return el.animate(
+          [
+            { opacity: 0, transform: `translateY(${y}px)` },
+            { opacity: 1, transform: "none" }
+          ],
+          {
+            delay,
+            duration,
+            easing: "cubic-bezier(.2,.75,.25,1)",
+            fill: "both"
+          }
+        );
+      }
+
+      // State
+      let cur = 0;
+      let autoTimer = null;
+      let activeTransition = null;
+      let loaded = false;
+
+      function scheduleAuto(delayMs) {
+        if (prefersReduced || document.hidden) return;
+        clearTimeout(autoTimer);
+        autoTimer = setTimeout(() => {
+          go(1);
+        }, delayMs);
+      }
+
+      // §8 Load sequence
+      function playLoad() {
+        if (loaded) return;
+        loaded = true;
+        clearTimeout(failsafeTimer);
+        root.classList.remove("pre");
+
+        if (prefersReduced) return;
+
+        const uF = fpx();
+        const vh = window.innerHeight;
+        const vw = window.innerWidth;
+
+        const anims = [];
+
+        // Bloom disc
+        anims.push(
+          bloom.animate(
+            [
+              { opacity: 1, transform: "translate(-50%, -50%) scale(1.06)" },
+              { opacity: 0, transform: "translate(-50%, -50%) scale(0.86)" }
+            ],
+            {
+              delay: 0,
+              duration: 260,
+              easing: "cubic-bezier(.3,.6,.3,1)",
+              fill: "both"
+            }
+          )
+        );
+
+        // Logo
+        anims.push(
+          document.querySelector(".logo").animate(
+            [{ opacity: 0 }, { opacity: 1 }],
+            { delay: 167, duration: 300, easing: "ease-out", fill: "both" }
+          )
+        );
+
+        // Nav links
+        document.querySelectorAll(".links a").forEach((a, i) => {
+          anims.push(fade(a, 233 + 67 * i, 350, 6));
+        });
+
+        // "BERRY"
+        const w1Rect = w1.getBoundingClientRect();
+        const w1Start = -(w1Rect.right + 4);
+        const wDecay = decay(5.5, 1.0);
+        anims.push(
+          sample(w1, 1000, 233, (t, T) => {
+            const d = t >= T ? 0 : wDecay(t);
+            return { transform: `translateX(${(w1Start * d).toFixed(2)}px)` };
+          })
+        );
+
+        // "BOWL"
+        const w2Rect = w2.getBoundingClientRect();
+        const w2Start = (vw - w2Rect.left) + 4;
+        anims.push(
+          sample(w2, 1000, 300, (t, T) => {
+            const d = t >= T ? 0 : wDecay(t);
+            return { transform: `translateX(${(w2Start * d).toFixed(2)}px)` };
+          })
+        );
+
+        // Small bowl
+        const s0 = bowls[0].small;
+        const sRect = s0.getBoundingClientRect();
+        const sy0 = (vh - sRect.top) + 10;
+        const sL = 160 * uF;
+        const slow = decay(4.6, 0.9);
+        anims.push(
+          sample(s0, 900, 400, (t, T) => {
+            const s = t >= T ? 0 : slow(t);
+            const y = t >= T ? 0 : (sy0 - sL) * Math.exp(-14 * t) + sL * s;
+            const x = 53 * uF * s;
+            const r = -8 + 6 * s;
+            return {
+              opacity: 1,
+              transform: `translate(${x.toFixed(2)}px, ${y.toFixed(2)}px) rotate(${r.toFixed(2)}deg)`
+            };
+          })
+        );
+
+        // Big bowl
+        const b0 = bowls[0].big;
+        const bRect = b0.getBoundingClientRect();
+        const by0 = (vh - bRect.top) + 10;
+        const bL = 60 * uF;
+        anims.push(
+          sample(b0, 900, 430, (t, T) => {
+            const s = t >= T ? 0 : slow(t);
+            const y = t >= T ? 0 : (by0 - bL) * Math.exp(-14 * t) + bL * s;
+            const x = -25 * uF * s;
+            const r = -12 - 8 * s;
+            return {
+              opacity: 1,
+              transform: `translate(${x.toFixed(2)}px, ${y.toFixed(2)}px) rotate(${r.toFixed(2)}deg)`
+            };
+          })
+        );
+
+        // Paragraph
+        anims.push(fade(document.querySelector(".para"), 567, 420, 8));
+
+        // Icons
+        document.querySelectorAll(".icons .ic").forEach((ic, i) => {
+          anims.push(fade(ic, 700 + 67 * i, 320, 6));
+        });
+
+        // Info & Buy row
+        anims.push(fade(document.querySelector(".back"), 733, 420, 14));
+        anims.push(fade(document.querySelector(".name"), 733, 420, 14));
+        anims.push(fade(document.querySelector(".spec"), 867, 420, 14));
+        anims.push(fade(document.querySelector(".price"), 933, 420, 14));
+        anims.push(fade(document.querySelector(".pills"), 967, 420, 14));
+        anims.push(fade(document.querySelector(".step"), 1033, 420, 14));
+        anims.push(fade(document.querySelector(".cta"), 1100, 420, 14));
+
+        Promise.all(anims.map((a) => a.finished)).then(() => {
+          anims.forEach((a) => a.cancel());
+          scheduleAuto(2000);
+        }).catch(() => {});
+      }
+
+      // §9 Slide change
+      function settleActiveTransition() {
+        if (!activeTransition) return;
+        const tr = activeTransition;
+        activeTransition = null;
+        clearTimeout(tr.colorTimer);
+        tr.anims.forEach((a) => a.cancel());
+        if (tr.bgAnim) tr.bgAnim.cancel();
+
+        root.style.setProperty("--c", SLIDES[cur].color);
+        root.style.setProperty("--accent", SLIDES[cur].accent);
+        bgA.style.setProperty("--bc", SLIDES[cur].color);
+
+        bowls.forEach((pair, idx) => {
+          pair.small.classList.toggle("on", idx === cur);
+          pair.big.classList.toggle("on", idx === cur);
+        });
+      }
+
+      function go(dir) {
+        clearTimeout(autoTimer);
+        if (activeTransition) {
+          settleActiveTransition();
+        }
+
+        const prev = cur;
+        cur = (cur + dir + SLIDES.length) % SLIDES.length;
+
+        const oldSmall = bowls[prev].small;
+        const oldBig = bowls[prev].big;
+        const newSmall = bowls[cur].small;
+        const newBig = bowls[cur].big;
+
+        if (prefersReduced) {
+          oldSmall.classList.remove("on");
+          oldBig.classList.remove("on");
+          newSmall.classList.add("on");
+          newBig.classList.add("on");
+          root.style.setProperty("--c", SLIDES[cur].color);
+          root.style.setProperty("--accent", SLIDES[cur].accent);
+          bgA.style.setProperty("--bc", SLIDES[cur].color);
+          return;
+        }
+
+        const vh = window.innerHeight;
+        const uF = fpx();
+        const anims = [];
+
+        // Measure old bowls at rest
+        const oldSmallRect = oldSmall.getBoundingClientRect();
+        const oldBigRect = oldBig.getBoundingClientRect();
+
+        const outSmall = dir === 1
+          ? -(oldSmallRect.bottom + 40)
+          : (vh - oldSmallRect.top) + 40;
+        const outBig = dir === 1
+          ? -(oldBigRect.bottom + 40)
+          : (vh - oldBigRect.top) + 40;
+
+        // 1. Old pair leaves (280ms; big delayed 15ms)
+        anims.push(
+          sample(oldSmall, 280, 0, (t, T) => {
+            const p = t / T;
+            const q = Math.pow(p, 1.5);
+            return {
+              transform: `translate(${(-50 * q).toFixed(2)}px, ${(outSmall * q).toFixed(2)}px) rotate(${(-8 - 8 * p).toFixed(2)}deg)`
+            };
+          })
+        );
+
+        anims.push(
+          sample(oldBig, 280, 15, (t, T) => {
+            const p = t / T;
+            const q = Math.pow(p, 1.5);
+            return {
+              transform: `translate(${(15 * q).toFixed(2)}px, ${(outBig * q).toFixed(2)}px) rotate(${(-12 + 10 * p).toFixed(2)}deg)`
+            };
+          })
+        );
+
+        // 2. New pair arrives (750ms; delays 120ms small, 150ms big)
+        newSmall.classList.add("on");
+        newBig.classList.add("on");
+
+        const newSmallRect = newSmall.getBoundingClientRect();
+        const newBigRect = newBig.getBoundingClientRect();
+
+        const startSmallY = dir === 1
+          ? (vh - newSmallRect.top) + 20
+          : -(newSmallRect.bottom + 20);
+        const startBigY = dir === 1
+          ? (vh - newBigRect.top) + 20
+          : -(newBigRect.bottom + 20);
+
+        const eArrive = decay(7.5, 0.75);
+
+        anims.push(
+          sample(newSmall, 750, 120, (t, T) => {
+            const e = t >= T ? 0 : eArrive(t);
+            const x = 53 * uF * e;
+            const y = startSmallY * e;
+            const r = -8 + 6 * e;
+            return {
+              transform: `translate(${x.toFixed(2)}px, ${y.toFixed(2)}px) rotate(${r.toFixed(2)}deg)`
+            };
+          })
+        );
+
+        anims.push(
+          sample(newBig, 750, 150, (t, T) => {
+            const e = t >= T ? 0 : eArrive(t);
+            const x = -25 * uF * e;
+            const y = startBigY * e;
+            const r = -12 - 8 * e;
+            return {
+              transform: `translate(${x.toFixed(2)}px, ${y.toFixed(2)}px) rotate(${r.toFixed(2)}deg)`
+            };
+          })
+        );
+
+        // 3. Background crossfade
+        bgB.style.setProperty("--bc", SLIDES[cur].color);
+        const bgAnim = bgB.animate(
+          [{ opacity: 0 }, { opacity: 1 }],
+          { delay: 470, duration: 230, easing: "ease-in-out", fill: "both" }
+        );
+
+        const colorTimer = setTimeout(() => {
+          root.style.setProperty("--c", SLIDES[cur].color);
+          root.style.setProperty("--accent", SLIDES[cur].accent);
+        }, 470);
+
+        const tr = { anims, bgAnim, colorTimer };
+        activeTransition = tr;
+
+        Promise.all([...anims.map((a) => a.finished), bgAnim.finished]).then(() => {
+          if (activeTransition !== tr) return;
+          settleActiveTransition();
+          scheduleAuto(2000);
+        }).catch(() => {});
+      }
+
+      // §10 Interactions
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) {
+          clearTimeout(autoTimer);
+        } else if (loaded) {
+          scheduleAuto(2000);
+        }
+      });
+
+      // Drag / swipe
+      let ptrDown = false;
+      let startX = 0;
+      let startY = 0;
+      let activePtrId = null;
+
+      hero.addEventListener("pointerdown", (e) => {
+        if (e.target.closest("a, button")) return;
+        ptrDown = true;
+        activePtrId = e.pointerId;
+        startX = e.clientX;
+        startY = e.clientY;
+        clearTimeout(autoTimer);
+      });
+
+      const onPtrEnd = (e) => {
+        if (!ptrDown || e.pointerId !== activePtrId) return;
+        ptrDown = false;
+        const dx = e.clientX - startX;
+        const dy = e.clientY - startY;
+        if (Math.hypot(dx, dy) > 40) {
+          const dir = Math.abs(dx) > Math.abs(dy)
+            ? (dx < 0 ? 1 : -1)
+            : (dy < 0 ? 1 : -1);
+          go(dir);
+        } else {
+          scheduleAuto(2000);
+        }
+      };
+
+      hero.addEventListener("pointerup", onPtrEnd);
+      hero.addEventListener("pointercancel", onPtrEnd);
+
+      // Mouse wheel on desktop
+      let lastWheelEvent = -Infinity;
+      let lastWheelStep = -Infinity;
+
+      window.addEventListener("wheel", (e) => {
+        if (isStacked()) return;
+        e.preventDefault();
+        const ax = Math.abs(e.deltaX);
+        const ay = Math.abs(e.deltaY);
+        if (Math.max(ax, ay) < 6) return;
+
+        const now = performance.now();
+        if (now - lastWheelEvent > 380 || now - lastWheelStep > 520) {
+          lastWheelStep = now;
+          const dir = (ay >= ax ? e.deltaY : e.deltaX) > 0 ? 1 : -1;
+          go(dir);
+        }
+        lastWheelEvent = now;
+      }, { passive: false });
+
+      // Quantity stepper (1..9, starts at 2)
+      let qty = 2;
+      const qtyEl = document.getElementById("qty");
+      document.getElementById("minus").addEventListener("click", () => {
+        if (qty > 1) {
+          qty--;
+          qtyEl.textContent = String(qty);
+        }
+      });
+      document.getElementById("plus").addEventListener("click", () => {
+        if (qty < 9) {
+          qty++;
+          qtyEl.textContent = String(qty);
+        }
+      });
+
+      // Asset + font load gate with 2.5s & 5s failsafes
+      const failsafeTimer = setTimeout(playLoad, 5000);
+      const gateTimer = setTimeout(playLoad, 2500);
+
+      const sheetPromise = new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => (img.decode ? img.decode().then(resolve, resolve) : resolve());
+        img.onerror = resolve;
+        img.src = SHEET_URL;
+      });
+
+      Promise.all([document.fonts.ready, sheetPromise]).then(() => {
+        clearTimeout(gateTimer);
+        playLoad();
+      });
+    })();
+  </script>
+</body>
+</html>

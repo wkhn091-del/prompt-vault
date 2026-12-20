@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Blendy — Real fruit smoothies</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--u:min(100vw/1440,100vh/900);--n:clamp(.5px,min(100vw/1440,100vh/900),1.3px)}html,body{height:100%;overflow:hidden;background:#C2B0DC;font-family:Poppins,system-ui,sans-serif;color:#fff;-webkit-font-smoothing:antialiased;user-select:none;touch-action:pan-y}
+.stage{position:fixed;inset:0;overflow:hidden}
+.stage>.slide{position:absolute;inset:0;overflow:hidden}
+.frame{position:absolute;left:50%;top:50%;width:1440px;height:900px;margin:-450px 0 0 -720px;transform:scale(var(--u));transform-origin:center center}
+.layer{position:absolute;inset:0;will-change:transform}
+.word{display:grid;place-items:center;pointer-events:none}
+.word-el{font-weight:700;line-height:1;white-space:nowrap;letter-spacing:.005em;font-size:445px;position:absolute;left:50%;transform:translateX(-50%);top:181px}
+.shadow i{position:absolute;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(60,40,80,.22),transparent);filter:blur(4px)}
+.bot{position:absolute}
+.piece{position:absolute}
+.layer.corner .bob{filter:blur(9px)}
+.bob{transform-origin:center;animation:bob ease-in-out infinite alternate}
+@keyframes bob{from{transform:translateY(-7px) rotate(calc(var(--r,0deg) - 3deg))}to{transform:translateY(7px) rotate(calc(var(--r,0deg) + 3deg))}}
+.ui{position:fixed;inset:0;z-index:10;pointer-events:none}
+.ui a,.ui button{pointer-events:auto;background:none;border:0;color:#fff;font:inherit;cursor:pointer;text-shadow:0 1px 6px rgba(90,70,40,.18)}
+.header{position:absolute;left:calc(50*var(--u));right:calc(50*var(--u));top:calc(26*var(--u));height:calc(50*var(--u));display:flex;align-items:center}
+.logo{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:calc(51*var(--u));letter-spacing:-.02em;line-height:1;text-decoration:none}
+.tabs{position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:calc(88*var(--u))}
+.tabs button{font-weight:500;font-size:calc(21*var(--u));padding:calc(6*var(--u)) 0;position:relative}
+.underline{position:absolute;height:calc(2*var(--u));border-radius:2px;background:#fff;bottom:calc(-2*var(--u));left:0;width:40px;transition:transform .6s cubic-bezier(.65,0,.35,1),width .6s cubic-bezier(.65,0,.35,1)}
+.account{margin-left:auto;display:flex;align-items:center;gap:calc(22*var(--u));font-weight:500;font-size:calc(21*var(--u));flex:none}
+.account a{text-decoration:none;color:#fff}
+.account span{opacity:.9}
+.shop{position:absolute;left:50%;bottom:calc(36*var(--u));transform:translateX(-50%);font-weight:600;font-size:calc(21*var(--u));letter-spacing:.2em;padding:calc(10*var(--u)) calc(16*var(--u));text-decoration:none}
+.arrow{position:absolute;bottom:calc(30*var(--u));width:calc(52*var(--u));height:calc(52*var(--u));display:grid;place-items:center}
+.arrow.prev{left:calc(36*var(--u))}.arrow.next{right:calc(36*var(--u))}
+.arrow svg{width:calc(28*var(--u));height:calc(28*var(--u));stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (prefers-reduced-motion:reduce){.bob{animation:none!important}}
+@media (max-width:820px),(orientation:portrait){
+  .header{left:18px;right:18px;top:14px;height:40px}
+  .logo{font-size:36px}
+  .tabs{gap:28px}
+  .tabs button{font-size:14px}
+  .account{font-size:14px;gap:12px}
+  .shop{font-size:15px;bottom:22px;letter-spacing:.16em}
+  .arrow{bottom:16px;width:44px;height:44px}
+  .arrow.prev{left:14px}.arrow.next{right:14px}
+}
+</style>
+</head><body>
+<div class="stage" id="stage"><section class="slide" data-i="0" style="background:#C2B0DC;">
+  <div class="frame">
+    <div class="layer word"><div class="word-el" data-word="Berry">Berry</div></div>
+    <div class="layer shadow">
+      <i style="left:345px;top:650px;width:170px;height:24px"></i>
+      <i style="left:720px;top:708px;width:320px;height:30px"></i>
+      <i style="left:1318px;top:638px;width:160px;height:22px"></i>
+      <i style="left:1045px;top:760px;width:150px;height:22px"></i>
+    </div>
+    <div class="layer bottle"><div class="bot" style="left:518px;top:138px;width:372px;height:570.4414715719064px;background-image:url('https://images.higgs.ai/?default=1&output=webp&w=2048&q=85&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261117_053958_8803e421-29b1-4c24-8efd-54cae3f479b4.png');background-repeat:no-repeat;background-size:1274.0066889632108px 1274.0066889632108px;background-position:-144.94314381270902px -37.324414715719065px"></div></div>
+    <div class="layer fruit"><div class="piece" style="left:383px;top:178px;transform:none"><div class="bob" data-rot="0" style="width:104px;height:102.7426597582038px;background-image:url('https://images.higgs.ai/?default=1&output=webp&w=2048&q=85&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261117_053958_8803e421-29b1-4c24-8efd-54cae3f479b4.png');background-repeat:no-repeat;background-size:367.8618307426598px 367.8618307426598px;background-position:-47.5993091537133px -220.93264248704665px;animation-duration:3.20s;animation-delay:-0.00s"></div></div><div class="piece" style="left:960px;top:232px;transform:none"><div class="bob" data-rot="0" style="width:118px;height:120.82747603833866px;background-image:url('https://images.higgs.ai/?default=1&output=webp&w=2048&q=85&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261117_053958_8803e421-29b1-4c24-8efd-54cae3f479b4.png');background-repeat:no-repeat;background-size:386.0447284345048px 386.0447284345048px;background-position:-224.69009584664536px -224.69009584664536px;animation-duration:3.55s;animation-delay:-0.70s"></div></div><div class="piece" style="left:295px;top:478px;transform:none"><div class="bob" data-rot="-8" style="width:129px;height:129.90685413005272px;background-image:url('https://images.higgs.ai/?default=1&output=webp&w=2048&q=85&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261117_053958_8803e421-29b1-4c24-8efd-54cae3f479b4.png');background-repeat:no-repeat;background-size:464.30931458699473px 464.30931458699473px;background-position:-274.09666080843584px -61.666080843585235px;animation-duration:3.90s;animation-delay:-1.40s"></div></div><div class="piece" style="left:1247px;top:455px;transform:none"><div class="bob" data-rot="15" style="width:123px;height:123.86467486818981px;background-image:url('https://images.higgs.ai/?default=1&output=webp&w=2048&q=85&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261117_053958_8803e421-29b1-4c24-8efd-54cae3f479b4.png');background-repeat:no-repeat;background-size:442.713532513181px 442.713532513181px;background-position:-261.3479789103691px -58.797891036906854px;animation-duration:4.25s;animation-delay:-2.10s"></div></div><div class="piece" style="left:968px;top:590px;transform:none"><div class="bob" data-rot="30" style="width:110px;height:108.67012089810017px;background-image:url('https://images.higgs.ai/?default=1&output=webp&w=2048&q=85&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261117_053958_8803e421-29b1-4c24-8efd-54cae3f479b4.png');background-repeat:no-repeat;background-size:389.0846286701209px 389.0846286701209px;background-position:-50.3454231433506px -233.67875647668393px;animation-duration:4.60s;animation-delay:-2.80s"></div></div></div>
+    <div class="layer corner"><div class="piece" style="left:-15px;top:590px;transform:none"><div class="bob" data-rot="0" style="width:255px;height:256.792618629174px;background-image:url('https://images.higgs.ai/?default=1&output=webp&w=2048&q=85&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261117_053958_8803e421-29b1-4c24-8efd-54cae3f479b4.png');background-repeat:no-repeat;background-size:917.8207381370826px 917.8207381370826px;background-position:-541.8189806678383px -121.89806678383128px;animation-duration:3.20s;animation-delay:-3.50s"></div></div><div class="piece" style="left:1282px;top:40px;transform:none"><div class="bob" data-rot="0" style="width:200px;height:204.7923322683706px;background-image:url('https://images.higgs.ai/?default=1&output=webp&w=2048&q=85&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261117_053958_8803e421-29b1-4c24-8efd-54cae3f479b4.png');background-repeat:no-repeat;background-size:654.3130990415335px 654.3130990415335px;background-position:-380.83067092651754px -380.83067092651754px;animation-duration:3.55s;animation-delay:-4.20s"></div></div></div>
+  </div>
+</section><section class="slide" data-i="1" style="background:#B4D58A;visibility:hidden">
+  <div class="frame">
+    <div class="layer word"><div class="word-el" data-word="Kiwi">Kiwi</div></div>
+    <div class="layer shadow">
+      <i style="left:345px;top:650px;width:170px;height:24px"></i>
+      <i style="left:720px;top:708px;width:320px;height:30px"></i>
+      <i style="left:1318px;top:638px;width:160px;height:22px"></i>
+      <i style="left:1045px;top:760px;width:150px;height:22px"></i>
+    </div>
+    <div class="layer bottle"><div class="bot" style="left:504px;top:135px;width:403px;height:577.4131147540984px;background-image:url('https://images.higgs.ai/?default=1&output=webp&w=2048&q=85&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261117_053958_b5695e60-72da-4b5b-bfb7-a091d528af75.png');background-repeat:no-repeat;background-size:1353.0229508196721px 1353.0229508196721px;background-position:-143.3622950819672px -59.459016393442624px"></div></div>
+    <div class="layer fruit"><div class="piece" style="left:376px;top:170px;transform:scaleX(-1)"><div class="bob" data-rot="-150" style="width:144px;height:121.4345718901454px;background-image:url('https://images.higgs.ai/?default=1&output=webp&w=2048&q=85&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261117_053958_b5695e60-72da-4b5b-bfb7-a091d528af75.png');background-repeat:no-repeat;background-size:476.4329563812601px 476.4329563812601px;background-position:-58.15831987075929px -278.46203554119546px;animation-duration:3.20s;animation-delay:-0.00s"></div></div><div class="piece" style="left:960px;top:228px;transform:none"><div class="bob" data-rot="0" style="width:152px;height:156.08214849921012px;background-image:url('https://images.higgs.ai/?default=1&output=webp&w=2048&q=85&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261117_053958_b5695e60-72da-4b5b-bfb7-a091d528af75.png');background-repeat:no-repeat;background-size:491.7788309636651px 491.7788309636651px;background-position:-288.1516587677725px -284.7898894154818px;animation-duration:3.55s;animation-delay:-0.70s"></div></div><div class="piece" style="left:303px;top:460px;transform:none"><div class="bob" data-rot="0" style="width:168px;height:163.11470113085622px;background-image:url('https://images.higgs.ai/?default=1&output=webp&w=2048&q=85&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261117_053958_b5695e60-72da-4b5b-bfb7-a091d528af75.png');background-repeat:no-repeat;background-size:555.8384491114701px 555.8384491114701px;background-position:-326.7722132471729px -69.75121163166398px;animation-duration:3.90s;animation-delay:-1.40s"></div></div><div class="piece" style="left:1187px;top:462px;transform:none"><div class="bob" data-rot="-25" style="width:148px;height:124.80775444264944px;background-image:url('https://images.higgs.ai/?default=1&output=webp&w=2048&q=85&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261117_053958_b5695e60-72da-4b5b-bfb7-a091d528af75.png');background-repeat:no-repeat;background-size:489.66720516962846px 489.66720516962846px;background-position:-59.77382875605816px -286.1970920840065px;animation-duration:4.25s;animation-delay:-2.10s"></div></div><div class="piece" style="left:946px;top:606px;transform:scaleX(-1)"><div class="bob" data-rot="10" style="width:150px;height:126.49434571890146px;background-image:url('https://images.higgs.ai/?default=1&output=webp&w=2048&q=85&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261117_053958_b5695e60-72da-4b5b-bfb7-a091d528af75.png');background-repeat:no-repeat;background-size:496.2843295638126px 496.2843295638126px;background-position:-60.58158319870759px -290.06462035541193px;animation-duration:4.60s;animation-delay:-2.80s"></div></div></div>
+    <div class="layer corner"><div class="piece" style="left:-10px;top:575px;transform:none"><div class="bob" data-rot="0" style="width:260px;height:252.4394184168013px;background-image:url('https://images.higgs.ai/?default=1&output=webp&w=2048&q=85&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261117_053958_b5695e60-72da-4b5b-bfb7-a091d528af75.png');background-repeat:no-repeat;background-size:860.2261712439418px 860.2261712439418px;background-position:-505.718901453958px -107.94830371567043px;animation-duration:3.20s;animation-delay:-3.50s"></div></div><div class="piece" style="left:1285px;top:30px;transform:none"><div class="bob" data-rot="0" style="width:200px;height:205.37124802527646px;background-image:url('https://images.higgs.ai/?default=1&output=webp&w=2048&q=85&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261117_053958_b5695e60-72da-4b5b-bfb7-a091d528af75.png');background-repeat:no-repeat;background-size:647.0774091627172px 647.0774091627172px;background-position:-379.1469194312796px -374.72353870458136px;animation-duration:3.55s;animation-delay:-4.20s"></div></div></div>
+  </div>
+</section><section class="slide" data-i="2" style="background:#F3DA8A;visibility:hidden">
+  <div class="frame">
+    <div class="layer word"><div class="word-el" data-word="Banana">Banana</div></div>
+    <div class="layer shadow">
+      <i style="left:345px;top:650px;width:170px;height:24px"></i>
+      <i style="left:720px;top:708px;width:320px;height:30px"></i>
+      <i style="left:1318px;top:638px;width:160px;height:22px"></i>
+      <i style="left:1045px;top:760px;width:150px;height:22px"></i>
+    </div>
+    <div class="layer bottle"><div class="bot" style="left:512px;top:135px;width:383px;height:577.4766839378237px;background-image:url('https://images.higgs.ai/?default=1&output=webp&w=2048&q=85&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261117_053958_6cf14029-4bce-4c9a-b9fc-1c5b185082e3.png');background-repeat:no-repeat;background-size:1354.7219343696026px 1354.7219343696026px;background-position:-128.32815198618306px -50.272884283246974px"></div></div>
+    <div class="layer fruit"><div class="piece" style="left:387px;top:147px;transform:none"><div class="bob" data-rot="0" style="width:123px;height:123.20637583892618px;background-image:url('https://images.higgs.ai/?default=1&output=webp&w=2048&q=85&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261117_053958_6cf14029-4bce-4c9a-b9fc-1c5b185082e3.png');background-repeat:no-repeat;background-size:422.6577181208054px 422.6577181208054px;background-position:-248.68288590604027px -47.053691275167786px;animation-duration:3.20s;animation-delay:-0.00s"></div></div><div class="piece" style="left:970px;top:223px;transform:scaleX(-1)"><div class="bob" data-rot="-10" style="width:136px;height:141.23076923076923px;background-image:url('https://images.higgs.ai/?default=1&output=webp&w=2048&q=85&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261117_053958_6cf14029-4bce-4c9a-b9fc-1c5b185082e3.png');background-repeat:no-repeat;background-size:446.35897435897436px 446.35897435897436px;background-position:-50.12820512820513px -257.3974358974359px;animation-duration:3.55s;animation-delay:-0.70s"></div></div><div class="piece" style="left:298px;top:483px;transform:none"><div class="bob" data-rot="15" style="width:132px;height:134.656346749226px;background-image:url('https://images.higgs.ai/?default=1&output=webp&w=2048&q=85&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261117_053958_6cf14029-4bce-4c9a-b9fc-1c5b185082e3.png');background-repeat:no-repeat;background-size:418.4767801857585px 418.4767801857585px;background-position:-243.77089783281733px -241.5232198142415px;animation-duration:3.90s;animation-delay:-1.40s"></div></div><div class="piece" style="left:1245px;top:462px;transform:none"><div class="bob" data-rot="20" style="width:150px;height:155.76923076923077px;background-image:url('https://images.higgs.ai/?default=1&output=webp&w=2048&q=85&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261117_053958_6cf14029-4bce-4c9a-b9fc-1c5b185082e3.png');background-repeat:no-repeat;background-size:492.3076923076923px 492.3076923076923px;background-position:-55.28846153846154px -283.8942307692308px;animation-duration:4.25s;animation-delay:-2.10s"></div></div><div class="piece" style="left:950px;top:582px;transform:none"><div class="bob" data-rot="-12" style="width:130px;height:132.61609907120743px;background-image:url('https://images.higgs.ai/?default=1&output=webp&w=2048&q=85&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261117_053958_6cf14029-4bce-4c9a-b9fc-1c5b185082e3.png');background-repeat:no-repeat;background-size:412.1362229102167px 412.1362229102167px;background-position:-240.07739938080493px -237.86377708978327px;animation-duration:4.60s;animation-delay:-2.80s"></div></div></div>
+    <div class="layer corner"><div class="piece" style="left:0px;top:585px;transform:none"><div class="bob" data-rot="0" style="width:235px;height:239.72910216718265px;background-image:url('https://images.higgs.ai/?default=1&output=webp&w=2048&q=85&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261117_053958_6cf14029-4bce-4c9a-b9fc-1c5b185082e3.png');background-repeat:no-repeat;background-size:745.015479876161px 745.015479876161px;background-position:-433.9860681114551px -429.984520123839px;animation-duration:3.20s;animation-delay:-3.50s"></div></div><div class="piece" style="left:1280px;top:30px;transform:none"><div class="bob" data-rot="0" style="width:190px;height:190.31879194630872px;background-image:url('https://images.higgs.ai/?default=1&output=webp&w=2048&q=85&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261117_053958_6cf14029-4bce-4c9a-b9fc-1c5b185082e3.png');background-repeat:no-repeat;background-size:652.8859060402684px 652.8859060402684px;background-position:-384.1442953020134px -72.68456375838926px;animation-duration:3.55s;animation-delay:-4.20s"></div></div></div>
+  </div>
+</section><section class="slide" data-i="3" style="background:#F2AFC0;visibility:hidden">
+  <div class="frame">
+    <div class="layer word"><div class="word-el" data-word="Strawberry">Strawberry</div></div>
+    <div class="layer shadow">
+      <i style="left:345px;top:650px;width:170px;height:24px"></i>
+      <i style="left:720px;top:708px;width:320px;height:30px"></i>
+      <i style="left:1318px;top:638px;width:160px;height:22px"></i>
+      <i style="left:1045px;top:760px;width:150px;height:22px"></i>
+    </div>
+    <div class="layer bottle"><div class="bot" style="left:512px;top:135px;width:386px;height:576.4006734006734px;background-image:url('https://images.higgs.ai/?default=1&output=webp&w=2048&q=85&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261117_055135_cbfb5a8d-c52b-4358-a6ee-d941c6c42285.png');background-repeat:no-repeat;background-size:1330.855218855219px 1330.855218855219px;background-position:-146.86195286195286px -57.18518518518519px"></div></div>
+    <div class="layer fruit"><div class="piece" style="left:372px;top:142px;transform:none"><div class="bob" data-rot="0" style="width:128px;height:148.9910873440285px;background-image:url('https://images.higgs.ai/?default=1&output=webp&w=2048&q=85&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261117_055135_cbfb5a8d-c52b-4358-a6ee-d941c6c42285.png');background-repeat:no-repeat;background-size:467.27985739750443px 467.27985739750443px;background-position:-271.5151515151515px -49.283422459893046px;animation-duration:3.20s;animation-delay:-0.00s"></div></div><div class="piece" style="left:955px;top:225px;transform:none"><div class="bob" data-rot="20" style="width:117px;height:128.23509933774835px;background-image:url('https://images.higgs.ai/?default=1&output=webp&w=2048&q=85&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261117_055135_cbfb5a8d-c52b-4358-a6ee-d941c6c42285.png');background-repeat:no-repeat;background-size:396.71523178807945px 396.71523178807945px;background-position:-49.783112582781456px -226.25165562913907px;animation-duration:3.55s;animation-delay:-0.70s"></div></div><div class="piece" style="left:290px;top:455px;transform:none"><div class="bob" data-rot="-10" style="width:140px;height:151.96202531645568px;background-image:url('https://images.higgs.ai/?default=1&output=webp&w=2048&q=85&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261117_055135_cbfb5a8d-c52b-4358-a6ee-d941c6c42285.png');background-repeat:no-repeat;background-size:453.67088607594934px 453.67088607594934px;background-position:-274.6835443037975px -258.9556962025316px;animation-duration:3.90s;animation-delay:-1.40s"></div></div><div class="piece" style="left:1250px;top:432px;transform:none"><div class="bob" data-rot="15" style="width:135px;height:146.53481012658227px;background-image:url('https://images.higgs.ai/?default=1&output=webp&w=2048&q=85&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261117_055135_cbfb5a8d-c52b-4358-a6ee-d941c6c42285.png');background-repeat:no-repeat;background-size:437.46835443037975px 437.46835443037975px;background-position:-264.873417721519px -249.70727848101265px;animation-duration:4.25s;animation-delay:-2.10s"></div></div><div class="piece" style="left:962px;top:558px;transform:none"><div class="bob" data-rot="-15" style="width:146px;height:160.01986754966887px;background-image:url('https://images.higgs.ai/?default=1&output=webp&w=2048&q=85&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261117_055135_cbfb5a8d-c52b-4358-a6ee-d941c6c42285.png');background-repeat:no-repeat;background-size:495.04635761589407px 495.04635761589407px;background-position:-62.122516556291394px -282.33112582781456px;animation-duration:4.60s;animation-delay:-2.80s"></div></div></div>
+    <div class="layer corner"><div class="piece" style="left:-10px;top:555px;transform:none"><div class="bob" data-rot="0" style="width:245px;height:285.1782531194296px;background-image:url('https://images.higgs.ai/?default=1&output=webp&w=2048&q=85&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261117_055135_cbfb5a8d-c52b-4358-a6ee-d941c6c42285.png');background-repeat:no-repeat;background-size:894.4028520499108px 894.4028520499108px;background-position:-519.6969696969696px -94.33155080213903px;animation-duration:3.20s;animation-delay:-3.50s"></div></div><div class="piece" style="left:1285px;top:35px;transform:none"><div class="bob" data-rot="20" style="width:200px;height:232.79857397504458px;background-image:url('https://images.higgs.ai/?default=1&output=webp&w=2048&q=85&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261117_055135_cbfb5a8d-c52b-4358-a6ee-d941c6c42285.png');background-repeat:no-repeat;background-size:730.1247771836007px 730.1247771836007px;background-position:-424.24242424242425px -77.00534759358288px;animation-duration:3.55s;animation-delay:-4.20s"></div></div></div>
+  </div>
+</section>
+</div>
+<div class="ui">
+  <div class="header">
+    <a class="logo" href="#">Blendy</a>
+    <div class="tabs" id="tabs">
+      <button type="button" data-i="0" aria-current="true">Berry</button>
+      <button type="button" data-i="1">Kiwi</button>
+      <button type="button" data-i="2">Banana</button>
+      <button type="button" data-i="3">Strawberry</button>
+      <div class="underline" id="underline"></div>
+    </div>
+    <div class="account"><a href="#">Cart</a><span>|</span><a href="#">Register</a></div>
+  </div>
+  <a class="shop" href="#">SHOP NOW</a>
+  <button class="arrow prev" type="button" aria-label="Previous flavour" id="prev"><svg viewBox="0 0 28 28"><path d="M24 14H4M12 6l-8 8 8 8"/></svg></button>
+  <button class="arrow next" type="button" aria-label="Next flavour" id="next"><svg viewBox="0 0 28 28"><path d="M4 14h20M16 6l8 8-8 8"/></svg></button>
+</div>
+<script>
+(function(){
+  const COVER=[0,0.006,0.012,0.023,0.047,0.07,0.105,0.158,0.246,0.55,0.825,0.9,0.94,0.956,0.975,1];
+  const CT=[0,0.031,0.134,0.206,0.278,0.34,0.412,0.485,0.546,0.583,0.62,0.69,0.79,0.85,0.93,1];
+  const FACTORS={word:0.40,shadow:0.30,bottle:0.15,fruit:0.55,corner:0.75};
+  const slides=[...document.querySelectorAll('.slide')];
+  const tabs=[...document.querySelectorAll('#tabs button')];
+  const underline=document.getElementById('underline');
+  let cur=0, busy=false, lastInteract=0, autoTimer=null;
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  document.querySelectorAll('.bob').forEach(el=>{
+    const r=el.getAttribute('data-rot')||'0';
+    el.style.setProperty('--r', r+'deg');
+  });
+
+  function fitWords(){
+    const canvas=document.createElement('canvas');
+    const ctx=canvas.getContext('2d');
+    slides.forEach(slide=>{
+      const el=slide.querySelector('.word-el');
+      if(!el||!ctx) return;
+      const word=el.dataset.word;
+      ctx.font='700 100px Poppins';
+      const m=ctx.measureText(word);
+      const ink=((m.actualBoundingBoxLeft||0)+(m.actualBoundingBoxRight||m.width));
+      let F=445, ls=0.005;
+      const inkAt445=ink*(445/100);
+      if(inkAt445>1330){
+        ls=-0.035;
+        ctx.font='700 100px Poppins';
+        // approximate with tighter spacing by targeting 1400
+        F=Math.min(445, 1400/(ink/100));
+      }
+      const baseline=403.5+0.698*F/2;
+      el.style.fontSize=F+'px';
+      el.style.letterSpacing=ls+'em';
+      el.style.top=(baseline-0.85*F)+'px';
+    });
+  }
+
+  function moveUnderline(i){
+    const btn=tabs[i];
+    underline.style.width=btn.offsetWidth+'px';
+    underline.style.transform='translateX('+btn.offsetLeft+'px)';
+    tabs.forEach((t,ti)=>t.setAttribute('aria-current', ti===i?'true':'false'));
+  }
+
+  function coverAt(t){
+    if(t<=0) return 0; if(t>=1) return 1;
+    let i=0; while(i<CT.length-1 && CT[i+1]<t) i++;
+    const t0=CT[i], t1=CT[i+1], c0=COVER[i], c1=COVER[i+1];
+    const k=(t-t0)/Math.max(1e-6,t1-t0);
+    const s=k*k*(3-2*k);
+    return c0+(c1-c0)*s;
+  }
+  function easeOutQuad(x){x=Math.max(0,Math.min(1,x));return 1-(1-x)*(1-x)}
+
+  function go(to, dir){
+    if(busy||to===cur) return;
+    if(reduced){
+      slides[cur].style.visibility='hidden';
+      slides[to].style.visibility='visible';
+      slides[to].style.zIndex=2;
+      cur=to; moveUnderline(cur);
+      document.body.style.background=slides[to].style.background||getComputedStyle(slides[to]).backgroundColor;
+      return;
+    }
+    busy=true;
+    const A=slides[cur], B=slides[to];
+    const fw=1440;
+    B.style.visibility='visible'; B.style.zIndex=1; A.style.zIndex=2;
+    const layersA=[...A.querySelectorAll('.layer')];
+    const layersB=[...B.querySelectorAll('.layer')];
+    const t0=performance.now();
+    function finish(){
+      A.style.visibility='hidden'; A.style.clipPath=''; A.style.zIndex='';
+      layersA.forEach(L=>L.style.transform='');
+      layersB.forEach(L=>L.style.transform='');
+      B.style.zIndex=2;
+      cur=to; busy=false; moveUnderline(cur);
+      document.body.style.background=B.style.background||getComputedStyle(B).backgroundColor;
+    }
+    function frame(now){
+      const elapsed=(now-t0)/970;
+      const t=Math.min(1,elapsed);
+      const c=coverAt(t);
+      if(dir>0) A.style.clipPath='inset(0 '+(c*100)+'% 0 0)';
+      else A.style.clipPath='inset(0 0 0 '+(c*100)+'%)';
+      layersA.forEach(L=>{ L.style.transform='translateX('+(-dir*c*0.14*fw)+'px)'; });
+      const k=easeOutQuad((elapsed-0.5)/0.42);
+      layersB.forEach(L=>{
+        const name=[...L.classList].find(n=>FACTORS[n])||'fruit';
+        const f=FACTORS[name]||0.4;
+        L.style.transform='translateX('+(dir*(1-k)*f*fw)+'px)';
+      });
+      if(elapsed<0.92){ requestAnimationFrame(frame); return; }
+      finish();
+    }
+    requestAnimationFrame(frame);
+    moveUnderline(to);
+  }
+
+  function next(){ go((cur+1)%4, +1); }
+  function prev(){ go((cur+3)%4, -1); }
+  function interact(){ lastInteract=Date.now(); }
+
+  tabs.forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      interact();
+      const i=+btn.dataset.i;
+      go(i, i>cur?+1:-1);
+    });
+  });
+  document.getElementById('next').onclick=()=>{interact();next()};
+  document.getElementById('prev').onclick=()=>{interact();prev()};
+  window.addEventListener('keydown',e=>{
+    if(e.key==='ArrowRight'){interact();next()}
+    if(e.key==='ArrowLeft'){interact();prev()}
+  });
+
+  let px=0,py=0;
+  const stage=document.getElementById('stage');
+  stage.addEventListener('pointerdown',e=>{px=e.clientX;py=e.clientY});
+  window.addEventListener('pointerup',e=>{
+    const dx=e.clientX-px, dy=e.clientY-py;
+    if(Math.abs(dx)>45 && Math.abs(dx)>Math.abs(dy)){
+      interact();
+      if(dx<0) next(); else prev();
+    }
+  });
+
+  function tick(){
+    if(document.visibilityState==='visible' && Date.now()-lastInteract>6000 && !busy) next();
+  }
+  autoTimer=setInterval(tick,2600);
+
+  document.fonts.ready.then(()=>{
+    fitWords();
+    moveUnderline(0);
+    if(!reduced){
+      const berry=slides[0];
+      ['word','shadow','bottle','fruit','corner'].forEach((name)=>{
+        const L=berry.querySelector('.layer.'+name);
+        if(!L) return;
+        const f=FACTORS[name]||0.4;
+        L.animate(
+          [{transform:'translateX('+(f*1440)+'px)'},{transform:'translateX(0)'}],
+          {duration:900, easing:'cubic-bezier(0.22, 0.8, 0.3, 1)', fill:'forwards'}
+        );
+      });
+    }
+  });
+})();
+</script>
+</body></html>

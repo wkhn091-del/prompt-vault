@@ -22,6 +22,7 @@ import {
   type McpClientGroup,
   type McpClientId,
 } from "@/lib/mcp-install";
+import { McpBrandIcon } from "./McpBrandIcon";
 import { ModeSwitcher } from "./ModeSwitcher";
 import { SiteHeader } from "./SiteHeader";
 
@@ -184,17 +185,18 @@ function ConnectModal({
                             : "border-white/[0.08] bg-white/[0.03] hover:border-[#38e5ff]/35 hover:bg-[rgba(56,229,255,0.06)]"
                         }`}
                       >
-                        <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-[#38e5ff]/10 text-[#38e5ff]/80">
-                          {action.kind === "copy" ? (
-                            done ? (
-                              <Check className="size-3.5 text-emerald-300" />
-                            ) : (
-                              <Copy className="size-3.5" />
-                            )
-                          ) : (
-                            <Plug className="size-3.5" />
-                          )}
-                        </span>
+                        {done ? (
+                          <span className="flex size-9 shrink-0 items-center justify-center rounded-[11px] border border-emerald-400/35 bg-emerald-400/15 text-emerald-300">
+                            <Check className="size-3.5" />
+                          </span>
+                        ) : (
+                          <McpBrandIcon
+                            id={action.id}
+                            label={action.label}
+                            kind="client"
+                            size={36}
+                          />
+                        )}
                         <span className="min-w-0 flex-1 truncate text-[13px] font-semibold text-white">
                           {done ? "Copied" : action.label}
                         </span>
@@ -361,16 +363,14 @@ export function McpApp() {
 
       <SiteHeader active="mcp" />
 
-      <div className="relative z-50 border-b border-[#38e5ff]/12 bg-black/40 backdrop-blur-xl">
+      <div className="relative z-10 border-b border-[#38e5ff]/12 bg-black/40 backdrop-blur-xl">
         <div className="mx-auto flex max-w-[1400px] items-center gap-3 px-4 py-2.5 sm:px-6 lg:px-8">
-          <p className="hidden items-center gap-2 text-[12px] text-[#38e5ff]/65 sm:flex">
+          <ModeSwitcher active="stats" />
+          <p className="ms-auto hidden items-center gap-2 text-[12px] text-[#38e5ff]/65 sm:flex">
             <span className="dash-live-dot size-1.5 rounded-full bg-[#38e5ff]" />
             <Radio className="size-3.5" />
             {AI_CLIENTS.length} AI · {MCP_TOOLS.length} MCP
           </p>
-          <div className="ml-auto">
-            <ModeSwitcher active="stats" />
-          </div>
         </div>
       </div>
 
@@ -421,22 +421,23 @@ export function McpApp() {
               or copies config.
             </p>
           </div>
-          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+          <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
             {AI_CLIENTS.map((client) => (
               <button
                 key={client.id}
                 type="button"
                 onClick={() => openAiClient(client.id)}
-                className="group flex min-h-[44px] min-w-0 items-center gap-2.5 rounded-xl border border-white/[0.09] bg-[#0a1218] px-3 py-2.5 text-left transition hover:border-[#38e5ff]/40 hover:bg-[rgba(56,229,255,0.06)]"
+                className="group flex min-h-[88px] min-w-0 flex-col items-center justify-center gap-2.5 rounded-[18px] border border-white/[0.09] bg-[#0a1218] px-3 py-3.5 text-center transition hover:border-[#38e5ff]/40 hover:bg-[rgba(56,229,255,0.06)]"
               >
-                <span
-                  className={`size-2 shrink-0 rounded-full bg-gradient-to-br ${client.tone}`}
-                  aria-hidden
+                <McpBrandIcon
+                  id={client.id}
+                  label={client.label}
+                  kind="client"
+                  size={48}
                 />
-                <span className="min-w-0 flex-1 truncate text-[13px] font-semibold text-white">
+                <span className="w-full truncate text-[12px] font-semibold tracking-tight text-white sm:text-[13px]">
                   {client.label}
                 </span>
-                <Plug className="size-3 shrink-0 text-[#38e5ff]/40" />
               </button>
             ))}
           </div>
@@ -463,14 +464,20 @@ export function McpApp() {
               return (
                 <article
                   key={tool.id}
-                  className={`dashboard-card group relative flex min-w-0 flex-wrap items-center gap-2 overflow-hidden rounded-[16px] border bg-gradient-to-b from-[#0a1218] to-[#070b0e] px-3 py-3 sm:gap-3 sm:px-3.5 ${
+                  className={`dashboard-card group relative flex min-w-0 flex-wrap items-center gap-2.5 overflow-hidden rounded-[16px] border bg-gradient-to-b from-[#0a1218] to-[#070b0e] px-3 py-3 sm:gap-3 sm:px-3.5 ${
                     connected
                       ? "border-emerald-400/30"
                       : "border-white/[0.09]"
                   }`}
                   style={{ animationDelay: `${Math.min(index, 12) * 30}ms` }}
                 >
-                  <div className="min-w-0 flex-1 basis-[55%]">
+                  <McpBrandIcon
+                    id={tool.id}
+                    label={tool.name}
+                    kind="tool"
+                    size={42}
+                  />
+                  <div className="min-w-0 flex-1 basis-[45%]">
                     <div className="flex flex-wrap items-center gap-1.5">
                       <span className="inline-flex rounded-full border border-[#38e5ff]/25 bg-[#38e5ff]/10 px-2 py-0.5 text-[9px] font-semibold uppercase tracking-[0.14em] text-[#7af0ff]">
                         {tool.tag}

@@ -1,0 +1,5 @@
+Contact: mailto:security@prompt-vault.local
+Expires: 2027-12-01T00:00:00.000Z
+Preferred-Languages: he, en
+Canonical: https://prompt-vault-tan.vercel.app/.well-known/security.txt
+Policy: https://prompt-vault-tan.vercel.app/robots.txt

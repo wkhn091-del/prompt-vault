@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>AI·ERA | עידן הבינה המלאכותית</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800&family=JetBrains+Mono:wght@400;600;700&family=Rubik:wght@600;700;800;900&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg:#09080A; --ink:#F7F3EC; --soft:rgba(247,243,236,.72); --mute:rgba(247,243,236,.44);
+  --amb:#F5A83B; --amb2:#FBC985; --cor:#FF6B5B; --teal:#2DD4BF; --sky:#4FA3FF; --ok:#4ADE80;
+  --grad:linear-gradient(100deg,#FBC985 0%,#F5A83B 45%,#FF6B5B 100%);
+  --glass:linear-gradient(155deg,rgba(255,255,255,.10),rgba(255,255,255,.03) 55%,rgba(255,255,255,.06));
+  --edge:rgba(255,255,255,.13);
+  --edge-hi:rgba(245,168,59,.45);
+  --spring:cubic-bezier(.32,1.35,.5,1);
+  --ease:cubic-bezier(.22,1,.36,1);
+  color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html,body{
+  width:100%;height:100%;height:100dvh;overflow:hidden;
+  background:var(--bg);color:var(--ink);
+  font-family:Heebo,Arial,sans-serif;-webkit-font-smoothing:antialiased;
+  -webkit-tap-highlight-color:transparent;
+}
+h1,h2,h3,h4{font-family:Rubik,Heebo,sans-serif;line-height:1.08;letter-spacing:-.015em;text-wrap:balance}
+h1{font-size:clamp(2.4rem,5.6vw,5.2rem);font-weight:900}
+h2{font-size:clamp(1.85rem,3.4vw,3.3rem);font-weight:800}
+h3{font-size:clamp(1.1rem,1.45vw,1.4rem);font-weight:700}
+h4{font-size:clamp(.98rem,1.15vw,1.12rem);font-weight:700}
+p{color:var(--soft);line-height:1.52}
+button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer}
+.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mono{font-family:'JetBrains Mono',monospace;direction:ltr;unicode-bidi:embed}
+.lead{font-size:clamp(1rem,1.3vw,1.28rem);font-weight:300;color:var(--soft);max-width:44rem;line-height:1.5}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:.55rem;
+  font-family:'JetBrains Mono',monospace;font-size:.74rem;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--amb2);margin-bottom:.65rem;
+}
+.eyebrow::before{content:"";width:1.4rem;height:1px;background:var(--amb)}
+
+/* ---------- AMBIENT ---------- */
+.ambient{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.orb{position:absolute;border-radius:50%;filter:blur(75px);opacity:.48;animation:float 18s ease-in-out infinite alternate}
+.orb.a{width:46vw;height:46vw;max-width:760px;max-height:760px;background:radial-gradient(circle,rgba(245,168,59,.42),transparent 68%);top:-16%;right:-10%}
+.orb.b{width:42vw;height:42vw;max-width:700px;max-height:700px;background:radial-gradient(circle,rgba(255,107,91,.34),transparent 68%);bottom:-18%;left:-10%;animation-duration:22s}
+.orb.c{width:28vw;height:28vw;max-width:480px;max-height:480px;background:radial-gradient(circle,rgba(45,212,191,.16),transparent 68%);top:38%;left:38%;animation-duration:25s}
+.grain{position:absolute;inset:0;opacity:.045;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+@keyframes float{to{transform:translate(3%,-3%) scale(1.06)}}
+
+/* ---------- GLASS & CONTROLS ---------- */
+.glass{
+  position:relative;
+  background:linear-gradient(150deg,rgba(255,250,242,.10) 0%,rgba(255,250,242,.028) 52%,rgba(245,168,59,.045) 100%);
+  backdrop-filter:blur(26px) saturate(175%);-webkit-backdrop-filter:blur(26px) saturate(175%);
+  border:1px solid rgba(255,245,230,.12);border-radius:1.25rem;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(255,255,255,.04),0 1rem 2.6rem rgba(0,0,0,.48);
+  transition:transform .38s var(--spring),border-color .25s,background .25s;
+}
+.glass.lift:hover{transform:translateY(-3px);border-color:rgba(245,168,59,.42)}
+.glass.hi{border-color:var(--edge-hi);background:linear-gradient(145deg,rgba(245,168,59,.18),rgba(255,107,91,.09) 58%,rgba(255,255,255,.03))}
+.glass.ac-amb::before,.glass.ac-teal::before,.glass.ac-sky::before,.glass.ac-cor::before{
+  content:"";position:absolute;top:0;right:18%;left:18%;height:2px;border-radius:99px;opacity:.75;
+}
+.glass.ac-amb::before{background:linear-gradient(90deg,transparent,var(--amb),transparent)}
+.glass.ac-teal::before{background:linear-gradient(90deg,transparent,var(--teal),transparent)}
+.glass.ac-sky::before{background:linear-gradient(90deg,transparent,var(--sky),transparent)}
+.glass.ac-cor::before{background:linear-gradient(90deg,transparent,var(--cor),transparent)}
+.pad{padding:clamp(.95rem,1.45vw,1.35rem)}
+
+.chip{
+  display:inline-flex;align-items:center;gap:.4rem;padding:.28rem .72rem;border-radius:999px;
+  font-size:.76rem;font-weight:600;background:rgba(255,255,255,.07);border:1px solid var(--edge);color:var(--soft);white-space:nowrap;
+}
+.chip.amb{color:var(--amb2);background:rgba(245,168,59,.14);border-color:rgba(245,168,59,.36)}
+.chip.cor{color:#FF9C90;background:rgba(255,107,91,.14);border-color:rgba(255,107,91,.36)}
+.chip.teal{color:var(--teal);background:rgba(45,212,191,.12);border-color:rgba(45,212,191,.34)}
+.chip.sky{color:var(--sky);background:rgba(79,163,255,.12);border-color:rgba(79,163,255,.34)}
+.chip.ok{color:var(--ok);background:rgba(74,222,128,.12);border-color:rgba(74,222,128,.34)}
+
+.btn{
+  height:2.45rem;padding:0 1.1rem;border-radius:999px;border:1px solid var(--edge);
+  background:rgba(255,255,255,.07);backdrop-filter:blur(16px);
+  font-weight:700;font-size:.86rem;display:inline-flex;align-items:center;justify-content:center;gap:.45rem;
+  transition:transform .25s var(--spring),background .2s,border-color .2s;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.2);
+}
+.btn:hover{background:rgba(255,255,255,.14);transform:translateY(-1px)}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:var(--grad);color:#15100A;border:0;box-shadow:0 .6rem 1.8rem rgba(245,168,59,.32)}
+.btn.on{background:rgba(245,168,59,.2);border-color:rgba(245,168,59,.55);color:var(--amb2)}
+
+/* ---------- TOP CHROME ---------- */
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--grad);z-index:65;transition:width .5s var(--ease);box-shadow:0 0 10px var(--amb)}
+.topbar{
+  position:fixed;top:0;left:0;right:0;height:66px;z-index:55;
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  padding:max(8px,env(safe-area-inset-top)) clamp(1rem,3vw,2.2rem) 0;pointer-events:none;
+  background:linear-gradient(to bottom,rgba(9,8,10,.9) 45%,transparent);
+}
+.bottom-scrim{
+  position:fixed;left:0;right:0;bottom:0;height:96px;z-index:50;pointer-events:none;
+  background:linear-gradient(to top,rgba(9,8,10,.94) 28%,rgba(9,8,10,.45) 68%,transparent);
+}
+.brand{
+  pointer-events:auto;font-family:Rubik,sans-serif;font-weight:900;letter-spacing:.08em;
+  color:var(--amb);font-size:1rem;cursor:pointer;display:flex;align-items:center;gap:.45rem;
+}
+.brand b{color:var(--ink)}
+.brand i{width:7px;height:7px;border-radius:50%;background:var(--cor);box-shadow:0 0 10px var(--cor)}
+
+.segs{pointer-events:auto;display:flex;align-items:center;gap:6px}
+.seg{
+  width:42px;height:4px;border-radius:99px;background:rgba(255,255,255,.16);
+  cursor:pointer;position:relative;overflow:hidden;transition:transform .2s,background .2s;
+}
+.seg:hover{transform:scaleY(1.8);background:rgba(255,255,255,.32)}
+.seg span{position:absolute;inset:0;right:0;width:0;background:var(--grad);border-radius:99px;transition:width .4s var(--ease)}
+.seg.done span,.seg.active span{width:100%}
+
+.chapter{
+  pointer-events:auto;display:inline-flex;align-items:center;gap:.55rem;
+  padding:.38rem .9rem;border-radius:999px;font-size:.82rem;font-weight:600;
+  background:rgba(20,18,22,.72);backdrop-filter:blur(18px);border:1px solid var(--edge);
+}
+.chapter .n{font-family:'JetBrains Mono',monospace;color:var(--amb2);font-size:.74rem}
+.chapter .dot{width:6px;height:6px;border-radius:50%;background:var(--amb);box-shadow:0 0 8px var(--amb)}
+
+/* ---------- DECK & SLIDES (DESKTOP ZERO-SCROLL) ---------- */
+.deck{position:fixed;inset:0;z-index:1}
+.slide{
+  position:absolute;inset:0;
+  display:flex;align-items:center;justify-content:center;
+  padding:74px clamp(1.5rem,4.2vw,4.5rem) 86px;
+  opacity:0;visibility:hidden;pointer-events:none;
+  transform:translate3d(0,18px,0) scale(.985);filter:blur(6px);
+  transition:opacity .5s var(--ease),transform .6s var(--ease),filter .5s var(--ease),visibility .5s;
+  overflow:hidden;
+}
+.slide.on{opacity:1;visibility:visible;pointer-events:auto;transform:none;filter:none}
+.slide.past{transform:translate3d(-24px,0,0) scale(.985)}
+.wrap{width:100%;max-width:1240px;margin:0 auto;position:relative;z-index:2}
+.center{text-align:center}
+.center .eyebrow{justify-content:center}
+.center .eyebrow::before{display:none}
+.center .eyebrow::after{content:"";width:1.4rem;height:1px;background:var(--amb)}
+
+/* Staggered reveal */
+.rv{opacity:0;transform:translate3d(0,14px,0);transition:opacity .55s var(--ease),transform .65s var(--spring)}
+.slide.on .rv{opacity:1;transform:none}
+.slide.on .d1{transition-delay:.07s}.slide.on .d2{transition-delay:.14s}.slide.on .d3{transition-delay:.21s}.slide.on .d4{transition-delay:.28s}
+
+/* ---------- COVER & DIVIDER ---------- */
+.cover-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.18;filter:saturate(.8) contrast(1.1);z-index:0;pointer-events:none}
+.cover-scrim{position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(9,8,10,.22),rgba(9,8,10,.94) 76%);z-index:1;pointer-events:none}
+.mark{width:clamp(5.4rem,9vw,7.4rem);height:clamp(5.4rem,9vw,7.4rem);margin:0 auto 1.2rem}
+.mark svg{width:100%;height:100%;overflow:visible}
+.mark .orbit{transform-origin:60px 60px;animation:spin 10s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.divider .num{
+  font-family:'JetBrains Mono',monospace;font-size:clamp(4.5rem,10vw,8.8rem);font-weight:700;
+  line-height:.92;opacity:.22;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;
+}
+
+/* ---------- GRIDS ---------- */
+.split{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(1rem,2vw,1.8rem);align-items:center}
+.split.r{grid-template-columns:.85fr 1.15fr}
+.split-vid{display:grid;grid-template-columns:1.42fr .58fr;gap:1.1rem;align-items:stretch}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:.95rem}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:.95rem}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:.9rem}
+.stack{display:flex;flex-direction:column;gap:.85rem}
+
+/* ---------- MEDIA ---------- */
+.media{
+  position:relative;border-radius:1.25rem;overflow:hidden;border:1px solid var(--edge);
+  background:#0d0c10;box-shadow:0 1rem 2.6rem rgba(0,0,0,.5);
+}
+.media video,.media img{width:100%;height:100%;object-fit:cover;display:block}
+.media .cap{
+  position:absolute;inset:auto 0 0 0;padding:2rem 1rem .85rem;
+  background:linear-gradient(to top,rgba(9,8,10,.94),transparent);font-size:.88rem;font-weight:600;
+}
+
+/* Video Playlist Buttons */
+.v-btn{
+  display:flex;flex-direction:column;gap:2px;padding:.65rem .85rem;border-radius:.9rem;
+  border:1px solid var(--edge);background:rgba(255,255,255,.04);text-align:right;
+  transition:all .22s var(--ease);
+}
+.v-btn:hover{border-color:rgba(245,168,59,.38);background:rgba(255,255,255,.08)}
+.v-btn.on{border-color:var(--amb);background:rgba(245,168,59,.15);box-shadow:0 0 18px rgba(245,168,59,.16)}
+.v-btn small{font-family:'JetBrains Mono',monospace;font-size:.68rem;color:var(--amb2)}
+.v-btn b{font-size:.88rem;color:var(--ink)}
+
+/* ---------- METERS & TERMINAL ---------- */
+.meter{margin-bottom:.75rem}
+.meter .h{display:flex;justify-content:space-between;font-size:.85rem;color:var(--soft);margin-bottom:.35rem}
+.track{height:.45rem;border-radius:99px;background:rgba(255,255,255,.09);overflow:hidden}
+.fill{height:100%;border-radius:99px;background:var(--grad);transition:width .7s var(--ease)}
+
+.term{
+  background:rgba(11,10,13,.9);border:1px solid var(--edge);border-radius:1rem;overflow:hidden;
+  font-family:'JetBrains Mono',monospace;direction:ltr;text-align:left;
+}
+.term-bar{
+  display:flex;align-items:center;gap:.38rem;padding:.55rem .85rem;
+  background:rgba(255,255,255,.04);border-bottom:1px solid var(--edge);font-size:.72rem;color:var(--mute);
+}
+.dot{width:.56rem;height:.56rem;border-radius:50%;display:inline-block}
+.term-body{padding:.85rem 1rem;font-size:.8rem;line-height:1.62;color:#E7E1D7;white-space:pre-wrap;min-height:9.2rem;overflow-x:auto}
+.t-dim{color:rgba(247,243,236,.44)}.t-amb{color:var(--amb2)}.t-ok{color:var(--ok)}.t-cor{color:var(--cor)}.t-teal{color:var(--teal)}.t-sky{color:var(--sky)}
+
+/* ---------- VOICE ---------- */
+canvas#wave{width:100%;height:5.2rem;border-radius:.9rem;background:rgba(0,0,0,.35);border:1px solid var(--edge)}
+
+/* ---------- COMPARISON GRID ---------- */
+.cmp{
+  display:grid;grid-template-columns:.9fr 1.15fr 1.25fr;
+  border-radius:1.2rem;overflow:hidden;border:1px solid var(--edge);
+}
+.cmp>div{padding:.75rem 1rem;border-bottom:1px solid var(--edge);font-size:.9rem;line-height:1.4}
+.cmp .h{font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);background:rgba(255,255,255,.035)}
+.cmp .k{font-weight:700;color:var(--ink);background:rgba(255,255,255,.02)}
+.cmp .hi{color:var(--amb2);background:rgba(245,168,59,.075);font-weight:500}
+
+/* ---------- MCP & QUIZ ---------- */
+.mcp-node{
+  display:flex;align-items:center;gap:.75rem;padding:.8rem .95rem;border-radius:1rem;
+  border:1px solid var(--edge);background:rgba(255,255,255,.04);text-align:right;transition:all .25s var(--spring);
+}
+.mcp-node:hover{transform:translateY(-2px);border-color:rgba(245,168,59,.35)}
+.mcp-node.on{border-color:var(--amb);background:rgba(245,168,59,.14);box-shadow:0 0 20px rgba(245,168,59,.18)}
+.mcp-node .ic{width:2.2rem;height:2.2rem;border-radius:.7rem;display:grid;place-items:center;font-size:1.1rem;background:rgba(255,255,255,.07);flex-shrink:0}
+.mcp-node small{display:block;color:var(--mute);font-size:.74rem}
+
+.quiz{cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;gap:.65rem;min-height:9.8rem}
+.quiz .ans{display:none;padding-top:.65rem;border-top:1px dashed rgba(245,168,59,.4);animation:up .35s var(--ease)}
+.quiz.open{border-color:rgba(245,168,59,.55);background:linear-gradient(150deg,rgba(245,168,59,.14),rgba(255,255,255,.03))}
+.quiz.open .ans{display:block}
+@keyframes up{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ---------- SLIDER ---------- */
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:.4rem;border-radius:99px;background:rgba(255,255,255,.14);outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:1.45rem;height:1.45rem;border-radius:50%;background:var(--amb);border:3px solid #15100A;box-shadow:0 0 1rem rgba(245,168,59,.7);cursor:pointer}
+
+/* ---------- FLOATING DOCK & NOTES ---------- */
+.dock{
+  position:fixed;bottom:max(1rem,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:60;
+  display:inline-flex;align-items:center;gap:.35rem;padding:.36rem .42rem;border-radius:999px;
+  background:linear-gradient(180deg,rgba(28,25,31,.88),rgba(14,13,17,.92));
+  backdrop-filter:blur(26px) saturate(180%);-webkit-backdrop-filter:blur(26px) saturate(180%);
+  border:1px solid rgba(255,245,230,.15);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 14px 36px rgba(0,0,0,.65);
+}
+.dock button{
+  height:2.4rem;min-width:2.4rem;padding:0 .8rem;border-radius:999px;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.07);
+  color:var(--ink);font-weight:600;font-size:.82rem;
+  display:inline-flex;align-items:center;justify-content:center;gap:.35rem;
+  transition:transform .22s var(--spring),background .2s,border-color .2s;
+}
+.dock button svg{width:16px;height:16px;stroke:currentColor;stroke-width:2.2;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.dock button:hover{background:rgba(255,255,255,.13);border-color:rgba(255,255,255,.16)}
+.dock button:active{transform:scale(.92)}
+.dock .go{
+  background:var(--grad);color:#16100A;border:0;font-weight:800;
+  box-shadow:0 4px 16px rgba(245,168,59,.35),inset 0 1px 0 rgba(255,255,255,.45);
+}
+.dock .go:hover{filter:brightness(1.07)}
+.dock .ico-only{width:2.4rem;padding:0}
+.dock .sep{width:1px;height:1.25rem;background:rgba(255,255,255,.12);margin:0 .15rem}
+.dock .count{
+  font-family:'JetBrains Mono',monospace;font-size:.78rem;font-weight:600;color:var(--soft);
+  min-width:3.6rem;text-align:center;direction:ltr;letter-spacing:.02em;
+}
+.dock button.on{background:rgba(245,168,59,.2);border-color:rgba(245,168,59,.5);color:var(--amb2)}
+.show-m{display:none}
+
+.notes{
+  position:fixed;left:50%;bottom:4.8rem;transform:translate(-50%,12px);
+  width:min(44rem,calc(100vw - 2rem));z-index:65;padding:1rem 1.25rem;
+  opacity:0;pointer-events:none;transition:all .3s var(--spring);border-color:rgba(245,168,59,.4);
+  background:rgba(16,14,18,.94);
+}
+.notes.open{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
+.notes .h{font-family:'JetBrains Mono',monospace;font-size:.74rem;color:var(--amb2);margin-bottom:.4rem}
+.notes p{color:var(--ink);font-size:.94rem}
+
+/* ---------- MOBILE (LUXURY BENTO + CLEAN SCROLL) ---------- */
+@media (max-width:860px){
+  .topbar{height:60px;padding:max(10px,env(safe-area-inset-top)) 1rem 0}
+  .segs{display:none}
+  .orb{opacity:.62}
+  .chapter .label{max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .slide{
+    flex-direction:column;align-items:stretch;justify-content:flex-start;
+    padding:76px .95rem 114px;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;
+  }
+  .slide .wrap{margin:auto 0;width:100%}
+  .slide.cover .wrap,.slide.divider .wrap{margin:auto 0}
+  .split,.split.r,.split-vid,.g2,.g3,.g4{grid-template-columns:1fr}
+  .bento-m{grid-template-columns:1fr 1fr!important;gap:.65rem!important}
+  .bento-m .pad{padding:.85rem .8rem!important;border-radius:1.1rem}
+  .bento-m h3,.bento-m h4{font-size:.96rem!important;line-height:1.18}
+  .bento-m p{font-size:.77rem!important;line-height:1.42;min-height:0!important}
+  .bento-m .span2-m{grid-column:1 / -1}
+  .v-list{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+  .cmp{grid-template-columns:1fr}
+  .cmp .h{display:none}
+  .cmp>div{border-bottom:0;padding:.55rem .95rem}
+  .cmp>div.k{padding-top:.85rem;background:rgba(255,255,255,.045);border-top:1px solid var(--edge)}
+  .cmp>div[data-l]::before{content:attr(data-l);display:block;font-family:'JetBrains Mono',monospace;font-size:.66rem;color:var(--mute);margin-bottom:.15rem}
+  .dock{width:auto;max-width:calc(100vw - 1.5rem);gap:.3rem;padding:.34rem .4rem}
+  .dock button{height:2.55rem;min-width:2.55rem;padding:0}
+  .dock .count{min-width:3.4rem;font-size:.76rem}
+  .hide-m{display:none!important}
+  .show-m{display:inline}
+  .media.tall-d{height:12rem!important}
+  .term-body{font-size:.74rem;min-height:8rem}
+  .quiz{min-height:auto}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="ambient"><div class="orb a"></div><div class="orb b"></div><div class="orb c"></div><div class="grain"></div></div>
+<div class="progress" id="progress"></div>
+
+<header class="topbar">
+  <div class="chapter" id="chapter"><span class="dot"></span><span class="n" id="chNum">00</span><span class="label" id="chName">פתיחה</span></div>
+  <div class="segs" id="segs" aria-label="פרקים">
+    <div class="seg active" data-j="0" title="00 פתיחה"><span></span></div>
+    <div class="seg" data-j="2" title="01 מנועי החשיבה"><span></span></div>
+    <div class="seg" data-j="5" title="02 וידאו וקול"><span></span></div>
+    <div class="seg" data-j="8" title="03 קוד וסוכנים"><span></span></div>
+    <div class="seg" data-j="12" title="04 רובוטיקה ומדע"><span></span></div>
+    <div class="seg" data-j="15" title="05 תשתית ועתיד"><span></span></div>
+  </div>
+  <div class="brand" onclick="go(0)"><i></i><span>AI<b>·ERA</b></span></div>
+</header>
+
+<main class="deck" id="deck">
+
+<!-- 01 COVER -->
+<section class="slide cover on" data-ch="0" data-chn="פתיחה" data-note="פתיחה: אנחנו כבר לא בעידן הצ'אטבוטים של 2023. היום מדברים על מנועי חשיבה, סוכני קוד אוטונומיים, וידאו וקול בזמן אמת ורובוטיקה.">
+  <video class="cover-video" muted loop playsinline autoplay src="https://assets.mixkit.co/videos/31029/31029-720.mp4"></video>
+  <div class="cover-scrim"></div>
+  <div class="wrap center">
+    <div class="mark rv">
+      <svg viewBox="0 0 120 120" fill="none">
+        <ellipse cx="60" cy="60" rx="52" ry="22" transform="rotate(-24 60 60)" stroke="rgba(247,243,236,.3)" stroke-width="2"/>
+        <ellipse cx="60" cy="60" rx="52" ry="22" transform="rotate(28 60 60)" stroke="rgba(245,168,59,.35)" stroke-width="1.4" stroke-dasharray="5 5"/>
+        <g class="orbit"><circle cx="108" cy="48" r="6.5" fill="#F5A83B"/><circle cx="108" cy="48" r="13" fill="rgba(245,168,59,.28)"/></g>
+        <text x="60" y="75" text-anchor="middle" fill="#F7F3EC" font-family="Rubik,sans-serif" font-weight="900" font-size="50">AI</text>
+      </svg>
+    </div>
+    <div class="eyebrow rv d1">Developer Keynote · 2026</div>
+    <h1 class="rv d2">עידן <span class="grad">הבינה המלאכותית</span><br/>מהקוד ועד המציאות</h1>
+    <p class="lead rv d3" style="margin:1.1rem auto 0">איך AI עבר מהשלמת משפטים למנועי חשיבה, וידאו קולנועי, קול בזמן אמת, סוכני קוד אוטונומיים ורובוטים, מוסבר בצורה ברורה עם הדגמות חיות.</p>
+    <div class="rv d4" style="display:flex;gap:.55rem;justify-content:center;flex-wrap:wrap;margin-top:1.6rem">
+      <span class="chip amb">18 שקפים · 6 פרקים</span>
+      <span class="chip">הדגמות אינטראקטיביות</span>
+      <span class="chip">מותאם למחשב ולמובייל</span>
+    </div>
+  </div>
+</section>
+
+<!-- 02 AGENDA -->
+<section class="slide" data-ch="0" data-chn="פתיחה" data-note="לחצו על כל כרטיסייה כדי לקפוץ ישר לפרק. המצגת בנויה מהליבה (מודלים) החוצה אל החושים (וידאו/קול), הידיים (קוד וסוכנים) והעולם הפיזי.">
+  <div class="wrap">
+    <div class="eyebrow rv">00 · Roadmap</div>
+    <h2 class="rv d1">מה עוברים <span class="grad">היום</span></h2>
+    <p class="lead rv d2" style="margin:.4rem 0 1.4rem">לחצו על כל פרק כדי לקפוץ אליו ישירות, מהמוח (מודלים) ועד הידיים (סוכנים ורובוטים).</p>
+    <div class="g3 bento-m rv d3">
+      <div class="glass lift pad ac-amb" style="cursor:pointer" onclick="go(2)"><span class="mono" style="font-size:.72rem;color:var(--amb)">01 · REASONING</span><h3 style="margin:.45rem 0 .3rem">מנועי החשיבה</h3><p style="font-size:.86rem">איך מודלים למדו "לעצור ולחשוב" לפני שהם עונים, ואיך בוחרים מודל נכון.</p></div>
+      <div class="glass lift pad ac-cor" style="cursor:pointer" onclick="go(5)"><span class="mono" style="font-size:.72rem;color:var(--cor)">02 · MULTIMODAL</span><h3 style="margin:.45rem 0 .3rem">וידאו וקול חי</h3><p style="font-size:.86rem">סימולציית עולם בווידאו + שיחה קולית טבעית ב-240 מילישניות.</p></div>
+      <div class="glass lift pad ac-sky" style="cursor:pointer" onclick="go(8)"><span class="mono" style="font-size:.72rem;color:var(--sky)">03 · AGENTS</span><h3 style="margin:.45rem 0 .3rem">קוד וסוכנים</h3><p style="font-size:.86rem">הלולאה הסוכנית (כותב, מריץ טסטים ומתקן לבד) וחיבור MCP לכלים.</p></div>
+      <div class="glass lift pad ac-teal" style="cursor:pointer" onclick="go(12)"><span class="mono" style="font-size:.72rem;color:var(--teal)">04 · PHYSICAL AI</span><h3 style="margin:.45rem 0 .3rem">רובוטיקה ומדע</h3><p style="font-size:.86rem">רובוטים שמבינים הוראות בשפה טבעית + פריצות דרך בביולוגיה וחומרים.</p></div>
+      <div class="glass lift pad ac-amb" style="cursor:pointer" onclick="go(15)"><span class="mono" style="font-size:.72rem;color:var(--amb2)">05 · QUIZ &amp; SCALE</span><h3 style="margin:.45rem 0 .3rem">חידון ועתיד</h3><p style="font-size:.86rem">חידון ארכיטקטורה אינטראקטיבי + ציר זמן 2022–2028.</p></div>
+      <div class="glass hi lift pad ac-amb" style="cursor:pointer" onclick="go(17)"><span class="mono" style="font-size:.72rem;color:var(--amb2)">ACTION PLAN</span><h3 style="margin:.45rem 0 .3rem">3 צעדים למחר</h3><p style="font-size:.86rem">מה ליישם מיד בצוות הפיתוח כדי לקבל יתרון אמיתי בלי AI Slop.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 DIVIDER 01 -->
+<section class="slide divider center" data-ch="1" data-chn="מנועי החשיבה" data-note="פרק 1: המעבר הכי חשוב שרוב האנשים מפספסים, AI כבר לא רק שולף תשובה מהבטן, הוא מקדיש זמן חישוב כדי לחשוב ולבדוק את עצמו.">
+  <div class="wrap">
+    <div class="num rv">01</div>
+    <h1 class="rv d1">מהשלמת טקסט<br/><span class="grad">למנועי חשיבה</span></h1>
+    <p class="lead rv d2" style="margin:1.1rem auto 0">במקום לנחש את המילה הבאה באינסטינקט, המודל עוצר, בונה תוכנית, בודק מקרי קצה ומתקן טעויות לפני שהוא עונה.</p>
+  </div>
+</section>
+
+<!-- 04 SYSTEM 1 vs 2 -->
+<section class="slide" data-ch="1" data-chn="מנועי החשיבה" data-note="השוו בין System 1 (תשובה מהירה מהבטן) ל-System 2 (חשיבה עם דף ועט). לחצו על שני הכפתורים כדי להראות איך הדיוק קופץ בבאגים אמיתיים.">
+  <div class="wrap">
+    <div class="eyebrow rv">01 · Test-Time Compute</div>
+    <h2 class="rv d1">לענות מהבטן מול <span class="grad">לשבת עם דף ועט</span></h2>
+    <div class="split rv d2" style="margin-top:1.1rem">
+      <div class="glass pad">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:.5rem;flex-wrap:wrap;margin-bottom:.8rem">
+          <b style="font-size:.95rem">הדגמה: תיקון Deadlock ב-Go</b>
+          <div style="display:flex;gap:.45rem">
+            <button class="btn on" id="s1b" onclick="reason(1)">System 1 · מהיר</button>
+            <button class="btn" id="s2b" onclick="reason(2)">System 2 · Reasoning</button>
+          </div>
+        </div>
+        <div class="term" style="margin-bottom:.85rem">
+          <div class="term-bar"><i class="dot" style="background:#FF5F56"></i><i class="dot" style="background:#FFBD2E"></i><i class="dot" style="background:#27C93F"></i><span id="rTitle" style="margin-inline-start:.45rem"></span></div>
+          <div class="term-body" id="rBody"></div>
+        </div>
+        <div class="meter"><div class="h"><span>דיוק בבעיות מורכבות ודיבאגינג</span><b class="mono" id="rAccV">42%</b></div><div class="track"><div class="fill" id="rAcc" style="width:42%"></div></div></div>
+        <div class="meter" style="margin-bottom:0"><div class="h"><span>זמן תגובה (Latency)</span><b class="mono" id="rLatV">0.6s</b></div><div class="track"><div class="fill" id="rLat" style="width:14%;background:var(--teal)"></div></div></div>
+      </div>
+      <div class="stack">
+        <div class="glass lift pad"><span class="chip amb">הבנה פשוטה</span><h4 style="margin:.45rem 0 .25rem">מה זה Test-Time Compute?</h4><p style="font-size:.88rem">במקום להשקיע כוח חישוב רק באימון המודל, נותנים לו עוד כמה שניות לחשוב <b>בזמן השאלה</b>, בדיוק כמו מפתח שמצייר דיאגרמה לפני שהוא כותב קוד.</p></div>
+        <div class="glass hi lift pad"><span class="chip cor">מתי להשתמש במה?</span><h4 style="margin:.45rem 0 .25rem">כלל האצבע לצוותים</h4><p style="font-size:.88rem"><b>System 1</b> למשימות מהירות (תרגום, סיווג, UI פשוט). <b>System 2</b> לארכיטקטורה, באגים קשים, אבטחה ואלגוריתמים.</p></div>
+        <div class="glass lift pad"><span class="chip teal">קפיצת המדרגה</span><h4 style="margin:.45rem 0 .25rem">חשיבה + הרצת כלים</h4><p style="font-size:.88rem">המודל כבר לא מנחש אם הפתרון עובד, הוא מריץ קוד ב-Sandbox באמצע תהליך החשיבה.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 MODEL MAP -->
+<section class="slide" data-ch="1" data-chn="מנועי החשיבה" data-note="אין מודל אחד שמתאים לכל דבר. בונים Routing חכם: מודל חזק לתכנון, מודל מהיר למשימות קטנות, ומודל פתוח למידע רגיש.">
+  <div class="wrap">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:.8rem;margin-bottom:1.1rem">
+      <div>
+        <div class="eyebrow rv">01 · Frontier Landscape</div>
+        <h2 class="rv d1">מפת המודלים <span class="grad">2026</span></h2>
+      </div>
+      <div class="rv d2" style="display:flex;gap:.45rem;flex-wrap:wrap">
+        <button class="btn on" onclick="filt('all',this)">הכל</button>
+        <button class="btn" onclick="filt('code',this)">קוד וסוכנים</button>
+        <button class="btn" onclick="filt('multi',this)">מולטימדיה וקונטקסט</button>
+        <button class="btn" onclick="filt('open',this)">פרטיות / Open</button>
+      </div>
+    </div>
+    <div class="g4 bento-m rv d3" id="models">
+      <div class="glass pad lift" data-t="code"><span class="chip amb">Anthropic</span><h3 style="margin:.65rem 0 .3rem">Claude Opus / Sonnet</h3><p style="font-size:.86rem;min-height:4.2rem">מוביל בעריכות מרובות קבצים, עבודה סוכנית ארוכה ועברית איכותית.</p><div style="font-size:.78rem;color:var(--amb2);margin:.55rem 0"><b>מתי בוחרים:</b> פיתוח, ריפקטורינג וסוכנים.</div><div class="meter" style="margin:0"><div class="h"><span>Coding &amp; Agents</span><span class="mono">97</span></div><div class="track"><div class="fill" style="width:97%"></div></div></div></div>
+      <div class="glass pad lift" data-t="code multi"><span class="chip ok">OpenAI</span><h3 style="margin:.65rem 0 .3rem">GPT-5 / Reasoning</h3><p style="font-size:.86rem;min-height:4.2rem">חשיבה עמוקה באלגוריתמים ומתמטיקה, קול Native בזמן אמת ויצירת מדיה.</p><div style="font-size:.78rem;color:var(--ok);margin:.55rem 0"><b>מתי בוחרים:</b> בעיות קשות ושיחות קול.</div><div class="meter" style="margin:0"><div class="h"><span>Deep Reasoning</span><span class="mono">96</span></div><div class="track"><div class="fill" style="width:96%;background:var(--ok)"></div></div></div></div>
+      <div class="glass pad lift" data-t="multi"><span class="chip sky">Google DeepMind</span><h3 style="margin:.65rem 0 .3rem">Gemini Pro / Flash</h3><p style="font-size:.86rem;min-height:4.2rem">חלון קונטקסט של מיליוני טוקנים, ניתוח שעות של וידאו ו-Flash מהיר וזול.</p><div style="font-size:.78rem;color:var(--sky);margin:.55rem 0"><b>מתי בוחרים:</b> קבצים ענקיים ווידאו.</div><div class="meter" style="margin:0"><div class="h"><span>Long Context</span><span class="mono">98</span></div><div class="track"><div class="fill" style="width:98%;background:var(--sky)"></div></div></div></div>
+      <div class="glass pad lift" data-t="open code"><span class="chip cor">Open-Weights</span><h3 style="margin:.65rem 0 .3rem">DeepSeek / Qwen / Llama</h3><p style="font-size:.86rem;min-height:4.2rem">רצים אצלכם בשרת (On-Prem), אפס דליפת דאטה ושליטה מלאה ב-Fine-tuning.</p><div style="font-size:.78rem;color:#FF9C90;margin:.55rem 0"><b>מתי בוחרים:</b> מידע רגיש ועלות נמוכה.</div><div class="meter" style="margin:0"><div class="h"><span>Privacy &amp; Control</span><span class="mono">100</span></div><div class="track"><div class="fill" style="width:100%;background:var(--cor)"></div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 DIVIDER 02 -->
+<section class="slide divider center" data-ch="2" data-chn="וידאו וקול" data-note="פרק 2: AI שכבר לא מוגבל לטקסט, וידאו שמבין פיזיקה ותאורה, וקול שנשמע ומגיב כמו שיחה אנושית.">
+  <div class="wrap">
+    <div class="num rv">02</div>
+    <h1 class="rv d1">פיקסלים וקול<br/><span class="grad">בזמן אמת</span></h1>
+    <p class="lead rv d2" style="margin:1.1rem auto 0">ממודלים שמבינים תאורה, עומק ותנועת מצלמה בווידאו, ועד שיחה קולית טבעית מתחת ל-300 מילישניות.</p>
+  </div>
+</section>
+
+<!-- 07 VIDEO SHOWCASE (SIDE-BY-SIDE ON DESKTOP, STACKED ON MOBILE) -->
+<section class="slide" data-ch="2" data-chn="וידאו וקול" data-note="לחצו על כל סצנה בצד שמאל כדי להחליף את הווידאו. תסבירו שמודלי DiT החדשים מדמים פיזיקה ותאורה ולא רק מדביקים תמונות.">
+  <div class="wrap">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:.6rem;margin-bottom:.95rem">
+      <div><div class="eyebrow rv">02 · Generative Video &amp; World Models</div><h2 class="rv d1">ממילים <span class="grad">לסימולציית עולם</span></h2></div>
+      <div class="rv d2" style="display:flex;gap:.4rem;flex-wrap:wrap"><span class="chip amb">DiT</span><span class="chip teal">Physics Priors</span><span class="chip sky">Camera Control</span></div>
+    </div>
+    <div class="split-vid rv d2">
+      <div class="media" style="aspect-ratio:16/9;max-height:58vh;width:100%">
+        <video id="vid" muted loop playsinline autoplay src="https://assets.mixkit.co/videos/31029/31029-720.mp4"></video>
+        <div class="cap">
+          <span class="chip amb" id="vBadge" style="margin-bottom:.35rem">WORLD SIMULATION</span>
+          <h3 id="vTitle">סצנה קולנועית ותאורת ניאון</h3>
+          <p id="vDesc" style="font-size:.84rem;margin-top:.2rem"></p>
+        </div>
+      </div>
+      <div class="v-list stack" id="vThumbs" style="justify-content:space-between;gap:.45rem">
+        <button class="v-btn on" onclick="vid(0,this)"><small>01 · CINEMA</small><b>עיר סייברפאנק</b></button>
+        <button class="v-btn" onclick="vid(1,this)"><small>02 · PORTRAIT</small><b>דמות ומיפוי אור</b></button>
+        <button class="v-btn" onclick="vid(2,this)"><small>03 · SPACE</small><b>חלל ואטמוספירה</b></button>
+        <button class="v-btn" onclick="vid(3,this)"><small>04 · MACRO</small><b>מאקרו חומרה</b></button>
+        <button class="v-btn" onclick="vid(4,this)"><small>05 · BIO-LAB</small><b>ויזואליזציה מדעית</b></button>
+        <button class="v-btn" onclick="vid(5,this)"><small>06 · MOTION</small><b>תנועה מהירה</b></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 08 VOICE -->
+<section class="slide" data-ch="2" data-chn="וידאו וקול" data-note="לחצו על המתג כדי להראות למה שיחות AI פעם היו איטיות ורובוטיות (3 תחנות טוריות) ולמה היום זה מרגיש כמו שיחת טלפון אמיתית.">
+  <div class="wrap">
+    <div class="eyebrow rv">02 · Real-Time Voice</div>
+    <h2 class="rv d1">קול טבעי <span class="grad">בלי תמלול באמצע</span></h2>
+    <div class="split rv d2" style="margin-top:1.1rem">
+      <div class="glass pad" style="display:flex;flex-direction:column;gap:.85rem">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:.5rem;flex-wrap:wrap">
+          <b style="font-size:.95rem">השוו בין הארכיטקטורות:</b>
+          <div style="display:flex;gap:.45rem">
+            <button class="btn" id="vo" onclick="voice('old')">פעם · 3 שלבים</button>
+            <button class="btn on" id="vn" onclick="voice('new')">היום · Native S2S</button>
+          </div>
+        </div>
+        <canvas id="wave" width="760" height="92"></canvas>
+        <div class="glass" id="vBox" style="padding:.85rem 1rem;box-shadow:none"></div>
+        <div class="g3" style="gap:.55rem">
+          <div class="glass" style="padding:.65rem;text-align:center;box-shadow:none"><div class="mono" id="vLat" style="font-size:1.2rem;font-weight:700;color:var(--amb2)">240ms</div><small style="color:var(--soft);font-size:.74rem">זמן תגובה</small></div>
+          <div class="glass" style="padding:.65rem;text-align:center;box-shadow:none"><div class="mono" style="font-size:1.2rem;font-weight:700;color:var(--teal)">Barge-in</div><small style="color:var(--soft);font-size:.74rem">אפשר לקטוע באמצע</small></div>
+          <div class="glass" style="padding:.65rem;text-align:center;box-shadow:none"><div class="mono" style="font-size:1.2rem;font-weight:700;color:var(--ok)">WebRTC</div><small style="color:var(--soft);font-size:.74rem">סטרימינג חי</small></div>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="media tall-d" style="height:12.5rem"><video muted loop playsinline src="https://assets.mixkit.co/videos/19270/19270-720.mp4"></video><div class="cap">עיבוד ישיר של Audio Tokens, שומר על רגש, טון וצחוק</div></div>
+        <div class="media tall-d" style="height:10rem"><img src="https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=1200&q=80" alt="Audio studio"/><div class="cap">שימושים אמיתיים: נציגי תמיכה, מכירות ותרגום סימולטני</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 09 DIVIDER 03 -->
+<section class="slide divider center" data-ch="3" data-chn="קוד וסוכנים" data-note="פרק 3: הלב של המהפכה למפתחים. עברנו מהעתק-הדבק בצ'אט לסוכן עם גישה לקבצים, לטרמינל ולטסטים.">
+  <div class="wrap">
+    <div class="num rv">03</div>
+    <h1 class="rv d1">מעוזר קוד<br/><span class="grad">לסוכן שכותב, מריץ ומתקן</span></h1>
+    <p class="lead rv d2" style="margin:1.1rem auto 0">ההבדל בין "עוזר שמציע קוד" לבין "סוכן שמקבל משימה, כותב, מריץ טסטים ומתקן לבד עד שהכל ירוק".</p>
+  </div>
+</section>
+
+<!-- 10 AGENT LOOP -->
+<section class="slide" data-ch="3" data-chn="קוד וסוכנים" data-note="לחצו על 'הרץ סוכן' כדי לראות את 4 השלבים: תכנון, עריכה, כשלון טסט ותיקון עצמי, ופתיחת PR.">
+  <div class="wrap">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:.8rem;flex-wrap:wrap;margin-bottom:1rem">
+      <div><div class="eyebrow rv">03 · The Agentic Loop</div><h2 class="rv d1">הלולאה <span class="grad">הסוכנית</span> בפעולה</h2></div>
+      <button class="btn primary rv d2" id="runBtn" onclick="agent()">▶ הרץ סוכן אוטונומי</button>
+    </div>
+    <div class="split rv d2">
+      <div class="term">
+        <div class="term-bar"><i class="dot" style="background:#FF5F56"></i><i class="dot" style="background:#FFBD2E"></i><i class="dot" style="background:#27C93F"></i><span style="margin-inline-start:.45rem">agent · payments-service · feat/rate-limit</span></div>
+        <div class="term-body" id="aTerm" style="min-height:16.5rem"><span class="t-dim"># לחצו על "הרץ סוכן אוטונומי" למעלה כדי לצפות בלולאה מלאה...</span></div>
+      </div>
+      <div class="stack" style="gap:.65rem">
+        <div class="glass pad" id="a1"><span class="mono t-amb" style="font-size:.72rem">01 · PLAN</span><h4>קורא את הקודבייס ומתכנן</h4><p style="font-size:.82rem;margin-top:.15rem">מאתר תלויות וקונבנציות לפני שנוגע בקובץ אחד.</p></div>
+        <div class="glass pad" id="a2"><span class="mono t-sky" style="font-size:.72rem">02 · MULTI-FILE EDIT</span><h4>עורך קבצים וכותב טסטים</h4><p style="font-size:.82rem;margin-top:.15rem">מיישם את הפיצ'ר + בדיקות יחידה ואינטגרציה.</p></div>
+        <div class="glass pad" id="a3"><span class="mono t-cor" style="font-size:.72rem">03 · SELF-HEAL</span><h4>מריץ, נכשל ומתקן לבד</h4><p style="font-size:.82rem;margin-top:.15rem">קורא את ה-stderr, מבין את הבאג ומתקן אוטומטית.</p></div>
+        <div class="glass pad" id="a4"><span class="mono t-ok" style="font-size:.72rem">04 · VERIFIED PR</span><h4>פותח PR מוכן ל-Review</h4><p style="font-size:.82rem;margin-top:.15rem">הטסטים ירוקים, ה-Diff נקי, האדם מאשר.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 HEAD TO HEAD -->
+<section class="slide" data-ch="3" data-chn="קוד וסוכנים" data-note="השוואה ישירה: הסוכן לא מחליף את המפתח, הוא הופך כל מפתח ל-Tech Lead שמנהל צוות סוכנים.">
+  <div class="wrap">
+    <div class="eyebrow rv">03 · Workflow Shift</div>
+    <h2 class="rv d1">אחד מול <span class="grad">השני</span></h2>
+    <div class="cmp rv d2" style="margin-top:1.1rem">
+      <div class="h">משימה הנדסית</div><div class="h">פיתוח מסורתי (2023)</div><div class="h" style="color:var(--amb2)">מפתח + סוכנים (2026)</div>
+      <div class="k">Boilerplate ו-CRUD</div><div data-l="2023">שעות של כתיבה ידנית והעתקה</div><div class="hi" data-l="2026">שניות, לפי הסכמה והקונבנציות של הפרויקט</div>
+      <div class="k">ריפקטורינג רוחבי</div><div data-l="2023">מסוכן, נדחה לרבעון הבא</div><div class="hi" data-l="2026">סוכן עובר על 40 קבצים + מריץ את כל הטסטים</div>
+      <div class="k">דיבאגינג בפרודקשן</div><div data-l="2023">חיפוש ידני בלוגים ו-StackOverflow</div><div class="hi" data-l="2026">סוכן מחובר ל-Sentry משחזר ומציע Fix</div>
+      <div class="k">פרוטוטייפ ו-UI</div><div data-l="2023">ימים של ניסוי וטעייה ב-CSS</div><div class="hi" data-l="2026">מסך חי בדקות + בדיקה אוטומטית בדפדפן</div>
+      <div class="k">התפקיד של האדם</div><div data-l="2023">80% כתיבת תחביר, 20% תכנון</div><div class="hi" data-l="2026">80% ארכיטקטורה, אבטחה, מוצר ו-Code Review</div>
+    </div>
+    <div class="glass hi rv d3" style="margin-top:.95rem;padding:.9rem 1.25rem;display:flex;justify-content:space-between;align-items:center;gap:.8rem;flex-wrap:wrap">
+      <b style="font-size:.98rem">הנוסחה המנצחת: <span class="grad">ארכיטקטורה אנושית + סוכנים מקביליים + טסטים אוטומטיים</span></b>
+      <span class="chip amb">Zero Slop</span>
+    </div>
+  </div>
+</section>
+
+<!-- 12 MCP -->
+<section class="slide" data-ch="3" data-chn="קוד וסוכנים" data-note="MCP הוא ה-USB-C של עולם ה-AI: פרוטוקול אחד שמחבר כל מודל לכל כלי ארגוני. לחצו על הכרטיסיות כדי לראות דוגמאות אמיתיות.">
+  <div class="wrap">
+    <div class="eyebrow rv">03 · Model Context Protocol</div>
+    <h2 class="rv d1">התקן האחיד של עולם <span class="grad">הכלים והסוכנים</span></h2>
+    <p class="lead rv d2" style="margin:.3rem 0 1.1rem">במקום לכתוב אינטגרציה נפרדת לכל מודל ולכל מערכת, שרת MCP אחד מאפשר לכל סוכן לעבוד מול הכלים שלכם. לחצו על חיבור:</p>
+    <div class="split r rv d3">
+      <div class="g2 bento-m" id="mcpN" style="gap:.65rem">
+        <button class="mcp-node on" onclick="mcp('github',this)"><span class="ic">🐙</span><span><b>GitHub</b><small>PRs · CI · Review</small></span></button>
+        <button class="mcp-node" onclick="mcp('postgres',this)"><span class="ic">🐘</span><span><b>Postgres</b><small>Schema · Explain</small></span></button>
+        <button class="mcp-node" onclick="mcp('browser',this)"><span class="ic">🌐</span><span><b>Browser CDP</b><small>DOM · Screenshots</small></span></button>
+        <button class="mcp-node" onclick="mcp('figma',this)"><span class="ic">🎨</span><span><b>Figma</b><small>Tokens · Layout</small></span></button>
+        <button class="mcp-node" onclick="mcp('sentry',this)"><span class="ic">🚨</span><span><b>Sentry</b><small>Stacktraces · Alerts</small></span></button>
+        <button class="mcp-node" onclick="mcp('deploy',this)"><span class="ic">▲</span><span><b>Cloud / Deploy</b><small>Previews · Logs</small></span></button>
+      </div>
+      <div class="glass pad">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin-bottom:.45rem;flex-wrap:wrap"><h3 id="mT">GitHub MCP Server</h3><span class="chip teal mono" id="mB">PRs · CI</span></div>
+        <p id="mD" style="font-size:.88rem;margin-bottom:.75rem"></p>
+        <div class="term"><div class="term-bar"><span id="mF">mcp://github/list_pr_checks</span></div><div class="term-body" id="mC" style="min-height:7.5rem;font-size:.76rem"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 13 DIVIDER 04 -->
+<section class="slide divider center" data-ch="4" data-chn="רובוטיקה ומדע" data-note="פרק 4: עד עכשיו דיברנו על מסכים וקוד. עכשיו הבינה נכנסת לעולם הפיזי, רובוטים ומעבדות מדעיות.">
+  <div class="wrap">
+    <div class="num rv">04</div>
+    <h1 class="rv d1">כשבינה מקבלת<br/><span class="grad">גוף ומעבדה</span></h1>
+    <p class="lead rv d2" style="margin:1.1rem auto 0">רובוטים שמבינים את העולם הפיזי, ומעבדות מדעיות שמקצרות מחקר של שנים לשבועות.</p>
+  </div>
+</section>
+
+<!-- 14 ROBOTICS -->
+<section class="slide" data-ch="4" data-chn="רובוטיקה ומדע" data-note="מודלי VLA (Vision-Language-Action) מחברים מצלמה + הבנת שפה ישר לפקודות מנוע. מאמנים אותם בסימולציה ואז מעבירים לרובוט אמיתי.">
+  <div class="wrap">
+    <div class="eyebrow rv">04 · Embodied &amp; Physical AI</div>
+    <h2 class="rv d1">רובוטיקה: <span class="grad">פריצת הדרך</span> בעולם הפיזי</h2>
+    <div class="g3 rv d2" style="margin-top:1rem">
+      <div class="media tall-d" style="height:12.5rem"><video muted loop playsinline src="https://assets.mixkit.co/videos/47257/47257-720.mp4"></video><div class="cap"><span class="chip amb">VLA</span> מצלמה + שפה → פעולה מוטורית</div></div>
+      <div class="media tall-d" style="height:12.5rem"><img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=1200&q=80" alt="Robot"/><div class="cap"><span class="chip cor">Humanoids</span> Figure · Optimus · Unitree</div></div>
+      <div class="media tall-d" style="height:12.5rem"><video muted loop playsinline src="https://assets.mixkit.co/videos/49042/49042-720.mp4"></video><div class="cap"><span class="chip teal">Sim-to-Real</span> אימון מואץ בסימולציה</div></div>
+    </div>
+    <div class="g3 rv d3" style="margin-top:.85rem">
+      <div class="glass pad"><h4 style="color:var(--amb2)">פעם: תכנות קשיח</h4><p style="font-size:.85rem;margin-top:.3rem">אם הכוס זזה ב-2 ס"מ על השולחן, הזרוע הרובוטית מפספסת ושוברת הכל.</p></div>
+      <div class="glass pad"><h4 style="color:var(--teal)">היום: מדיניות כללית</h4><p style="font-size:.85rem;margin-top:.3rem">אומרים לרובוט "תפנה את השולחן", והוא מתאים אחיזה ושיווי משקל בזמן אמת.</p></div>
+      <div class="glass pad"><h4 style="color:var(--ok)">למה דווקא עכשיו?</h4><p style="font-size:.85rem;margin-top:.3rem">מודלי Vision חזקים + סימולציות פיזיקה על GPU (Isaac Sim) + חומרה זולה יותר.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 15 SCIENCE -->
+<section class="slide" data-ch="4" data-chn="רובוטיקה ומדע" data-note="AlphaFold כבר זכה בפרס נובל בכימיה. מודלי אקלים וחומרים מקצרים תהליכים מדעיים מ-שנים ל-דקות.">
+  <div class="wrap">
+    <div class="eyebrow rv">04 · AI for Science</div>
+    <h2 class="rv d1">המאיץ הגדול ביותר של <span class="grad">המדע</span></h2>
+    <div class="split rv d2" style="margin-top:1rem">
+      <div class="g2 bento-m" style="gap:.75rem">
+        <div class="glass hi pad"><span class="chip amb">ביולוגיה ותרופות</span><h4 style="margin:.55rem 0 .25rem">AlphaFold 3</h4><p style="font-size:.84rem">חיזוי מבנה חלבונים ואינטראקציות תרופה בדקות במקום שנים במעבדה.</p></div>
+        <div class="glass pad"><span class="chip sky">אקלים וסופות</span><h4 style="margin:.55rem 0 .25rem">GenCast / GraphCast</h4><p style="font-size:.84rem">חיזוי מזג אוויר מדויק יותר ממחשבי-על פיזיקליים, ומהיר פי מאות.</p></div>
+        <div class="glass pad"><span class="chip teal">חומרים וסוללות</span><h4 style="margin:.55rem 0 .25rem">GNoME &amp; MatterGen</h4><p style="font-size:.84rem">גילוי חומרים וגבישים חדשים לסוללות דור-הבא ומוליכי-על.</p></div>
+        <div class="glass pad"><span class="chip cor">מתמטיקה ופיזיקה</span><h4 style="margin:.55rem 0 .25rem">Lean &amp; Fusion</h4><p style="font-size:.84rem">הוכחות פורמליות שנבדקות במכונה + שליטה בפלזמה בכורי היתוך.</p></div>
+      </div>
+      <div class="stack">
+        <div class="media tall-d" style="height:12.5rem"><video muted loop playsinline src="https://assets.mixkit.co/videos/46747/46747-720.mp4"></video><div class="cap">סימולציה מולקולרית ומחקר מעבדה</div></div>
+        <div class="media tall-d" style="height:9.8rem"><img src="https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=1200&q=80" alt="Lab"/><div class="cap">מניסוי וטעייה של שנים לסינון חישובי מהיר וניסוי ממוקד</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 16 QUIZ -->
+<section class="slide" data-ch="5" data-chn="תשתית ועתיד" data-note="משחק אינטראקטיבי עם הקהל: קראו את התרחיש, תנו לקהל לנחש איזו ארכיטקטורה מתאימה, ולחצו לחשיפת התשובה.">
+  <div class="wrap">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:.8rem;flex-wrap:wrap;margin-bottom:1rem">
+      <div><div class="eyebrow rv">05 · Architecture Quiz</div><h2 class="rv d1">איזו ארכיטקטורה <span class="grad">מתאימה?</span></h2></div>
+      <button class="btn rv d2" onclick="document.querySelectorAll('.quiz').forEach(q=>q.classList.add('open'))">חשוף את כולם</button>
+    </div>
+    <div class="g2 rv d2">
+      <div class="glass pad quiz" onclick="this.classList.toggle('open')"><div><span class="chip amb">תרחיש 01 · לחצו לחשיפה</span><h3 style="margin-top:.55rem">באג Race Condition קשה ב-Go על פני 12 קבצים</h3></div><div class="ans"><span class="chip ok">Coding Agent + Reasoning + Sandbox</span><p style="margin-top:.4rem;font-size:.86rem">סוכן עם <span class="mono">go test -race</span> ומודל חשיבה, אימות בהרצה אמיתית מונע הזיות.</p></div></div>
+      <div class="glass pad quiz" onclick="this.classList.toggle('open')"><div><span class="chip sky">תרחיש 02 · לחצו לחשיפה</span><h3 style="margin-top:.55rem">נציג תמיכה טלפוני בעברית שהלקוח קוטע אותו</h3></div><div class="ans"><span class="chip ok">Native Speech-to-Speech (WebRTC)</span><p style="margin-top:.4rem;font-size:.86rem">סטרימינג דו-כיווני מתחת ל-300ms עם Function Calling ל-CRM.</p></div></div>
+      <div class="glass pad quiz" onclick="this.classList.toggle('open')"><div><span class="chip cor">תרחיש 03 · לחצו לחשיפה</span><h3 style="margin-top:.55rem">סיכום 50,000 תיקים רפואיים שאסור שייצאו לענן</h3></div><div class="ans"><span class="chip ok">Open-Weights On-Prem + Structured Output</span><p style="margin-top:.4rem;font-size:.86rem">מודל פתוח מקומי (Qwen / Llama / DeepSeek) עם vLLM ו-JSON Schema.</p></div></div>
+      <div class="glass pad quiz" onclick="this.classList.toggle('open')"><div><span class="chip teal">תרחיש 04 · לחצו לחשיפה</span><h3 style="margin-top:.55rem">איתור תקלות בטיחות ב-4 שעות וידאו ממפעל</h3></div><div class="ans"><span class="chip ok">Long-Context Native Video (Gemini)</span><p style="margin-top:.4rem;font-size:.86rem">מודל שקולט וידאו ואודיו ישירות בחלון קונטקסט ענק ומוציא Timestamps.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 17 TIMELINE -->
+<section class="slide" data-ch="5" data-chn="תשתית ועתיד" data-note="הזיזו את הסליידר כדי להראות איך עברנו מהשלמת שורה ב-2022 לסוכנים אוטונומיים ב-2026, ואיך עלות האינטליגנציה צנחה.">
+  <div class="wrap">
+    <div class="eyebrow rv">05 · Infrastructure &amp; Trajectory</div>
+    <h2 class="rv d1">איפה אנחנו על <span class="grad">העקומה?</span></h2>
+    <div class="split rv d2" style="margin-top:1rem">
+      <div class="glass pad" style="display:flex;flex-direction:column;gap:.95rem">
+        <div style="display:flex;justify-content:space-between;align-items:center"><b>הזיזו את ציר הזמן:</b><span class="chip amb mono" id="eY">2026</span></div>
+        <input type="range" min="0" max="3" step="1" value="2" id="eS" oninput="era(this.value)"/>
+        <div class="mono" style="display:flex;justify-content:space-between;font-size:.72rem;color:var(--mute)"><span>2022</span><span>2024</span><span>2026</span><span>2028 (צפי)</span></div>
+        <div class="glass hi" style="padding:1rem;box-shadow:none"><h3 id="eT" style="margin-bottom:.3rem"></h3><p id="eD" style="font-size:.88rem"></p></div>
+        <div class="g3" style="gap:.5rem">
+          <div class="glass" style="padding:.6rem;text-align:center;box-shadow:none"><div class="mono" id="eC" style="font-weight:700;color:var(--amb2)"></div><small style="color:var(--soft);font-size:.72rem">קונטקסט</small></div>
+          <div class="glass" style="padding:.6rem;text-align:center;box-shadow:none"><div class="mono" id="eH" style="font-weight:700;color:var(--teal)"></div><small style="color:var(--soft);font-size:.72rem">אופק אוטונומיה</small></div>
+          <div class="glass" style="padding:.6rem;text-align:center;box-shadow:none"><div class="mono" id="eK" style="font-weight:700;color:var(--ok)"></div><small style="color:var(--soft);font-size:.72rem">עלות יחסית</small></div>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="media tall-d" style="height:12.5rem"><video muted loop playsinline src="https://assets.mixkit.co/videos/1140/1140-1080.mp4"></video><div class="cap">אשכולות GPU ומרכזי נתונים</div></div>
+        <div class="media tall-d" style="height:9.8rem"><img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=80" alt="Data Center"/><div class="cap">צוואר הבקבוק החדש: חשמל, קירור ורוחב-פס זיכרון</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 18 CLOSING -->
+<section class="slide cover center" data-ch="5" data-chn="סיום ושאלות" data-note="סיכום מעשי: 3 צעדים שאפשר ליישם כבר מחר בבוקר בצוות הפיתוח. פתחו למיקרופונים!">
+  <video class="cover-video" muted loop playsinline src="https://assets.mixkit.co/videos/18791/18791-720.mp4"></video>
+  <div class="cover-scrim"></div>
+  <div class="wrap" style="max-width:980px">
+    <div class="eyebrow rv">05 · Action Plan &amp; Q&amp;A</div>
+    <h1 class="rv d1" style="font-size:clamp(2.2rem,4.8vw,4.3rem)">3 דברים ליישם <span class="grad">כבר מחר</span></h1>
+    <div class="g3 bento-m rv d2" style="margin-top:1.4rem;text-align:right">
+      <div class="glass lift pad ac-amb"><span class="chip amb mono">01</span><h4 style="margin:.55rem 0 .25rem">Agents + Tests</h4><p style="font-size:.86rem">תנו לסוכן לולאת פידבק אוטומטית (Linter, טסטים ו-CI) במקום העתק-הדבק מצ'אט.</p></div>
+      <div class="glass lift pad ac-teal"><span class="chip teal mono">02</span><h4 style="margin:.55rem 0 .25rem">MCP לכלים שלכם</h4><p style="font-size:.86rem">חברו GitHub, Docs ו-DB לקריאה, כשיש קונטקסט אמיתי, ההזיות נעלמות.</p></div>
+      <div class="glass lift pad ac-cor span2-m"><span class="chip cor mono">03</span><h4 style="margin:.55rem 0 .25rem">Evals, לא תחושת בטן</h4><p style="font-size:.86rem">בנו סט בדיקות שמודד איכות, עלות וזמן תגובה לפני כל שחרור לפרודקשן.</p></div>
+    </div>
+    <div class="rv d3" style="margin-top:1.8rem">
+      <h2 style="font-size:clamp(2.4rem,5vw,4.2rem)">שאלות?</h2>
+      <p class="lead" style="margin:.4rem auto 0">תפתחו מיקרופון, עונים על הכל.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<aside class="glass notes" id="notes"><div class="h">הערות מרצה · שקף <span id="nN">1</span> (קיצור: N)</div><p id="nB"></p></aside>
+
+<div class="bottom-scrim" aria-hidden="true"></div>
+
+<nav class="dock" aria-label="ניווט">
+  <button onclick="prev()" aria-label="קודם" title="שקף קודם (→)">
+    <svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+    <span class="hide-m">הקודם</span>
+  </button>
+  <span class="count" id="cnt">1 / 18</span>
+  <button class="go" onclick="next()" aria-label="הבא" title="שקף הבא (←)">
+    <span class="hide-m">הבא</span>
+    <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+  </button>
+  <span class="sep" aria-hidden="true"></span>
+  <button id="notesBtn" onclick="toggleNotes()" aria-label="הערות מרצה" title="הערות מרצה (N)">
+    <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+    <span class="hide-m">הערות</span>
+  </button>
+  <button class="hide-m" onclick="fs()" aria-label="מסך מלא" title="מסך מלא (F)">
+    <svg viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+    <span>מסך מלא</span>
+  </button>
+</nav>
+
+<script>
+const slides=[...document.querySelectorAll('.slide')];
+const segs=[...document.querySelectorAll('.seg')];
+const total=slides.length;
+let cur=0;
+
+function go(i,push=true){
+  i=Math.max(0,Math.min(total-1,i));
+  slides.forEach((s,k)=>{
+    s.classList.toggle('past',k<i);
+    s.classList.toggle('on',k===i);
+    s.querySelectorAll('video').forEach(v=>{k===i?v.play().catch(()=>{}):v.pause()});
+  });
+  cur=i;
+  const s=slides[i], ch=+s.dataset.ch;
+  document.getElementById('chNum').textContent=String(ch).padStart(2,'0');
+  document.getElementById('chName').textContent=s.dataset.chn||'';
+  document.getElementById('cnt').textContent=`${i+1} / ${total}`;
+  document.getElementById('progress').style.width=((i+1)/total*100)+'%';
+  segs.forEach((g,idx)=>{g.classList.toggle('done',idx<ch);g.classList.toggle('active',idx===ch)});
+  document.getElementById('nN').textContent=i+1;
+  document.getElementById('nB').textContent=s.dataset.note||'';
+  s.scrollTop=0;
+  if(push) history.replaceState(null,'','#s'+(i+1));
+}
+function next(){go(cur+1)} function prev(){go(cur-1)}
+segs.forEach(g=>g.addEventListener('click',()=>go(+g.dataset.j)));
+function toggleNotes(){const o=document.getElementById('notes').classList.toggle('open');document.getElementById('notesBtn')?.classList.toggle('on',o)}
+function fs(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.().catch(()=>{})}
+
+document.addEventListener('keydown',e=>{
+  if(['INPUT','TEXTAREA'].includes(e.target.tagName))return;
+  if(['ArrowLeft',' ','PageDown'].includes(e.key)){e.preventDefault();next()}
+  else if(['ArrowRight','PageUp'].includes(e.key)){e.preventDefault();prev()}
+  else if(e.key==='Home')go(0); else if(e.key==='End')go(total-1);
+  else if(e.key.toLowerCase()==='n'||e.key==='מ')toggleNotes();
+  else if(e.key.toLowerCase()==='f'||e.key==='כ')fs();
+});
+
+// Touch swipe for mobile
+let tx=null,ty=null;
+document.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+document.addEventListener('touchend',e=>{
+  if(tx===null)return;
+  const dx=e.changedTouches[0].clientX-tx, dy=e.changedTouches[0].clientY-ty;
+  if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.4){dx>0?prev():next()}
+  tx=null;
+},{passive:true});
+
+// Slide 4: System 1 vs 2
+const RB={
+  1:{t:'model: fast · thinking: 0 tokens',acc:42,lat:14,lv:'0.6s',b:`<span class="t-dim">&gt; Fix deadlock in Go worker pool under high load</span>
+<span class="t-amb">Generating immediate response...</span>
+func process(ch chan Job) {
+  mu.Lock() <span class="t-cor">// bug: locks mutex before channel send!</span>
+  ch &lt;- job
+}
+<span class="t-cor">✗ Missed edge case: buffered channel overflow causes deadlock.</span>`},
+  2:{t:'model: reasoning · thinking: 3,840 tokens',acc:94,lat:68,lv:'6.4s',b:`<span class="t-dim">&gt; Fix deadlock in Go worker pool under high load</span>
+<span class="t-teal">[thinking] Tracing lock order across 4 goroutines...</span>
+<span class="t-teal">[thinking] Fails if ch is full. Switching to ctx + select.</span>
+<span class="t-teal">[verify] Simulating 10k producers... 0 deadlocks.</span>
+<span class="t-ok">✓ Patch ready: lock-free enqueue with ctx.Done() + backpressure.</span>`}
+};
+function reason(m){
+  document.getElementById('s1b').classList.toggle('on',m===1);
+  document.getElementById('s2b').classList.toggle('on',m===2);
+  const d=RB[m];
+  document.getElementById('rTitle').textContent=d.t;
+  document.getElementById('rBody').innerHTML=d.b;
+  document.getElementById('rAcc').style.width=d.acc+'%';
+  document.getElementById('rAccV').textContent=d.acc+'%';
+  document.getElementById('rLat').style.width=d.lat+'%';
+  document.getElementById('rLatV').textContent=d.lv;
+}
+
+// Slide 5: Filter
+function filt(t,b){
+  b.parentElement.querySelectorAll('.btn').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+  document.querySelectorAll('#models>div').forEach(c=>{const ok=t==='all'||(c.dataset.t||'').includes(t);c.style.opacity=ok?1:.22;c.style.transform=ok?'none':'scale(.97)'});
+}
+
+// Slide 7: Video Showcase
+const VIDS=[
+  {s:'https://assets.mixkit.co/videos/31029/31029-720.mp4',b:'WORLD SIMULATION',t:'סצנה קולנועית ותאורת ניאון',d:'עקביות תלת-ממדית של השתקפויות, תנועת מצלמה רציפה ושליטה מדויקת באווירה.'},
+  {s:'https://assets.mixkit.co/videos/40208/40208-1080.mp4',b:'CHARACTER CONSISTENCY',t:'דמות ומיפוי אור בזמן אמת',d:'שמירה על זהות פנים, תאורה דינמית על העור ומיקרו-הבעות טבעיות.'},
+  {s:'https://assets.mixkit.co/videos/1610/1610-1080.mp4',b:'PHYSICS & SCALE',t:'חלל, אטמוספירה ופיזיקה',d:'מודלי עולם לומדים חוקי פיזיקה ותאורה אטמוספרית מתוך מיליוני שעות וידאו.'},
+  {s:'https://assets.mixkit.co/videos/47051/47051-720.mp4',b:'MACRO & CAMERA',t:'מאקרו חומרה ומעגלים',d:'שליטה בעומק שדה (Bokeh) ותנועת מצלמה (Pan / Dolly / Orbit) מהפרומפט.'},
+  {s:'https://assets.mixkit.co/videos/31563/31563-720.mp4',b:'SCIENTIFIC VIZ',t:'ויזואליזציה מדעית והולוגרמה',d:'יצירת הדמיות מחקר ומוצר בדקות במקום שבועות של רינדור 3D.'},
+  {s:'https://assets.mixkit.co/videos/17995/17995-720.mp4',b:'TEMPORAL MOTION',t:'תנועה מהירה ו-Motion Blur',d:'יציבות פריימים במהירות גבוהה בלי עיוותים ובלי הבהובים.'}
+];
+function vid(i,el){
+  const v=VIDS[i],vv=document.getElementById('vid');
+  vv.src=v.s;vv.play().catch(()=>{});
+  document.getElementById('vBadge').textContent=v.b;
+  document.getElementById('vTitle').textContent=v.t;
+  document.getElementById('vDesc').textContent=v.d;
+  document.querySelectorAll('#vThumbs .v-btn').forEach(b=>b.classList.remove('on'));
+  el.classList.add('on');
+}
+document.getElementById('vDesc').textContent=VIDS[0].d;
+
+// Slide 8: Voice
+let vMode='new', wt=0;
+const VB={
+  old:{lat:'1,850ms',c:'var(--cor)',h:`<b style="color:var(--cor)">שרשרת טורית (3 תחנות):</b> <span class="mono" style="font-size:.8rem">Audio → ASR → LLM → TTS</span><p style="margin-top:.35rem;font-size:.84rem">מאבדים טון ודחיפות בתמלול, והשיחה איטית עם שתיקות מביכות.</p>`},
+  new:{lat:'240ms',c:'var(--amb2)',h:`<b style="color:var(--ok)">מודל אחד End-to-End:</b> <span class="mono" style="font-size:.8rem">Audio ⇄ Native S2S ⇄ Tools</span><p style="margin-top:.35rem;font-size:.84rem">שומע טון ורגש ישירות, מזהה קטיעות (Barge-in) ויכול להפעיל API תוך כדי שיחה.</p>`}
+};
+function voice(m){
+  vMode=m;
+  document.getElementById('vo').classList.toggle('on',m==='old');
+  document.getElementById('vn').classList.toggle('on',m==='new');
+  const d=VB[m];
+  document.getElementById('vLat').textContent=d.lat;
+  document.getElementById('vLat').style.color=d.c;
+  document.getElementById('vBox').innerHTML=d.h;
+}
+voice('new');
+(function wave(){
+  const c=document.getElementById('wave'),x=c.getContext('2d');
+  function draw(){
+    if(cur===7){
+      const w=c.width,h=c.height;x.clearRect(0,0,w,h);
+      const sp=vMode==='new'?.08:.025, amp=vMode==='new'?30:12;
+      [[vMode==='new'?'#F5A83B':'#FF6B5B',2.4,1],[vMode==='new'?'#2DD4BF':'rgba(255,107,91,.45)',1.5,-.65]].forEach(([col,lw,k])=>{
+        x.beginPath();x.strokeStyle=col;x.lineWidth=lw;
+        for(let px=0;px<w;px+=4){const env=Math.sin(px/w*Math.PI);const y=h/2+Math.sin(px*.025+wt*(k<0?-1.2:1))*amp*env*Math.abs(k);px?x.lineTo(px,y):x.moveTo(px,y)}
+        x.stroke();
+      });
+      wt+=sp;
+    }
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+// Slide 10: Agent Sim
+let aTimers=[];
+const AF=[
+  {s:1,ms:100,h:`<span class="t-amb">$ agent "Add sliding-window rate limiter to /api/checkout"</span>\n<span class="t-dim">[plan] Scanning 14 files in src/middleware &amp; src/routes...</span>\n`},
+  {s:1,ms:650,h:`<span class="t-teal">[plan] Found Redis client. Strategy: atomic Lua script.</span>\n\n`},
+  {s:2,ms:1200,h:`<span class="t-sky">[edit] + src/middleware/rateLimit.ts (64 lines)</span>\n<span class="t-sky">[edit] + tests/rateLimit.test.ts (48 lines)</span>\n\n`},
+  {s:3,ms:1900,h:`<span class="t-dim">$ npm test -- rateLimit</span>\n<span class="t-cor">FAIL rateLimit.test.ts:41 · expected 429, got 200 (off-by-one TTL)</span>\n`},
+  {s:3,ms:2650,h:`<span class="t-amb">[self-heal] Fixed ZREMRANGEBYSCORE boundary. Re-running tests...</span>\n`},
+  {s:4,ms:3400,h:`<span class="t-ok">PASS rateLimit.test.ts (6/6 passed · 184ms)</span>\n`},
+  {s:4,ms:3900,h:`<span class="t-ok">✓ PR #418 opened: "feat: atomic Redis rate limiter" (Ready for review)</span>`}
+];
+function agent(){
+  aTimers.forEach(clearTimeout);aTimers=[];
+  const term=document.getElementById('aTerm'),btn=document.getElementById('runBtn');
+  term.innerHTML='';btn.textContent='⏳ מריץ סוכן...';
+  [1,2,3,4].forEach(n=>document.getElementById('a'+n).classList.remove('hi'));
+  AF.forEach((f,i)=>aTimers.push(setTimeout(()=>{
+    term.innerHTML+=f.h;
+    [1,2,3,4].forEach(n=>document.getElementById('a'+n).classList.toggle('hi',n===f.s));
+    if(i===AF.length-1)btn.textContent='↻ הרץ שוב';
+  },f.ms)));
+}
+
+// Slide 12: MCP
+const MD={
+  github:{t:'GitHub MCP Server',b:'PRs · CI',d:'הסוכן קורא PRים פתוחים, מנתח למה ה-CI נפל, ודוחף קומיט מתוקן ישירות לענף.',f:'mcp://github/list_pr_checks',c:`<span class="t-dim">// Agent tool call</span>\n{ <span class="t-amb">"tool"</span>: <span class="t-ok">"github.list_pr_checks"</span>, <span class="t-amb">"pr"</span>: 418 }\n<span class="t-teal">&lt;- 1 failing check: lint-types @ src/auth.ts:82</span>`},
+  postgres:{t:'Postgres MCP Server',b:'Read-Only',d:'במקום לנחש את הסכמה, הסוכן שולף טבלאות ומריץ EXPLAIN ANALYZE על שאילתה איטית.',f:'mcp://postgres/explain_query',c:`<span class="t-dim">// Safe read-only query inspection</span>\n{ <span class="t-amb">"tool"</span>: <span class="t-ok">"pg.explain_analyze"</span> }\n<span class="t-teal">&lt;- Seq Scan (420ms) → Suggestion: CREATE INDEX idx_orders_org</span>`},
+  browser:{t:'Browser DevTools MCP',b:'CDP · QA',d:'הסוכן פותח את האתר בדפדפן אמיתי, לוחץ, קורא Console Errors ומוודא שה-UI תקין.',f:'mcp://browser/inspect_ui',c:`<span class="t-dim">// Visual verification</span>\n{ <span class="t-amb">"tool"</span>: <span class="t-ok">"browser.screenshot"</span>, <span class="t-amb">"vw"</span>: [1440, 390] }\n<span class="t-ok">&lt;- 0 console errors · Layout verified on Desktop &amp; Mobile</span>`},
+  figma:{t:'Figma MCP Server',b:'Design Tokens',d:'הסוכן מושך ישירות צבעים, פונטים, ריווחים ועץ שכבות מ-Figma בלי לנחש.',f:'mcp://figma/get_tokens',c:`<span class="t-dim">// Design-to-code</span>\n{ <span class="t-amb">"tool"</span>: <span class="t-ok">"figma.get_node_tokens"</span>, <span class="t-amb">"nodeId"</span>: "142:88" }\n<span class="t-teal">&lt;- bg #09080A, accent #F5A83B, radius 20px</span>`},
+  sentry:{t:'Sentry MCP Server',b:'Triage',d:'קופצת שגיאה בפרודקשן? הסוכן קורא את ה-Stacktrace, מאתר את הקומיט ומכין Hotfix.',f:'mcp://sentry/get_issue',c:`<span class="t-dim">// Incident diagnosis</span>\n{ <span class="t-amb">"tool"</span>: <span class="t-ok">"sentry.get_issue"</span>, <span class="t-amb">"id"</span>: "PROD-9921" }\n<span class="t-cor">&lt;- TypeError: Cannot read 'id' of undefined (webhook.ts:54)</span>`},
+  deploy:{t:'Cloud / Deploy MCP',b:'Logs · Preview',d:'הסוכן בודק לוגים של Build שנכשל ומוודא ש-Preview Deployment עלה תקין.',f:'mcp://cloud/get_status',c:`<span class="t-dim">// Deployment check</span>\n{ <span class="t-amb">"tool"</span>: <span class="t-ok">"deploy.get_status"</span>, <span class="t-amb">"id"</span>: "dpl_8f31a" }\n<span class="t-ok">&lt;- READY (38s) · Edge healthy · HTTP 200</span>`}
+};
+const mT=document.getElementById('mT'),mB=document.getElementById('mB'),mD=document.getElementById('mD'),mF=document.getElementById('mF'),mC=document.getElementById('mC');
+function mcp(k,el){
+  const d=MD[k];mT.textContent=d.t;mB.textContent=d.b;mD.textContent=d.d;mF.textContent=d.f;mC.innerHTML=d.c;
+  document.querySelectorAll('#mcpN .mcp-node').forEach(n=>n.classList.remove('on'));el.classList.add('on');
+}
+mcp('github',document.querySelector('#mcpN .mcp-node'));
+
+// Slide 17: Era Slider
+const ER=[
+  {y:'2022',t:'צ\'אט והשלמה אוטומטית',d:'חלון טקסט קטן, השלמת שורה אחת בקוד, הרבה הזיות ואפס גישה לכלים.',c:'4K',h:'שניות',k:'100%'},
+  {y:'2024',t:'מולטימודליות ו-Copilots',d:'מודלים קוראים תמונות ומסמכים, ועורכים קבצים ראשונים בתוך ה-IDE.',c:'200K',h:'דקות',k:'↓85%'},
+  {y:'2026',t:'סוכנים ומנועי חשיבה',d:'Test-Time Compute, סוכני קוד עם MCP וטסטים, קול Native ורובוטיקת VLA.',c:'2M+',h:'שעות',k:'↓98%'},
+  {y:'2028 (צפי)',t:'צוותי סוכנים ומדע אוטונומי',d:'סוכנים שמנהלים משימות של ימים שלמים, וזיכרון ארגוני רציף. (*תחזית)',c:'10M+',h:'ימים',k:'↓99%'}
+];
+const eY=document.getElementById('eY'),eT=document.getElementById('eT'),eD=document.getElementById('eD'),eC=document.getElementById('eC'),eH=document.getElementById('eH'),eK=document.getElementById('eK');
+function era(i){const e=ER[i];eY.textContent=e.y;eT.textContent=e.t;eD.textContent=e.d;eC.textContent=e.c;eH.textContent=e.h;eK.textContent=e.k}
+era(2);
+
+// Init
+reason(1);
+const h=location.hash.match(/^#s(\d+)$/);
+go(h?+h[1]-1:0,false);
+</script>
+</body>
+</html>

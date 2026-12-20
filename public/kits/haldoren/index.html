@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Haldoren — Motion Design Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat+Brush&family=Inter+Tight:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    @property --mask-alpha {
+      syntax: '<number>';
+      initial-value: 1;
+      inherits: false;
+    }
+
+    :root {
+      --green-900: #0b2f20;
+      --green-800: #11402c;
+      --mint: #cfeee0;
+      --ink: #0d0f0e;
+      --u: min(100vw / 1440, 100vh / 810);
+      --n: clamp(0.65px, min(100vw / 1440, 100vh / 810), 1.25px);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--green-900);
+      font-family: 'Inter Tight', system-ui, -apple-system, sans-serif;
+      color: #fff;
+      touch-action: none;
+    }
+
+    /* Stage & Backdrop */
+    #stage {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      background: radial-gradient(circle at 52% 45%, #9fd8bf 0%, #14503a 48%, #0c3523 100%);
+    }
+
+    /* 1440x810 Design Frame */
+    #frame {
+      position: absolute;
+      width: calc(1440 * var(--u));
+      height: calc(810 * var(--u));
+      left: calc(50% - 720 * var(--u));
+      top: calc(50% - 405 * var(--u));
+      transform-origin: center center;
+      will-change: transform, filter, opacity;
+    }
+
+    .layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .layer img, .layer video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Stacking Order */
+    #layer-plate { z-index: 1; }
+    #layer-wordmark { z-index: 2; }
+    #layer-script { z-index: 3; }
+    #layer-cut { z-index: 4; }
+    #layer-badge { z-index: 5; }
+    #layer-trans { z-index: 6; opacity: 0; }
+    #layer-caseplate { z-index: 7; opacity: 0; }
+
+    /* Giant Wordmark behind subject */
+    .wordmark-wrap {
+      position: absolute;
+      left: calc(44 * var(--u));
+      top: calc(168 * var(--u));
+      width: calc(1352 * var(--u));
+      overflow: hidden;
+    }
+
+    .wordmark-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      fill: #ffffff;
+      filter: drop-shadow(0 calc(10 * var(--u)) calc(28 * var(--u)) rgba(7, 28, 19, 0.25));
+    }
+
+    /* Handwritten Script Overlay */
+    .script-wrap {
+      position: absolute;
+      left: calc(295 * var(--u));
+      top: calc(355 * var(--u));
+      transform: rotate(-8deg);
+      transform-origin: left center;
+      clip-path: inset(0 100% 0 0);
+    }
+
+    .script-text {
+      font-family: 'Caveat Brush', cursive;
+      font-size: calc(84 * var(--u));
+      line-height: 1;
+      color: var(--mint);
+      text-shadow: 0 calc(4 * var(--u)) calc(18 * var(--u)) rgba(8, 28, 19, 0.55);
+      white-space: nowrap;
+    }
+
+    /* Lanyard ID Badge */
+    .badge-wrap {
+      position: absolute;
+      right: calc(92 * var(--u));
+      top: calc(-14 * var(--u));
+      width: calc(228 * var(--u));
+      transform-origin: top center;
+      will-change: transform;
+    }
+
+    .badge-wrap img {
+      width: 100%;
+      height: auto;
+      filter: drop-shadow(0 calc(18 * var(--u)) calc(26 * var(--u)) rgba(0, 0, 0, 0.45));
+    }
+
+    .badge-fields {
+      position: absolute;
+      left: 16%;
+      right: 16%;
+      bottom: 11%;
+      color: var(--ink);
+      font-family: 'Inter Tight', sans-serif;
+      display: flex;
+      flex-direction: column;
+      gap: calc(2 * var(--u));
+      pointer-events: none;
+    }
+
+    .badge-role {
+      font-size: calc(8.5 * var(--u));
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      opacity: 0.65;
+    }
+
+    .badge-name {
+      font-size: calc(13 * var(--u));
+      font-weight: 900;
+      letter-spacing: 0.04em;
+    }
+
+    /* Laptop Screen inside Case Mode */
+    #laptop-screen {
+      position: absolute;
+      left: calc(435 * var(--u));
+      top: calc(186 * var(--u));
+      width: calc(570 * var(--u));
+      height: calc(356 * var(--u));
+      background: #050807;
+      border-radius: calc(8 * var(--u));
+      overflow: hidden;
+      box-shadow: inset 0 0 calc(14 * var(--u)) rgba(0,0,0,0.8);
+    }
+
+    #case-video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    #screen-flash {
+      position: absolute;
+      inset: 0;
+      background: #ffffff;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Fixed UI Navigation */
+    #ui-nav {
+      position: fixed;
+      top: calc(26 * var(--n));
+      left: calc(36 * var(--n));
+      right: calc(36 * var(--n));
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+
+    .nav-group {
+      display: flex;
+      align-items: center;
+      gap: calc(10 * var(--n));
+    }
+
+    .nav-pill {
+      pointer-events: auto;
+      background: rgba(11, 47, 32, 0.58);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(207, 238, 224, 0.24);
+      color: #ffffff;
+      font-family: 'Inter Tight', sans-serif;
+      font-size: calc(13.5 * var(--n));
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      padding: calc(9 * var(--n)) calc(18 * var(--n));
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.25s ease, color 0.25s ease, transform 0.2s ease, border-color 0.25s ease;
+      text-decoration: none;
+    }
+
+    .nav-pill:hover {
+      background: rgba(207, 238, 224, 0.18);
+      border-color: rgba(207, 238, 224, 0.55);
+      transform: translateY(-1px);
+    }
+
+    .nav-pill.active {
+      background: var(--mint);
+      color: var(--ink);
+      border-color: var(--mint);
+    }
+
+    .nav-pill.cta {
+      background: #ffffff;
+      color: var(--ink);
+      font-weight: 700;
+      border-color: #ffffff;
+    }
+
+    .nav-pill.cta:hover {
+      background: var(--mint);
+      border-color: var(--mint);
+    }
+
+    /* Hero Scroll Hint */
+    #scroll-hint {
+      position: fixed;
+      bottom: calc(28 * var(--n));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 25;
+      display: flex;
+      align-items: center;
+      gap: calc(10 * var(--n));
+      background: rgba(11, 47, 32, 0.55);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(207, 238, 224, 0.22);
+      padding: calc(8 * var(--n)) calc(18 * var(--n));
+      border-radius: 999px;
+      font-size: calc(12.5 * var(--n));
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--mint);
+      cursor: pointer;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    #scroll-hint:hover {
+      transform: translateX(-50%) translateY(-2px);
+      border-color: var(--mint);
+    }
+
+    /* Case Mode Overlay UI (Ticket Card + Controls) */
+    #case-ui {
+      position: fixed;
+      inset: 0;
+      z-index: 28;
+      pointer-events: none;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+    }
+
+    #case-ui.visible {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    /* Punched Paper Ticket Card */
+    .ticket-card {
+      position: fixed;
+      left: calc(44 * var(--n));
+      bottom: calc(42 * var(--n));
+      width: calc(310 * var(--n));
+      background: #f6f3ec;
+      color: var(--ink);
+      border-radius: calc(14 * var(--n));
+      padding: calc(22 * var(--n)) calc(24 * var(--n));
+      box-shadow: 0 calc(20 * var(--n)) calc(44 * var(--n)) rgba(0, 0, 0, 0.42);
+      pointer-events: auto;
+      -webkit-mask-image:
+        radial-gradient(circle at 0 50%, transparent calc(10 * var(--n)), #000 calc(10.5 * var(--n))),
+        radial-gradient(circle at 100% 50%, transparent calc(10 * var(--n)), #000 calc(10.5 * var(--n)));
+      -webkit-mask-composite: source-in;
+      mask-image:
+        radial-gradient(circle at 0 50%, transparent calc(10 * var(--n)), #000 calc(10.5 * var(--n))),
+        radial-gradient(circle at 100% 50%, transparent calc(10 * var(--n)), #000 calc(10.5 * var(--n)));
+      mask-composite: intersect;
+    }
+
+    .ticket-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: calc(11 * var(--n));
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(13, 15, 14, 0.55);
+      padding-bottom: calc(10 * var(--n));
+      border-bottom: 1.5px dashed rgba(13, 15, 14, 0.2);
+    }
+
+    .ticket-title {
+      font-family: 'Anton', sans-serif;
+      font-size: calc(34 * var(--n));
+      line-height: 1.02;
+      letter-spacing: 0.01em;
+      margin-top: calc(12 * var(--n));
+      color: var(--ink);
+    }
+
+    .ticket-client {
+      font-size: calc(12.5 * var(--n));
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #14503a;
+      margin-top: calc(4 * var(--n));
+    }
+
+    /* Right Description & Prev/Next Controls */
+    .case-controls-box {
+      position: fixed;
+      right: calc(44 * var(--n));
+      bottom: calc(42 * var(--n));
+      width: calc(320 * var(--n));
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: calc(16 * var(--n));
+      pointer-events: auto;
+    }
+
+    .case-desc {
+      background: rgba(11, 47, 32, 0.72);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(207, 238, 224, 0.22);
+      border-radius: calc(14 * var(--n));
+      padding: calc(16 * var(--n)) calc(20 * var(--n));
+      font-size: calc(13.5 * var(--n));
+      line-height: 1.45;
+      color: #eaf7f1;
+      text-align: right;
+    }
+
+    .case-arrows {
+      display: flex;
+      align-items: center;
+      gap: calc(12 * var(--n));
+    }
+
+    .round-btn {
+      width: calc(48 * var(--n));
+      height: calc(48 * var(--n));
+      border-radius: 50%;
+      border: 1.5px solid rgba(207, 238, 224, 0.45);
+      background: rgba(11, 47, 32, 0.75);
+      backdrop-filter: blur(10px);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .round-btn:hover {
+      background: var(--mint);
+      color: var(--ink);
+      border-color: var(--mint);
+      transform: scale(1.06);
+    }
+
+    .round-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* Contact / Info Drawer Modal */
+    #info-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(7, 22, 15, 0.72);
+      backdrop-filter: blur(12px);
+      display: grid;
+      place-items: center;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.28s ease, visibility 0.28s ease;
+    }
+
+    #info-modal.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-card {
+      background: #103827;
+      border: 1px solid rgba(207, 238, 224, 0.28);
+      border-radius: 20px;
+      padding: 32px;
+      width: min(90vw, 420px);
+      color: #fff;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+    }
+
+    .modal-card h2 {
+      font-family: 'Anton', sans-serif;
+      font-size: 32px;
+      letter-spacing: 0.02em;
+      color: var(--mint);
+      margin-bottom: 10px;
+    }
+
+    .modal-card p {
+      font-size: 14.5px;
+      line-height: 1.55;
+      color: rgba(255, 255, 255, 0.85);
+      margin-bottom: 20px;
+    }
+
+    .modal-links {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .modal-links a {
+      display: flex;
+      justify-content: space-between;
+      padding: 12px 16px;
+      background: rgba(255, 255, 255, 0.07);
+      border-radius: 12px;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+      transition: background 0.2s;
+    }
+
+    .modal-links a:hover {
+      background: rgba(207, 238, 224, 0.18);
+    }
+
+    /* Mobile Layout <= 820px */
+    @media (max-width: 820px) {
+      :root {
+        --n: 1px;
+      }
+
+      #frame {
+        width: calc(1440 * var(--u));
+        height: calc(810 * var(--u));
+        left: calc(50% - 720 * var(--u));
+        top: auto;
+        bottom: 0;
+      }
+
+      #ui-nav {
+        top: 14px;
+        left: 14px;
+        right: 14px;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .nav-pill {
+        font-size: 12px;
+        padding: 7px 12px;
+      }
+
+      .ticket-card {
+        left: 14px;
+        right: 14px;
+        bottom: 84px;
+        width: auto;
+        padding: 16px 18px;
+      }
+
+      .ticket-title {
+        font-size: 26px;
+      }
+
+      .case-controls-box {
+        left: 14px;
+        right: 14px;
+        bottom: 16px;
+        width: auto;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .case-desc {
+        text-align: left;
+        font-size: 12px;
+        padding: 10px 14px;
+        flex: 1;
+      }
+
+      .round-btn {
+        width: 44px;
+        height: 44px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="stage">
+    <div id="frame">
+      <!-- 1. Studio Plate -->
+      <div id="layer-plate" class="layer">
+        <img id="img-plate" alt="Haldoren Studio" />
+      </div>
+
+      <!-- 2. Giant HALDOREN Wordmark Behind Subject -->
+      <div id="layer-wordmark" class="layer">
+        <div class="wordmark-wrap" id="wordmark-box">
+          <svg class="wordmark-svg" viewBox="0 0 1352 220" preserveAspectRatio="xMidYMid meet">
+            <text x="50%" y="182" text-anchor="middle" font-family="'Inter Tight', sans-serif" font-weight="900" font-size="224" letter-spacing="-4">HALDOREN</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- 3. Handwritten Script -->
+      <div id="layer-script" class="layer">
+        <div class="script-wrap" id="script-box">
+          <div class="script-text">motion-design</div>
+        </div>
+      </div>
+
+      <!-- 4. Foreground Cutout Subject -->
+      <div id="layer-cut" class="layer">
+        <img id="img-cut" alt="E. Haldoren" />
+      </div>
+
+      <!-- 5. Lanyard ID Badge -->
+      <div id="layer-badge" class="layer">
+        <div class="badge-wrap" id="badge-box">
+          <img id="img-badge" alt="Designer Card" />
+          <div class="badge-fields">
+            <span class="badge-role">DESIGNER CARD</span>
+            <span class="badge-name">E. HALDOREN</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6. 5s AI Camera Dive Video -->
+      <div id="layer-trans" class="layer">
+        <video id="vid-trans" muted playsinline preload="auto"></video>
+      </div>
+
+      <!-- 7. Laptop Case Plate + Screen -->
+      <div id="layer-caseplate" class="layer">
+        <img id="img-caseplate" alt="Laptop Display" />
+        <div id="laptop-screen">
+          <video id="case-video" autoplay muted loop playsinline></video>
+          <div id="screen-flash"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fixed Top Nav -->
+  <nav id="ui-nav">
+    <div class="nav-group">
+      <button class="nav-pill active" id="btn-studio">my studio</button>
+      <button class="nav-pill" id="btn-portfolio">portfolio</button>
+    </div>
+    <div class="nav-group">
+      <button class="nav-pill" id="btn-contacts">contacts</button>
+      <button class="nav-pill cta" id="btn-discuss">discuss a project</button>
+    </div>
+  </nav>
+
+  <!-- Scroll / Dive Trigger -->
+  <button id="scroll-hint" aria-label="Scroll to dive into portfolio">
+    <span>Scroll to dive in</span>
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 5v14M5 12l7 7 7-7" />
+    </svg>
+  </button>
+
+  <!-- Case Mode Ticket & Controls -->
+  <div id="case-ui">
+    <div class="ticket-card" id="ticket-card">
+      <div class="ticket-meta">
+        <span id="case-category">E-COMMERCE</span>
+        <span id="case-year">2026</span>
+      </div>
+      <div class="ticket-title" id="case-title">VELL LOOKBOOK</div>
+      <div class="ticket-client" id="case-client">STUDIO VELL</div>
+    </div>
+
+    <div class="case-controls-box">
+      <div class="case-desc" id="case-desc">
+        Interactive editorial lookbook featuring fluid scroll choreography, tactile garment physics, and real-time look switching.
+      </div>
+      <div class="case-arrows">
+        <button class="round-btn" id="btn-prev" aria-label="Previous case">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 12H5M12 19l-7-7 7-7" />
+          </svg>
+        </button>
+        <button class="round-btn" id="btn-next" aria-label="Next case">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12h14M12 5l7 7-7 7" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contacts / Discuss Modal -->
+  <div id="info-modal">
+    <div class="modal-card">
+      <h2 id="modal-heading">E. HALDOREN</h2>
+      <p id="modal-body">Independent motion director &amp; interactive WebGL designer crafting tactile digital flagships.</p>
+      <div class="modal-links">
+        <a href="mailto:hello@haldoren.studio"><span>Email</span><span>hello@haldoren.studio ↗</span></a>
+        <a href="#x" onclick="event.preventDefault()"><span>X / Twitter</span><span>@haldoren_motion ↗</span></a>
+        <a href="#ig" onclick="event.preventDefault()"><span>Instagram</span><span>@haldoren.lab ↗</span></a>
+      </div>
+      <button class="nav-pill cta" style="width:100%" id="btn-close-modal">Close</button>
+    </div>
+  </div>
+
+  <script>
+    const HX = (u, w = 2048) =>
+      'https://images.higgs.ai/?default=1&output=webp&url=' + encodeURIComponent(u) + '&w=' + w + '&q=85';
+    const CF = 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/';
+    const R2 = 'https://pub-86dc5b5484314368ac5436a674b0d919.r2.dev/aaaf/';
+
+    const ASSETS = {
+      plate: HX(CF + 'hf_20261111_001031_a09dc558-2c69-4e05-83a4-5f01ebdd1363.png'),
+      casePlate: HX(CF + 'hf_20261111_001031_4a7c3fd9-2168-4219-9736-096a17bbb0e2.png'),
+      cut: HX(CF + 'hf_20261111_001143_ec356b1a-50a2-4b50-82fc-e346c914a406.png'),
+      badge: HX(CF + 'hf_20261111_001143_65c037e6-0768-4b12-9f17-17be132ce16b.png', 1200),
+      trans: CF + 'hf_20261111_001144_2b054228-95af-41d5-922d-b02979fe485b.mp4'
+    };
+
+    const CASES = [
+      {
+        title: 'VELL LOOKBOOK',
+        client: 'STUDIO VELL',
+        category: 'E-COMMERCE',
+        year: '2026',
+        video: R2 + 'vell-lookbook.mp4',
+        desc: 'Interactive editorial lookbook featuring fluid scroll choreography, tactile garment physics, and real-time look switching.'
+      },
+      {
+        title: 'VASARI SHELF',
+        client: 'VASARI ARCHIVE',
+        category: 'PORTFOLIO',
+        year: '2026',
+        video: R2 + 'vasari-vhs-hero.mp4',
+        desc: 'Analog VHS shelf browser with spatial depth, magnetic spine inspection, and instant tape playback.'
+      },
+      {
+        title: 'MINA PORTRAIT',
+        client: 'MINA 3D',
+        category: 'PERSONAL SITE',
+        year: '2025',
+        video: R2 + 'living-portrait-hero.mp4',
+        desc: 'Real-time 3D living portrait reacting to cursor parallax, subtle studio lighting, and kinetic typography.'
+      }
+    ];
+
+    // Populate Assets
+    document.getElementById('img-plate').src = ASSETS.plate;
+    document.getElementById('img-cut').src = ASSETS.cut;
+    document.getElementById('img-caseplate').src = ASSETS.casePlate;
+    document.getElementById('img-badge').src = ASSETS.badge;
+    const vidTrans = document.getElementById('vid-trans');
+    vidTrans.src = ASSETS.trans;
+
+    // Responsive Frame Fitting (pose cover/fit)
+    function updateScale() {
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const u = vw <= 820 ? Math.max(vw / 960, vh / 810) : Math.max(vw / 1440, vh / 810);
+      document.documentElement.style.setProperty('--u', u + 'px');
+    }
+    window.addEventListener('resize', updateScale);
+    updateScale();
+
+    // State Machine
+    let mode = 'hero'; // 'hero' | 'diving' | 'case' | 'returning'
+    let caseIdx = 0;
+
+    const frame = document.getElementById('frame');
+    const layerTrans = document.getElementById('layer-trans');
+    const layerCase = document.getElementById('layer-caseplate');
+    const caseVideo = document.getElementById('case-video');
+    const screenFlash = document.getElementById('screen-flash');
+    const caseUi = document.getElementById('case-ui');
+    const scrollHint = document.getElementById('scroll-hint');
+    const btnStudio = document.getElementById('btn-studio');
+    const btnPortfolio = document.getElementById('btn-portfolio');
+
+    // Entrance WAAPI Choreography
+    function runEntrance() {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.getElementById('script-box').style.clipPath = 'inset(0 0% 0 0)';
+        return;
+      }
+
+      // Wordmark rise
+      document.getElementById('wordmark-box').animate(
+        [
+          { transform: 'translateY(38%)', opacity: 0 },
+          { transform: 'translateY(0%)', opacity: 1 }
+        ],
+        { duration: 950, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' }
+      );
+
+      // Script write-on
+      document.getElementById('script-box').animate(
+        [
+          { clipPath: 'inset(0 100% 0 0)' },
+          { clipPath: 'inset(0 0% 0 0)' }
+        ],
+        { duration: 850, delay: 320, easing: 'cubic-bezier(0.25, 0.8, 0.25, 1)', fill: 'forwards' }
+      );
+
+      // Badge drop + gentle sway
+      const badge = document.getElementById('badge-box');
+      badge.animate(
+        [
+          { transform: 'translateY(-110%) rotate(6deg)' },
+          { transform: 'translateY(0%) rotate(-2deg)', offset: 0.72 },
+          { transform: 'translateY(0%) rotate(0deg)' }
+        ],
+        { duration: 1100, delay: 200, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' }
+      ).onfinish = () => {
+        badge.animate(
+          [
+            { transform: 'rotate(-1.2deg)' },
+            { transform: 'rotate(1.4deg)' }
+          ],
+          { duration: 3400, direction: 'alternate', iterations: Infinity, easing: 'ease-in-out' }
+        );
+      };
+
+      // Nav pills spring
+      document.querySelectorAll('.nav-pill').forEach((el, i) => {
+        el.animate(
+          [
+            { transform: 'translateY(-18px)', opacity: 0 },
+            { transform: 'translateY(0)', opacity: 1 }
+          ],
+          { duration: 650, delay: 120 + i * 70, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' }
+        );
+      });
+    }
+
+    document.fonts.ready.then(runEntrance);
+
+    // Dive into Laptop (toCase)
+    function toCase() {
+      if (mode !== 'hero') return;
+      mode = 'diving';
+
+      btnStudio.classList.remove('active');
+      btnPortfolio.classList.add('active');
+      scrollHint.style.opacity = '0';
+      scrollHint.style.pointerEvents = 'none';
+
+      // Preload first case video
+      loadCaseData(caseIdx, false);
+
+      // Show transition video and drive ~1.72s eased playbackRate curve
+      layerTrans.style.opacity = '1';
+      vidTrans.currentTime = 0;
+
+      const playPromise = vidTrans.play();
+      if (playPromise !== undefined) {
+        playPromise.catch(() => arriveCase());
+      }
+
+      const targetDurationMs = 1720;
+      const start = performance.now();
+
+      function tickDive(now) {
+        if (mode !== 'diving') return;
+        const t = Math.min((now - start) / targetDurationMs, 1);
+        // Sine speed curve: slow start, fast push, smooth settle
+        const rate = Math.max(0.6, 1.2 + Math.sin(t * Math.PI) * 2.6);
+        try {
+          vidTrans.playbackRate = rate;
+        } catch (e) {}
+
+        if (t < 1 && !vidTrans.ended) {
+          requestAnimationFrame(tickDive);
+        } else {
+          arriveCase();
+        }
+      }
+      requestAnimationFrame(tickDive);
+    }
+
+    function arriveCase() {
+      if (mode === 'case') return;
+      mode = 'case';
+      vidTrans.pause();
+      layerCase.style.opacity = '1';
+      layerTrans.style.opacity = '0';
+      caseUi.classList.add('visible');
+
+      // Screen flash & play case video
+      screenFlash.animate(
+        [{ opacity: 0.85 }, { opacity: 0 }],
+        { duration: 420, easing: 'ease-out' }
+      );
+      caseVideo.play().catch(() => {});
+    }
+
+    // Switch Case in Place (swapTo)
+    function swapTo(dir) {
+      if (mode !== 'case') return;
+      caseIdx = (caseIdx + dir + CASES.length) % CASES.length;
+
+      const ticket = document.getElementById('ticket-card');
+      ticket.animate(
+        [
+          { transform: 'translateY(0) scale(1)', opacity: 1 },
+          { transform: 'translateY(10px) scale(0.97)', opacity: 0.35, offset: 0.45 },
+          { transform: 'translateY(0) scale(1)', opacity: 1 }
+        ],
+        { duration: 360, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+      );
+
+      screenFlash.animate(
+        [{ opacity: 0.7 }, { opacity: 0 }],
+        { duration: 320, easing: 'ease-out' }
+      );
+
+      setTimeout(() => loadCaseData(caseIdx, true), 120);
+    }
+
+    function loadCaseData(idx, autoPlay) {
+      const c = CASES[idx];
+      document.getElementById('case-title').textContent = c.title;
+      document.getElementById('case-client').textContent = c.client;
+      document.getElementById('case-category').textContent = c.category;
+      document.getElementById('case-year').textContent = c.year;
+      document.getElementById('case-desc').textContent = c.desc;
+      caseVideo.src = c.video;
+      if (autoPlay) caseVideo.play().catch(() => {});
+    }
+
+    // Ease back out to Studio Hero (toHero)
+    function toHero() {
+      if (mode === 'hero' || mode === 'returning') return;
+      mode = 'returning';
+
+      btnPortfolio.classList.remove('active');
+      btnStudio.classList.add('active');
+      caseUi.classList.remove('visible');
+      caseVideo.pause();
+
+      // Blur zoom-out reveal
+      frame.animate(
+        [
+          { transform: 'scale(1.18)', filter: 'blur(14px)' },
+          { transform: 'scale(1)', filter: 'blur(0px)' }
+        ],
+        { duration: 760, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+      );
+
+      layerCase.animate(
+        [{ opacity: 1 }, { opacity: 0 }],
+        { duration: 540, easing: 'ease-out', fill: 'forwards' }
+      ).onfinish = () => {
+        layerCase.style.opacity = '0';
+        layerTrans.style.opacity = '0';
+        scrollHint.style.opacity = '1';
+        scrollHint.style.pointerEvents = 'auto';
+        mode = 'hero';
+      };
+    }
+
+    // Event Listeners (Wheel, Touch, Keys, Buttons)
+    let wheelLock = false;
+    window.addEventListener('wheel', (e) => {
+      if (wheelLock || document.getElementById('info-modal').classList.contains('open')) return;
+      if (Math.abs(e.deltaY) < 18) return;
+      wheelLock = true;
+      setTimeout(() => (wheelLock = false), 650);
+
+      if (e.deltaY > 0) {
+        if (mode === 'hero') toCase();
+        else if (mode === 'case') swapTo(1);
+      } else {
+        if (mode === 'case') toHero();
+      }
+    }, { passive: true });
+
+    let touchStartY = 0;
+    let touchStartX = 0;
+    window.addEventListener('touchstart', (e) => {
+      touchStartY = e.touches[0].clientY;
+      touchStartX = e.touches[0].clientX;
+    }, { passive: true });
+
+    window.addEventListener('touchend', (e) => {
+      const dy = touchStartY - e.changedTouches[0].clientY;
+      const dx = touchStartX - e.changedTouches[0].clientX;
+      if (Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 40) {
+        if (dy > 0 && mode === 'hero') toCase();
+        else if (dy < 0 && mode === 'case') toHero();
+      } else if (Math.abs(dx) > 45 && mode === 'case') {
+        swapTo(dx > 0 ? 1 : -1);
+      }
+    }, { passive: true });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown' || e.key === 'Enter') {
+        if (mode === 'hero') toCase();
+      } else if (e.key === 'Escape' || e.key === 'ArrowUp') {
+        if (document.getElementById('info-modal').classList.contains('open')) {
+          document.getElementById('info-modal').classList.remove('open');
+        } else if (mode === 'case') {
+          toHero();
+        }
+      } else if (e.key === 'ArrowRight' && mode === 'case') {
+        swapTo(1);
+      } else if (e.key === 'ArrowLeft' && mode === 'case') {
+        swapTo(-1);
+      }
+    });
+
+    btnPortfolio.addEventListener('click', toCase);
+    scrollHint.addEventListener('click', toCase);
+    btnStudio.addEventListener('click', toHero);
+    document.getElementById('btn-prev').addEventListener('click', () => swapTo(-1));
+    document.getElementById('btn-next').addEventListener('click', () => swapTo(1));
+
+    // Contacts & Discuss Modal
+    const modal = document.getElementById('info-modal');
+    document.getElementById('btn-contacts').addEventListener('click', () => {
+      document.getElementById('modal-heading').textContent = 'CONTACTS';
+      document.getElementById('modal-body').textContent = 'Reach out directly for commercial motion direction, interactive WebGL builds, or studio collaborations.';
+      modal.classList.add('open');
+    });
+    document.getElementById('btn-discuss').addEventListener('click', () => {
+      document.getElementById('modal-heading').textContent = 'DISCUSS A PROJECT';
+      document.getElementById('modal-body').textContent = 'Available for Q4/Q1 flagship launches. Send over your brief, timeline, and references.';
+      modal.classList.add('open');
+    });
+    document.getElementById('btn-close-modal').addEventListener('click', () => modal.classList.remove('open'));
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) modal.classList.remove('open');
+    });
+  </script>
+</body>
+</html>
