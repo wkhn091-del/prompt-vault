@@ -52,14 +52,14 @@ export function StudioApp() {
 
   return (
     <OsShell accent="studio" active="studio">
-      <div className="mx-auto max-w-[1400px] px-4 pb-28 pt-8 sm:px-6 lg:px-10 lg:pt-12">
-        <OsHero accent="studio" eyebrow="Omek OS · Demo & sales factory" title="סטודיו" sub="BRIEF → DEMO → READY TO SELL → CLOSE">
-          <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-white/55 [font-family:var(--font-heebo),sans-serif]">
-            מאפיון קצר או מליד ב־CRM לדמו מוכן למכירה: חבילת בנייה דרך המפעל, בדיקת &quot;מוכן למכור&quot; לפני זום, ותסריט שיחה, כרטיסי התנגדויות ורילס לפני/אחרי.
-          </p>
-        </OsHero>
+      <div className="min-w-0">
+        <OsHero
+          eyebrow="סטודיו · מאפיון ועד סגירה"
+          title="מדמו ללקוח משלם"
+          sub="מאפיון קצר או מליד ב־CRM לדמו מוכן: חבילת בנייה, בדיקת מוכן למכור לפני הזום, ותסריט שיחה, כרטיסי התנגדויות ורילס לפני ואחרי."
+        />
 
-        <div className="mb-8 flex gap-2 overflow-x-auto scrollbar-none" dir="rtl" role="tablist">
+        <div className="-mx-1 mb-8 flex gap-2 overflow-x-auto px-1 pb-1 scrollbar-none" dir="rtl" role="tablist">
           {([
             ["demo", "דמו ללקוח", Wand2],
             ["gate", "שער מוכן למכור", ClipboardCheck],
@@ -71,8 +71,8 @@ export function StudioApp() {
               role="tab"
               aria-selected={tab === id}
               onClick={() => setTab(id)}
-              className={`inline-flex h-11 shrink-0 items-center gap-2 rounded-full px-4 text-[14px] font-bold transition [font-family:var(--font-heebo),sans-serif] ${
-                tab === id ? `${skin.solid} ${skin.glow}` : "border border-white/[0.1] text-white/55 hover:text-white"
+              className={`inline-flex h-11 shrink-0 items-center gap-2 rounded-xl px-4 text-[14px] font-bold transition [font-family:var(--font-heebo),sans-serif] ${
+                tab === id ? skin.solid : "border border-white/[0.1] bg-white/[0.03] text-white/55 hover:border-[#ff7a45]/35 hover:text-white"
               }`}
             >
               <Icon className="size-4" /> {label}
@@ -83,7 +83,7 @@ export function StudioApp() {
         {tab === "gate" ? (
           course || !viewer.ready ? <GatePanel onToast={showToast} /> : <UpgradeCard required="course" />
         ) : !viewer.ready ? (
-          <div className="h-64 animate-pulse rounded-[22px] border border-white/[0.06] bg-white/[0.02]" />
+          <div className="h-64 animate-pulse rounded-[24px] border border-white/[0.06] bg-gradient-to-b from-[#16120f] to-[#0c0a09]" />
         ) : !pro ? (
           <div className="max-w-xl"><UpgradeCard required="pro" title="הסטודיו נפתח במסלול Pro" /></div>
         ) : tab === "demo" ? (
@@ -119,7 +119,7 @@ function Field({
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
         maxLength={200}
-        className={`w-full rounded-2xl border ${skin.borderSoft} bg-black/50 px-4 py-3 text-[15px] text-white outline-none transition placeholder:text-white/25 ${skin.ring} [font-family:var(--font-heebo),sans-serif]`}
+        className={`w-full rounded-2xl border border-[#ff7a45]/25 bg-black/55 px-4 py-3 text-[16px] sm:text-[15px] text-white outline-none transition placeholder:text-white/25 ${skin.ring} [font-family:var(--font-heebo),sans-serif]`}
       />
     </label>
   );
@@ -206,9 +206,9 @@ function DemoPanel({
 
   return (
     <div dir="rtl">
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
-        <section className="rounded-[22px] border border-white/[0.07] bg-black/30 p-4 sm:p-5">
-          <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-[#ff7a45]/15 pb-3">
+      <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_330px]">
+        <section className="os-panel rounded-[24px] p-4 sm:p-5">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-[#ff7a45]/12 pb-3">
             <h2 className="text-[20px] font-extrabold text-white [font-family:var(--font-heebo),sans-serif]">פרטי העסק</h2>
             {isAdmin && (
               <button
@@ -221,7 +221,7 @@ function DemoPanel({
             )}
           </div>
           {crm && (
-            <div className="mb-4 rounded-[16px] border border-white/[0.08] bg-[#0b0c0a] p-3">
+            <div className="mb-4 rounded-[16px] border border-white/[0.08] bg-gradient-to-b from-[#16120f] to-[#0c0a09] p-3">
               {crm.loading ? (
                 <p className="text-[13px] text-white/45">טוען לידים…</p>
               ) : crm.error ? (
@@ -248,8 +248,8 @@ function DemoPanel({
           <BusinessForm biz={biz} setBiz={setBiz} />
         </section>
 
-        <aside className="space-y-4 lg:sticky lg:top-[132px] lg:self-start">
-          <div className={`rounded-[22px] border ${skin.borderSoft} bg-[#0b0c0a]/90 p-5`}>
+        <aside className="space-y-4 xl:sticky xl:top-[140px] xl:self-start">
+          <div className={`os-panel rounded-[24px] p-5`}>
             <p className="mb-2 text-[12px] font-semibold text-white/50 [font-family:var(--font-heebo),sans-serif]">סוג הדמו</p>
             <div className="grid grid-cols-3 gap-2">
               {(["landing_page", "business_site", "3d_site"] as ProjectType[]).map((t) => (
@@ -258,7 +258,7 @@ function DemoPanel({
                   type="button"
                   onClick={() => setType(t)}
                   aria-pressed={type === t}
-                  className={`h-11 rounded-[12px] text-[12px] font-bold [font-family:var(--font-heebo),sans-serif] ${
+                  className={`h-11 rounded-xl text-[12px] font-bold [font-family:var(--font-heebo),sans-serif] ${
                     type === t ? "bg-[#ff7a45]/15 text-[#ffb35c] ring-1 ring-[#ff7a45]/40" : "border border-white/[0.08] text-white/55"
                   }`}
                 >
@@ -274,7 +274,7 @@ function DemoPanel({
                   type="button"
                   onClick={() => setTool(t)}
                   aria-pressed={tool === t}
-                  className={`h-11 rounded-[12px] text-[12px] font-bold ${
+                  className={`h-11 rounded-xl text-[12px] font-bold ${
                     tool === t ? "bg-[#ff7a45]/15 text-[#ffb35c] ring-1 ring-[#ff7a45]/40" : "border border-white/[0.08] text-white/55"
                   }`}
                 >
@@ -287,7 +287,7 @@ function DemoPanel({
               type="button"
               disabled={busy}
               onClick={() => void build()}
-              className={`mt-5 inline-flex min-h-[50px] w-full items-center justify-center gap-2 rounded-[14px] text-[15px] font-extrabold disabled:opacity-60 ${skin.solid} [font-family:var(--font-heebo),sans-serif]`}
+              className={`mt-5 inline-flex min-h-[50px] w-full items-center justify-center gap-2 rounded-xl text-[15px] font-extrabold disabled:opacity-60 ${skin.solid} [font-family:var(--font-heebo),sans-serif]`}
             >
               <Wand2 className={`size-4 ${busy ? "animate-pulse" : ""}`} />
               {busy ? "מרכיבים דמו…" : "חבילת בניית דמו"}
@@ -299,7 +299,7 @@ function DemoPanel({
       {bp && <BlueprintView blueprint={bp} accent="studio" onToast={onToast} onOpen={setOpen} onLocked={setLocked} />}
       {open && <AssetDrawer asset={open} accent="studio" onClose={() => setOpen(null)} onToast={onToast} onLocked={setLocked} />}
       {locked && (
-        <div className="fixed inset-0 z-[85] flex items-end justify-center bg-black/70 backdrop-blur-sm sm:items-center sm:p-4" onClick={() => setLocked(null)} role="dialog" aria-modal="true">
+        <div className="os-fade fixed inset-0 z-[85] flex items-end justify-center bg-[#070605]/80 backdrop-blur-md sm:items-center sm:p-4" onClick={() => setLocked(null)} role="dialog" aria-modal="true">
           <div className="w-full max-w-lg" onClick={(e) => e.stopPropagation()}><UpgradeCard required={locked.access} /></div>
         </div>
       )}
@@ -352,7 +352,7 @@ function GatePanel({ onToast }: { onToast: (m: string, t?: "ok" | "warn") => voi
   const ring = 2 * Math.PI * 52;
 
   return (
-    <div dir="rtl" className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
+    <div dir="rtl" className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_330px]">
       <div className="min-w-0">
         <div className="mb-5 flex flex-wrap gap-2">
           {PROJECT_TYPES.map((t) => (
@@ -371,7 +371,7 @@ function GatePanel({ onToast }: { onToast: (m: string, t?: "ok" | "warn") => voi
         </div>
         <div className="space-y-5">
           {gate.sections.map((s) => (
-            <section key={s.id} className="rounded-[20px] border border-white/[0.07] bg-[#0b0c0a] p-4">
+            <section key={s.id} className="academy-card rounded-[22px] border border-white/[0.08] bg-gradient-to-b from-[#16120f] to-[#0c0a09] p-4 sm:p-5">
               <h3 className="mb-3 text-[16px] font-extrabold text-white [font-family:var(--font-heebo),sans-serif]">{s.title}</h3>
               <div className="space-y-2">
                 {s.items.map((it) => {
@@ -382,7 +382,7 @@ function GatePanel({ onToast }: { onToast: (m: string, t?: "ok" | "warn") => voi
                       type="button"
                       onClick={() => toggle(it.id)}
                       aria-pressed={on}
-                      className={`flex w-full items-start gap-3 rounded-[14px] border px-3 py-2.5 text-right transition ${
+                      className={`flex w-full items-start gap-3 rounded-xl border px-3 py-2.5 text-right transition ${
                         on ? "border-[#ff7a45]/35 bg-[#ff7a45]/[0.07]" : "border-white/[0.06] hover:border-white/15"
                       }`}
                     >
@@ -405,9 +405,9 @@ function GatePanel({ onToast }: { onToast: (m: string, t?: "ok" | "warn") => voi
         </div>
       </div>
 
-      <aside className="lg:sticky lg:top-[132px] lg:self-start">
-        <div className={`rounded-[22px] border ${skin.borderSoft} bg-[#0b0c0a]/90 p-5 text-center`}>
-          <p className={`font-mono text-[10px] uppercase tracking-[0.22em] ${skin.textSoft}`}>Ready to sell</p>
+      <aside className="xl:sticky xl:top-[140px] xl:self-start">
+        <div className={`os-panel rounded-[24px] p-5 text-center`}>
+          <p className="text-[11px] font-semibold text-[#ff9a6c]/90 [font-family:var(--font-heebo),sans-serif]">מוכן למכור</p>
           <h3 className="mt-1 text-[17px] font-extrabold text-white [font-family:var(--font-heebo),sans-serif]">{gate.title}</h3>
           <div className="relative mx-auto mt-4 size-[132px]">
             <svg viewBox="0 0 120 120" className="size-full -rotate-90">
@@ -417,7 +417,7 @@ function GatePanel({ onToast }: { onToast: (m: string, t?: "ok" | "warn") => voi
                 cy="60"
                 r="52"
                 fill="none"
-                stroke={result.passed ? "#c8f542" : "#ff7a45"}
+                stroke={result.passed ? "#ff7a45" : "#ff7a45"}
                 strokeWidth="9"
                 strokeLinecap="round"
                 strokeDasharray={ring}
@@ -426,11 +426,11 @@ function GatePanel({ onToast }: { onToast: (m: string, t?: "ok" | "warn") => voi
               />
             </svg>
             <span className="absolute inset-0 flex flex-col items-center justify-center">
-              <span className="text-[34px] font-extrabold text-white [font-family:var(--font-syne),sans-serif]">{result.score}</span>
-              <span className="font-mono text-[10px] text-white/35">/ 100</span>
+              <span className="text-[34px] font-extrabold text-white [font-family:var(--font-heebo),sans-serif]">{result.score}</span>
+              <span className="text-[11px] text-white/35 [font-family:var(--font-heebo),sans-serif]">מתוך 100</span>
             </span>
           </div>
-          <p className={`mt-3 text-[14px] font-bold [font-family:var(--font-heebo),sans-serif] ${result.passed ? "text-[#c8f542]" : "text-[#ffb35c]"}`}>
+          <p className={`mt-3 text-[14px] font-bold [font-family:var(--font-heebo),sans-serif] ${result.passed ? "text-[#ff7a45]" : "text-[#ffb35c]"}`}>
             {result.passed
               ? "מוכן למכור. אפשר לקבוע זום."
               : result.failedCritical.length
@@ -451,13 +451,13 @@ function GatePanel({ onToast }: { onToast: (m: string, t?: "ok" | "warn") => voi
             </div>
           )}
           <div className="mt-5 flex gap-2">
-            <button type="button" onClick={() => void copyFixes()} className={`inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-[12px] text-[13px] font-bold ${skin.solid} [font-family:var(--font-heebo),sans-serif]`}>
+            <button type="button" onClick={() => void copyFixes()} className={`inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-xl text-[13px] font-bold ${skin.solid} [font-family:var(--font-heebo),sans-serif]`}>
               <Copy className="size-4" /> העתקת תיקונים
             </button>
             <button
               type="button"
               onClick={() => { setCheckedByType((p) => ({ ...p, [type]: [] })); try { localStorage.removeItem(GATE_KEY(type)); } catch { /* ignore */ } }}
-              className="inline-flex size-[44px] items-center justify-center rounded-[12px] border border-white/[0.12] text-white/55 hover:text-white"
+              className="inline-flex size-[44px] items-center justify-center rounded-xl border border-white/[0.12] text-white/55 hover:text-white"
               aria-label="איפוס"
             >
               <RotateCcw className="size-4" />
@@ -502,13 +502,13 @@ function KitPanel({
 
   return (
     <div dir="rtl">
-      <section className="rounded-[22px] border border-white/[0.07] bg-black/30 p-4 sm:p-5">
+      <section className="os-panel rounded-[24px] p-4 sm:p-5">
         <BusinessForm biz={biz} setBiz={setBiz} />
         <button
           type="button"
           disabled={busy}
           onClick={() => void generate()}
-          className={`mt-5 inline-flex min-h-[48px] items-center gap-2 rounded-[14px] px-6 text-[15px] font-extrabold disabled:opacity-60 ${skin.solid} [font-family:var(--font-heebo),sans-serif]`}
+          className={`mt-5 inline-flex min-h-[48px] items-center gap-2 rounded-xl px-6 text-[15px] font-extrabold disabled:opacity-60 ${skin.solid} [font-family:var(--font-heebo),sans-serif]`}
         >
           <Presentation className="size-4" /> {busy ? "יוצרים…" : "יצירת ערכת סגירה"}
         </button>
@@ -528,9 +528,9 @@ function KitPanel({
                     key={o.id}
                     type="button"
                     onClick={() => setFlipped(on ? null : o.id)}
-                    className={`academy-card min-h-[190px] rounded-[20px] border p-5 text-right transition ${on ? "border-[#ff7a45]/45 bg-[#140c08]" : "border-white/[0.09] bg-[#0b0c0a]"}`}
+                    className={`academy-card os-card min-h-[190px] rounded-[22px] border p-5 text-right transition ${on ? "border-[#ff7a45]/45 bg-[#140c08]" : "border-white/[0.09] bg-gradient-to-b from-[#16120f] to-[#0c0a09]"}`}
                   >
-                    <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#ff7a45]/60">{on ? "התשובה" : "הלקוח אומר"}</p>
+                    <p className="text-[11px] font-semibold text-[#ff7a45]/80 [font-family:var(--font-heebo),sans-serif]">{on ? "התשובה" : "הלקוח אומר"}</p>
                     {!on ? (
                       <>
                         <p className="mt-2 text-[20px] font-extrabold text-white [font-family:var(--font-heebo),sans-serif]">״{o.objection}״</p>
@@ -576,7 +576,7 @@ function ScriptBlock({
           <Copy className="size-3.5" /> העתקה
         </button>
       </div>
-      <pre className="max-h-[50vh] overflow-auto whitespace-pre-wrap break-words rounded-[20px] border border-white/[0.08] bg-[#0b0c0a] p-5 text-[13px] leading-relaxed text-white/75 [font-family:var(--font-heebo),ui-sans-serif,sans-serif]">
+      <pre className="max-h-[50vh] overflow-auto whitespace-pre-wrap break-words rounded-[20px] border border-white/[0.08] bg-gradient-to-b from-[#16120f] to-[#0c0a09] p-5 text-[13px] leading-relaxed text-white/75 [font-family:var(--font-heebo),ui-sans-serif,sans-serif]">
         {text}
       </pre>
     </section>

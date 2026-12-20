@@ -109,6 +109,7 @@ export function registerOmekTools(server: McpServer, resolveTier: (ctx: unknown)
         superPrompt: bp.tabs.prompt,
         roadmap: bp.tabs.roadmap,
         readyToSell: bp.tabs.qa,
+        skillFile: bp.tabs.skill,
         assets: bp.assets.map((a) => ({ id: a.id, title: a.title, category: a.category, locked: a.locked })),
         lessons: bp.videos.map((v) => ({ id: v.id, title: v.title, academyPath: v.academyPath })),
       });

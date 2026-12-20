@@ -9,7 +9,8 @@ export type AppMode =
   | "websites"
   | "backgrounds"
   | "animations"
-  | "learn";
+  | "learn"
+  | "os";
 
 type ModeSwitcherProps = {
   active: AppMode;
@@ -24,6 +25,7 @@ const OPTIONS: { id: AppMode; label: string; href: string; external?: boolean }[
     { id: "animations", label: "Animations", href: "/animations" },
     { id: "backgrounds", label: "Backgrounds", href: "/backgrounds" },
     { id: "learn", label: "Studies", href: "/go/academy" },
+    { id: "os", label: "Omek OS", href: "/library" },
   ];
 
 export function BackHomeButton() {

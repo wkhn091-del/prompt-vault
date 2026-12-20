@@ -54,7 +54,7 @@ export function UnlockModal({
 
   return (
     <div
-      className="fixed inset-0 z-[100] flex items-end justify-center bg-black/75 backdrop-blur-sm sm:items-center sm:p-4"
+      className="os-fade fixed inset-0 z-[100] flex items-end justify-center bg-[#070605]/80 backdrop-blur-md sm:items-center sm:p-4"
       role="dialog"
       aria-modal="true"
       aria-label={`מסלול ${label}`}
@@ -63,25 +63,25 @@ export function UnlockModal({
       <div
         dir="rtl"
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-md overflow-hidden rounded-t-[26px] border border-[#d4af7a]/30 bg-[linear-gradient(160deg,#17110a,#0a0807_65%)] p-6 shadow-[0_-20px_80px_rgba(0,0,0,0.7)] sm:rounded-[26px]"
+        className="os-panel relative w-full max-w-md overflow-hidden rounded-t-[28px] border-[#ff7a45]/20 p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:rounded-[28px] sm:p-7"
       >
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_55%_at_85%_0%,rgba(240,193,75,0.16),transparent_60%)]" aria-hidden />
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_55%_at_85%_0%,rgba(255,122,69,0.2),transparent_60%)]" aria-hidden />
         <button
           type="button"
           onClick={onClose}
-          className="absolute left-4 top-4 flex size-9 items-center justify-center rounded-full border border-white/[0.12] text-white/55 hover:text-white"
+          className="absolute left-4 top-4 flex size-10 items-center justify-center rounded-full border border-white/[0.12] bg-white/[0.03] text-white/55 transition hover:border-[#ff7a45]/40 hover:text-white"
           aria-label="סגירה"
         >
           <X className="size-4" />
         </button>
         <div className="relative">
-          <span className="flex size-12 items-center justify-center rounded-2xl bg-gradient-to-b from-[#f0d9a8] to-[#d4af7a] text-[#1a140c] shadow-[0_12px_32px_-14px_rgba(212,175,122,0.9)]">
+          <span className="flex size-12 items-center justify-center rounded-2xl bg-gradient-to-br from-[#ff7a45] to-[#ffb35c] text-[#1a0e08] shadow-[0_14px_34px_-12px_rgba(255,122,69,0.95)]">
             <Crown className="size-5" />
           </span>
-          <p className="mt-4 font-mono text-[10px] uppercase tracking-[0.22em] text-[#d4af7a]/70 [direction:ltr] [text-align:right]">
-            {label} · coming soon
+          <p className="mt-5 text-[12px] font-semibold text-[#ff9a6c] [font-family:var(--font-heebo),sans-serif]">
+            מסלול {label} · בקרוב
           </p>
-          <h2 className="mt-1 text-[24px] font-extrabold text-[#f0d9a8] [font-family:var(--font-heebo),sans-serif]">
+          <h2 className="os-title mt-1.5 text-[26px] font-extrabold [font-family:var(--font-heebo),sans-serif]">
             ההרשמה נפתחת בקרוב
           </h2>
           <p className="mt-2 text-[14px] leading-relaxed text-white/60 [font-family:var(--font-heebo),sans-serif]">
@@ -89,7 +89,7 @@ export function UnlockModal({
           </p>
           <div className="mt-5 flex flex-col gap-2">
             <div className="relative">
-              <KeyRound className="pointer-events-none absolute right-4 top-1/2 size-4 -translate-y-1/2 text-[#d4af7a]/60" />
+              <KeyRound className="pointer-events-none absolute right-4 top-1/2 size-4 -translate-y-1/2 text-[#ff7a45]/60" />
               <input
                 value={code}
                 onChange={(e) => setCode(e.target.value.toUpperCase())}
@@ -97,14 +97,14 @@ export function UnlockModal({
                 dir="ltr"
                 maxLength={40}
                 placeholder="OMEK-XXXX-XXXX"
-                className="min-h-[50px] w-full rounded-full border border-[#d4af7a]/25 bg-black/50 pl-5 pr-11 font-mono text-[15px] tracking-wider text-[#f0d9a8] outline-none placeholder:text-white/20 focus:border-[#d4af7a]/55"
+                className="min-h-[52px] w-full rounded-xl border border-[#ff7a45]/25 bg-black/55 pl-5 pr-11 font-mono text-[16px] tracking-[0.18em] text-[#ffe0a8] outline-none placeholder:text-white/20 focus:border-[#ff7a45]/55 focus:shadow-[0_0_0_3px_rgba(255,122,69,0.12)]"
               />
             </div>
             <button
               type="button"
               disabled={busy}
               onClick={() => void redeem()}
-              className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-gradient-to-b from-[#f0d9a8] to-[#d4af7a] text-[14px] font-extrabold text-[#1a140c] disabled:opacity-60 [font-family:var(--font-heebo),sans-serif]"
+              className="inline-flex min-h-[50px] items-center justify-center rounded-xl bg-gradient-to-r from-[#ff7a45] to-[#ffb35c] text-[14px] font-extrabold text-[#1a0e08] shadow-[0_14px_32px_-14px_rgba(255,122,69,0.95)] transition hover:brightness-110 disabled:opacity-60 [font-family:var(--font-heebo),sans-serif]"
             >
               {busy ? "בודקים…" : "פתיחה עם קוד גישה"}
             </button>
@@ -112,7 +112,7 @@ export function UnlockModal({
           {msg && (
             <p
               role="status"
-              className={`mt-3 text-center text-[13px] font-semibold [font-family:var(--font-heebo),sans-serif] ${msg.ok ? "text-[#c8f542]" : "text-[#ffb35c]"}`}
+              className={`mt-3 text-center text-[13px] font-semibold [font-family:var(--font-heebo),sans-serif] ${msg.ok ? "text-[#ff7a45]" : "text-[#ffb35c]"}`}
             >
               {msg.text}
             </p>

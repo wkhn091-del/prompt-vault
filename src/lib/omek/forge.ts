@@ -35,6 +35,8 @@ export type ForgeBlueprint = {
     rules: { filename: string; content: string };
     roadmap: string;
     qa: string;
+    /** A reusable project skill (Claude Code SKILL.md / Cursor rule). */
+    skill: { filename: string; content: string };
   };
 };
 
@@ -94,6 +96,135 @@ const PRINCIPLES: Record<ProjectType, string[]> = {
     "תמיד יוצאים מהשיחה עם צעד הבא ותאריך.",
   ],
 };
+
+/** Style chips → a concrete art direction, so the model commits to one look. */
+const DESIGN_DIRECTIONS: Record<string, string> = {
+  "יוקרתי": "יוקרה שקטה: רקע כהה חם או קרם עמוק, צבע מבטא אחד (זהב/נחושת), טיפוגרפיה גדולה עם ריווח נדיב, תמונות אמיתיות ברזולוציה גבוהה, אנימציות איטיות ועדינות (400–700ms).",
+  "מינימליסטי": "מינימליזם מדויק: הרבה אוויר, רשת קבועה, 2 צבעים + אפור אחד, גופן אחד בשני משקלים, בלי צללים כבדים, כל אלמנט מצדיק את קיומו.",
+  "חם ומשפחתי": "חם ומזמין: פלטה טבעית (חול, טרקוטה, ירוק זית), פינות מעוגלות, צילומי אנשים אמיתיים, שפה אישית בגוף ראשון.",
+  "נועז": "נועז: טיפוגרפיית ענק, ניגודיות חזקה, צבע חתימה אחד בוהק, קומפוזיציה לא סימטרית, מעברי גלילה בולטים.",
+  "טכנולוגי": "טכנולוגי מדויק: רקע כהה, קווי רשת דקים, גופן מונו לנתונים בלבד, מיקרו־אנימציות של מצב, מספרים וגרפים אמיתיים.",
+  "אמנותי": "אמנותי: גרעין וטקסטורה, טיפוגרפיה עם אופי, פריסה עורכת (editorial), תמונה אחת חזקה בכל מסך.",
+  "ריאליסטי": "ריאליסטי: חומרים ותאורה אמיתיים (PBR), צבעים טבעיים, צל ועומק נכונים, בלי אפקטים מוגזמים.",
+  "קולנועי": "קולנועי: יחס רחב, תאורה דרמטית, תנועת מצלמה איטית, מעברים רכים, פסקול שמוביל את הקצב.",
+};
+
+/** Measurable finish line per type. */
+const DONE: Record<ProjectType, string[]> = {
+  landing_page: ["Lighthouse בנייד: Performance 90+, Accessibility 95+, SEO 100", "טופס ווואטסאפ נבדקו עם פנייה אמיתית", "אין גלילה לצדדים ב־375px", "כל הטקסטים אמיתיים, בלי Lorem ובלי placeholder"],
+  business_site: ["Lighthouse בנייד 90+ בכל דף", "metadata, sitemap.xml, robots.txt ו־schema לעסק", "כל דף שירות עם H1 ייחודי ו־CTA", "תוכן ניתן לעריכה בלי מפתח"],
+  "3d_site": ["60fps בדסקטופ ו־30+ בנייד בינוני", "fallback סטטי כש־WebGL חסר ו־prefers-reduced-motion מכובד", "מודלים דחוסים, משקל דף ראשון מתחת ל־3MB", "קובץ קרדיטים לכל מודל"],
+  game: ["60fps יציב 10 דקות בטלפון בינוני", "הדרכה ב־10 השניות הראשונות, Pause ושמירה", "שלושה אנשים משחקים בלי הסבר", "קובץ קרדיטים לכל נכס"],
+  app: ["הרשמה עד ערך ראשון מתחת לדקה", "RLS על כל טבלה, משתמש א' לא רואה נתונים של ב'", "מצב טעינה, ריק ושגיאה בכל מסך", "אין סודות בצד לקוח"],
+  video_reels: ["הוק ב־1.5 שניות", "9:16 ב־1080×1920 עם כתוביות עבריות מסונכרנות", "CTA ברור ב־2 השניות האחרונות", "מוזיקה ונכסים ברישיון"],
+  agent_bot: ["10 תרחישי בדיקה עוברים", "כל פעולת כתיבה מחכה לאישור אדם", "מפתחות בשרת בלבד, לוגים ועלות לשיחה", "תוכן חיצוני לא מפעיל פעולות"],
+  sales: ["הדמו חי על קישור ציבורי ועובר את שער מוכן למכור", "הצעת מחיר מוכנה עם 3 חבילות", "תסריט שיחה וכרטיסי התנגדויות מודפסים", "צעד הבא ותאריך נקבעים בשיחה"],
+};
+
+const ROLE: Record<ProjectType, string> = {
+  landing_page: "מעצב מוצר ומפתח פרונטאנד בכיר בסטודיו בוטיק, שמתמחה בדפי נחיתה שממירים",
+  business_site: "מפתח Next.js בכיר ומומחה SEO מקומי, שבונה אתרי עסק שמביאים פניות",
+  "3d_site": "מפתח קריאייטיב בכיר ל־WebGL ו־React Three Fiber",
+  game: "מפתח משחקים בכיר עם ניסיון במובייל ובביצועים",
+  app: "מהנדס Full-stack בכיר שבונה מוצרי SaaS מאובטחים",
+  video_reels: "במאי ועורך וידאו בכיר לרשתות חברתיות",
+  agent_bot: "ארכיטקט סוכני AI בכיר שבונה סוכנים בטוחים לפרודקשן",
+  sales: "יועץ מכירות ומפתח דמו בסטודיו בוטיק",
+};
+
+function designDirection(style?: string): string {
+  const picked = (style ?? "")
+    .split(/[,،·]/)
+    .map((x) => x.trim())
+    .filter(Boolean)
+    .map((x) => DESIGN_DIRECTIONS[x] ?? `${x}: תרגם את הסגנון להחלטות מדויקות של צבע, גופן, ריווח ותנועה.`);
+  if (!picked.length) {
+    return "בחר כיוון אסתטי אחד שמתאים לקהל, כתוב אותו במשפט אחד לפני שמתחילים, ואל תסטה ממנו.";
+  }
+  return picked.map((d) => `- ${d}`).join("\n");
+}
+
+function slugify(input: ForgeInput): string {
+  const base = (input.business?.name || PROJECT_TYPE_LABELS[input.type] || "project").toString();
+  const latin = base.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  return latin || `omek-${input.type.replace(/_/g, "-")}`;
+}
+
+function stageGuide(assets: IndexEntry[]): string {
+  const order: WorkStage[] = ["spec", "design", "build", "qa", "marketing", "sales"];
+  const lines: string[] = [];
+  for (const st of order) {
+    const fit = assets.filter((a) => a.stages.includes(st));
+    if (!fit.length) continue;
+    lines.push(`- **${STAGE_LABELS[st]}:** ${fit.map((a) => a.title).join(" · ")}`);
+  }
+  return lines.join("\n");
+}
+
+function criticalGate(type: ProjectType): string {
+  const gate = getReadyToSellGate(type);
+  const items = gate.sections.flatMap((sec) => sec.items.filter((i) => i.critical).map((i) => `- [ ] ${i.label} (${i.how})`));
+  return items.join("\n");
+}
+
+function skillFile(input: ForgeInput, assets: IndexEntry[]): { filename: string; content: string } {
+  const slug = slugify(input);
+  const label = PROJECT_TYPE_LABELS[input.type];
+  const desc = `בונה ${label} של Studio Omek ברמת פרימיום: ${input.description.replace(/\s+/g, " ").slice(0, 160)}. השתמש בסקיל הזה בכל משימה בפרויקט הזה.`;
+  const body = `# ${label} · סקיל פרויקט
+
+## מתי להשתמש
+בכל משימה בפרויקט: מאפיון ועד מסירה. הסקיל מחליף הסברים חוזרים.
+
+## תפקיד
+אתה ${ROLE[input.type]}. עובדים בעברית וב־RTL מלא.
+
+## הפרויקט
+${input.description}
+${input.audience ? `קהל יעד: ${input.audience}\n` : ""}${businessBlock(input.business)}
+
+## סטאק
+${STACK[input.type]}
+
+## כיוון עיצובי
+${designDirection(input.style)}
+
+## תהליך קבוע לכל משימה
+1. קרא את המשימה ואת הקבצים הרלוונטיים לפני שכותבים קוד.
+2. כתוב תוכנית קצרה של 3–6 צעדים.
+3. בצע צעד אחד בכל פעם, ובדוק אותו (build, TypeScript, lint, תצוגה בנייד).
+4. אל תמציא פרטי עסק, מחירים או המלצות. חסר מידע? שאל.
+5. סיים בסיכום: מה השתנה, מה נבדק, מה נשאר.
+
+## עקרונות
+${PRINCIPLES[input.type].map((p) => `- ${p}`).join("\n")}
+
+## הגדרת סיום
+${DONE[input.type].map((d) => `- [ ] ${d}`).join("\n")}
+
+## שער מוכן למכור (סעיפים קריטיים)
+${criticalGate(input.type)}
+
+## חומרים מהכספת לפי שלב
+${stageGuide(assets) || "- אין חומרים מקושרים"}
+
+## אסור
+- למחוק קבצים קיימים או לשנות מבנה בלי סיבה כתובה.
+- מפתחות API או סודות בקוד צד־לקוח.
+- commit או push בלי אישור מפורש.
+`.replace(/\n{3,}/g, "\n\n");
+
+  if (input.tool === "cursor") {
+    return {
+      filename: `.cursor/rules/${slug}.mdc`,
+      content: `---\ndescription: ${desc}\nglobs:\nalwaysApply: true\n---\n\n${body}`,
+    };
+  }
+  return {
+    filename: `.claude/skills/${slug}/SKILL.md`,
+    content: `---\nname: ${slug}\ndescription: ${desc}\n---\n\n${body}`,
+  };
+}
 
 const MAX_BODY = 6000;
 const MAX_APPENDIX = 36000;
@@ -289,7 +420,7 @@ function superPrompt(
   const tool = FORGE_TOOL_LABELS[input.tool];
   const head = `# פרומפט־על · ${label} · ${tool}
 
-אתה ${input.type === "video_reels" ? "במאי ועורך וידאו בכיר" : input.type === "game" ? "מפתח משחקים בכיר עם ניסיון במובייל" : input.type === "agent_bot" ? "ארכיטקט סוכני AI בכיר" : "מפתח פרונטאנד ומעצב מוצר בכיר בסטודיו בוטיק"}. אתה עובד עבור Studio Omek ובונה ${label} ברמת פרימיום, ב־RTL מלא ובעברית.
+אתה ${ROLE[input.type]}. אתה עובד עבור Studio Omek ובונה ${label} ברמת פרימיום, ב־RTL מלא ובעברית. המטרה: תוצאה שלקוח משלם עליה בשמחה, לא דמו.
 
 ## המשימה
 ${input.description}
@@ -300,33 +431,49 @@ ${businessBlock(input.business)}
 ## סטאק
 ${STACK[input.type]}
 
+## כיוון עיצובי
+${designDirection(input.style)}
+
 ## עקרונות שאסור לוותר עליהם
 ${PRINCIPLES[input.type].map((p) => `- ${p}`).join("\n")}
+
+## הגדרת סיום (מדידה)
+${DONE[input.type].map((d) => `- ${d}`).join("\n")}
 
 ## איך עובדים (שלב אחרי שלב)
 1. קרא את \`${rulesName}\` ופעל לפיו לאורך כל העבודה.
 2. אפיון: סכם במשפטים קצרים מה בונים, למי, ומה הפעולה האחת. אם חסר מידע קריטי, שאל לפני שממשיכים.
 3. עיצוב: הגדר טוקנים (צבעים, גופנים, רווחים, רדיוסים) והצג מבנה מסכים.
 4. בנייה: מסך אחר מסך. אחרי כל מסך הרץ build, TypeScript ו־lint, ותקן לפני שממשיך.
-5. בדיקה: עבור על שער "מוכן למכור" (בסוף הפרומפט) וסמן כל סעיף. אל תסיים עם סעיף קריטי פתוח.
+5. בדיקה: עבור על הסעיפים הקריטיים של שער "מוכן למכור" (למטה) וסמן כל אחד. אל תסיים עם סעיף קריטי פתוח.
 6. בסיום: סיכום קצר — מה נבנה, מה נבדק, ומה נשאר.
 
 ## חוקי ברזל
 - לא מוחקים קבצים קיימים ולא עושים commit / push בלי אישור.
 - אין מפתחות או סודות בקוד.
-- לא ממציאים פרטי עסק, מחירים או המלצות — משתמשים רק במה שנמסר.`;
+- לא ממציאים פרטי עסק, מחירים או המלצות. משתמשים רק במה שנמסר.
+
+## פורמט תשובה בכל שלב
+- כותרת השלב, מה עשית בנקודות קצרות, אילו קבצים השתנו, ומה נבדק.
+- אם משהו נכשל: מה נכשל, למה, ואיך תיקנת.
+
+## שער מוכן למכור (סעיפים קריטיים)
+${criticalGate(input.type)}`;
 
   const list = [
     "",
     "## חומרים שנבחרו מהכספת",
-    ...assets.map((a, i) => `${i + 1}. ${a.title} — ${a.category} (${a.stages.map((s) => STAGE_LABELS[s]).join(", ")})`),
+    ...assets.map((a, i) => `${i + 1}. ${a.title} · ${a.category} (${a.stages.map((s) => STAGE_LABELS[s]).join(", ")})`),
+    "",
+    "## איך להשתמש בחומרים לפי שלב",
+    stageGuide(assets) || "- אין חומרים מקושרים",
     ...(videos.length
       ? ["", "## שיעורי הדרכה מומלצים", ...videos.map((v) => `- ${v.title} (${v.category})`)]
       : []),
   ].join("\n");
 
   if (preview) {
-    return `${head}\n${list}\n\n---\nזו גרסת טעימה. במסלול קורס / Pro הפרומפט כולל את הטקסט המלא של כל הפורמטים והסקילים שנבחרו.`;
+    return `${head.replace(/\n{3,}/g, "\n\n")}\n${list}\n\n---\nזו גרסת טעימה. במסלול קורס / Pro הפרומפט כולל את הטקסט המלא של כל הפורמטים והסקילים שנבחרו.`;
   }
 
   let budget = MAX_APPENDIX;
@@ -341,7 +488,7 @@ ${PRINCIPLES[input.type].map((p) => `- ${p}`).join("\n")}
     appendix.push(chunk);
   }
 
-  return `${head}\n${list}\n${appendix.join("\n")}`;
+  return `${head.replace(/\n{3,}/g, "\n\n")}\n${list}\n${appendix.join("\n")}`;
 }
 
 /** Build the full 4-tab package. Deterministic — no external AI calls, no keys. */
@@ -376,6 +523,12 @@ export async function compileBlueprint(
       qa: opts.preview
         ? `${gateToMarkdown(gate).split("\n").slice(0, 12).join("\n")}\n\n…(השער המלא נפתח במסלול קורס)`
         : gateToMarkdown(gate),
+      skill: opts.preview
+        ? (() => {
+            const sk = skillFile(input, assets);
+            return { filename: sk.filename, content: `${sk.content.split("\n").slice(0, 22).join("\n")}\n\n…(הסקיל המלא נפתח במסלול קורס / Pro)` };
+          })()
+        : skillFile(input, assets),
     },
   };
 }

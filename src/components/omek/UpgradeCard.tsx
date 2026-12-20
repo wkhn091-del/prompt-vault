@@ -34,24 +34,24 @@ export function UpgradeCard({
   return (
     <div
       dir="rtl"
-      className={`relative overflow-hidden rounded-[22px] border border-[#d4af7a]/25 bg-[linear-gradient(145deg,#15100a,#0a0807_60%)] ${compact ? "p-4" : "p-6 sm:p-7"} shadow-[inset_0_1px_0_rgba(255,224,168,0.12)]`}
+      className={`os-panel relative overflow-hidden rounded-[24px] border-[#d4af7a]/25 ${compact ? "p-4" : "p-6 sm:p-7"} shadow-[inset_0_1px_0_rgba(255,224,168,0.12)]`}
     >
       <div
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_60%_at_85%_0%,rgba(240,193,75,0.14),transparent_60%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_60%_at_85%_0%,rgba(255,122,69,0.14),transparent_60%)]"
         aria-hidden
       />
       <div className="relative">
-        <p className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.22em] text-[#d4af7a]/70 [direction:ltr] [text-align:right] justify-end">
-          <Lock className="size-3" /> {TIER_LABELS[tier]} · Omek OS
+        <p className="flex items-center gap-1.5 text-[11px] font-semibold text-[#d4af7a] [font-family:var(--font-heebo),sans-serif]">
+          <Lock className="size-3" /> נעול · מסלול {TIER_LABELS[tier]}
         </p>
-        <h3 className={`mt-2 font-extrabold text-[#f0d9a8] [font-family:var(--font-heebo),sans-serif] ${compact ? "text-[16px]" : "text-[22px] sm:text-[26px]"}`}>
+        <h3 className={`mt-2 font-extrabold leading-snug text-white [font-family:var(--font-heebo),sans-serif] ${compact ? "text-[16px]" : "text-[22px] sm:text-[26px]"}`}>
           {title ?? `נפתח במסלול ${TIER_LABELS[tier]}`}
         </h3>
         {!compact && (
           <ul className="mt-4 space-y-2 text-[14px] text-white/65 [font-family:var(--font-heebo),sans-serif]">
             {PERKS[tier].map((p) => (
               <li key={p} className="flex items-start gap-2">
-                <span className="mt-2 size-1.5 shrink-0 rounded-full bg-[#d4af7a]" />
+                <span className="mt-2 size-1.5 shrink-0 rounded-full bg-gradient-to-r from-[#ff7a45] to-[#ffb35c]" />
                 {p}
               </li>
             ))}
@@ -61,7 +61,7 @@ export function UpgradeCard({
           <button
             type="button"
             onClick={() => setUnlock(true)}
-            className="inline-flex min-h-[42px] items-center gap-2 rounded-full bg-gradient-to-b from-[#f0d9a8] to-[#d4af7a] px-5 text-[13px] font-bold text-[#1a140c] shadow-[0_12px_32px_-14px_rgba(212,175,122,0.9)] transition hover:brightness-105 [font-family:var(--font-heebo),sans-serif]"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-gradient-to-r from-[#ff7a45] to-[#ffb35c] px-5 text-[13px] font-bold text-[#1a0e08] shadow-[0_12px_30px_-14px_rgba(255,122,69,0.95)] transition hover:brightness-110 [font-family:var(--font-heebo),sans-serif]"
           >
             <Crown className="size-4" />
             שדרוג למסלול {TIER_LABELS[tier]}
@@ -70,7 +70,7 @@ export function UpgradeCard({
             <button
               type="button"
               onClick={() => setUnlock(true)}
-              className="inline-flex min-h-[42px] items-center rounded-full border border-[#d4af7a]/30 px-5 text-[13px] font-semibold text-[#f0d9a8]/85 transition hover:bg-[#d4af7a]/10 [font-family:var(--font-heebo),sans-serif]"
+              className="inline-flex min-h-[44px] items-center rounded-xl border border-[#d4af7a]/30 bg-[#d4af7a]/[0.05] px-5 text-[13px] font-semibold text-[#f0d9a8]/90 transition hover:bg-[#d4af7a]/[0.12] [font-family:var(--font-heebo),sans-serif]"
             >
               יש לי קוד גישה
             </button>

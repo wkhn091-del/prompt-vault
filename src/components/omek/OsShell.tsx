@@ -1,126 +1,152 @@
 "use client";
 
 import Link from "next/link";
-import {
-  Crown,
-  Hammer,
-  Library,
-  Presentation,
-  ShieldCheck,
-} from "lucide-react";
+import { ArrowUpRight, Lock } from "lucide-react";
 import { SiteHeader } from "../SiteHeader";
+import { ModeSwitcher } from "../ModeSwitcher";
 import { TIER_LABELS } from "@/lib/omek/taxonomy";
 import { AdminTierSwitch } from "./AdminTierSwitch";
-import { ACCENTS, type OsAccent } from "./theme";
+import type { OsAccent } from "./theme";
 import { useOsViewer } from "./useOsViewer";
 
 const NAV = [
-  { id: "library", href: "/library", label: "ספרייה", en: "Library", Icon: Library },
-  { id: "forge", href: "/forge", label: "המפעל", en: "Forge", Icon: Hammer },
-  { id: "studio", href: "/studio", label: "סטודיו", en: "Studio", Icon: Presentation },
-  { id: "upgrade", href: "/upgrade", label: "מסלולים", en: "Plans", Icon: Crown },
+  { id: "library", href: "/library", label: "ספרייה", hint: "פורמטים, סקילים ושיעורים" },
+  { id: "forge", href: "/forge", label: "המפעל", hint: "חבילת בנייה ב-30 שניות" },
+  { id: "studio", href: "/studio", label: "סטודיו", hint: "דמו, בדיקה וסגירה" },
+  { id: "upgrade", href: "/upgrade", label: "מסלולים", hint: "חינם, קורס ופרו" },
 ] as const;
 
+const ADMIN_ITEM = { id: "admin", href: "/admin/vault", label: "ניהול", hint: "תכנים, קודים ומסלולים" } as const;
+
 type OsShellProps = {
-  accent: OsAccent;
+  /** Kept for call-site compatibility; every OS page shares one warm skin. */
+  accent?: OsAccent;
   children: React.ReactNode;
-  /** Header nav highlight */
   active: "library" | "forge" | "studio" | "upgrade" | "admin";
 };
 
-/** Shared chrome for every Omek OS page — Prompt Vault header, orb, mesh, OS bar. */
-export function OsShell({ accent, active, children }: OsShellProps) {
-  const skin = ACCENTS[accent];
+/** Shared chrome for every Omek OS page, in the /websites academy language. */
+export function OsShell({ active, children }: OsShellProps) {
   const viewer = useOsViewer();
-  const headerActive =
-    active === "library" || active === "forge" || active === "studio"
-      ? active
-      : "library";
+  const items = viewer.features.admin ? [...NAV, ADMIN_ITEM] : [...NAV];
+  const locked = viewer.ready && viewer.tier !== "pro" && viewer.tier !== "admin";
 
   return (
-    <div className="relative min-h-screen overflow-x-clip bg-[#050505] text-white">
-      <div className="vault-grain" aria-hidden />
-      <div className={`pointer-events-none fixed inset-0 z-0 ${skin.orb}`} aria-hidden />
-      <div className="pointer-events-none fixed inset-0 z-0 lib-mesh opacity-70" aria-hidden />
+    <div className="relative min-h-svh overflow-x-clip bg-[#070605] text-white">
+      <div className="pointer-events-none fixed inset-0 z-0 academy-orb" aria-hidden />
+      <div className="pointer-events-none fixed inset-0 z-0 academy-mesh" aria-hidden />
+      <div className="pointer-events-none fixed inset-0 z-0 academy-grain" aria-hidden />
+      <div className="pointer-events-none fixed inset-0 z-0 academy-vignette" aria-hidden />
 
-      <SiteHeader active={headerActive} />
+      <SiteHeader active="os" />
 
-      <div className={`relative z-10 border-b ${skin.borderSoft} bg-black/40 backdrop-blur-xl`}>
-        <div className="mobile-pad-x mx-auto flex max-w-[1400px] items-center gap-2 py-2.5 sm:px-6 lg:px-8">
-          <nav className="flex min-w-0 flex-1 items-center gap-1.5 overflow-x-auto scrollbar-none" dir="rtl" aria-label="Omek OS">
-            {NAV.map(({ id, href, label, Icon }) => {
-              const on = active === id;
-              return (
-                <Link
-                  key={id}
-                  href={href}
-                  className={`inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full px-3.5 text-[13px] font-semibold transition [font-family:var(--font-heebo),sans-serif] ${
-                    on
-                      ? `${skin.bgSoft} ${skin.text} ring-1 ${skin.border}`
-                      : "text-white/50 hover:bg-white/[0.05] hover:text-white/85"
-                  }`}
-                >
-                  <Icon className="size-3.5" aria-hidden />
-                  {label}
-                </Link>
-              );
-            })}
-            {viewer.features.admin && (
-              <Link
-                href="/admin/vault"
-                className={`inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full px-3.5 text-[13px] font-semibold transition [font-family:var(--font-heebo),sans-serif] ${
-                  active === "admin"
-                    ? "bg-white/[0.08] text-white ring-1 ring-white/25"
-                    : "text-white/50 hover:bg-white/[0.05] hover:text-white/85"
-                }`}
-              >
-                <ShieldCheck className="size-3.5" aria-hidden />
-                ניהול
-              </Link>
-            )}
-          </nav>
-          <span
-            className={`hidden shrink-0 items-center gap-2 rounded-full border ${skin.borderSoft} px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.18em] ${skin.textSoft} sm:inline-flex`}
-          >
-            <span className={`size-1.5 rounded-full ${viewer.ready ? "dash-live-dot bg-current" : "bg-white/20"}`} />
-            {viewer.ready ? TIER_LABELS[viewer.tier] : "…"}
-          </span>
+      <div className="relative z-10 border-b border-[#ff7a45]/12 bg-black/35 backdrop-blur-xl">
+        <div className="mx-auto flex max-w-[1400px] items-center gap-3 px-3 py-2 sm:px-6 lg:px-8">
+          <ModeSwitcher active="os" />
+          <p className="ms-auto hidden items-center gap-2 text-[12px] text-[#ff9a6c]/75 [font-family:var(--font-heebo),sans-serif] sm:flex" dir="rtl">
+            <span className={`size-1.5 rounded-full ${viewer.ready ? "bg-[#ff7a45] shadow-[0_0_10px_rgba(255,122,69,0.9)]" : "bg-white/20"}`} />
+            {viewer.ready ? `המסלול שלך: ${TIER_LABELS[viewer.tier]}` : "…"}
+            {viewer.previewing && <span className="text-white/40">(תצוגה)</span>}
+          </p>
         </div>
       </div>
 
-      <div className="relative z-10">{children}</div>
+      <div className="relative z-10 mx-auto grid w-full min-w-0 max-w-[1400px] lg:grid-cols-[252px_minmax(0,1fr)]" dir="rtl">
+        <aside className="min-w-0 w-full max-w-full overflow-hidden border-b border-white/[0.06] lg:sticky lg:top-[72px] lg:max-h-[calc(100svh-72px)] lg:overflow-y-auto lg:border-b-0 lg:border-e lg:border-[#ff7a45]/12">
+          <div className="min-w-0 px-3 py-4 sm:px-6 lg:px-4 lg:py-7">
+            <div className="mb-3 hidden lg:block">
+              <p className="text-[11px] font-semibold tracking-[0.04em] text-[#ff9a6c]/90">Omek OS</p>
+              <p className="mt-0.5 text-[11px] text-white/35 [font-family:var(--font-heebo),sans-serif]">
+                מערכת אחת, מהרעיון ועד הלקוח
+              </p>
+            </div>
+            <nav className="chip-rail scrollbar-none" aria-label="Omek OS">
+              {items.map((item, i) => {
+                const on = active === item.id;
+                return (
+                  <Link
+                    key={item.id}
+                    href={item.href}
+                    aria-current={on ? "page" : undefined}
+                    className={`group min-h-[40px] rounded-xl px-3 py-2 text-[13px] transition [font-family:var(--font-heebo),sans-serif] lg:w-full lg:py-2.5 lg:text-right ${
+                      on
+                        ? "bg-gradient-to-r from-[#ff7a45] to-[#ffb35c] font-semibold text-[#1a0e08] shadow-[0_10px_28px_-14px_rgba(255,122,69,0.9)]"
+                        : "bg-white/[0.03] font-medium text-white/60 hover:bg-white/[0.06] hover:text-white/90"
+                    }`}
+                  >
+                    <span className={`font-mono text-[10px] ${on ? "text-[#1a0e08]/55" : "text-[#ff7a45]/60"}`} dir="ltr">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>{" "}
+                    <span>{item.label}</span>
+                    <span className={`mt-0.5 hidden text-[11px] font-normal lg:block ${on ? "text-[#1a0e08]/65" : "text-white/35"}`}>
+                      {item.hint}
+                    </span>
+                  </Link>
+                );
+              })}
+            </nav>
+
+            {locked && (
+              <Link
+                href="/upgrade"
+                className="academy-card os-card mt-6 hidden rounded-2xl border border-white/[0.08] p-4 lg:block"
+              >
+                <p className="flex items-center gap-1.5 text-[11px] font-semibold text-[#d4af7a]">
+                  <Lock className="size-3" aria-hidden />
+                  {TIER_LABELS[viewer.tier]}
+                </p>
+                <p className="mt-1.5 text-[13px] font-bold leading-snug text-white [font-family:var(--font-heebo),sans-serif]">
+                  חלק מהכלים עדיין נעולים
+                </p>
+                <span className="mt-2 inline-flex items-center gap-1 text-[12px] font-semibold text-[#ff9a6c]">
+                  לראות מה נפתח
+                  <ArrowUpRight className="size-3.5 -rotate-90" aria-hidden />
+                </span>
+              </Link>
+            )}
+          </div>
+        </aside>
+
+        <main className="relative mobile-dock-clear mobile-pad-x w-full min-w-0 max-w-full overflow-x-clip pb-24 pt-5 sm:px-6 sm:pt-8 lg:px-10 lg:pt-10">
+          <div
+            className="pointer-events-none absolute inset-x-3 top-2 bottom-4 -z-10 academy-stage sm:inset-x-4 lg:inset-x-6"
+            aria-hidden
+          />
+          {children}
+        </main>
+      </div>
       <AdminTierSwitch />
     </div>
   );
 }
 
-/** Mono eyebrow + giant hero title, exactly like /tools. */
+/** Orange label, large bold Hebrew title, muted description, warm hairline. */
 export function OsHero({
-  accent,
   eyebrow,
   title,
   sub,
   children,
 }: {
-  accent: OsAccent;
+  accent?: OsAccent;
   eyebrow: string;
   title: string;
   sub: string;
   children?: React.ReactNode;
 }) {
-  const skin = ACCENTS[accent];
   return (
-    <div className="mb-10 min-w-0 w-full" dir="rtl">
-      <p className={`font-mono text-[11px] font-medium uppercase tracking-[0.28em] ${skin.textSoft} [direction:ltr] [text-align:right]`}>
+    <header className="os-fade mb-9 min-w-0 w-full" dir="rtl">
+      <p className="inline-flex items-center gap-2 text-[12px] font-semibold text-[#ff9a6c] [font-family:var(--font-heebo),sans-serif]">
+        <span className="h-px w-7 bg-gradient-to-l from-[#ff7a45] to-transparent" aria-hidden />
         {eyebrow}
       </p>
-      <h1 className="lib-hero-title mt-3 text-[clamp(3rem,9vw,6.6rem)] font-extrabold text-white">
-        <span className={skin.text}>{title}</span>
-        <span className="mt-1 block text-[0.34em] font-semibold tracking-[-0.03em] text-white/35 [font-family:var(--font-syne),sans-serif] [direction:ltr] [text-align:right]">
-          {sub}
-        </span>
+      <h1 className="os-title mt-3 text-[clamp(2.2rem,4.8vw,3.6rem)] font-extrabold [font-family:var(--font-heebo),sans-serif]">
+        {title}
       </h1>
+      <p className="mt-3 max-w-xl text-[14px] leading-relaxed text-white/50 [font-family:var(--font-heebo),sans-serif] sm:text-[15px]">
+        {sub}
+      </p>
       {children}
-    </div>
+      <div className="os-hairline mt-8" aria-hidden />
+    </header>
   );
 }

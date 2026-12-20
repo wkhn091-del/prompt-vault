@@ -23,6 +23,9 @@ import { OsToast } from "./OsToast";
 import { ACCENTS } from "./theme";
 import { UpgradeCard } from "./UpgradeCard";
 
+/** Horizontal scroll on phones, wrapping chips from sm up. */
+const RAIL = "-mx-1 flex flex-nowrap gap-2 overflow-x-auto px-1 pb-1 scrollbar-none sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0";
+
 type LibraryResponse = {
   total: number;
   offset: number;
@@ -130,17 +133,13 @@ export function LibraryApp() {
 
   return (
     <OsShell accent="library" active="library">
-      <div className="mx-auto max-w-[1400px] px-4 pb-28 pt-8 sm:px-6 lg:px-10 lg:pt-12">
+      <div className="min-w-0">
         <OsHero
           accent="library"
-          eyebrow={`Omek OS · ${data?.catalogSize ?? "…"} assets`}
-          title="ספריית־העל"
-          sub="FORMATS · SKILLS · LESSONS"
-        >
-          <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-white/55 [font-family:var(--font-heebo),sans-serif]">
-            כל הפורמטים, סקריפטי השיטה, הסקילים, השיעורים והתבניות העסקיות במקום אחד. בוחרים סוג פרויקט ושלב, צופים בשיעור, ומעתיקים את החומרים שלו.
-          </p>
-        </OsHero>
+          eyebrow={`ספרייה · ${data?.catalogSize ?? "…"} חומרים`}
+          title="כל השיטה במקום אחד"
+          sub="פורמטים, סקריפטי השיטה, סקילים, שיעורים ותבניות עסקיות. בוחרים סוג פרויקט ושלב, צופים בשיעור, ומעתיקים את מה שצריך."
+        />
 
         <div className="relative mb-6 min-w-0">
           <Search className={`pointer-events-none absolute right-4 top-1/2 size-4 -translate-y-1/2 ${skin.textSoft}`} />
@@ -150,15 +149,15 @@ export function LibraryApp() {
             dir="rtl"
             enterKeyHint="search"
             placeholder="חיפוש: קליניקה, דף נחיתה, רילס, משחק מובייל…"
-            className={`w-full rounded-2xl border ${skin.borderSoft} bg-black/50 py-3.5 pl-4 pr-11 text-[15px] text-white outline-none transition placeholder:text-white/25 focus:bg-black/70 ${skin.ring} [font-family:var(--font-heebo),sans-serif]`}
+            className={`w-full rounded-2xl border border-[#ff7a45]/25 bg-black/55 py-3.5 pl-4 pr-11 text-[16px] sm:text-[15px] shadow-[inset_0_1px_0_rgba(255,179,92,0.06)] text-white outline-none transition placeholder:text-white/25 focus:bg-black/70 ${skin.ring} [font-family:var(--font-heebo),sans-serif]`}
           />
         </div>
 
         <div className="mb-3" dir="rtl">
-          <p className={`mb-2 font-mono text-[10px] uppercase tracking-[0.22em] ${skin.textSoft} [direction:ltr] [text-align:right]`}>
-            Project type
+          <p className="mb-2 text-[11px] font-semibold text-[#ff9a6c]/90 [font-family:var(--font-heebo),sans-serif]">
+            סוג הפרויקט
           </p>
-          <div className="flex flex-wrap gap-2">
+          <div className={RAIL}>
             <FacetChip on={!type} onClick={() => { setType(null); setStage(null); }} label="הכול" />
             {PROJECT_TYPES.map((t) => (
               <FacetChip
@@ -173,10 +172,10 @@ export function LibraryApp() {
         </div>
 
         <div className="mb-3" dir="rtl">
-          <p className={`mb-2 font-mono text-[10px] uppercase tracking-[0.22em] ${skin.textSoft} [direction:ltr] [text-align:right]`}>
-            Stage
+          <p className="mb-2 text-[11px] font-semibold text-[#ff9a6c]/90 [font-family:var(--font-heebo),sans-serif]">
+            שלב בעבודה
           </p>
-          <div className="flex flex-wrap gap-2">
+          <div className={RAIL}>
             <FacetChip small on={!stage} onClick={() => setStage(null)} label="כל השלבים" />
             {WORK_STAGES.map((s) => (
               <FacetChip
@@ -192,7 +191,10 @@ export function LibraryApp() {
         </div>
 
         <div className="mb-10" dir="rtl">
-          <div className="flex flex-wrap gap-2">
+          <p className="mb-2 text-[11px] font-semibold text-[#ff9a6c]/90 [font-family:var(--font-heebo),sans-serif]">
+            סוג החומר
+          </p>
+          <div className={RAIL}>
             <FacetChip small on={!kind} onClick={() => setKind(null)} label="כל הסוגים" />
             {ASSET_KINDS.map((k) => (
               <FacetChip
@@ -209,16 +211,16 @@ export function LibraryApp() {
 
         {showLessonStrip && lessons.length > 0 && (
           <section className="mb-12" dir="rtl">
-            <div className="mb-4 flex items-end justify-between gap-3 border-b border-[#38e5ff]/15 pb-3">
-              <h2 className="flex items-center gap-2 text-[22px] font-extrabold tracking-tight text-white [font-family:var(--font-heebo),sans-serif] sm:text-[26px]">
+            <div className="mb-4 flex items-end justify-between gap-3 border-b border-[#ff7a45]/12 pb-3">
+              <h2 className="flex items-center gap-2 text-[20px] font-extrabold tracking-tight text-white [font-family:var(--font-heebo),sans-serif] sm:text-[24px]">
                 <PlayCircle className={`size-5 ${skin.text}`} />
                 קודם צופים
               </h2>
-              <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-white/25">
-                {lessons.length} lessons
+              <span className="text-[12px] text-white/35 [font-family:var(--font-heebo),sans-serif]">
+                {lessons.length} שיעורים
               </span>
             </div>
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2 2xl:grid-cols-4">
               {lessons.slice(0, 4).map((a) => (
                 <AssetCard key={a.id} asset={a} onOpen={setOpen} onToast={showToast} onLocked={onLocked} />
               ))}
@@ -227,13 +229,13 @@ export function LibraryApp() {
         )}
 
         <section dir="rtl">
-          <div className="mb-4 flex items-end justify-between gap-3 border-b border-[#38e5ff]/15 pb-3">
-            <h2 className="flex items-center gap-2 text-[22px] font-extrabold tracking-tight text-white [font-family:var(--font-heebo),sans-serif] sm:text-[26px]">
+          <div className="mb-4 flex items-end justify-between gap-3 border-b border-[#ff7a45]/12 pb-3">
+            <h2 className="flex items-center gap-2 text-[20px] font-extrabold tracking-tight text-white [font-family:var(--font-heebo),sans-serif] sm:text-[24px]">
               <Layers className={`size-5 ${skin.text}`} />
               {showLessonStrip ? "ואז מעתיקים" : "כל החומרים"}
             </h2>
-            <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-white/25">
-              {loading ? "…" : data?.total ?? 0}
+            <span className="text-[12px] text-white/35 [font-family:var(--font-heebo),sans-serif]">
+              {loading ? "…" : `${data?.total ?? 0} תוצאות`}
             </span>
           </div>
 
@@ -242,7 +244,7 @@ export function LibraryApp() {
           ) : loading && !items.length ? (
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
               {Array.from({ length: 6 }).map((_, i) => (
-                <div key={i} className="h-48 animate-pulse rounded-[20px] border border-white/[0.06] bg-white/[0.02]" />
+                <div key={i} className="h-48 animate-pulse rounded-[22px] border border-white/[0.06] bg-gradient-to-b from-[#16120f] to-[#0c0a09]" />
               ))}
             </div>
           ) : items.length === 0 ? (
@@ -263,7 +265,7 @@ export function LibraryApp() {
                   <button
                     type="button"
                     onClick={() => void loadMore()}
-                    className={`rounded-full border ${skin.borderSoft} px-6 py-3 text-[13px] font-bold ${skin.text} transition hover:bg-[#38e5ff]/10 [font-family:var(--font-heebo),sans-serif]`}
+                    className={`rounded-full border ${skin.borderSoft} px-6 py-3 text-[13px] font-bold ${skin.text} transition hover:bg-[#ff7a45]/10 [font-family:var(--font-heebo),sans-serif]`}
                   >
                     עוד {Math.min(PAGE, data.total - items.length)} מתוך {data.total - items.length}
                   </button>
@@ -316,13 +318,13 @@ function FacetChip({
         small ? "h-8 px-3 text-[12px]" : "h-10 px-4 text-[13px]"
       } ${
         on
-          ? `bg-[#38e5ff] text-black ${skin.glow}`
-          : "border border-white/[0.1] bg-white/[0.03] text-white/55 hover:border-[#38e5ff]/30 hover:text-white"
+          ? `bg-gradient-to-r from-[#ff7a45] to-[#ffb35c] text-[#1a0e08] shadow-[0_8px_24px_-12px_rgba(255,122,69,0.85)]`
+          : "border border-white/[0.1] bg-white/[0.03] text-white/55 hover:border-[#ff7a45]/30 hover:text-white"
       }`}
     >
       {label}
       {typeof count === "number" && (
-        <span className={`font-mono text-[10px] ${on ? "text-black/55" : "text-white/30"}`}>{count}</span>
+        <span className={`font-mono text-[10px] ${on ? "text-[#1a0e08]/55" : "text-white/30"}`}>{count}</span>
       )}
     </button>
   );
@@ -330,14 +332,14 @@ function FacetChip({
 
 function EmptyState({ title, body, action }: { title: string; body: string; action?: () => void }) {
   return (
-    <div className="rounded-[28px] border border-dashed border-[#38e5ff]/25 bg-[rgba(56,229,255,0.03)] px-6 py-20 text-center" dir="rtl">
-      <p className="lib-hero-title text-3xl font-bold text-white/80 [font-family:var(--font-heebo),sans-serif]">{title}</p>
+    <div className="rounded-[26px] border border-dashed border-[#ff7a45]/25 bg-[rgba(255,122,69,0.03)] px-6 py-16 sm:py-20 text-center" dir="rtl">
+      <p className="text-[24px] font-extrabold text-white/85 [font-family:var(--font-heebo),sans-serif]">{title}</p>
       <p className="mt-2 text-[14px] text-white/45 [font-family:var(--font-heebo),sans-serif]">{body}</p>
       {action && (
         <button
           type="button"
           onClick={action}
-          className="mt-6 rounded-full bg-[#38e5ff] px-5 py-2.5 text-[13px] font-bold text-black [font-family:var(--font-heebo),sans-serif]"
+          className="mt-6 rounded-full bg-gradient-to-r from-[#ff7a45] to-[#ffb35c] shadow-[0_8px_24px_-12px_rgba(255,122,69,0.85)] px-5 py-2.5 text-[13px] font-bold text-[#1a0e08] [font-family:var(--font-heebo),sans-serif]"
         >
           איפוס מסננים
         </button>

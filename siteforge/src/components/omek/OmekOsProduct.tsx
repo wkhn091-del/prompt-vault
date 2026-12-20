@@ -44,7 +44,7 @@ export function OmekOsProduct() {
 
   return (
     <main className="relative z-10 mx-auto max-w-[1200px] px-4 pb-24 pt-10 sm:px-6 lg:px-8" dir="rtl">
-      <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-[#ff7a45]/70 [direction:ltr] [text-align:right]">Studio Omek · OS</p>
+      <p className="text-[12px] font-semibold text-[#ff9a6c] [font-family:var(--font-heebo),sans-serif]">Studio Omek · מערכת ההפעלה של הסטודיו</p>
       <h1 className="lib-hero-title mt-3 text-white">
         <span className="bg-gradient-to-l from-[#ff7a45] via-[#ffb35c] to-[#ffe0a8] bg-clip-text text-transparent">Omek OS</span>
       </h1>
@@ -139,10 +139,10 @@ export function OmekOsProduct() {
             >
               ×
             </button>
-            <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#d4af7a]/70 [direction:ltr] [text-align:right]">
-              {LABEL[soon]} · coming soon
+            <p className="text-[12px] font-semibold text-[#ff9a6c] [font-family:var(--font-heebo),sans-serif]">
+              מסלול {LABEL[soon]} · בקרוב
             </p>
-            <h2 className="mt-1 text-[24px] font-extrabold text-[#f0d9a8] [font-family:var(--font-heebo),sans-serif]">ההרשמה נפתחת בקרוב</h2>
+            <h2 className="mt-1 text-[24px] font-extrabold text-white [font-family:var(--font-heebo),sans-serif]">ההרשמה נפתחת בקרוב</h2>
             <p className="mt-2 text-[14px] leading-relaxed text-white/60 [font-family:var(--font-heebo),sans-serif]">
               מסלול {LABEL[soon]} עוד לא פתוח להרשמה. כבר קיבלת קוד גישה מהסטודיו? פותחים איתו את המסלול ב־Prompt Vault.
             </p>

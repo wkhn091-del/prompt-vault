@@ -55,10 +55,10 @@ type AdminAsset = {
 };
 
 const input =
-  "w-full rounded-xl border border-white/[0.12] bg-black/50 px-3.5 py-2.5 text-[14px] text-white outline-none placeholder:text-white/25 focus:border-white/35 [font-family:var(--font-heebo),sans-serif]";
+  "w-full rounded-xl border border-[#ff7a45]/20 bg-black/55 px-3.5 py-2.5 text-[16px] text-white outline-none transition placeholder:text-white/25 focus:border-[#ff7a45]/50 focus:shadow-[0_0_0_3px_rgba(255,122,69,0.12)] sm:text-[14px] [font-family:var(--font-heebo),sans-serif]";
 const label = "mb-1 block text-[12px] font-semibold text-white/50 [font-family:var(--font-heebo),sans-serif]";
 const btn =
-  "inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-xl bg-white px-4 text-[13px] font-bold text-black transition hover:bg-white/85 disabled:opacity-50 [font-family:var(--font-heebo),sans-serif]";
+  "inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-[#ff7a45] to-[#ffb35c] text-[#1a0e08] shadow-[0_8px_24px_-12px_rgba(255,122,69,0.85)] px-4 text-[13px] font-bold transition hover:brightness-110 disabled:opacity-50 [font-family:var(--font-heebo),sans-serif]";
 const ghost =
   "inline-flex min-h-[36px] items-center justify-center gap-1.5 rounded-xl border border-white/[0.14] px-3 text-[12px] font-semibold text-white/75 transition hover:text-white [font-family:var(--font-heebo),sans-serif]";
 
@@ -81,18 +81,18 @@ export function AdminVaultApp() {
 
   return (
     <OsShell accent="admin" active="admin">
-      <div className="mx-auto max-w-[1200px] px-4 pb-28 pt-8 sm:px-6 lg:px-10 lg:pt-12" dir="rtl">
-        <OsHero accent="admin" eyebrow="Omek OS · Vault admin" title="ניהול הכספת" sub="NO CODE · VIDEOS · ASSETS · ACCESS" />
+      <div className="min-w-0" dir="rtl">
+        <OsHero eyebrow="ניהול · בלי קוד" title="ניהול הכספת" sub="מעלים סרטונים, מוסיפים פורמטים וסקילים, מחברים אותם לשיעורים, ומנהלים קודי גישה ומסלולי תלמידים." />
 
         {!viewer.ready ? (
-          <div className="h-48 animate-pulse rounded-[22px] border border-white/[0.06] bg-white/[0.02]" />
+          <div className="h-48 animate-pulse rounded-[24px] border border-white/[0.06] bg-gradient-to-b from-[#16120f] to-[#0c0a09]" />
         ) : !viewer.features.admin ? (
-          <p className="rounded-[20px] border border-white/[0.1] p-6 text-[15px] text-white/60 [font-family:var(--font-heebo),sans-serif]">
+          <p className="os-panel rounded-[24px] p-6 text-[15px] text-white/60 [font-family:var(--font-heebo),sans-serif]">
             המסך הזה פתוח רק לאדמין.
           </p>
         ) : (
           <>
-            <div className="mb-8 flex gap-2 overflow-x-auto scrollbar-none" role="tablist">
+            <div className="-mx-1 mb-8 flex gap-2 overflow-x-auto px-1 pb-1 scrollbar-none" role="tablist">
               {([
                 ["assets", "סרטונים וחומרים", Video],
                 ["links", "חיבור סרטון לחומרים", Link2],
@@ -105,8 +105,8 @@ export function AdminVaultApp() {
                   role="tab"
                   aria-selected={tab === id}
                   onClick={() => setTab(id)}
-                  className={`inline-flex h-11 shrink-0 items-center gap-2 rounded-full px-4 text-[14px] font-bold transition [font-family:var(--font-heebo),sans-serif] ${
-                    tab === id ? "bg-white text-black" : "border border-white/[0.1] text-white/55 hover:text-white"
+                  className={`inline-flex h-11 shrink-0 items-center gap-2 rounded-xl px-4 text-[14px] font-bold transition [font-family:var(--font-heebo),sans-serif] ${
+                    tab === id ? "bg-gradient-to-r from-[#ff7a45] to-[#ffb35c] text-[#1a0e08] shadow-[0_8px_24px_-12px_rgba(255,122,69,0.85)]" : "border border-white/[0.1] bg-white/[0.03] text-white/55 hover:border-[#ff7a45]/35 hover:text-white"
                   }`}
                 >
                   <Icon className="size-4" /> {text}
@@ -136,7 +136,7 @@ function Toggle<T extends string>({ all, value, onChange, labels }: { all: reado
             type="button"
             aria-pressed={on}
             onClick={() => onChange(on ? value.filter((v) => v !== x) : [...value, x])}
-            className={`h-8 rounded-full px-3 text-[12px] font-semibold [font-family:var(--font-heebo),sans-serif] ${on ? "bg-white text-black" : "border border-white/[0.12] text-white/55"}`}
+            className={`h-8 rounded-full px-3 text-[12px] font-semibold [font-family:var(--font-heebo),sans-serif] ${on ? "bg-gradient-to-r from-[#ff7a45] to-[#ffb35c] text-[#1a0e08] shadow-[0_8px_24px_-12px_rgba(255,122,69,0.85)]" : "border border-white/[0.12] text-white/55"}`}
           >
             {labels[x]}
           </button>
@@ -224,15 +224,15 @@ function AssetsPanel({ say }: { say: (m: string, t?: "ok" | "warn") => void }) {
   }
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-      <section className="rounded-[22px] border border-white/[0.08] bg-[#0b0c0a] p-5">
+    <div className="grid gap-6 xl:grid-cols-2">
+      <section className="os-panel rounded-[24px] p-4 sm:p-5">
         <h2 className="mb-4 text-[19px] font-extrabold text-white [font-family:var(--font-heebo),sans-serif]">הוספה</h2>
         <div className="space-y-3">
           <div>
             <span className={label}>סוג</span>
             <div className="flex flex-wrap gap-1.5">
               {ASSET_KINDS.map((k) => (
-                <button key={k} type="button" onClick={() => setForm({ ...form, kind: k })} className={`h-9 rounded-full px-3.5 text-[12px] font-bold ${form.kind === k ? "bg-white text-black" : "border border-white/[0.12] text-white/55"}`}>
+                <button key={k} type="button" onClick={() => setForm({ ...form, kind: k })} className={`h-9 rounded-full px-3.5 text-[12px] font-bold ${form.kind === k ? "bg-gradient-to-r from-[#ff7a45] to-[#ffb35c] text-[#1a0e08] shadow-[0_8px_24px_-12px_rgba(255,122,69,0.85)]" : "border border-white/[0.12] text-white/55"}`}>
                   {KIND_LABELS[k]}
                 </button>
               ))}
@@ -266,7 +266,7 @@ function AssetsPanel({ say }: { say: (m: string, t?: "ok" | "warn") => void }) {
             <span className={label}>רמת גישה</span>
             <div className="flex flex-wrap gap-1.5">
               {ACCESS_TIERS.map((t) => (
-                <button key={t} type="button" onClick={() => setForm({ ...form, access: t })} className={`h-9 rounded-full px-3.5 text-[12px] font-bold ${form.access === t ? "bg-white text-black" : "border border-white/[0.12] text-white/55"}`}>
+                <button key={t} type="button" onClick={() => setForm({ ...form, access: t })} className={`h-9 rounded-full px-3.5 text-[12px] font-bold ${form.access === t ? "bg-gradient-to-r from-[#ff7a45] to-[#ffb35c] text-[#1a0e08] shadow-[0_8px_24px_-12px_rgba(255,122,69,0.85)]" : "border border-white/[0.12] text-white/55"}`}>
                   {TIER_LABELS[t]}
                 </button>
               ))}
@@ -285,7 +285,7 @@ function AssetsPanel({ say }: { say: (m: string, t?: "ok" | "warn") => void }) {
         ) : (
           <div className="space-y-2">
             {rows?.map((a) => (
-              <div key={a.id} className="flex items-center gap-3 rounded-[16px] border border-white/[0.08] bg-[#0b0c0a] px-4 py-3">
+              <div key={a.id} className="academy-card flex items-center gap-3 rounded-2xl border border-white/[0.08] bg-gradient-to-b from-[#16120f] to-[#0c0a09] px-4 py-3">
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-[14px] font-semibold text-white">{a.title}</p>
                   <p className="text-[11px] text-white/40">
@@ -333,7 +333,7 @@ function Picker({ kind, value, onPick }: { kind: "video" | "asset"; value: Clien
     <div>
       <input className={input} value={q} onChange={(e) => setQ(e.target.value)} placeholder={kind === "video" ? "חיפוש שיעור / סרטון…" : "חיפוש פורמט / סקיל…"} />
       {q.trim().length >= 2 && hits.length > 0 && (
-        <div className="mt-2 max-h-60 space-y-1 overflow-y-auto rounded-xl border border-white/[0.08] bg-[#0b0c0a] p-1.5">
+        <div className="mt-2 max-h-60 space-y-1 overflow-y-auto rounded-xl border border-white/[0.08] bg-gradient-to-b from-[#16120f] to-[#0c0a09] p-1.5">
           {hits.map((h) => (
             <button key={h.id} type="button" onClick={() => onPick(h)} className="block w-full truncate rounded-lg px-3 py-2 text-right text-[13px] text-white/75 hover:bg-white/[0.06]">
               {h.title} <span className="text-white/35">· {h.category}</span>
@@ -373,8 +373,8 @@ function LinksPanel({ say }: { say: (m: string, t?: "ok" | "warn") => void }) {
   }
 
   return (
-    <div className="grid gap-6 lg:grid-cols-2">
-      <section className="space-y-4 rounded-[22px] border border-white/[0.08] bg-[#0b0c0a] p-5">
+    <div className="grid gap-6 xl:grid-cols-2">
+      <section className="space-y-4 os-panel rounded-[24px] p-4 sm:p-5">
         <div><span className={label}>1. השיעור / הסרטון</span><Picker kind="video" value={video} onPick={(v) => { setVideo(v); setLinked([]); if (v) void refresh(v); }} /></div>
         <div><span className={label}>2. הפורמט או הסקיל שצמוד אליו</span><Picker kind="asset" value={asset} onPick={setAsset} /></div>
         <button type="button" disabled={!video || !asset} onClick={() => void link()} className={`${btn} w-full`}>
@@ -385,7 +385,7 @@ function LinksPanel({ say }: { say: (m: string, t?: "ok" | "warn") => void }) {
         <h3 className="mb-3 text-[16px] font-extrabold text-white [font-family:var(--font-heebo),sans-serif]">מחובר לשיעור {video ? `«${video.title}»` : ""}</h3>
         <div className="space-y-2">
           {linked.map((a) => (
-            <div key={a.id} className="flex items-center gap-2 rounded-[14px] border border-white/[0.08] px-3 py-2.5">
+            <div key={a.id} className="flex items-center gap-2 rounded-xl border border-white/[0.08] px-3 py-2.5">
               <span className="min-w-0 flex-1 truncate text-[13px] text-white/80">{a.title}</span>
               <button type="button" className={ghost} onClick={() => void unlink(a)}>ניתוק</button>
             </div>
@@ -438,11 +438,11 @@ function CodesPanel({ say }: { say: (m: string, t?: "ok" | "warn") => void }) {
   }
 
   return (
-    <div className="grid gap-6 lg:grid-cols-2">
-      <section className="space-y-3 rounded-[22px] border border-white/[0.08] bg-[#0b0c0a] p-5">
+    <div className="grid gap-6 xl:grid-cols-2">
+      <section className="space-y-3 os-panel rounded-[24px] p-4 sm:p-5">
         <div className="flex gap-1.5">
           {(["course", "pro"] as const).map((t) => (
-            <button key={t} type="button" onClick={() => setTier(t)} className={`h-9 rounded-full px-4 text-[12px] font-bold ${tier === t ? "bg-white text-black" : "border border-white/[0.12] text-white/55"}`}>{TIER_LABELS[t]}</button>
+            <button key={t} type="button" onClick={() => setTier(t)} className={`h-9 rounded-full px-4 text-[12px] font-bold ${tier === t ? "bg-gradient-to-r from-[#ff7a45] to-[#ffb35c] text-[#1a0e08] shadow-[0_8px_24px_-12px_rgba(255,122,69,0.85)]" : "border border-white/[0.12] text-white/55"}`}>{TIER_LABELS[t]}</button>
           ))}
         </div>
         <label className="block"><span className={label}>תיאור (למשל: מחזור ינואר)</span><input className={input} value={codeLabel} onChange={(e) => setCodeLabel(e.target.value)} maxLength={80} /></label>
@@ -468,7 +468,7 @@ function CodesPanel({ say }: { say: (m: string, t?: "ok" | "warn") => void }) {
         {err ? <p className="rounded-xl bg-[#ff7a45]/10 p-4 text-[13px] text-[#ffb35c]">{err}</p> : (
           <div className="space-y-2">
             {rows?.map((c) => (
-              <div key={c.code_hash} className="flex items-center gap-3 rounded-[14px] border border-white/[0.08] px-4 py-3">
+              <div key={c.code_hash} className="flex items-center gap-3 rounded-xl border border-white/[0.08] px-4 py-3">
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-[14px] font-semibold text-white">{c.label || "קוד"} · {TIER_LABELS[c.tier]}</p>
                   <p className="text-[11px] text-white/40">{c.uses}/{c.max_uses} מימושים{c.duration_days ? ` · ${c.duration_days} ימים` : ""}</p>
@@ -514,12 +514,12 @@ function TiersPanel({ say }: { say: (m: string, t?: "ok" | "warn") => void }) {
   }
 
   return (
-    <div className="grid gap-6 lg:grid-cols-2">
-      <section className="space-y-3 rounded-[22px] border border-white/[0.08] bg-[#0b0c0a] p-5">
+    <div className="grid gap-6 xl:grid-cols-2">
+      <section className="space-y-3 os-panel rounded-[24px] p-4 sm:p-5">
         <label className="block"><span className={label}>אימייל התלמיד</span><input className={input} dir="ltr" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="student@example.com" /></label>
         <div className="flex gap-1.5">
           {(["free", "course", "pro"] as const).map((t) => (
-            <button key={t} type="button" onClick={() => setTier(t)} className={`h-9 rounded-full px-4 text-[12px] font-bold ${tier === t ? "bg-white text-black" : "border border-white/[0.12] text-white/55"}`}>{TIER_LABELS[t]}</button>
+            <button key={t} type="button" onClick={() => setTier(t)} className={`h-9 rounded-full px-4 text-[12px] font-bold ${tier === t ? "bg-gradient-to-r from-[#ff7a45] to-[#ffb35c] text-[#1a0e08] shadow-[0_8px_24px_-12px_rgba(255,122,69,0.85)]" : "border border-white/[0.12] text-white/55"}`}>{TIER_LABELS[t]}</button>
           ))}
         </div>
         <label className="block"><span className={label}>הערה</span><input className={input} value={note} onChange={(e) => setNote(e.target.value)} maxLength={200} /></label>
@@ -530,7 +530,7 @@ function TiersPanel({ say }: { say: (m: string, t?: "ok" | "warn") => void }) {
         {err ? <p className="rounded-xl bg-[#ff7a45]/10 p-4 text-[13px] text-[#ffb35c]">{err}</p> : (
           <div className="space-y-2">
             {rows?.map((t) => (
-              <div key={t.user_id} className="flex items-center gap-3 rounded-[14px] border border-white/[0.08] px-4 py-3">
+              <div key={t.user_id} className="flex items-center gap-3 rounded-xl border border-white/[0.08] px-4 py-3">
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-[14px] font-semibold text-white" dir="ltr">{t.email || t.user_id.slice(0, 8)}</p>
                   <p className="text-[11px] text-white/40">{TIER_LABELS[t.tier]} · {t.source}{t.expires_at ? ` · עד ${new Date(t.expires_at).toLocaleDateString("he-IL")}` : ""}</p>

@@ -24,6 +24,8 @@ import { ACCENTS, type OsAccent } from "./theme";
 
 export type ClientAsset = VaultAsset & { locked: boolean };
 
+const LOCKED_BTN = "border border-[#d4af7a]/35 bg-[#d4af7a]/[0.08] text-[#f0d9a8] hover:bg-[#d4af7a]/[0.14]";
+
 const KIND_ICON: Record<AssetKind, typeof FileText> = {
   format: FileText,
   skill: Wrench,
@@ -77,48 +79,49 @@ export function AssetCard({
 
   return (
     <article
-      className={`${skin.card} group relative flex min-w-0 flex-col overflow-hidden rounded-[20px] border border-white/[0.09] bg-[#0b0c0a] px-5 py-4`}
+      className={`${skin.card} group relative flex min-w-0 flex-col overflow-hidden rounded-2xl border border-white/[0.1] px-4 py-4 sm:rounded-[22px] sm:px-5 sm:py-5`}
     >
       <div className="flex min-w-0 items-start gap-3">
         <div className="min-w-0 flex-1" dir="rtl">
-          <div className="mb-1.5 flex flex-wrap items-center gap-1.5" dir="ltr">
-            <span className={`inline-flex items-center gap-1 rounded-[6px] border ${skin.borderSoft} ${skin.bgSoft} px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-[0.14em] ${skin.textSoft}`}>
-              <Icon className="size-2.5" aria-hidden />
+          <div className="mb-2 flex min-w-0 items-center justify-between gap-2">
+            <span className="inline-flex shrink-0 items-center gap-1.5 text-[11px] font-semibold text-[#ff7a45]/85 [font-family:var(--font-heebo),sans-serif]">
+              <Icon className="size-3" aria-hidden />
               {KIND_LABELS[asset.kind]}
             </span>
             {asset.access !== "free" && (
               <span
-                className={`inline-flex items-center gap-1 rounded-[6px] border px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-[0.14em] ${
+                className={`inline-flex shrink-0 items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-semibold [font-family:var(--font-heebo),sans-serif] ${
                   asset.locked
-                    ? "border-[#d4af7a]/35 bg-[#d4af7a]/10 text-[#f0d9a8]/80"
-                    : "border-white/15 bg-white/[0.04] text-white/45"
+                    ? "border-[#d4af7a]/35 bg-[#d4af7a]/[0.08] text-[#f0d9a8]/90"
+                    : "border-white/[0.1] bg-white/[0.03] text-white/45"
                 }`}
               >
                 {asset.locked && <Lock className="size-2.5" aria-hidden />}
                 {TIER_LABELS[asset.access]}
               </span>
             )}
-            <span className={`h-px min-w-[1rem] flex-1 bg-gradient-to-r ${accent === "forge" ? "from-[#c8f542]/35" : accent === "studio" ? "from-[#ff7a45]/35" : "from-[#38e5ff]/35"} to-transparent`} />
           </div>
           <button
             type="button"
             onClick={() => onOpen?.(asset)}
             className="block w-full text-right"
           >
-            <h3 className="text-[16px] font-semibold leading-snug tracking-tight text-white break-words [font-family:var(--font-heebo),sans-serif] group-hover:text-white">
+            <h3 className="text-[16px] font-extrabold leading-snug tracking-tight text-white break-words [font-family:var(--font-heebo),sans-serif] sm:text-[18px]">
               <MixedBidiText text={asset.title} />
             </h3>
           </button>
-          <p className="mt-0.5 truncate font-mono text-[10px] text-white/30 [direction:rtl]">
-            {asset.category}
-          </p>
+          {asset.category && (
+            <p className="mt-0.5 truncate text-[11px] text-white/30 [font-family:var(--font-heebo),sans-serif]">
+              {asset.category}
+            </p>
+          )}
         </div>
         {asset.href && !asset.locked ? (
           <a
             href={asset.href}
             target="_blank"
             rel="noreferrer"
-            className={`flex size-8 shrink-0 items-center justify-center rounded-full border ${skin.borderSoft} ${skin.textSoft} transition hover:bg-white/[0.06]`}
+            className="flex size-9 shrink-0 items-center justify-center rounded-full border border-[#ff7a45]/25 text-[#ff9a6c] transition hover:border-[#ff7a45]/50 hover:bg-[#ff7a45]/10"
             aria-label={`פתיחת ${asset.title}`}
           >
             <ArrowUpRight className="size-3.5" />
@@ -127,44 +130,46 @@ export function AssetCard({
       </div>
 
       <p
-        className="mt-3 line-clamp-3 text-[13px] leading-relaxed text-white/50 [font-family:var(--font-heebo),sans-serif]"
+        className="mt-2.5 line-clamp-3 text-[13px] leading-relaxed text-white/50 [font-family:var(--font-heebo),sans-serif]"
         dir="rtl"
       >
-        {asset.summary}
+        <MixedBidiText text={asset.summary} />
       </p>
 
-      <div className="mt-3 flex flex-wrap gap-1" dir="rtl">
-        {asset.projectTypes.slice(0, 2).map((p) => (
-          <span key={p} className="rounded-full border border-white/[0.08] px-2 py-0.5 text-[10px] text-white/45 [font-family:var(--font-heebo),sans-serif]">
-            {PROJECT_TYPE_LABELS[p]}
-          </span>
-        ))}
-        {asset.stages.slice(0, 2).map((s) => (
-          <span key={s} className="rounded-full bg-white/[0.04] px-2 py-0.5 text-[10px] text-white/40 [font-family:var(--font-heebo),sans-serif]">
-            {STAGE_LABELS[s]}
-          </span>
-        ))}
-      </div>
+      {(asset.projectTypes.length > 0 || asset.stages.length > 0) && (
+        <div className="mt-3 flex flex-wrap gap-1.5" dir="rtl">
+          {asset.projectTypes.slice(0, 2).map((p) => (
+            <span key={p} className="rounded-full border border-[#ff7a45]/15 bg-[#ff7a45]/[0.05] px-2 py-0.5 text-[10px] text-[#ffb08a]/75 [font-family:var(--font-heebo),sans-serif]">
+              {PROJECT_TYPE_LABELS[p]}
+            </span>
+          ))}
+          {asset.stages.slice(0, 2).map((s) => (
+            <span key={s} className="rounded-full bg-white/[0.04] px-2 py-0.5 text-[10px] text-white/40 [font-family:var(--font-heebo),sans-serif]">
+              {STAGE_LABELS[s]}
+            </span>
+          ))}
+        </div>
+      )}
 
-      <div className="mt-4 flex flex-wrap items-center gap-2" dir="rtl">
+      <div className="mt-auto flex flex-wrap items-center gap-2 pt-4" dir="rtl">
         {asset.kind === "video" ? (
           <button
             type="button"
             onClick={() => (asset.locked ? onLocked(asset) : onOpen?.(asset))}
-            className={`inline-flex min-h-[38px] min-w-0 flex-1 items-center justify-center gap-1.5 rounded-[10px] px-3 text-[12px] font-bold transition ${skin.solid}`}
+            className={`inline-flex min-h-[42px] min-w-0 flex-1 items-center justify-center gap-1.5 rounded-xl px-3 text-[13px] font-bold transition [font-family:var(--font-heebo),sans-serif] ${
+              asset.locked ? LOCKED_BTN : skin.solid
+            }`}
           >
             {asset.locked ? <Lock className="size-3.5" /> : <PlayCircle className="size-3.5" />}
-            {asset.locked ? "נעול" : "צפייה וחומרים"}
+            {asset.locked ? `נפתח ב־${TIER_LABELS[asset.access]}` : "צפייה וחומרים"}
           </button>
         ) : asset.copyable ? (
           <button
             type="button"
             disabled={busy}
             onClick={() => void copy()}
-            className={`inline-flex min-h-[38px] min-w-0 flex-1 items-center justify-center gap-1.5 rounded-[10px] px-3 text-[12px] font-bold transition disabled:opacity-60 ${
-              asset.locked
-                ? "border border-[#d4af7a]/35 bg-[#d4af7a]/10 text-[#f0d9a8]"
-                : skin.solid
+            className={`inline-flex min-h-[42px] min-w-0 flex-1 items-center justify-center gap-1.5 rounded-xl px-3 text-[13px] font-bold transition disabled:opacity-60 [font-family:var(--font-heebo),sans-serif] ${
+              asset.locked ? LOCKED_BTN : skin.solid
             }`}
           >
             {asset.locked ? (
@@ -174,10 +179,10 @@ export function AssetCard({
             ) : (
               <Copy className="size-3.5" />
             )}
-            {asset.locked ? `נפתח ב־${TIER_LABELS[asset.access]}` : copied ? "הועתק" : "העתקה"}
+            {asset.locked ? `נפתח ב־${TIER_LABELS[asset.access]}` : copied ? "הועתק" : "העתקה חכמה"}
           </button>
         ) : (
-          <span className="text-[11px] text-white/35 [font-family:var(--font-heebo),sans-serif]">
+          <span className="text-[12px] text-white/35 [font-family:var(--font-heebo),sans-serif]">
             {asset.href ? "קישור חיצוני" : "בלי טקסט להעתקה"}
           </span>
         )}
@@ -185,9 +190,10 @@ export function AssetCard({
           <button
             type="button"
             onClick={() => onOpen(asset)}
-            className="inline-flex min-h-[38px] shrink-0 items-center rounded-[10px] border border-white/[0.12] bg-white/[0.04] px-3 text-[11px] font-semibold text-white/70 transition hover:text-white [font-family:var(--font-heebo),sans-serif]"
+            className="inline-flex min-h-[42px] shrink-0 items-center gap-1 rounded-xl px-2.5 text-[12px] font-semibold text-[#ff9a6c] transition hover:text-[#ffb08a] [font-family:var(--font-heebo),sans-serif]"
           >
             פרטים
+            <ArrowUpRight className="size-3.5 -rotate-90 transition group-hover:-translate-x-0.5" aria-hidden />
           </button>
         )}
       </div>

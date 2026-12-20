@@ -19,10 +19,11 @@ import {
   Rocket,
   Smartphone,
   Sparkles,
+  Wand2,
 } from "lucide-react";
 import { authFetch } from "@/lib/auth-fetch";
 import { FORGE_TOOLS, FORGE_TOOL_LABELS, type ForgeTool } from "@/lib/omek/forge-tools";
-import { PROJECT_TYPE_EN, PROJECT_TYPE_LABELS } from "@/lib/omek/taxonomy";
+import { PROJECT_TYPE_LABELS } from "@/lib/omek/taxonomy";
 import { PROJECT_TYPES, type ProjectType } from "@/lib/omek/types";
 import { AssetCard, type ClientAsset } from "./AssetCard";
 import { AssetDrawer } from "./AssetDrawer";
@@ -55,7 +56,7 @@ export type Blueprint = {
   meta: { type: ProjectType; typeLabel: string; tool: ForgeTool; toolLabel: string; preview: boolean; generatedAt: string };
   assets: ClientAsset[];
   videos: ClientAsset[];
-  tabs: { prompt: string; rules: { filename: string; content: string }; roadmap: string; qa: string };
+  tabs: { prompt: string; rules: { filename: string; content: string }; roadmap: string; qa: string; skill?: { filename: string; content: string } };
 };
 
 export type ForgeRequest = {
@@ -174,26 +175,28 @@ export function ForgeApp() {
 
   return (
     <OsShell accent="forge" active="forge">
-      <div className="mx-auto max-w-[1400px] px-4 pb-28 pt-8 sm:px-6 lg:px-10 lg:pt-12">
-        <OsHero accent="forge" eyebrow="Omek OS · Prompt architect" title="המפעל" sub="30 SECONDS TO A BUILD KIT">
-          <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-white/55 [font-family:var(--font-heebo),sans-serif]">
-            בוחרים מה בונים, כותבים משפט אחד, ומקבלים חבילת בנייה שלמה: פרומפט־על, קובץ חוקים, מפת שלבים ושער &quot;מוכן למכור&quot;, עם 5–8 החומרים המדויקים מהכספת.
-          </p>
-          <div className="mt-5 flex flex-wrap gap-2">
+      <div className="min-w-0">
+        <OsHero
+          eyebrow="המפעל · ארכיטקט פרומפטים"
+          title="מרעיון לחבילת בנייה"
+          sub="בוחרים מה בונים, כותבים משפט אחד, ומקבלים פרומפט־על, קובץ חוקים, מפת שלבים ושער מוכן למכור, עם החומרים המדויקים מהכספת."
+        >
+          <p className="mt-6 text-[11px] font-semibold text-[#ff9a6c]/90 [font-family:var(--font-heebo),sans-serif]">התחלה מהירה</p>
+          <div className="mt-2 -mx-1 flex flex-nowrap gap-2 overflow-x-auto px-1 pb-1 scrollbar-none sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
             {PRESETS.map((p) => (
               <button
                 key={p.label}
                 type="button"
                 onClick={() => applyPreset(p)}
-                className={`inline-flex h-9 items-center gap-1.5 rounded-full border ${skin.borderSoft} bg-black/40 px-3.5 text-[12px] font-semibold text-white/70 transition hover:text-[#c8f542] hover:border-[#c8f542]/40 [font-family:var(--font-heebo),sans-serif]`}
+                className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full border border-[#ff7a45]/20 bg-[#ff7a45]/[0.05] px-4 text-[12px] font-semibold text-white/75 transition hover:border-[#ff7a45]/45 hover:bg-[#ff7a45]/10 hover:text-white [font-family:var(--font-heebo),sans-serif]"
               >
-                <Sparkles className={`size-3.5 ${skin.textSoft}`} /> {p.label}
+                <Sparkles className="size-3.5 text-[#ff9a6c]" /> {p.label}
               </button>
             ))}
           </div>
         </OsHero>
 
-        <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_380px]" dir="rtl">
+        <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_360px]" dir="rtl">
           <div className="min-w-0 space-y-6">
             <Step n="01" title="מה בונים">
               <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
@@ -207,22 +210,19 @@ export function ForgeApp() {
                       type="button"
                       onClick={() => { setType(t); setUpgrade(false); }}
                       aria-pressed={on}
-                      className={`relative flex min-h-[88px] flex-col items-start justify-between rounded-[16px] border p-3 text-right transition ${
+                      className={`relative flex min-h-[92px] flex-col items-start justify-between rounded-2xl border p-3.5 text-right transition duration-300 ${
                         on
-                          ? `border-[#c8f542]/55 bg-[#c8f542]/10 ${skin.glow}`
-                          : "border-white/[0.08] bg-[#0b0c0a] hover:border-[#c8f542]/30"
+                          ? "border-[#ff7a45]/60 bg-gradient-to-b from-[#ff7a45]/[0.16] to-[#ff7a45]/[0.04] shadow-[0_14px_34px_-18px_rgba(255,122,69,0.9),inset_0_1px_0_rgba(255,179,92,0.18)]"
+                          : "border-white/[0.08] bg-gradient-to-b from-[#16120f] to-[#0c0a09] hover:-translate-y-0.5 hover:border-[#ff7a45]/35"
                       }`}
                     >
                       <span className="flex w-full items-center justify-between">
-                        <Icon className={`size-5 ${on ? skin.text : "text-white/45"}`} aria-hidden />
+                        <Icon className={`size-5 transition ${on ? "text-[#ffb08a]" : "text-white/40"}`} aria-hidden />
                         {isLocked && <Lock className="size-3.5 text-[#d4af7a]/70" aria-label="נעול" />}
                       </span>
                       <span>
                         <span className={`block text-[14px] font-bold [font-family:var(--font-heebo),sans-serif] ${on ? "text-white" : "text-white/75"}`}>
                           {PROJECT_TYPE_LABELS[t]}
-                        </span>
-                        <span className="block font-mono text-[9px] uppercase tracking-[0.14em] text-white/30 [direction:ltr] [text-align:right]">
-                          {PROJECT_TYPE_EN[t]}
                         </span>
                       </span>
                     </button>
@@ -240,7 +240,7 @@ export function ForgeApp() {
                   rows={2}
                   maxLength={600}
                   placeholder="לדוגמה: דף נחיתה לקליניקה לאסתטיקה עם קביעת תור בוואטסאפ"
-                  className={`w-full resize-none rounded-2xl border ${skin.borderSoft} bg-black/50 px-4 py-3 text-[15px] text-white outline-none transition placeholder:text-white/25 ${skin.ring} [font-family:var(--font-heebo),sans-serif]`}
+                  className={`resize-none w-full rounded-2xl border border-[#ff7a45]/25 bg-black/55 px-4 py-3 text-[16px] text-white outline-none transition placeholder:text-white/25 shadow-[inset_0_1px_0_rgba(255,179,92,0.06)] ${skin.ring} [font-family:var(--font-heebo),sans-serif] sm:text-[15px]`}
                 />
               </label>
               <label className="mt-3 block">
@@ -250,12 +250,12 @@ export function ForgeApp() {
                   onChange={(e) => setAudience(e.target.value)}
                   maxLength={200}
                   placeholder="מי הלקוח / השחקן / הצופה"
-                  className={`w-full rounded-2xl border ${skin.borderSoft} bg-black/50 px-4 py-3 text-[15px] text-white outline-none transition placeholder:text-white/25 ${skin.ring} [font-family:var(--font-heebo),sans-serif]`}
+                  className={`w-full rounded-2xl border border-[#ff7a45]/25 bg-black/55 px-4 py-3 text-[16px] text-white outline-none transition placeholder:text-white/25 shadow-[inset_0_1px_0_rgba(255,179,92,0.06)] ${skin.ring} [font-family:var(--font-heebo),sans-serif] sm:text-[15px]`}
                 />
               </label>
               <div className="mt-3">
                 <span className="mb-1.5 block text-[12px] font-semibold text-white/50 [font-family:var(--font-heebo),sans-serif]">סגנון עיצובי</span>
-                <div className="flex flex-wrap gap-2">
+                <div className="-mx-1 flex flex-nowrap gap-2 overflow-x-auto px-1 pb-1 scrollbar-none sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
                   {STYLE_CHIPS.map((s) => {
                     const on = styles.includes(s);
                     return (
@@ -264,8 +264,8 @@ export function ForgeApp() {
                         type="button"
                         aria-pressed={on}
                         onClick={() => setStyles((prev) => (on ? prev.filter((x) => x !== s) : [...prev, s].slice(0, 4)))}
-                        className={`h-9 rounded-full px-3.5 text-[12px] font-semibold transition [font-family:var(--font-heebo),sans-serif] ${
-                          on ? "bg-[#c8f542] text-black" : "border border-white/[0.1] bg-white/[0.03] text-white/55 hover:text-white"
+                        className={`h-9 shrink-0 rounded-full px-3.5 text-[12px] font-semibold transition [font-family:var(--font-heebo),sans-serif] ${
+                          on ? "bg-gradient-to-r from-[#ff7a45] to-[#ffb35c] text-[#1a0e08] shadow-[0_8px_24px_-12px_rgba(255,122,69,0.85)]" : "border border-white/[0.1] bg-white/[0.03] text-white/55 hover:text-white"
                         }`}
                       >
                         {s}
@@ -286,8 +286,10 @@ export function ForgeApp() {
                       type="button"
                       aria-pressed={on}
                       onClick={() => setTool(t)}
-                      className={`flex h-12 items-center justify-center gap-2 rounded-[14px] border text-[13px] font-bold transition ${
-                        on ? "border-[#c8f542]/55 bg-[#c8f542]/10 text-white" : "border-white/[0.08] bg-[#0b0c0a] text-white/60 hover:text-white"
+                      className={`flex h-12 items-center justify-center gap-2 rounded-xl border px-2 text-[13px] font-bold transition ${
+                        on
+                          ? "border-[#ff7a45]/60 bg-gradient-to-b from-[#ff7a45]/[0.16] to-[#ff7a45]/[0.04] text-white shadow-[inset_0_1px_0_rgba(255,179,92,0.18)]"
+                          : "border-white/[0.08] bg-gradient-to-b from-[#16120f] to-[#0c0a09] text-white/60 hover:border-[#ff7a45]/35 hover:text-white"
                       }`}
                     >
                       {t === "video_tool" ? <Film className="size-4" /> : <MonitorSmartphone className="size-4" />}
@@ -299,16 +301,17 @@ export function ForgeApp() {
             </Step>
           </div>
 
-          <aside className="lg:sticky lg:top-[132px] lg:self-start">
-            <div className={`rounded-[22px] border ${skin.borderSoft} bg-[#0b0c0a]/90 p-5 backdrop-blur`}>
-              <p className={`font-mono text-[10px] uppercase tracking-[0.22em] ${skin.textSoft} [direction:ltr] [text-align:right]`}>Build kit</p>
-              <h2 className="mt-2 text-[20px] font-extrabold text-white [font-family:var(--font-heebo),sans-serif]">
+          <aside className="xl:sticky xl:top-[140px] xl:self-start">
+            <div className="os-panel relative overflow-hidden rounded-[24px] p-5 backdrop-blur">
+              <div className="pointer-events-none absolute -top-16 left-1/2 h-32 w-56 -translate-x-1/2 rounded-full bg-[#ff7a45]/20 blur-3xl" aria-hidden />
+              <p className="relative text-[11px] font-semibold text-[#ff9a6c]/90 [font-family:var(--font-heebo),sans-serif]">מה תקבלו</p>
+              <h2 className="relative mt-2 text-[21px] font-extrabold leading-snug text-white [font-family:var(--font-heebo),sans-serif]">
                 {PROJECT_TYPE_LABELS[type]} · {FORGE_TOOL_LABELS[tool]}
               </h2>
               <ul className="mt-4 space-y-2 text-[13px] text-white/55 [font-family:var(--font-heebo),sans-serif]">
-                {["פרומפט־על עם בדיקה עצמית", "קובץ חוקים לפרויקט", "מפת שלבים Spec → QA", "שער מוכן למכור"].map((x) => (
-                  <li key={x} className="flex items-center gap-2">
-                    <Check className={`size-3.5 ${skin.text}`} /> {x}
+                {["פרומפט־על עם בדיקה עצמית", "קובץ חוקים לפרויקט", "מפת שלבים, מאפיון ועד בדיקה", "שער מוכן למכור"].map((x) => (
+                  <li key={x} className="flex items-center gap-2.5">
+                    <span className="os-num size-5 shrink-0 rounded-full"><Check className="size-3" /></span> {x}
                   </li>
                 ))}
               </ul>
@@ -317,7 +320,7 @@ export function ForgeApp() {
                 type="button"
                 disabled={busy}
                 onClick={() => void forge()}
-                className={`mt-5 inline-flex min-h-[50px] w-full items-center justify-center gap-2 rounded-[14px] text-[15px] font-extrabold transition disabled:opacity-60 ${skin.solid} [font-family:var(--font-heebo),sans-serif]`}
+                className={`relative mt-5 inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-2xl text-[15px] font-extrabold transition disabled:opacity-60 ${skin.solid} [font-family:var(--font-heebo),sans-serif]`}
               >
                 <Hammer className={`size-4 ${busy ? "animate-pulse" : ""}`} />
                 {busy ? "מרכיבים…" : "הרכבת חבילה"}
@@ -348,7 +351,7 @@ export function ForgeApp() {
 
       {open && <AssetDrawer asset={open} accent="forge" onClose={() => setOpen(null)} onToast={showToast} onLocked={setLocked} />}
       {locked && (
-        <div className="fixed inset-0 z-[85] flex items-end justify-center bg-black/70 backdrop-blur-sm sm:items-center sm:p-4" onClick={() => setLocked(null)} role="dialog" aria-modal="true">
+        <div className="os-fade fixed inset-0 z-[85] flex items-end justify-center bg-[#070605]/80 backdrop-blur-md sm:items-center sm:p-4" onClick={() => setLocked(null)} role="dialog" aria-modal="true">
           <div className="w-full max-w-lg" onClick={(e) => e.stopPropagation()}>
             <UpgradeCard required={locked.access} />
           </div>
@@ -361,17 +364,17 @@ export function ForgeApp() {
 
 function Step({ n, title, children }: { n: string; title: string; children: React.ReactNode }) {
   return (
-    <section className="rounded-[22px] border border-white/[0.07] bg-black/30 p-4 sm:p-5">
-      <div className="mb-4 flex items-baseline gap-3 border-b border-[#c8f542]/15 pb-3">
-        <span className="font-mono text-[12px] text-[#c8f542]/55 [direction:ltr]">{n}</span>
-        <h2 className="text-[19px] font-extrabold text-white [font-family:var(--font-heebo),sans-serif] sm:text-[22px]">{title}</h2>
+    <section className="os-panel rounded-[24px] p-4 sm:p-6">
+      <div className="mb-4 flex items-center gap-3 border-b border-[#ff7a45]/12 pb-3.5">
+        <span className="os-num size-8 shrink-0 rounded-full font-mono text-[12px]" dir="ltr">{n}</span>
+        <h2 className="text-[19px] font-extrabold tracking-tight text-white [font-family:var(--font-heebo),sans-serif] sm:text-[22px]">{title}</h2>
       </div>
       {children}
     </section>
   );
 }
 
-type TabId = "prompt" | "rules" | "roadmap" | "qa";
+type TabId = "prompt" | "rules" | "skill" | "roadmap" | "qa";
 
 /** Splits the super-prompt so the protected vault appendix is never shown on screen. */
 function splitPrompt(prompt: string): { visible: string; hiddenChars: number } {
@@ -402,6 +405,9 @@ export function BlueprintView({
   const TABS: { id: TabId; label: string; Icon: typeof Copy; text: string }[] = [
     { id: "prompt", label: "פרומפט־על", Icon: Sparkles, text: blueprint.tabs.prompt },
     { id: "rules", label: blueprint.tabs.rules.filename, Icon: FileCode2, text: blueprint.tabs.rules.content },
+    ...(blueprint.tabs.skill
+      ? [{ id: "skill" as const, label: "סקיל לפרויקט", Icon: Wand2, text: blueprint.tabs.skill.content }]
+      : []),
     { id: "roadmap", label: "מפת שלבים", Icon: MapIcon, text: blueprint.tabs.roadmap },
     { id: "qa", label: "מוכן למכור", Icon: ClipboardCheck, text: blueprint.tabs.qa },
   ];
@@ -416,29 +422,31 @@ export function BlueprintView({
   }
 
   return (
-    <section id="forge-result" className="mt-14 scroll-mt-32" dir="rtl">
+    <section id="forge-result" className="os-fade mt-14 scroll-mt-32" dir="rtl">
       <div className={`mb-4 flex flex-wrap items-end justify-between gap-3 border-b ${tabSkin.borderSoft} pb-3`}>
         <div>
-          <p className={`font-mono text-[10px] uppercase tracking-[0.22em] ${tabSkin.textSoft} [direction:ltr] [text-align:right]`}>
-            {blueprint.meta.preview ? "Preview kit" : "Build kit ready"}
+          <p className="text-[12px] font-semibold text-[#ff9a6c] [font-family:var(--font-heebo),sans-serif]">
+            {blueprint.meta.preview ? "גרסת טעימה" : "החבילה מוכנה"}
           </p>
-          <h2 className="mt-1 text-[24px] font-extrabold text-white [font-family:var(--font-heebo),sans-serif] sm:text-[30px]">
+          <h2 className="os-title mt-1.5 text-[24px] font-extrabold [font-family:var(--font-heebo),sans-serif] sm:text-[32px]">
             חבילת בנייה · {blueprint.meta.typeLabel} · {blueprint.meta.toolLabel}
           </h2>
         </div>
-        <span className="font-mono text-[10px] text-white/30">{blueprint.assets.length} assets</span>
+        <span className="text-[12px] text-white/35 [font-family:var(--font-heebo),sans-serif]">{blueprint.assets.length} חומרים מהכספת</span>
       </div>
 
-      <div className="overflow-hidden rounded-[22px] border border-white/[0.08] bg-[#0a0b0a]">
-        <div className="flex gap-1 overflow-x-auto border-b border-white/[0.07] p-2 scrollbar-none">
+      <div className="os-panel overflow-hidden rounded-[24px]">
+        <div className="flex gap-1 overflow-x-auto border-b border-[#ff7a45]/12 bg-black/25 p-2 scrollbar-none">
           {TABS.map(({ id, label, Icon }) => (
             <button
               key={id}
               type="button"
               onClick={() => setTab(id)}
               aria-pressed={tab === id}
-              className={`inline-flex h-10 shrink-0 items-center gap-1.5 rounded-[12px] px-3.5 text-[13px] font-bold transition [font-family:var(--font-heebo),sans-serif] ${
-                tab === id ? `${tabSkin.bgSoft} ${tabSkin.text}` : "text-white/50 hover:text-white"
+              className={`inline-flex h-10 shrink-0 items-center gap-1.5 rounded-xl px-3.5 text-[13px] font-bold transition [font-family:var(--font-heebo),sans-serif] ${
+                tab === id
+                  ? "bg-gradient-to-r from-[#ff7a45] to-[#ffb35c] text-[#1a0e08] shadow-[0_8px_22px_-12px_rgba(255,122,69,0.9)]"
+                  : "text-white/50 hover:bg-white/[0.04] hover:text-white"
               }`}
             >
               <Icon className="size-3.5" />
@@ -448,31 +456,31 @@ export function BlueprintView({
         </div>
         <div className="relative">
           <pre
-            className="max-h-[52vh] overflow-auto whitespace-pre-wrap break-words px-5 py-5 text-[13px] leading-relaxed text-white/75 [font-family:var(--font-heebo),ui-sans-serif,sans-serif]"
+            className="max-h-[56vh] overflow-auto whitespace-pre-wrap break-words px-4 py-5 text-[13px] leading-[1.8] text-white/75 sm:px-6 [font-family:var(--font-heebo),ui-sans-serif,sans-serif]"
             dir="rtl"
           >
             {tab === "prompt" ? visible : current.text}
           </pre>
           {tab === "prompt" && hiddenChars > 0 && (
-            <div className="mx-5 mb-5 flex items-center gap-2 rounded-[14px] border border-[#d4af7a]/25 bg-[#d4af7a]/[0.06] px-4 py-3 text-[13px] text-[#f0d9a8]/85 [font-family:var(--font-heebo),sans-serif]">
+            <div className="mx-5 mb-5 flex items-center gap-2 rounded-2xl border border-[#d4af7a]/25 bg-[#d4af7a]/[0.06] px-4 py-3 text-[13px] text-[#f0d9a8]/85 [font-family:var(--font-heebo),sans-serif]">
               <Lock className="size-4 shrink-0" />
               נספח מוגן: הטקסט המלא של {blueprint.assets.length} החומרים ({Math.round(hiddenChars / 1000)}K תווים) נכנס להעתקה ולא מוצג על המסך.
             </div>
           )}
         </div>
-        <div className="flex flex-wrap gap-2 border-t border-white/[0.07] p-3">
+        <div className="flex flex-wrap gap-2 border-t border-[#ff7a45]/12 bg-black/25 p-3">
           <button
             type="button"
             onClick={() => void copy(tab, current.text)}
-            className={`inline-flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-[12px] text-[14px] font-extrabold ${tabSkin.solid} [font-family:var(--font-heebo),sans-serif]`}
+            className={`inline-flex min-h-[48px] min-w-0 flex-1 items-center justify-center gap-2 rounded-xl px-3 text-[14px] font-extrabold transition ${tabSkin.solid} [font-family:var(--font-heebo),sans-serif]`}
           >
             {copied === tab ? <Check className="size-4" /> : <Copy className="size-4" />}
             {copied === tab ? "הועתק" : `העתקת ${current.label}`}
           </button>
           <button
             type="button"
-            onClick={() => void copy(tab, TABS.map((t) => (t.id === "rules" ? `# ${t.label}\n\n${t.text}` : t.text)).join("\n\n---\n\n"))}
-            className="inline-flex min-h-[46px] items-center justify-center rounded-[12px] border border-white/[0.12] px-4 text-[13px] font-semibold text-white/70 hover:text-white [font-family:var(--font-heebo),sans-serif]"
+            onClick={() => void copy(tab, TABS.map((t) => (t.id === "rules" ? `# ${t.label}\n\n${t.text}` : t.id === "skill" && blueprint.tabs.skill ? `# ${blueprint.tabs.skill.filename}\n\n${t.text}` : t.text)).join("\n\n---\n\n"))}
+            className="inline-flex min-h-[48px] items-center justify-center rounded-xl border border-white/[0.12] bg-white/[0.03] px-4 text-[13px] font-semibold text-white/70 transition hover:border-[#ff7a45]/35 hover:text-white [font-family:var(--font-heebo),sans-serif]"
           >
             הכול בבת אחת
           </button>
@@ -481,7 +489,7 @@ export function BlueprintView({
 
       {blueprint.videos.length > 0 && (
         <div className="mt-8">
-          <h3 className="mb-3 text-[17px] font-extrabold text-white [font-family:var(--font-heebo),sans-serif]">שיעורים שכדאי לראות קודם</h3>
+          <h3 className="mb-3 flex items-center gap-2 text-[18px] font-extrabold text-white [font-family:var(--font-heebo),sans-serif]"><span className="h-px w-5 bg-[#ff7a45]/60" aria-hidden />שיעורים שכדאי לראות קודם</h3>
           <div className="grid gap-3 md:grid-cols-2">
             {blueprint.videos.map((v) => (
               <AssetCard key={v.id} asset={v} accent={accent} onOpen={onOpen} onToast={onToast} onLocked={onLocked} />
@@ -491,7 +499,7 @@ export function BlueprintView({
       )}
 
       <div className="mt-8">
-        <h3 className="mb-3 text-[17px] font-extrabold text-white [font-family:var(--font-heebo),sans-serif]">החומרים שנבחרו מהכספת</h3>
+        <h3 className="mb-3 flex items-center gap-2 text-[18px] font-extrabold text-white [font-family:var(--font-heebo),sans-serif]"><span className="h-px w-5 bg-[#ff7a45]/60" aria-hidden />החומרים שנבחרו מהכספת</h3>
         <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
           {blueprint.assets.map((a) => (
             <AssetCard key={a.id} asset={a} accent={accent} onOpen={onOpen} onToast={onToast} onLocked={onLocked} />
