@@ -1,0 +1,80 @@
+import "server-only";
+import { createServiceClient, hasSupabaseEnv } from "@/lib/supabase";
+import { canEncrypt, decryptSecret, encryptSecret, fingerprint } from "./crypto";
+
+function ready(): boolean {
+  return hasSupabaseEnv() && Boolean(process.env.SUPABASE_SERVICE_ROLE_KEY) && canEncrypt();
+}
+
+export function keyStorageReady(): boolean {
+  return ready();
+}
+
+export type KeyStatus = { hasKey: boolean; addedAt: string | null; models: string[]; last4: string };
+
+export async function getKeyStatus(userId: string): Promise<KeyStatus> {
+  if (!ready()) return { hasKey: false, addedAt: null, models: [], last4: "" };
+  try {
+    const { data } = await createServiceClient()
+      .from("omek_ai_keys")
+      .select("created_at, models, last4")
+      .eq("user_id", userId)
+      .maybeSingle();
+    if (!data) return { hasKey: false, addedAt: null, models: [], last4: "" };
+    return { hasKey: true, addedAt: String(data.created_at), models: (data.models as string[]) ?? [], last4: String(data.last4 ?? "") };
+  } catch {
+    return { hasKey: false, addedAt: null, models: [], last4: "" };
+  }
+}
+
+/** Server-only: the decrypted key, used for one request and never returned to the browser. */
+export async function getUserKey(userId: string): Promise<{ key: string; models: string[] } | null> {
+  if (!ready()) return null;
+  try {
+    const { data } = await createServiceClient()
+      .from("omek_ai_keys")
+      .select("ciphertext, models")
+      .eq("user_id", userId)
+      .maybeSingle();
+    if (!data) return null;
+    const key = decryptSecret(String(data.ciphertext));
+    return key ? { key, models: (data.models as string[]) ?? [] } : null;
+  } catch {
+    return null;
+  }
+}
+
+export async function saveUserKey(userId: string, key: string, models: string[]): Promise<boolean> {
+  if (!ready()) return false;
+  try {
+    const now = new Date().toISOString();
+    const { error } = await createServiceClient()
+      .from("omek_ai_keys")
+      .upsert(
+        {
+          user_id: userId,
+          provider: "gemini",
+          ciphertext: encryptSecret(key),
+          fingerprint: fingerprint(key),
+          last4: key.slice(-4),
+          models: models.slice(0, 200),
+          created_at: now,
+          updated_at: now,
+        },
+        { onConflict: "user_id" },
+      );
+    return !error;
+  } catch {
+    return false;
+  }
+}
+
+export async function deleteUserKey(userId: string): Promise<boolean> {
+  if (!ready()) return false;
+  try {
+    const { error } = await createServiceClient().from("omek_ai_keys").delete().eq("user_id", userId);
+    return !error;
+  } catch {
+    return false;
+  }
+}

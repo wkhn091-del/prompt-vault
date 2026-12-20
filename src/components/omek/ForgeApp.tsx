@@ -32,6 +32,7 @@ import { OsToast } from "./OsToast";
 import { copyPlainText } from "./protected-copy";
 import { ACCENTS } from "./theme";
 import { UpgradeCard } from "./UpgradeCard";
+import { ForgeAssistant } from "./ForgeAssistant";
 import { useOsViewer } from "./useOsViewer";
 
 const skin = ACCENTS.forge;
@@ -118,6 +119,7 @@ export async function requestBlueprint(req: ForgeRequest): Promise<
 /** Module 2 — the 30-second prompt architect. */
 export function ForgeApp() {
   const viewer = useOsViewer();
+  const [mode, setMode] = useState<"ai" | "quick">("ai");
   const [type, setType] = useState<ProjectType>("landing_page");
   const [description, setDescription] = useState("");
   const [audience, setAudience] = useState("");
@@ -135,6 +137,7 @@ export function ForgeApp() {
   const showToast = useCallback((msg: string, tone: "ok" | "warn" = "ok") => setToast({ msg, tone }), []);
 
   function applyPreset(p: (typeof PRESETS)[number]) {
+    setMode("quick");
     setType(p.req.type);
     setDescription(p.req.description);
     setAudience(p.req.audience ?? "");
@@ -179,7 +182,7 @@ export function ForgeApp() {
         <OsHero
           eyebrow="המפעל · ארכיטקט פרומפטים"
           title="מרעיון לחבילת בנייה"
-          sub="בוחרים מה בונים, כותבים משפט אחד, ומקבלים פרומפט־על, קובץ חוקים, מפת שלבים ושער מוכן למכור, עם החומרים המדויקים מהכספת."
+          sub="מספרים לאדריכל מה רוצים לבנות והוא בונה איתכם את הפורמט הכי חזק שיש, או מרכיבים בלחיצה חבילה מלאה מהכספת: פרומפט־על, קובץ חוקים, סקיל, מפת שלבים ושער מוכן למכור."
         >
           <p className="mt-6 text-[11px] font-semibold text-[#ff9a6c]/90 [font-family:var(--font-heebo),sans-serif]">התחלה מהירה</p>
           <div className="mt-2 -mx-1 flex flex-nowrap gap-2 overflow-x-auto px-1 pb-1 scrollbar-none sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
@@ -196,6 +199,32 @@ export function ForgeApp() {
           </div>
         </OsHero>
 
+        <div className="mb-7 inline-flex w-full rounded-2xl border border-white/[0.08] bg-black/40 p-1 sm:w-auto" role="tablist" dir="rtl">
+          {([
+            ["ai", "האדריכל: שיחה עם AI", Sparkles],
+            ["quick", "בנייה מהירה מהכספת", Hammer],
+          ] as const).map(([id, label, Icon]) => (
+            <button
+              key={id}
+              type="button"
+              role="tab"
+              aria-selected={mode === id}
+              onClick={() => setMode(id)}
+              className={`inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-xl px-4 text-[13px] font-bold transition sm:flex-none sm:text-[14px] [font-family:var(--font-heebo),sans-serif] ${
+                mode === id
+                  ? "bg-gradient-to-r from-[#ff7a45] to-[#ffb35c] text-[#1a0e08] shadow-[0_10px_26px_-12px_rgba(255,122,69,0.95)]"
+                  : "text-white/55 hover:text-white"
+              }`}
+            >
+              <Icon className="size-4" /> {label}
+            </button>
+          ))}
+        </div>
+
+        {mode === "ai" ? (
+          <ForgeAssistant projectType={type} tool={FORGE_TOOL_LABELS[tool]} />
+        ) : (
+        <>
         <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_360px]" dir="rtl">
           <div className="min-w-0 space-y-6">
             <Step n="01" title="מה בונים">
@@ -346,6 +375,8 @@ export function ForgeApp() {
             onOpen={setOpen}
             onLocked={setLocked}
           />
+        )}
+        </>
         )}
       </div>
 

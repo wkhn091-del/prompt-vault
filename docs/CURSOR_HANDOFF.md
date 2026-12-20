@@ -18,6 +18,8 @@
 | עמודים | `src/app/library`, `src/app/forge`, `src/app/studio`, `src/app/upgrade`, `src/app/admin/vault` |
 | רכיבים | `src/components/omek/*` |
 | כלי MCP חדשים | `src/lib/omek/mcp-tools.ts` (נרשמים מתוך `src/app/api/mcp/route.ts`) |
+| האדריכל (עוזר AI ב-/forge) | `src/lib/omek/ai/*`, `src/app/api/os/assistant/route.ts`, `src/app/api/os/assistant/key/route.ts`, `src/components/omek/ForgeAssistant.tsx`, `src/components/omek/KeyWizard.tsx` |
+| Migration של האדריכל | `supabase/migrations/20261221090000_omek_ai_assistant.sql` |
 | SiteForge | `siteforge/src/app/omek-os`, `siteforge/src/app/api/tier`, `siteforge/src/lib/omek-tier.ts`, `siteforge/src/components/omek/OmekOsProduct.tsx` |
 | תוכנית מלאה | `docs/OMEK_OS_PLAN.md` |
 
@@ -42,6 +44,8 @@ cd siteforge && npm ci && cd ..
 - `ADMIN_EMAILS` ו-`NEXT_PUBLIC_ADMIN_EMAILS` (המייל של רוזן, כדי שיהיה Admin)
 - `MCP_API_KEY`, `MCP_OAUTH_SECRET`, `ACADEMY_CORS_ORIGINS` (אם קיימים ב-Production)
 - אופציונלי: `OMEK_CRM_TABLE` (שם טבלת הלידים לסטודיו, ברירת מחדל `leads`)
+- **חדש, חובה לאדריכל:** `OMEK_KEY_ENCRYPTION_SECRET` (ראו שלב 2א). לסמן Production וגם Preview.
+- **חדש, אופציונלי:** `GEMINI_API_KEY` (ראו שלב 2א).
 
 אחרי השמירה: Deployments → הפריסה האחרונה של `feat/omek-os-v1` → Redeploy. משתנים חדשים לא נכנסים לפריסה קיימת.
 
@@ -65,6 +69,28 @@ select id from storage.buckets where id = 'vault-videos';
 ```
 צריכות לחזור 6 טבלאות ו-bucket אחד. ה-Migration לא יוצר אף קוד גישה ואף מסלול. הכול נוצר מ-`/admin/vault`.
 
+אחר כך להריץ באותה דרך גם את `supabase/migrations/20261221090000_omek_ai_assistant.sql` (האדריכל), ולבדוק:
+```sql
+select table_name from information_schema.tables
+where table_schema = 'public' and table_name in ('omek_ai_keys','omek_ai_usage');
+select proname from pg_proc where proname in ('omek_ai_take','omek_ai_refund');
+```
+צריכות לחזור 2 טבלאות ו-2 פונקציות. בשתי הטבלאות RLS פעיל בלי אף מדיניות, בכוונה: הדפדפן לא יכול לקרוא אותן בכלל, גם לא את השורה של עצמו. השרת מזהה את המשתמש המחובר וקורא או כותב רק את השורה שלו.
+
+## שלב 2א: האדריכל, עוזר ה-AI במפעל (Gemini)
+איך זה עובד: כל משתמש מחבר מפתח Gemini אישי וחינמי מ-Google AI Studio דרך אשף בן 5 שלבים ב-`/forge`. המפתח נבדק מול Google, נשמר מוצפן (AES-256-GCM) בטבלה `omek_ai_keys`, ולא חוזר לדפדפן אף פעם. מוצגים רק 4 התווים האחרונים. מי שעוד לא חיבר מפתח מקבל "טעימה" יומית קטנה על המפתח של רוזן.
+
+1. **מפתח הצפנה (חובה):** ליצור מחרוזת אקראית ארוכה במחשב, בלי להדביק אותה בשום קובץ ב-git:
+   ```bash
+   openssl rand -base64 48
+   ```
+   להכניס אותה ב-Vercel כ-`OMEK_KEY_ENCRYPTION_SECRET` (Production + Preview), ובמחשב ב-`.env.local`. **אסור להחליף אותה אחר כך**: החלפה הופכת את כל המפתחות השמורים לבלתי קריאים, והמשתמשים יצטרכו לחבר מחדש.
+2. **מפתח הטעימה (אופציונלי):** `GEMINI_API_KEY` = מפתח של רוזן מ-https://aistudio.google.com/apikey. בלעדיו, משתמש בלי מפתח אישי יראה "חברו מפתח Gemini אישי כדי להתחיל".
+3. **מכסת טעימה ליום (אופציונלי):** `OMEK_AI_TASTE_FREE` (ברירת מחדל 3), `OMEK_AI_TASTE_COURSE` (6), `OMEK_AI_TASTE_PRO` (10), `OMEK_AI_TASTE_ADMIN` (1000). עם מפתח אישי אין הגבלה של האתר, רק הגבלת קצב של 12 הודעות בדקה.
+4. **רשימות מודלים (אופציונלי):** הקוד מנסה מודלים לפי הסדר ועובר לבא בתור כשמודל חסר, עמוס או נכשל. ברירות המחדל נמצאות ב-`src/lib/omek/ai/models.ts`. אם Google משנה שמות מודלים, אפשר לעדכן בלי לגעת בקוד, עם רשימה מופרדת בפסיקים: `OMEK_AI_MODELS_FREE`, `OMEK_AI_MODELS_COURSE`, `OMEK_AI_MODELS_PRO`, `OMEK_AI_MODELS_TASTE`. מסלול Pro מקבל את המודלים החזקים ביותר שהמפתח של המשתמש מורשה להם.
+5. **חשוב לדעת על השכבה החינמית של Gemini:** יש לה מגבלת בקשות יומית נמוכה, ו-Google רשאית להשתמש בתוכן שנשלח אליה כדי לשפר את המודלים. כשיש תלמידים אמיתיים, ובמיוחד עם פרטי לקוחות, כדאי להפעיל חיוב בחשבון Google של מפתח הטעימה. האשף מציג את זה גם למשתמשים.
+6. **בדיקה:** להתחבר, `/forge` → "האדריכל: שיחה עם AI" → "חיבור מפתח Gemini" → לעבור את 5 השלבים עם מפתח אמיתי → לשלוח "פורמט לדף נחיתה לקליניקה". צריך להגיע כרטיס "פורמט מוכן" עם "העתקה חכמה". לבדוק גם מפתח שגוי (הודעת שגיאה עם תיקונים נפוצים) ו"הסרת המפתח".
+
 ## שלב 3: כתובות חזרה של התחברות ב-Supabase
 Supabase → Authentication → URL Configuration → Redirect URLs: להוסיף את דומיין התצוגה של Vercel (למשל תבנית עם `*` לפריסות Preview של הפרויקט) וגם את הדומיין של SiteForge. בלי זה ההתחברות בקישור התצוגה חוזרת לדומיין הלא נכון.
 
@@ -86,7 +112,8 @@ Supabase → Authentication → URL Configuration → Redirect URLs: להוסי�
 ## שלב 6: רשימת בדיקות לפני שרוזן מאשר
 - כל הנתיבים מחזירים 200: `/`, `/tools`, `/websites`, `/animations`, `/backgrounds`, `/mcp`, `/login`, `/library`, `/forge`, `/studio`, `/upgrade`, `/admin/vault`.
 - `/websites`: ב-View Source ובקבצי ה-JS אין טקסט מלא של פורמט. "העתקה" מושכת מ-`/api/os/asset/<id>?body=1` רק למשתמש עם הרשאה (בלי התחברות מחזיר 401).
-- `/forge` בשלושה תרחישים: דף נחיתה לקליניקה (Cursor), משחק מובייל (Claude Code), רילס (כלי וידאו). בכל אחד: 5 לשוניות (פרומפט־על, קובץ חוקים, סקיל לפרויקט, מפת שלבים, מוכן למכור) וחומרים מהכספת.
+- `/forge` → האדריכל: שיחה מלאה עם מפתח אישי, כרטיס פורמט, העתקה, הורדה כקובץ, עצירה באמצע, ושיחה חדשה. ב-Network לוודא שהמפתח לא מופיע באף תשובה מהשרת.
+- `/forge` → בנייה מהירה בשלושה תרחישים: דף נחיתה לקליניקה (Cursor), משחק מובייל (Claude Code), רילס (כלי וידאו). בכל אחד: 5 לשוניות (פרומפט־על, קובץ חוקים, סקיל לפרויקט, מפת שלבים, מוכן למכור) וחומרים מהכספת.
 - MCP: `tools/list` מחזיר 7 כלים (4 הישנים + `search_vault_assets`, `compile_build_blueprint`, `run_ready_to_sell_checklist`).
 - מובייל ב-375px: אין גלילה לצדדים בכל עמודי OS, הסרגל הימני הופך לשורת לשוניות נגללת, והחלונות נפתחים מלמטה.
 - `npm run build` נקי בשורש וב-`siteforge/`.
@@ -98,8 +125,9 @@ Supabase → Authentication → URL Configuration → Redirect URLs: להוסי�
 4. **`/tools` עדיין שולח את טקסטי הסקילים לדפדפן:** ההגנה שנסגרה היא ב-`/websites` בלבד. אפשר להעביר את `/tools` לאותה שיטה (`src/lib/omek/site-body-meta.ts` + `copyProtectedAsset`) כמשימה נפרדת, אחרי אישור של רוזן.
 5. **תשלום לא מחובר בכוונה:** כפתורי השדרוג פותחים חלון "ההרשמה נפתחת בקרוב / פתיחה עם קוד גישה". לא לחבר סליקה בלי אישור.
 6. **אזהרות build:** "Dynamic filesystem access" מגיעות מ-`src/app/api/kit/[slug]/[[...path]]/route.ts`, קובץ קיים שלא שונה. אלה אזהרות ולא שגיאות.
-7. **CRM בסטודיו:** קורא בלבד מטבלה בשם `OMEK_CRM_TABLE` (ברירת מחדל `leads`). אם הטבלה לא קיימת, "משיכה מה-CRM" מציג שגיאה ושאר הסטודיו עובד.
-8. **לא נבדק בעין על מכשיר אמיתי:** הבדיקות היו build, TypeScript, lint ובקשות HTTP. צריך לעבור על העמודים בטלפון אמיתי (iPhone ו-Android).
+7. **האדריכל לא עונה:** חסר `OMEK_KEY_ENCRYPTION_SECRET` או `SUPABASE_SERVICE_ROLE_KEY` (חיבור מפתח מחזיר "חיבור מפתחות עוד לא הופעל"), או שה-Migration של האדריכל לא רץ. בלי `GEMINI_API_KEY` אין טעימה, רק מפתח אישי.
+8. **CRM בסטודיו:** קורא בלבד מטבלה בשם `OMEK_CRM_TABLE` (ברירת מחדל `leads`). אם הטבלה לא קיימת, "משיכה מה-CRM" מציג שגיאה ושאר הסטודיו עובד.
+9. **לא נבדק בעין על מכשיר אמיתי:** הבדיקות היו build, TypeScript, lint ובקשות HTTP. צריך לעבור על העמודים בטלפון אמיתי (iPhone ו-Android).
 
 ## מה לא לעשות
 - לא להעלות ל-Production ולא לעשות merge ל-`main` עד שרוזן כותב במפורש.
