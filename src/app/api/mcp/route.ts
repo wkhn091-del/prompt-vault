@@ -5,6 +5,7 @@ import backgrounds from "@/data/backgrounds.json";
 import { auditLog } from "@/lib/audit-log";
 import { verifyMcpBearer } from "@/lib/mcp-oauth";
 import { registerOmekTools } from "@/lib/omek/mcp-tools";
+import { registerFactoryTools, type McpCaller } from "@/lib/omek/factory/mcp";
 import { isPersonalToken, verifyPersonalToken } from "@/lib/omek/personal-tokens";
 import { tierForUserId } from "@/lib/omek/tiers";
 import { tierAllows } from "@/lib/omek/taxonomy";
@@ -49,6 +50,15 @@ async function resolveOmekTier(ctx: unknown): Promise<AccessTier> {
   if (caller.via === "api_key") return "pro";
   if (caller.userId) return tierForUserId(caller.userId);
   return "free";
+}
+
+/** Omek OS skill factory: tier plus the user id (for per-user limits, watermark and audit). */
+async function resolveOmekCaller(ctx: unknown): Promise<McpCaller> {
+  const extra = (ctx as { http?: { authInfo?: AuthInfo } } | undefined)?.http?.authInfo
+    ?.extra as { userId?: string; via?: string } | undefined;
+  const caller = extra ?? mcpRequestCaller;
+  const tier = await resolveOmekTier(ctx);
+  return { tier, userId: caller.via === "api_key" ? null : (caller.userId ?? null) };
 }
 
 async function loadPrompts() {
@@ -260,11 +270,13 @@ const mcpHandler = createMcpHandler(
 
     // Omek OS — unified vault search, build blueprints, ready-to-sell gate.
     registerOmekTools(server, resolveOmekTier);
+    // Omek OS skill factory — search, pull (Claude Code / Cursor layout), admin submit and queue.
+    registerFactoryTools(server, resolveOmekCaller);
   },
   {
     serverInfo: {
       name: "prompt-vault",
-      version: "0.3.0",
+      version: "0.4.0",
       ...({
         title: "Prompt Vault MCP",
         icons: [

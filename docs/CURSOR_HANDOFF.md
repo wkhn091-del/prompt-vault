@@ -21,6 +21,8 @@
 | כלי MCP חדשים | `src/lib/omek/mcp-tools.ts` (נרשמים מתוך `src/app/api/mcp/route.ts`) |
 | האדריכל (עוזר AI ב-/forge) | `src/lib/omek/ai/*`, `src/app/api/os/assistant/route.ts`, `src/app/api/os/assistant/key/route.ts`, `src/components/omek/ForgeAssistant.tsx`, `src/components/omek/KeyWizard.tsx` |
 | Migration של האדריכל | `supabase/migrations/20261221090000_omek_ai_assistant.sql` |
+| Migration של מפעל הסקילים | `supabase/migrations/20261221120000_omek_skill_factory.sql` |
+| קוד מפעל הסקילים | `src/lib/omek/factory/*`, `src/app/api/os/admin/skills/route.ts`, `src/components/omek/AdminFactoryPanel.tsx` |
 | SiteForge | `siteforge/src/app/omek-os`, `siteforge/src/app/api/tier`, `siteforge/src/lib/omek-tier.ts`, `siteforge/src/components/omek/OmekOsProduct.tsx` |
 | תוכנית מלאה | `docs/OMEK_OS_PLAN.md` |
 
@@ -78,6 +80,13 @@ select proname from pg_proc where proname in ('omek_ai_take','omek_ai_refund');
 ```
 צריכות לחזור 2 טבלאות ו-2 פונקציות. בשתי הטבלאות RLS פעיל בלי אף מדיניות, בכוונה: הדפדפן לא יכול לקרוא אותן בכלל, גם לא את השורה של עצמו. השרת מזהה את המשתמש המחובר וקורא או כותב רק את השורה שלו.
 
+ואחר כך את `supabase/migrations/20261221120000_omek_skill_factory.sql` (מפעל הסקילים), ולבדוק:
+```sql
+select table_name from information_schema.tables
+where table_schema = 'public' and table_name like 'omek_skill%';
+```
+צריכות לחזור 4 טבלאות: `omek_skills`, `omek_skill_versions`, `omek_skill_atoms`, `omek_skill_events`. גם כאן RLS פעיל בלי מדיניות, בכוונה: רק השרת קורא וכותב. טקסט הסקילים לא נשלח לדפדפן חוץ מלאדמין.
+
 ## שלב 2א: האדריכל, עוזר ה-AI במפעל (Gemini)
 איך זה עובד: כל משתמש מחבר מפתח Gemini אישי וחינמי מ-Google AI Studio דרך אשף בן 5 שלבים ב-`/forge`. המפתח נבדק מול Google, נשמר מוצפן (AES-256-GCM) בטבלה `omek_ai_keys`, ולא חוזר לדפדפן אף פעם. מוצגים רק 4 התווים האחרונים. מי שעוד לא חיבר מפתח מקבל "טעימה" יומית קטנה על המפתח של רוזן.
 
@@ -109,6 +118,7 @@ Supabase → Authentication → URL Configuration → Redirect URLs: להוסי�
 3. בחשבון שני (לא Admin): `/upgrade` → "יש לי קוד גישה" → להזין → המסלול נפתח והדף מתרענן.
 4. כ-Admin: הכפתור "תצוגה: …" בפינה השמאלית התחתונה מחליף תצוגה בין חינם / קורס / פרו / Admin. לוודא שהנעילות משתנות.
 5. `/admin/vault` → "סרטונים וחומרים": להעלות סרטון קצר ולחבר אליו פורמט ב-"חיבור סרטון לחומרים".
+6. `/admin/vault` → "מפעל הסקילים": להוריד מהדרייב את התיקייה "סקילים לבניית אתרים" כ-ZIP (לחיצה ימנית → הורדה), ולגרור את ה-ZIP לאזור ההעלאה. גם קבצי `.skill` (למשל `web-game-arsenal.skill`, `premium-code-video.skill`) וקבצי `SKILL.md` בודדים נקלטים. כל סקיל מופיע ב"ממתין לבדיקה" עם ציון, DNA ואבני בניין. "פרסום" פותח אותו ללקוחות דרך MCP.
 
 ## שלב 6: רשימת בדיקות לפני שרוזן מאשר
 - כל הנתיבים מחזירים 200: `/`, `/tools`, `/websites`, `/animations`, `/backgrounds`, `/mcp`, `/login`, `/library`, `/forge`, `/planner`, `/studio`, `/upgrade`, `/admin/vault`.
@@ -116,7 +126,8 @@ Supabase → Authentication → URL Configuration → Redirect URLs: להוסי�
 - `/planner`: לעבור את 6 השלבים (למשל מערכת תורים + Claude Code), לוודא שמתקבלים פרומפטים לפי הסדר, קבצים לכלי והורדה כקובץ. במסלול החינמי 2 שלבים פתוחים והשאר נעולים.
 - `/forge` → האדריכל: שיחה מלאה עם מפתח אישי, כרטיס פורמט, העתקה, הורדה כקובץ, עצירה באמצע, ושיחה חדשה. ב-Network לוודא שהמפתח לא מופיע באף תשובה מהשרת.
 - `/forge` → בנייה מהירה בשלושה תרחישים: דף נחיתה לקליניקה (Cursor), משחק מובייל (Claude Code), רילס (כלי וידאו). בכל אחד: 5 לשוניות (פרומפט־על, קובץ חוקים, סקיל לפרויקט, מפת שלבים, מוכן למכור) וחומרים מהכספת.
-- MCP: `tools/list` מחזיר 7 כלים (4 הישנים + `search_vault_assets`, `compile_build_blueprint`, `run_ready_to_sell_checklist`).
+- MCP: `tools/list` מחזיר 12 כלים (4 הישנים + `search_vault_assets`, `compile_build_blueprint`, `run_ready_to_sell_checklist` + 5 של מפעל הסקילים: `search_skills`, `get_skill`, `list_my_skills`, `submit_skill`, `factory_queue`).
+- מפעל הסקילים: לייבא את אותו קובץ פעמיים (הפעם השנייה: "כבר קיים"), לייבא גרסה מעודכנת של אותו סקיל (נוצרת גרסה 2), ולוודא שקובץ עם טלפון או מייל נשמר עם `{{PHONE}}` / `{{EMAIL}}`. דרך MCP עם טוקן של משתמש פרו: `search_skills` ואז `get_skill` עם `tool: "cursor"` מחזיר `.cursor/rules/<slug>.mdc`, ועם `claude_code` מחזיר `.claude/skills/<slug>/SKILL.md`. משתמש חינמי מקבל תצוגה מקוצרת בלבד.
 - מובייל ב-375px: אין גלילה לצדדים בכל עמודי OS, הסרגל הימני הופך לשורת לשוניות נגללת, והחלונות נפתחים מלמטה.
 - `npm run build` נקי בשורש וב-`siteforge/`.
 

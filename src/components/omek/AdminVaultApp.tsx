@@ -13,6 +13,7 @@ import {
   Users,
   Video,
   Lock,
+  Factory,
 } from "lucide-react";
 import { authFetch } from "@/lib/auth-fetch";
 import { createBrowserClient } from "@/lib/supabase";
@@ -33,12 +34,13 @@ import {
   type WorkStage,
 } from "@/lib/omek/types";
 import type { ClientAsset } from "./AssetCard";
+import { AdminFactoryPanel } from "./AdminFactoryPanel";
 import { OsHero, OsShell } from "./OsShell";
 import { OsToast } from "./OsToast";
 import { copyPlainText } from "./protected-copy";
 import { useOsViewer } from "./useOsViewer";
 
-type Tab = "assets" | "links" | "codes" | "tiers";
+type Tab = "factory" | "assets" | "links" | "codes" | "tiers";
 
 type AdminAsset = {
   id: string;
@@ -76,14 +78,14 @@ async function api<T>(url: string, init?: RequestInit): Promise<{ ok: boolean; d
 /** /admin/vault — upload tutorials, add formats & skills, link them, manage codes and plans. */
 export function AdminVaultApp() {
   const viewer = useOsViewer();
-  const [tab, setTab] = useState<Tab>("assets");
+  const [tab, setTab] = useState<Tab>("factory");
   const [toast, setToast] = useState<{ msg: string; tone: "ok" | "warn" } | null>(null);
   const say = useCallback((msg: string, tone: "ok" | "warn" = "ok") => setToast({ msg, tone }), []);
 
   return (
     <OsShell accent="admin" active="admin">
       <div className="min-w-0" dir="rtl">
-        <OsHero eyebrow="ניהול · בלי קוד" title="ניהול הכספת" sub="מעלים סרטונים, מוסיפים פורמטים וסקילים, מחברים אותם לשיעורים, ומנהלים קודי גישה ומסלולי תלמידים." />
+        <OsHero eyebrow="ניהול · בלי קוד" title="ניהול הכספת" sub="מפעל הסקילים, סרטונים ופורמטים, חיבורים לשיעורים, קודי גישה ומסלולי תלמידים. הכול במקום אחד." />
 
         {!viewer.ready ? (
           <div className="h-48 animate-pulse rounded-[24px] border border-white/[0.06] bg-gradient-to-b from-[#16120f] to-[#0c0a09]" />
@@ -110,6 +112,7 @@ export function AdminVaultApp() {
           <>
             <div className="-mx-1 mb-8 flex gap-2 overflow-x-auto px-1 pb-1 scrollbar-none" role="tablist">
               {([
+                ["factory", "מפעל הסקילים", Factory],
                 ["assets", "סרטונים וחומרים", Video],
                 ["links", "חיבור סרטון לחומרים", Link2],
                 ["codes", "קודי גישה", KeyRound],
@@ -129,6 +132,7 @@ export function AdminVaultApp() {
                 </button>
               ))}
             </div>
+            {tab === "factory" && <AdminFactoryPanel say={say} />}
             {tab === "assets" && <AssetsPanel say={say} />}
             {tab === "links" && <LinksPanel say={say} />}
             {tab === "codes" && <CodesPanel say={say} />}
