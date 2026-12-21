@@ -17,6 +17,7 @@ import {
 } from "@/lib/omek/factory/catalog";
 import { copyPlainText } from "./protected-copy";
 import { SiteToSkillCard } from "./SiteToSkillCard";
+import { CountUp } from "./CountUp";
 
 type Say = (m: string, t?: "ok" | "warn") => void;
 
@@ -168,7 +169,7 @@ function FactoryHeader({ counts }: { counts: Record<string, number> }) {
         <div className="grid grid-cols-3 gap-2.5 sm:gap-3">
           {stats.map(([label, n]) => (
             <div key={label} className="rounded-2xl border border-white/[0.08] bg-black/30 px-3 py-3 text-center sm:px-5">
-              <div className="os-num text-[24px] font-extrabold text-white sm:text-[28px]">{n}</div>
+              <div className="os-num text-[24px] font-extrabold text-white sm:text-[28px]"><CountUp value={Number(n) || 0} /></div>
               <div className={`mt-0.5 text-[11px] text-white/45 sm:text-[12px] ${F}`}>{label}</div>
             </div>
           ))}

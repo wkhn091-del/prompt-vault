@@ -5,6 +5,7 @@ import { Check, ChevronDown, Copy, PackageCheck, Sparkles } from "lucide-react";
 import { authFetch } from "@/lib/auth-fetch";
 import { copyPlainText } from "./protected-copy";
 import { SkillPackageView } from "./SkillPackageView";
+import { TenMeter } from "./TenMeter";
 
 const F = "[font-family:var(--font-heebo),sans-serif]";
 
@@ -12,7 +13,23 @@ const F = "[font-family:var(--font-heebo),sans-serif]";
 export const SKILLS_CHANGED = "omek-skills-changed";
 
 /** A skill the builder wrote: read it, then save it and get the package. */
-export function SkillDraftCard({ title, name, body, launch, done }: { title: string; name: string; body: string; launch: string; done: boolean }) {
+export function SkillDraftCard({
+  title,
+  name,
+  body,
+  launch,
+  done,
+  hint,
+  onImprove,
+}: {
+  title: string;
+  name: string;
+  body: string;
+  launch: string;
+  done: boolean;
+  hint?: string;
+  onImprove?: (prompt: string) => void;
+}) {
   const [open, setOpen] = useState(false);
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState<{ slug: string; remaining: number } | null>(null);
@@ -43,7 +60,7 @@ export function SkillDraftCard({ title, name, body, launch, done }: { title: str
   }
 
   return (
-    <div className="os-fade relative overflow-hidden rounded-[22px] border border-[#ff7a45]/35 bg-gradient-to-b from-[#1a130e] to-[#0c0a09] shadow-[0_24px_60px_-30px_rgba(255,122,69,0.75),inset_0_1px_0_rgba(255,179,92,0.12)]">
+    <div className={`os-fade relative overflow-hidden rounded-[22px] border border-[#ff7a45]/35 bg-gradient-to-b from-[#1a130e] to-[#0c0a09] shadow-[0_24px_60px_-30px_rgba(255,122,69,0.75),inset_0_1px_0_rgba(255,179,92,0.12)] ${done ? "os-done-pop" : "os-building"}`}>
       <div className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-[radial-gradient(ellipse_60%_100%_at_85%_0%,rgba(255,122,69,0.22),transparent_70%)]" aria-hidden />
       <div className="relative flex items-center gap-3 border-b border-[#ff7a45]/15 px-4 py-3">
         <span className="os-num size-8 shrink-0 rounded-xl">{done ? <Check className="size-4" /> : <Sparkles className="size-4 animate-pulse" />}</span>
@@ -65,6 +82,8 @@ export function SkillDraftCard({ title, name, body, launch, done }: { title: str
           {!open && <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#0c0a09] to-transparent" aria-hidden />}
         </div>
       )}
+
+      {done && !saved && <TenMeter text={body} hint={`${title}\n${hint ?? ""}`} onImprove={onImprove} />}
 
       {saved ? (
         <div className="relative border-t border-[#ff7a45]/12 p-4">

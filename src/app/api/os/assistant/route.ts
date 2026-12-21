@@ -121,7 +121,11 @@ export async function POST(req: Request) {
     .slice(-3)
     .map((m) => m.text)
     .join("\n");
-  const { system } = await buildSystemPrompt({ tier: viewer.tier, recentUserText, projectType, tool });
+  const allUserText = trimmed
+    .filter((m) => m.role === "user")
+    .map((m) => m.text)
+    .join("\n");
+  const { system } = await buildSystemPrompt({ tier: viewer.tier, recentUserText, allUserText, projectType, tool });
   const contents: GeminiContent[] = trimmed.map((m) => ({ role: m.role, parts: [{ text: m.text }] }));
 
   const result = await streamWithFallback({

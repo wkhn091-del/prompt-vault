@@ -1,6 +1,7 @@
 import "server-only";
 import type { QualityIssue, QualityReport } from "./catalog";
 import type { ParsedSkill } from "./parse";
+import { gradeFormat, type StandardKind } from "../standard";
 
 /**
  * Automatic quality score (0–100). It measures whether a skill is something
@@ -22,10 +23,14 @@ export function scoreSkill(p: ParsedSkill, extraIssues: QualityIssue[] = []): Qu
     { code: "mobile", label: "התייחסות לנייד", ok: p.dna.mobile, weight: 10 },
     { code: "clean", label: "בלי מפתחות או פרטים אישיים", ok: !extraIssues.some((i) => i.code === "secrets" || i.code === "contacts"), weight: 5 },
   ];
-  const score = Math.min(100, checks.reduce((s, c) => s + (c.ok ? c.weight : 0), 0));
+  const base = Math.min(100, checks.reduce((s, c) => s + (c.ok ? c.weight : 0), 0));
+  // 60% build-readiness, 40% the kind's 10-standard pillars.
+  const grade = gradeFormat(text, p.kind as StandardKind);
+  const score = Math.round(base * 0.6 + grade.score * 4);
   const issues: QualityIssue[] = [...extraIssues];
   if (len > 180_000) issues.push({ level: "warn", code: "huge", message: "הסקיל ארוך מאוד, כדאי לפצל לקבצי עזר" });
   if (!p.slug) issues.push({ level: "warn", code: "slug", message: "לא נמצא שם באנגלית, נוצר שם אוטומטי" });
   for (const c of checks) if (!c.ok && c.code !== "clean") issues.push({ level: "info", code: `missing_${c.code}`, message: `חסר: ${c.label}` });
-  return { score, checks, issues };
+  for (const m of grade.missing) issues.push({ level: "info", code: "standard_gap", message: `חסר לרמת 10: ${m}` });
+  return { score, checks, issues, standard: { kind: grade.kind, score: grade.score, missing: grade.missing } };
 }

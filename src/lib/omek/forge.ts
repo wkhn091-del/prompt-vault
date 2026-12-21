@@ -6,6 +6,7 @@ import type { IndexEntry } from "./static-index";
 import { PROJECT_TYPE_LABELS, STAGE_LABELS, tierAllows, tokenize } from "./taxonomy";
 import type { AccessTier, ProjectType, WorkStage } from "./types";
 import { FORGE_TOOL_LABELS, type BusinessDetails, type ForgeTool } from "./forge-tools";
+import { STANDARDS, type StandardKind } from "./standard";
 
 export { FORGE_TOOLS, FORGE_TOOL_LABELS, type BusinessDetails, type ForgeTool } from "./forge-tools";
 
@@ -38,6 +39,18 @@ export type ForgeBlueprint = {
     /** A reusable project skill (Claude Code SKILL.md / Cursor rule). */
     skill: { filename: string; content: string };
   };
+};
+
+/** Which 10-standard each forge project type is held to. */
+const FORGE_STANDARD: Record<ProjectType, StandardKind> = {
+  landing_page: "site",
+  business_site: "site",
+  "3d_site": "site",
+  game: "game",
+  app: "app",
+  video_reels: "video",
+  agent_bot: "agent",
+  sales: "other",
 };
 
 /** Stages every blueprint should cover, in order. */
@@ -74,6 +87,8 @@ export const PRINCIPLES: Record<ProjectType, string[]> = {
     "ביצועים ומובייל קודם: 60fps יציב, object pooling, אין הקצאות בלולאת המשחק.",
     "שליטת מגע ביד אחת, הדרכה ב־10 השניות הראשונות, Pause ושמירה.",
     "בונים בשלבים קטנים ובודקים במכשיר אמיתי אחרי כל שלב. נכסים CC0/CC-BY בלבד.",
+    "בוחרים מכניקה ייחודית אחת וזהות חזותית לפני שורת הקוד הראשונה, ומוסיפים Juice (רעידת מסך, hitstop, חלקיקים, סאונד) לכל פעולה.",
+    "סיבה לשחק שוב: מטבעות, שדרוגים, פתיחת דמויות או רכבים, אתגר יומי ולוח תוצאות.",
   ],
   app: [
     "כל מסך עם מצב טעינה, ריק ושגיאה.",
@@ -439,6 +454,9 @@ ${PRINCIPLES[input.type].map((p) => `- ${p}`).join("\n")}
 
 ## הגדרת סיום (מדידה)
 ${DONE[input.type].map((d) => `- ${d}`).join("\n")}
+
+## הסטנדרט של 10 (כל עמוד מקבל סעיף משלו בתוכנית)
+${STANDARDS[FORGE_STANDARD[input.type]].pillars.map((p, i) => `${i + 1}. ${p.label}: ${p.must}`).join("\n")}
 
 ## איך עובדים (שלב אחרי שלב)
 1. קרא את \`${rulesName}\` ופעל לפיו לאורך כל העבודה.

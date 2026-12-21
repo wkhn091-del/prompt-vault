@@ -17,6 +17,7 @@ import {
 import { authFetch } from "@/lib/auth-fetch";
 import { KeyWizard } from "./KeyWizard";
 import { SkillDraftCard } from "./SkillDraftCard";
+import { TenMeter } from "./TenMeter";
 import { copyPlainText } from "./protected-copy";
 
 type Msg = { role: "user" | "model"; text: string };
@@ -207,6 +208,8 @@ export function ForgeAssistant({
 
   const connected = Boolean(status?.ownKey?.connected);
 
+  const firstUserText = messages.find((m) => m.role === "user")?.text ?? "";
+
   async function send(text: string) {
     const clean = text.trim();
     if (!clean || busy) return;
@@ -378,6 +381,7 @@ export function ForgeAssistant({
                   streaming={busy && i === lastModel}
                   interactive={!busy && i === lastModel}
                   onPick={(t) => void send(t)}
+                  hint={firstUserText}
                 />
               ),
             )}
@@ -489,13 +493,16 @@ function AssistantMessage({
   streaming,
   interactive,
   onPick,
+  hint,
 }: {
   thinking: string;
   text: string;
   streaming: boolean;
   interactive: boolean;
   onPick: (t: string) => void;
+  hint?: string;
 }) {
+  const improve = interactive ? onPick : undefined;
   const segments = useMemo(() => parse(text), [text]);
   if (!text) {
     return (
@@ -515,7 +522,7 @@ function AssistantMessage({
         if (s.kind === "text") return <RichText key={i} text={s.text} interactive={interactive} onPick={onPick} />;
         if (s.kind === "launch") {
           // A launch prompt that follows a skill rides inside the skill card.
-          return segments[i - 1]?.kind === "skill" ? null : <FormatCard key={i} title={s.title} body={s.body} done={s.done} />;
+          return segments[i - 1]?.kind === "skill" ? null : <FormatCard key={i} title={s.title} body={s.body} done={s.done} hint={hint} onImprove={improve} />;
         }
         if (s.kind === "skill") {
           const next = segments[i + 1];
@@ -528,10 +535,12 @@ function AssistantMessage({
               body={s.body}
               launch={launch?.body ?? ""}
               done={s.done && (!launch || launch.done) && !streaming}
+              hint={hint}
+              onImprove={improve}
             />
           );
         }
-        return <FormatCard key={i} title={s.title} body={s.body} done={s.done} />;
+        return <FormatCard key={i} title={s.title} body={s.body} done={s.done && !streaming} hint={hint} onImprove={improve} />;
       })}
       {streaming && <span className="inline-block h-4 w-1.5 animate-pulse rounded-sm bg-[#ff9a6c]" aria-hidden />}
     </div>
@@ -623,7 +632,19 @@ function RichText({ text, interactive, onPick }: { text: string; interactive: bo
   return <div className="space-y-2">{nodes}</div>;
 }
 
-function FormatCard({ title, body, done }: { title: string; body: string; done: boolean }) {
+function FormatCard({
+  title,
+  body,
+  done,
+  hint,
+  onImprove,
+}: {
+  title: string;
+  body: string;
+  done: boolean;
+  hint?: string;
+  onImprove?: (prompt: string) => void;
+}) {
   const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState(false);
   const lines = body.split("\n").length;
@@ -648,7 +669,7 @@ function FormatCard({ title, body, done }: { title: string; body: string; done: 
   }
 
   return (
-    <div className="os-fade relative overflow-hidden rounded-[22px] border border-[#ff7a45]/35 bg-gradient-to-b from-[#1a130e] to-[#0c0a09] shadow-[0_24px_60px_-30px_rgba(255,122,69,0.75),inset_0_1px_0_rgba(255,179,92,0.12)]">
+    <div className={`os-fade relative overflow-hidden rounded-[22px] border border-[#ff7a45]/35 bg-gradient-to-b from-[#1a130e] to-[#0c0a09] shadow-[0_24px_60px_-30px_rgba(255,122,69,0.75),inset_0_1px_0_rgba(255,179,92,0.12)] ${done ? "os-done-pop" : "os-building"}`}>
       <div className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-[radial-gradient(ellipse_60%_100%_at_85%_0%,rgba(255,122,69,0.22),transparent_70%)]" aria-hidden />
       <div className="relative flex items-center gap-3 border-b border-[#ff7a45]/15 px-4 py-3">
         <span className="os-num size-8 shrink-0 rounded-xl">
@@ -674,6 +695,8 @@ function FormatCard({ title, body, done }: { title: string; body: string; done: 
           <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#0c0a09] to-transparent" aria-hidden />
         )}
       </div>
+
+      {done && <TenMeter text={body} hint={`${title}\n${hint ?? ""}`} onImprove={onImprove} />}
 
       <div className="relative flex flex-wrap gap-2 border-t border-[#ff7a45]/12 bg-black/25 p-2.5">
         <button

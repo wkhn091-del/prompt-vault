@@ -60,6 +60,8 @@ export type QualityReport = {
   score: number;
   checks: { code: string; label: string; ok: boolean; weight: number }[];
   issues: QualityIssue[];
+  /** The "10 standard" for the skill's kind: score out of 10 and the pillars still missing. */
+  standard?: { kind: string; score: number; missing: string[] };
 };
 
 /** What the admin screen gets for a skill (metadata + review data, no delivery watermark). */

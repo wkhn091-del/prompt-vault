@@ -69,7 +69,11 @@ export async function POST(req: Request) {
     .slice(-3)
     .map((m) => m.text)
     .join("\n");
-  const system = await buildSkillBuilderSystem({ tier: viewer.tier, recentUserText });
+  const allUserText = trimmed
+    .filter((m) => m.role === "user")
+    .map((m) => m.text)
+    .join("\n");
+  const system = await buildSkillBuilderSystem({ tier: viewer.tier, recentUserText, allUserText });
   const contents: GeminiContent[] = trimmed.map((m) => ({ role: m.role, parts: [{ text: m.text }] }));
 
   const result = await streamWithFallback({

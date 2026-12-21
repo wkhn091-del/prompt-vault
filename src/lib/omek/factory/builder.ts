@@ -1,6 +1,7 @@
 import "server-only";
 import { createServiceClient } from "@/lib/supabase";
 import type { AccessTier } from "../types";
+import { detectStandardKind, standardBrief } from "../standard";
 import { factoryReady, listPublishedSkills, searchSkills } from "./store";
 
 const MAX_REFS = 3;
@@ -88,11 +89,13 @@ async function references(recentText: string): Promise<string> {
   }
 }
 
-export async function buildSkillBuilderSystem(opts: { tier: AccessTier; recentUserText: string }): Promise<string> {
+export async function buildSkillBuilderSystem(opts: { tier: AccessTier; recentUserText: string; allUserText?: string }): Promise<string> {
   const refs = await references(opts.recentUserText);
   const plan =
     opts.tier === "free"
-      ? "\n\n## מסלול המשתמש: חינם\nבנה סקיל מלא אבל ממוקד: עד 6 רכיבי חתימה ועד 8 שלבי עבודה."
+      ? "\n\n## מסלול המשתמש: חינם\nבנה סקיל מלא אבל ממוקד: עד 6 רכיבי חתימה ועד 8 שלבי עבודה. כל עמודי הסטנדרט של 10 עדיין חובה, בקצרה."
       : "";
-  return `${CORE}${plan}${refs}`;
+  const recentKind = detectStandardKind(opts.recentUserText, "other");
+  const kind = recentKind !== "other" ? recentKind : detectStandardKind(opts.allUserText ?? "", "other");
+  return `${CORE}\n\n${standardBrief(kind)}${plan}${refs}`;
 }

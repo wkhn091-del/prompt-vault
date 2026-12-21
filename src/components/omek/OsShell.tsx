@@ -8,6 +8,7 @@ import { TIER_LABELS } from "@/lib/omek/taxonomy";
 import { AdminTierSwitch } from "./AdminTierSwitch";
 import type { OsAccent } from "./theme";
 import { useOsViewer } from "./useOsViewer";
+import { OsMotion } from "./OsMotion";
 
 const NAV = [
   { id: "library", href: "/library", label: "ספרייה", hint: "פורמטים, סקילים ושיעורים" },
@@ -72,7 +73,7 @@ export function OsShell({ active, children }: OsShellProps) {
                     aria-current={on ? "page" : undefined}
                     className={`group min-h-[40px] rounded-xl px-3 py-2 text-[13px] transition [font-family:var(--font-heebo),sans-serif] lg:w-full lg:py-2.5 lg:text-right ${
                       on
-                        ? "bg-gradient-to-r from-[#ff7a45] to-[#ffb35c] font-semibold text-[#1a0e08] shadow-[0_10px_28px_-14px_rgba(255,122,69,0.9)]"
+                        ? "os-shine bg-gradient-to-r from-[#ff7a45] to-[#ffb35c] font-semibold text-[#1a0e08] shadow-[0_10px_28px_-14px_rgba(255,122,69,0.9)]"
                         : "bg-white/[0.03] font-medium text-white/60 hover:bg-white/[0.06] hover:text-white/90"
                     }`}
                   >
@@ -114,7 +115,8 @@ export function OsShell({ active, children }: OsShellProps) {
             className="pointer-events-none absolute inset-x-3 top-2 bottom-4 -z-10 academy-stage sm:inset-x-4 lg:inset-x-6"
             aria-hidden
           />
-          {children}
+          <div className="os-page-in min-w-0">{children}</div>
+          <OsMotion />
         </main>
       </div>
       <AdminTierSwitch />
@@ -146,7 +148,7 @@ export function OsHero({
             <span className="h-px w-7 bg-gradient-to-l from-[#ff7a45] to-transparent" aria-hidden />
             {eyebrow}
           </p>
-          <h1 className="os-title mt-3 text-[clamp(2.2rem,4.8vw,3.6rem)] font-extrabold [font-family:var(--font-heebo),sans-serif]">
+          <h1 className="os-title os-title-in mt-3 text-[clamp(2.2rem,4.8vw,3.6rem)] font-extrabold [font-family:var(--font-heebo),sans-serif]">
             {title}
           </h1>
           <p className="mt-3 max-w-xl text-[14px] leading-relaxed text-white/50 [font-family:var(--font-heebo),sans-serif] sm:text-[15px]">
@@ -156,7 +158,7 @@ export function OsHero({
         </div>
         {side && <div className="hidden min-w-0 xl:block">{side}</div>}
       </div>
-      <div className="os-hairline mt-8" aria-hidden />
+      <div className="os-hairline os-line-grow mt-8" aria-hidden />
     </header>
   );
 }

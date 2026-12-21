@@ -4,6 +4,7 @@ import { searchIndex } from "../search";
 import type { IndexEntry } from "../static-index";
 import { PROJECT_TYPE_LABELS, tierAllows } from "../taxonomy";
 import type { AccessTier, ProjectType } from "../types";
+import { detectStandardKind, standardBrief, type StandardKind } from "../standard";
 
 const MAX_REF_BODY = 3500;
 const MAX_REF_TOTAL = 15000;
@@ -70,9 +71,29 @@ function grounding(entries: IndexEntry[], tier: AccessTier): string {
   return lines.join("\n");
 }
 
+const PROJECT_TO_STANDARD: Record<ProjectType, StandardKind> = {
+  landing_page: "site",
+  business_site: "site",
+  "3d_site": "site",
+  game: "game",
+  app: "app",
+  video_reels: "video",
+  agent_bot: "agent",
+  sales: "other",
+};
+
+/** Which 10-standard applies: the screen's project type, else the latest words, else the whole conversation. */
+export function standardKindFor(projectType: ProjectType | null | undefined, recent: string, all = ""): StandardKind {
+  const fromRecent = detectStandardKind(recent, "other");
+  if (fromRecent !== "other") return fromRecent;
+  if (projectType) return PROJECT_TO_STANDARD[projectType];
+  return detectStandardKind(all, "other");
+}
+
 export async function buildSystemPrompt(opts: {
   tier: AccessTier;
   recentUserText: string;
+  allUserText?: string;
   projectType?: ProjectType | null;
   tool?: string | null;
 }): Promise<{ system: string; refs: string[] }> {
@@ -82,6 +103,7 @@ export async function buildSystemPrompt(opts: {
   const context: string[] = [];
   if (opts.projectType) context.push(`סוג הפרויקט שנבחר: ${PROJECT_TYPE_LABELS[opts.projectType]}`);
   if (opts.tool) context.push(`כלי היעד שנבחר: ${opts.tool}`);
-  const system = [CORE, context.length ? `\n## הקשר מהמסך\n${context.join("\n")}` : "", grounding(hits, opts.tier)].join("\n");
+  const kind = standardKindFor(opts.projectType, opts.recentUserText, opts.allUserText);
+  const system = [CORE, `\n${standardBrief(kind)}`, context.length ? `\n## הקשר מהמסך\n${context.join("\n")}` : "", grounding(hits, opts.tier)].join("\n");
   return { system, refs: hits.map((h) => h.title) };
 }
