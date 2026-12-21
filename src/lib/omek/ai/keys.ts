@@ -69,6 +69,80 @@ export async function saveUserKey(userId: string, key: string, models: string[])
   }
 }
 
+export type ExtraProvider = "openrouter";
+
+export async function getProviderKeyStatus(
+  userId: string,
+  provider: ExtraProvider,
+): Promise<{ hasKey: boolean; last4: string }> {
+  if (!ready()) return { hasKey: false, last4: "" };
+  try {
+    const { data } = await createServiceClient()
+      .from("omek_ai_provider_keys")
+      .select("last4")
+      .eq("user_id", userId)
+      .eq("provider", provider)
+      .maybeSingle();
+    return data ? { hasKey: true, last4: String(data.last4 ?? "") } : { hasKey: false, last4: "" };
+  } catch {
+    return { hasKey: false, last4: "" };
+  }
+}
+
+/** Server-only: decrypted provider key for one request. */
+export async function getProviderKey(userId: string, provider: ExtraProvider): Promise<string | null> {
+  if (!ready()) return null;
+  try {
+    const { data } = await createServiceClient()
+      .from("omek_ai_provider_keys")
+      .select("ciphertext")
+      .eq("user_id", userId)
+      .eq("provider", provider)
+      .maybeSingle();
+    return data ? decryptSecret(String(data.ciphertext)) : null;
+  } catch {
+    return null;
+  }
+}
+
+export async function saveProviderKey(userId: string, provider: ExtraProvider, key: string): Promise<boolean> {
+  if (!ready()) return false;
+  try {
+    const now = new Date().toISOString();
+    const { error } = await createServiceClient()
+      .from("omek_ai_provider_keys")
+      .upsert(
+        {
+          user_id: userId,
+          provider,
+          ciphertext: encryptSecret(key),
+          fingerprint: fingerprint(key),
+          last4: key.slice(-4),
+          created_at: now,
+          updated_at: now,
+        },
+        { onConflict: "user_id,provider" },
+      );
+    return !error;
+  } catch {
+    return false;
+  }
+}
+
+export async function deleteProviderKey(userId: string, provider: ExtraProvider): Promise<boolean> {
+  if (!ready()) return false;
+  try {
+    const { error } = await createServiceClient()
+      .from("omek_ai_provider_keys")
+      .delete()
+      .eq("user_id", userId)
+      .eq("provider", provider);
+    return !error;
+  } catch {
+    return false;
+  }
+}
+
 export async function deleteUserKey(userId: string): Promise<boolean> {
   if (!ready()) return false;
   try {

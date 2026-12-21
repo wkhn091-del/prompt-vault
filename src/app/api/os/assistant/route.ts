@@ -14,6 +14,8 @@ import {
   modelLabel,
   tasteLimit,
 } from "@/lib/omek/ai/models";
+import { OR_PREFIX } from "@/lib/omek/ai/model-options";
+import { openRouterChat } from "@/lib/omek/ai/openrouter-chat";
 import { refundTaste, takeTaste, tasteUsed } from "@/lib/omek/ai/quota";
 import { getViewer } from "@/lib/omek/tiers";
 import { PROJECT_TYPES } from "@/lib/omek/types";
@@ -58,6 +60,7 @@ const chatSchema = z.object({
     .max(600),
   projectType: z.enum(PROJECT_TYPES).nullish(),
   tool: z.string().max(40).nullish(),
+  model: z.string().max(120).nullish(),
 });
 
 function err(status: number, code: string, message: string) {
@@ -81,10 +84,29 @@ export async function POST(req: Request) {
     return err(400, "bad_json", "בקשה לא תקינה");
   }
   if (!parsed.success) return err(400, "bad_input", "ההודעה ארוכה מדי או ריקה");
-  const { messages, projectType, tool } = parsed.data;
+  const { messages, projectType, tool, model } = parsed.data;
   const last = messages[messages.length - 1];
   if (last.role !== "user" || last.text.length > 12000) {
     return err(400, "bad_input", "ההודעה האחרונה צריכה להיות שלך, עד 12,000 תווים");
+  }
+
+  if (model?.startsWith(OR_PREFIX)) {
+    return openRouterChat({
+      userId,
+      tier: viewer.tier,
+      modelId: model.slice(OR_PREFIX.length),
+      messages,
+      buildSystem: async (trimmed) => {
+        const recentUserText = trimmed
+          .filter((m) => m.role === "user")
+          .slice(-3)
+          .map((m) => m.text)
+          .join("\n");
+        return (await buildSystemPrompt({ tier: viewer.tier, recentUserText, projectType, tool })).system;
+      },
+      maxOutputTokens: maxTokensFor(chainKindForTier(viewer.tier)),
+      signal: req.signal,
+    });
   }
 
   const own = await getUserKey(userId);

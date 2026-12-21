@@ -4,6 +4,8 @@ import { NO_STORE } from "@/lib/omek/auth";
 import { streamWithFallback, type GeminiContent } from "@/lib/omek/ai/gemini";
 import { fitHistory } from "@/lib/omek/ai/conversations";
 import { historyBudget, maxTokensFor, modelLabel } from "@/lib/omek/ai/models";
+import { OR_PREFIX } from "@/lib/omek/ai/model-options";
+import { openRouterChat } from "@/lib/omek/ai/openrouter-chat";
 import { refundTaste } from "@/lib/omek/ai/quota";
 import { openAiSession } from "@/lib/omek/ai/session";
 import { buildSkillBuilderSystem } from "@/lib/omek/factory/builder";
@@ -22,6 +24,7 @@ const chatSchema = z.object({
     .array(z.object({ role: z.enum(["user", "model"]), text: z.string().trim().min(1).max(120000) }))
     .min(1)
     .max(600),
+  model: z.string().max(120).nullish(),
 });
 
 function err(status: number, code: string, message: string) {
@@ -40,7 +43,7 @@ export async function POST(req: Request) {
 
   const parsed = chatSchema.safeParse(await req.json().catch(() => null));
   if (!parsed.success) return err(400, "bad_input", "ההודעה ארוכה מדי או ריקה");
-  const { messages } = parsed.data;
+  const { messages, model } = parsed.data;
   const last = messages[messages.length - 1];
   if (last.role !== "user" || last.text.length > 12000) return err(400, "bad_input", "ההודעה האחרונה צריכה להיות שלך, עד 12,000 תווים");
 
@@ -51,6 +54,26 @@ export async function POST(req: Request) {
       await logSkillEvent(createServiceClient(), { userId, action: "blocked", meta: { where: "builder", category: verdict.category } });
     }
     return err(422, "not_here", `את זה לא בונים כאן (${verdict.label}). אפשר לבנות כמעט כל דבר אחר: אתר, אפליקציה, משחק, סרטון או מותג.`);
+  }
+
+  if (model?.startsWith(OR_PREFIX)) {
+    return openRouterChat({
+      userId,
+      tier: viewer.tier,
+      modelId: model.slice(OR_PREFIX.length),
+      messages,
+      buildSystem: (trimmed) =>
+        buildSkillBuilderSystem({
+          tier: viewer.tier,
+          recentUserText: trimmed
+            .filter((m) => m.role === "user")
+            .slice(-3)
+            .map((m) => m.text)
+            .join("\n"),
+        }),
+      maxOutputTokens: 16384,
+      signal: req.signal,
+    });
   }
 
   const session = await openAiSession(userId, viewer.tier);

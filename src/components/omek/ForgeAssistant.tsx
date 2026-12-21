@@ -24,7 +24,9 @@ import {
   X,
 } from "lucide-react";
 import { authFetch } from "@/lib/auth-fetch";
+import { AUTO_MODEL, type ModelsResponse } from "@/lib/omek/ai/model-options";
 import { splitThoughts } from "@/lib/omek/ai/stream-protocol";
+import { ModelPicker } from "./ModelPicker";
 import { KeyWizard } from "./KeyWizard";
 import { SkillDraftCard } from "./SkillDraftCard";
 import { copyPlainText } from "./protected-copy";
@@ -249,6 +251,33 @@ export function ForgeAssistant({
   const [wizard, setWizard] = useState(false);
   const [level, setLevel] = useState<string | null>(null);
   const [thinkStart, setThinkStart] = useState(0);
+  const [models, setModels] = useState<ModelsResponse | null>(null);
+  const [model, setModel] = useState<string>(AUTO_MODEL);
+  const modelKey = `omek-model:${variant}`;
+
+  const loadModels = useCallback(async () => {
+    try {
+      const res = await authFetch("/api/os/models", { cache: "no-store" });
+      if (!res.ok) return;
+      const data = (await res.json()) as ModelsResponse;
+      setModels(data);
+      setModel((cur) => (data.options.some((o) => o.id === cur && o.available) ? cur : AUTO_MODEL));
+    } catch {
+      /* the picker stays on auto */
+    }
+  }, []);
+
+  const chooseModel = useCallback(
+    (id: string) => {
+      setModel(id);
+      try {
+        localStorage.setItem(modelKey, id);
+      } catch {
+        /* ignore */
+      }
+    },
+    [modelKey],
+  );
   const abortRef = useRef<AbortController | null>(null);
   const listRef = useRef<HTMLDivElement>(null);
   const taRef = useRef<HTMLTextAreaElement>(null);
@@ -375,6 +404,13 @@ export function ForgeAssistant({
       if (loadedRef.current) return;
       loadedRef.current = true;
       void loadStatus();
+      try {
+        const saved = localStorage.getItem(modelKey);
+        if (saved) setModel(saved);
+      } catch {
+        /* ignore */
+      }
+      void loadModels();
       const cache = readCache(V.cache);
       // One-time move of the old single-tab chat into the saved list.
       try {
@@ -448,7 +484,7 @@ export function ForgeAssistant({
       }
     }, 0);
     return () => window.clearTimeout(id);
-  }, [loadStatus, V.cache, V.legacyStore, variant, pushToCloud, openConv]);
+  }, [loadStatus, loadModels, modelKey, V.cache, V.legacyStore, variant, pushToCloud, openConv]);
 
   useEffect(() => {
     const el = listRef.current;
@@ -515,6 +551,7 @@ export function ForgeAssistant({
           messages: next.map(({ role, text: t }) => ({ role, text: t })),
           projectType: projectType ?? null,
           tool: tool ?? null,
+          model,
         }),
         signal: ctrl.signal,
       });
@@ -660,6 +697,9 @@ export function ForgeAssistant({
             </div>
             <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto">
               {signedIn && (
+                <ModelPicker data={models} value={model} onChange={chooseModel} onKeyChanged={() => void loadModels()} />
+              )}
+              {signedIn && model === AUTO_MODEL && (
                 <button
                   type="button"
                   onClick={() => setWizard(true)}
@@ -679,7 +719,7 @@ export function ForgeAssistant({
                   )}
                 </button>
               )}
-              {signedIn && !connected && status?.taste?.available && (
+              {signedIn && model === AUTO_MODEL && !connected && status?.taste?.available && (
                 <span className="inline-flex h-9 items-center rounded-full border border-white/[0.1] px-3 text-[12px] text-white/50 [font-family:var(--font-heebo),sans-serif]">
                   טעימה: נותרו {status.taste.remaining} היום
                 </span>
@@ -781,6 +821,18 @@ export function ForgeAssistant({
                   className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#ff7a45] to-[#ffb35c] px-3.5 text-[12px] font-bold text-[#1a0e08] [font-family:var(--font-heebo),sans-serif]"
                 >
                   <KeyRound className="size-3.5" /> {connected ? "ניהול המפתח" : "חיבור מפתח"}
+                </button>
+              )}
+              {model !== AUTO_MODEL && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    chooseModel(AUTO_MODEL);
+                    setError(null);
+                  }}
+                  className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-xl border border-white/[0.14] px-3.5 text-[12px] font-bold text-white/75 [font-family:var(--font-heebo),sans-serif]"
+                >
+                  <Sparkles className="size-3.5" /> חזרה לאוטומטי
                 </button>
               )}
               {(error.code === "network" || error.code === "empty" || error.code === "unavailable") && messages.some((m) => m.role === "user") && (
