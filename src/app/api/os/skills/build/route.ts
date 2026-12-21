@@ -2,7 +2,8 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { NO_STORE } from "@/lib/omek/auth";
 import { streamWithFallback, type GeminiContent } from "@/lib/omek/ai/gemini";
-import { maxTokensFor, modelLabel } from "@/lib/omek/ai/models";
+import { fitHistory } from "@/lib/omek/ai/conversations";
+import { historyBudget, maxTokensFor, modelLabel } from "@/lib/omek/ai/models";
 import { refundTaste } from "@/lib/omek/ai/quota";
 import { openAiSession } from "@/lib/omek/ai/session";
 import { buildSkillBuilderSystem } from "@/lib/omek/factory/builder";
@@ -18,9 +19,9 @@ export const maxDuration = 180;
 
 const chatSchema = z.object({
   messages: z
-    .array(z.object({ role: z.enum(["user", "model"]), text: z.string().trim().min(1).max(60000) }))
+    .array(z.object({ role: z.enum(["user", "model"]), text: z.string().trim().min(1).max(120000) }))
     .min(1)
-    .max(24),
+    .max(600),
 });
 
 function err(status: number, code: string, message: string) {
@@ -52,17 +53,10 @@ export async function POST(req: Request) {
     return err(422, "not_here", `את זה לא בונים כאן (${verdict.label}). אפשר לבנות כמעט כל דבר אחר: אתר, אפליקציה, משחק, סרטון או מותג.`);
   }
 
-  let total = 0;
-  const trimmed: typeof messages = [];
-  for (let i = messages.length - 1; i >= 0; i--) {
-    total += messages[i].text.length;
-    if (total > 90000 && trimmed.length) break;
-    trimmed.unshift(messages[i]);
-  }
-  while (trimmed.length && trimmed[0].role !== "user") trimmed.shift();
-
   const session = await openAiSession(userId, viewer.tier);
   if (!session.ok) return err(session.status, session.code, session.message);
+
+  const { messages: trimmed } = fitHistory(messages, historyBudget(session.kind));
 
   const recentUserText = trimmed
     .filter((m) => m.role === "user")

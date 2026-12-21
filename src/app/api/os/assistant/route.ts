@@ -2,11 +2,13 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { NO_STORE } from "@/lib/omek/auth";
 import { buildSystemPrompt } from "@/lib/omek/ai/assistant";
+import { fitHistory } from "@/lib/omek/ai/conversations";
 import { streamWithFallback, type GeminiContent } from "@/lib/omek/ai/gemini";
 import { getKeyStatus, getUserKey, keyStorageReady } from "@/lib/omek/ai/keys";
 import {
   chainFor,
   chainKindForTier,
+  historyBudget,
   intersectAvailable,
   maxTokensFor,
   modelLabel,
@@ -51,9 +53,9 @@ export async function GET(req: Request) {
 
 const chatSchema = z.object({
   messages: z
-    .array(z.object({ role: z.enum(["user", "model"]), text: z.string().trim().min(1).max(12000) }))
+    .array(z.object({ role: z.enum(["user", "model"]), text: z.string().trim().min(1).max(120000) }))
     .min(1)
-    .max(24),
+    .max(600),
   projectType: z.enum(PROJECT_TYPES).nullish(),
   tool: z.string().max(40).nullish(),
 });
@@ -80,17 +82,10 @@ export async function POST(req: Request) {
   }
   if (!parsed.success) return err(400, "bad_input", "ההודעה ארוכה מדי או ריקה");
   const { messages, projectType, tool } = parsed.data;
-  if (messages[messages.length - 1].role !== "user") return err(400, "bad_input", "ההודעה האחרונה צריכה להיות שלך");
-
-  // Keep the conversation within a sane size: newest messages first.
-  let total = 0;
-  const trimmed: typeof messages = [];
-  for (let i = messages.length - 1; i >= 0; i--) {
-    total += messages[i].text.length;
-    if (total > 40000 && trimmed.length) break;
-    trimmed.unshift(messages[i]);
+  const last = messages[messages.length - 1];
+  if (last.role !== "user" || last.text.length > 12000) {
+    return err(400, "bad_input", "ההודעה האחרונה צריכה להיות שלך, עד 12,000 תווים");
   }
-  while (trimmed.length && trimmed[0].role !== "user") trimmed.shift();
 
   const own = await getUserKey(userId);
   let key: string;
@@ -115,6 +110,8 @@ export async function POST(req: Request) {
     source = "taste";
     remaining = Math.max(0, limit - take.used);
   }
+
+  const { messages: trimmed } = fitHistory(messages, historyBudget(kind));
 
   const recentUserText = trimmed
     .filter((m) => m.role === "user")
