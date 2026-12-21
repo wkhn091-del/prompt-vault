@@ -70,18 +70,20 @@ const KIND_RULES: [SkillKind, RegExp][] = [
   ["brand", /brand (kit|book|identity)|מיתוג|זהות מותג|brand guide/i],
   ["image", /\bimage generation\b|יצירת תמונות|midjourney|imagen|photo ?shoot/i],
   ["agent", /\bagent\b|סוכן|\bmcp server\b|tool calling|automation bot|בוט/i],
-  ["course", /שיעור|לימוד|\blesson\b|\bcourse\b|קורס|מצגת לימוד|exam/i],
+  ["course", /שיעור|לימוד|\blessons?\b|מצגת לימוד|\bexams?\b|learning (app|site|journey)/i],
   ["app", /אפליקציה|\bapp\b|dashboard|crm|לידים|\bsaas\b|admin panel/i],
 ];
 
 const DOMAIN_RULES: [string, RegExp][] = [
   ["clinics", /קליניק|clinic|רופא|dentist|שיניים|טיפול|therapy|פיזיותרפ/i],
-  ["barbershop", /מספרה|barber|ספר |salon|סלון/i],
+  ["barbershop", /מספרה|barber|salon|סלון|beauty|tattoo|grooming|ציפורניים|nails/i],
+  ["food", /מאפ|bakery|baker|cakes?\b|עוג|קונדיטור|patisserie|chocolat/i],
+  ["drinks", /משקאות|\bwines?\b|\bspirits\b|drinks|cocktail|יין/i],
   ["real-estate", /נדל"?ן|real estate|realtor|דירות/i],
   ["restaurants", /מסעד|restaurant|קפה|cafe|תפריט|menu/i],
   ["law", /עורך דין|עורכי דין|law firm|lawyer|משפט/i],
   ["fitness", /כושר|fitness|gym|אימון|יוגה|pilates/i],
-  ["ecommerce", /חנות|e-?commerce|shop|cart|עגלה|מוצרים|checkout/i],
+  ["ecommerce", /חנות|e-?commerce|shop|cart|עגלה|מוצרים|checkout|d2c|direct to consumers?|product launch|השקת מוצר/i],
   ["crm", /לידים|leads?\b|crm/i],
   ["studio", /סטודיו|studio|agency|סוכנות/i],
   ["education", /לימוד|education|קורס|course|lesson/i],
@@ -205,8 +207,15 @@ export function parseSkill(input: { fileName: string; main: string; extras?: Ski
 
   const all = `${title}\n${summary}\n${body}`;
   const head = `${title}\n${summary}\n${input.fileName}`;
-  const kind = (KIND_RULES.find(([, re]) => re.test(head))?.[0] ?? KIND_RULES.find(([, re]) => re.test(all.slice(0, 4000)))?.[0] ?? "site") as SkillKind;
-  const domain = DOMAIN_RULES.find(([, re]) => re.test(head))?.[0] ?? null;
+  const KINDS: SkillKind[] = ["site", "app", "game", "video", "image", "brand", "agent", "course", "other"];
+  const fmKind = (fm.kind || "").trim().toLowerCase() as SkillKind;
+  // An explicit `kind:` in the frontmatter wins over the keyword guess.
+  const kind = (KINDS.includes(fmKind) ? fmKind : null) ?? (KIND_RULES.find(([, re]) => re.test(head))?.[0] ?? KIND_RULES.find(([, re]) => re.test(all.slice(0, 4000)))?.[0] ?? "site") as SkillKind;
+  // The domain with the most hits in the title, name and summary wins; ties keep list order.
+  const domain =
+    DOMAIN_RULES.map(([d, re]) => ({ d, n: (head.match(new RegExp(re.source, "gi")) || []).length }))
+      .filter((x) => x.n > 0)
+      .sort((a, b) => b.n - a.n)[0]?.d ?? null;
   const styles = pick(all.slice(0, 20000), STYLE_RULES, 5);
   const dna = extractDna(md);
   const tags = uniq([kind, ...(domain ? [domain] : []), ...styles, ...dna.libraries.slice(0, 5).map((l) => l.toLowerCase())]).slice(0, 12);

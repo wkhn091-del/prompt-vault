@@ -16,6 +16,7 @@ import {
   type SkillStatus,
 } from "@/lib/omek/factory/catalog";
 import { copyPlainText } from "./protected-copy";
+import { SiteToSkillCard } from "./SiteToSkillCard";
 
 type Say = (m: string, t?: "ok" | "warn") => void;
 
@@ -97,6 +98,7 @@ export function AdminFactoryPanel({ say }: { say: Say }) {
     <div className="space-y-6" dir="rtl">
       <FactoryHeader counts={counts} />
       <ImportCard say={say} onDone={() => void load()} />
+      <SiteToSkillCard say={say} onDone={() => void load()} />
 
       <section className="os-panel rounded-[24px] p-4 sm:p-5">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
@@ -157,7 +159,7 @@ function FactoryHeader({ counts }: { counts: Record<string, number> }) {
       <div className="pointer-events-none absolute -top-24 start-10 h-56 w-80 rounded-full bg-[#ff7a45]/15 blur-[90px]" aria-hidden />
       <div className="relative flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
         <div className="max-w-xl">
-          <p className={`text-[12px] font-bold tracking-[0.18em] text-[#ffb35c] ${F}`}>מפעל הסקילים · שלב 1</p>
+          <p className={`text-[12px] font-bold tracking-[0.18em] text-[#ffb35c] ${F}`}>מפעל הסקילים</p>
           <h2 className={`os-title mt-2 text-[26px] font-extrabold sm:text-[32px] ${F}`}>כל סקיל שנכנס, נבדק ומקבל ציון</h2>
           <p className={`mt-2 text-[14px] leading-relaxed text-white/55 ${F}`}>
             מעלים SKILL.md, קובץ .skill או תיקייה שלמה מהדרייב כ-ZIP. המפעל מנקה מפתחות ופרטי קשר, מחלץ את ה-DNA העיצובי, מפרק לאבני בניין ושם בתור לבדיקה. רק מה שאתה מפרסם מגיע ללקוחות.

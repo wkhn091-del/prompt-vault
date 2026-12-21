@@ -23,6 +23,7 @@
 | Migration של האדריכל | `supabase/migrations/20261221090000_omek_ai_assistant.sql` |
 | Migration של מפעל הסקילים | `supabase/migrations/20261221120000_omek_skill_factory.sql` |
 | קוד מפעל הסקילים | `src/lib/omek/factory/*`, `src/app/api/os/admin/skills/route.ts`, `src/components/omek/AdminFactoryPanel.tsx` |
+| אתר → סקיל (שלב 3) | `src/lib/omek/factory/site-*.ts`, `src/app/api/os/admin/site-skill/route.ts`, `src/components/omek/SiteToSkillCard.tsx` |
 | SiteForge | `siteforge/src/app/omek-os`, `siteforge/src/app/api/tier`, `siteforge/src/lib/omek-tier.ts`, `siteforge/src/components/omek/OmekOsProduct.tsx` |
 | תוכנית מלאה | `docs/OMEK_OS_PLAN.md` |
 
@@ -46,6 +47,7 @@ cd siteforge && npm ci && cd ..
 - `NEXT_PUBLIC_ACADEMY_URL`
 - `ADMIN_EMAILS` ו-`NEXT_PUBLIC_ADMIN_EMAILS` (המייל של רוזן, כדי שיהיה Admin)
 - `MCP_API_KEY`, `MCP_OAUTH_SECRET`, `ACADEMY_CORS_ORIGINS` (אם קיימים ב-Production)
+- אופציונלי: `OMEK_GITHUB_TOKEN`: טוקן GitHub לקריאה בלבד (fine-grained, Contents: Read) כדי ש"אתר → סקיל" יוכל לקרוא גם ריפו פרטיים. בלעדיו עובדים ריפו ציבוריים, קישור חי וקבצי ZIP. לסמן Production וגם Preview, ולא לשים אותו בקוד.
 - אופציונלי: `OMEK_CRM_TABLE` (שם טבלת הלידים לסטודיו, ברירת מחדל `leads`)
 - **חדש, חובה לאדריכל:** `OMEK_KEY_ENCRYPTION_SECRET` (ראו שלב 2א). לסמן Production וגם Preview.
 - **חדש, אופציונלי:** `GEMINI_API_KEY` (ראו שלב 2א).
@@ -119,6 +121,14 @@ Supabase → Authentication → URL Configuration → Redirect URLs: להוסי�
 4. כ-Admin: הכפתור "תצוגה: …" בפינה השמאלית התחתונה מחליף תצוגה בין חינם / קורס / פרו / Admin. לוודא שהנעילות משתנות.
 5. `/admin/vault` → "סרטונים וחומרים": להעלות סרטון קצר ולחבר אליו פורמט ב-"חיבור סרטון לחומרים".
 6. `/admin/vault` → "מפעל הסקילים": להוריד מהדרייב את התיקייה "סקילים לבניית אתרים" כ-ZIP (לחיצה ימנית → הורדה), ולגרור את ה-ZIP לאזור ההעלאה. גם קבצי `.skill` (למשל `web-game-arsenal.skill`, `premium-code-video.skill`) וקבצי `SKILL.md` בודדים נקלטים. כל סקיל מופיע ב"ממתין לבדיקה" עם ציון, DNA ואבני בניין. "פרסום" פותח אותו ללקוחות דרך MCP.
+
+## שלב 5א: בדיקת "אתר → סקיל"
+
+1. `/admin/vault` → לשונית "מפעל הסקילים" → כרטיס "אתר אחד, או כמה ביחד, הופכים לסקיל".
+2. לבחור "ריפו", לכתוב `wkhn091-del/lawyer` ולהקיש "קריאת ה-DNA": אמורים להופיע צבעים, פונטים וסדר הסקשנים בלי AI.
+3. "כתיבת הסקיל" (צריך `GEMINI_API_KEY` או מפתח אישי מחובר): הסקיל נכנס לתור "ממתין לבדיקה".
+4. "אתר חי" מקבל רק https, וחוסם כתובות פנימיות (localhost, 127.0.0.1, 169.254.x). זה מכוון.
+5. חבילת 8 הסקילים שנכתבו מהאתרים של רוזן: `github-skills-bundle.json` (או ה-ZIP) מתיקיית הקבצים של הפרויקט. גוררים לכרטיס "גוררים לכאן סקילים" ומקבלים 8 סקילים בתור, כל אחד בציון 100.
 
 ## שלב 6: רשימת בדיקות לפני שרוזן מאשר
 - כל הנתיבים מחזירים 200: `/`, `/tools`, `/websites`, `/animations`, `/backgrounds`, `/mcp`, `/login`, `/library`, `/forge`, `/planner`, `/skills`, `/studio`, `/upgrade`, `/admin/vault`.
