@@ -241,3 +241,15 @@ ${lines.join("\n")}
 ## בדיקה עצמית לפני שליחה
 לפני שאתה כותב את הבלוק, עבור על ${std.pillars.length} העמודים אחד אחד. עמוד שחסר, כללי מדי ("אפקטים יפים", "עיצוב מודרני") או סותר עמוד אחר (למשל סטאק שלא מתאים ל-canvas או ל-Three.js): תקן לפני שאתה שולח. אל תכתוב ציון ואל תכתוב את הבדיקה עצמה בתשובה, רק פורמט שעובר אותה.`;
 }
+
+/** Grades a finished card: frontmatter `kind:` first, else the words of the card and the request. */
+export function gradeCard(text: string, hint = ""): Grade {
+  const fm = text.match(/^---[\s\S]*?\nkind:\s*([a-z]+)/i)?.[1]?.toLowerCase();
+  const kind = fm && fm in STANDARDS ? (fm as StandardKind) : detectStandardKind(`${hint}\n${text}`, "other");
+  return gradeFormat(text, kind);
+}
+
+/** The follow-up that asks the AI to complete exactly what is missing. */
+export function improvePrompt(g: Grade): string {
+  return `תעלה את ה${STANDARDS[g.kind].label} לרמת 10. תשלים בדיוק את מה שחסר, כל אחד בסעיף משלו עם ערכים מדויקים: ${g.missing.join(", ")}. החזר את הגרסה המלאה.`;
+}

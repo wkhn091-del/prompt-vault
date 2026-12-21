@@ -18,9 +18,11 @@ import { authFetch } from "@/lib/auth-fetch";
 import { KeyWizard } from "./KeyWizard";
 import { SkillDraftCard } from "./SkillDraftCard";
 import { TenMeter } from "./TenMeter";
+import { gradeCard, improvePrompt } from "@/lib/omek/standard";
 import { copyPlainText } from "./protected-copy";
 
-type Msg = { role: "user" | "model"; text: string };
+/** auto: a follow-up the app sent by itself (the Pro pass to 10), shown as a small note, not a bubble. */
+type Msg = { role: "user" | "model"; text: string; auto?: boolean };
 
 type Status = {
   signedIn: boolean;
@@ -210,11 +212,23 @@ export function ForgeAssistant({
 
   const firstUserText = messages.find((m) => m.role === "user")?.text ?? "";
 
-  async function send(text: string) {
+  // Pro (and admin) get one automatic pass to 10 after each finished format or skill.
+  const autoTen = status?.tier === "pro" || status?.tier === "admin";
+  const autoRef = useRef<string | null>(null);
+  const [autoTick, setAutoTick] = useState(0);
+  useEffect(() => {
+    if (!autoRef.current || busy) return;
+    const prompt = autoRef.current;
+    autoRef.current = null;
+    void send(prompt, { auto: true });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [autoTick, busy]);
+
+  async function send(text: string, opts: { auto?: boolean } = {}) {
     const clean = text.trim();
     if (!clean || busy) return;
     setError(null);
-    const next: Msg[] = [...messages, { role: "user", text: clean }];
+    const next: Msg[] = [...messages, { role: "user", text: clean, ...(opts.auto ? { auto: true } : {}) }];
     setMessages([...next, { role: "model", text: "" }]);
     setInput("");
     jumpRef.current = true;
@@ -225,7 +239,7 @@ export function ForgeAssistant({
       const res = await authFetch(V.endpoint, {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ messages: next, projectType: projectType ?? null, tool: tool ?? null }),
+        body: JSON.stringify({ messages: next.map(({ role, text }) => ({ role, text })), projectType: projectType ?? null, tool: tool ?? null }),
         signal: ctrl.signal,
       });
       if (!res.ok || !res.body) {
@@ -251,6 +265,17 @@ export function ForgeAssistant({
         setMessages(next);
         setError({ code: "empty", message: "לא הגיעה תשובה. נסו שוב." });
       }
+      // One automatic pass per user request, never a pass on a pass.
+      if (autoTen && !opts.auto && acc.trim()) {
+        const block = [...parse(acc)].reverse().find((seg) => (seg.kind === "format" || seg.kind === "skill") && seg.done);
+        if (block && "body" in block) {
+          const g = gradeCard(block.body, `${block.title ?? ""}\n${firstUserText || clean}`);
+          if (g.score < 10) {
+            autoRef.current = improvePrompt(g);
+            setAutoTick((t) => t + 1);
+          }
+        }
+      }
       if (res.headers.get("x-omek-source") === "taste") void loadStatus();
     } catch (e) {
       if ((e as Error)?.name === "AbortError") {
@@ -266,6 +291,7 @@ export function ForgeAssistant({
   }
 
   function stop() {
+    autoRef.current = null;
     abortRef.current?.abort();
   }
 
@@ -367,7 +393,13 @@ export function ForgeAssistant({
         ) : (
           <div className="space-y-5">
             {messages.map((m, i) =>
-              m.role === "user" ? (
+              m.role === "user" && m.auto ? (
+                <div key={i} data-msg="user" className="flex scroll-mt-28 justify-center">
+                  <span className="os-fade inline-flex items-center gap-1.5 rounded-full border border-[#e8c87a]/30 bg-[#e8c87a]/[0.07] px-3 py-1 text-[12px] font-semibold text-[#ffe2a8] [font-family:var(--font-heebo),sans-serif]">
+                    <Sparkles className="size-3.5" /> פרו: משלים אוטומטית לרמת 10
+                  </span>
+                </div>
+              ) : m.role === "user" ? (
                 <div key={i} data-msg="user" className="flex scroll-mt-28 justify-start">
                   <div className="max-w-[88%] whitespace-pre-wrap break-words rounded-2xl rounded-tr-md border border-[#ff7a45]/25 bg-gradient-to-b from-[#ff7a45]/[0.14] to-[#ff7a45]/[0.06] px-4 py-2.5 text-[14px] leading-relaxed text-white [font-family:var(--font-heebo),sans-serif] sm:max-w-[75%]">
                     {m.text}

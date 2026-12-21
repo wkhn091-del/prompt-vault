@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { Check, Sparkles, X } from "lucide-react";
-import { detectStandardKind, gradeFormat, STANDARDS, type StandardKind } from "@/lib/omek/standard";
+import { gradeCard, improvePrompt, STANDARDS } from "@/lib/omek/standard";
 
 const F = "[font-family:var(--font-heebo),sans-serif]";
 
@@ -12,12 +12,8 @@ const F = "[font-family:var(--font-heebo),sans-serif]";
  * complete exactly what is missing.
  */
 export function TenMeter({ text, hint, onImprove }: { text: string; hint?: string; onImprove?: (prompt: string) => void }) {
-  const kind: StandardKind = useMemo(() => {
-    const fm = text.match(/^---[\s\S]*?\nkind:\s*([a-z]+)/i)?.[1]?.toLowerCase();
-    if (fm && fm in STANDARDS) return fm as StandardKind;
-    return detectStandardKind(`${hint ?? ""}\n${text}`, "other");
-  }, [text, hint]);
-  const grade = useMemo(() => gradeFormat(text, kind), [text, kind]);
+  const grade = useMemo(() => gradeCard(text, hint ?? ""), [text, hint]);
+  const kind = grade.kind;
   const [shown, setShown] = useState(0);
   const [open, setOpen] = useState(false);
 
@@ -28,10 +24,7 @@ export function TenMeter({ text, hint, onImprove }: { text: string; hint?: strin
 
   const perfect = grade.score >= 10;
   const label = STANDARDS[kind].label;
-  const improve = () =>
-    onImprove?.(
-      `תעלה את ה${label} לרמת 10. תשלים בדיוק את מה שחסר, כל אחד בסעיף משלו עם ערכים מדויקים: ${grade.missing.join(", ")}. החזר את הגרסה המלאה.`,
-    );
+  const improve = () => onImprove?.(improvePrompt(grade));
 
   return (
     <div className={`border-t border-[#ff7a45]/12 px-4 py-3 ${F}`} dir="rtl">
