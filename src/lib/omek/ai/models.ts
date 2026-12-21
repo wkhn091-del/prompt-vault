@@ -44,7 +44,12 @@ export function intersectAvailable(chain: string[], available: string[]): string
 
 /** Answer length per plan. */
 export function maxTokensFor(kind: ChainKind): number {
-  return kind === "pro" ? 8192 : kind === "course" ? 6144 : kind === "free" ? 4096 : 3072;
+  return kind === "pro" ? 16384 : kind === "course" ? 12288 : kind === "free" ? 8192 : 6144;
+}
+
+/** How much conversation (in characters) the model sees per turn. */
+export function historyBudget(kind: ChainKind): number {
+  return kind === "pro" ? 240_000 : kind === "course" ? 160_000 : kind === "free" ? 100_000 : 60_000;
 }
 
 /** Daily questions on the studio's server key, for people without their own key. */

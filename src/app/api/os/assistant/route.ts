@@ -6,16 +6,20 @@ import { createServiceClient } from "@/lib/supabase";
 import { z } from "zod";
 import { NO_STORE } from "@/lib/omek/auth";
 import { buildSystemPrompt } from "@/lib/omek/ai/assistant";
+import { fitHistory } from "@/lib/omek/ai/conversations";
 import { streamWithFallback, type GeminiContent } from "@/lib/omek/ai/gemini";
 import { getKeyStatus, getUserKey, keyStorageReady } from "@/lib/omek/ai/keys";
 import {
   chainFor,
   chainKindForTier,
+  historyBudget,
   intersectAvailable,
   maxTokensFor,
   modelLabel,
   tasteLimit,
 } from "@/lib/omek/ai/models";
+import { OR_PREFIX } from "@/lib/omek/ai/model-options";
+import { openRouterChat } from "@/lib/omek/ai/openrouter-chat";
 import { refundTaste, takeTaste, tasteUsed } from "@/lib/omek/ai/quota";
 import { getViewer } from "@/lib/omek/tiers";
 import { PROJECT_TYPES } from "@/lib/omek/types";
@@ -23,7 +27,7 @@ import { clientIp, rateLimitAsync as rateLimit } from "@/lib/rate-limit";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
-export const maxDuration = 120;
+export const maxDuration = 300;
 
 function serverKey(): string | null {
   const k = process.env.GEMINI_API_KEY?.trim();
@@ -55,12 +59,13 @@ export async function GET(req: Request) {
 
 const chatSchema = z.object({
   messages: z
-    .array(z.object({ role: z.enum(["user", "model"]), text: z.string().trim().min(1).max(12000) }))
+    .array(z.object({ role: z.enum(["user", "model"]), text: z.string().trim().min(1).max(120000) }))
     .min(1)
-    .max(24),
+    .max(600),
   projectType: z.enum(PROJECT_TYPES).nullish(),
   tool: z.string().max(40).nullish(),
   brandId: z.string().uuid().nullish(),
+  model: z.string().max(120).nullish(),
 });
 
 function err(status: number, code: string, message: string) {
@@ -84,18 +89,34 @@ export async function POST(req: Request) {
     return err(400, "bad_json", "בקשה לא תקינה");
   }
   if (!parsed.success) return err(400, "bad_input", "ההודעה ארוכה מדי או ריקה");
-  const { messages, projectType, tool, brandId } = parsed.data;
-  if (messages[messages.length - 1].role !== "user") return err(400, "bad_input", "ההודעה האחרונה צריכה להיות שלך");
-
-  // Keep the conversation within a sane size: newest messages first.
-  let total = 0;
-  const trimmed: typeof messages = [];
-  for (let i = messages.length - 1; i >= 0; i--) {
-    total += messages[i].text.length;
-    if (total > 40000 && trimmed.length) break;
-    trimmed.unshift(messages[i]);
+  const { messages, projectType, tool, brandId, model } = parsed.data;
+  const last = messages[messages.length - 1];
+  if (last.role !== "user" || last.text.length > 12000) {
+    return err(400, "bad_input", "ההודעה האחרונה צריכה להיות שלך, עד 12,000 תווים");
   }
-  while (trimmed.length && trimmed[0].role !== "user") trimmed.shift();
+
+  // The user's chosen brand kit (their own only) overrides default palettes, fonts and tone.
+  const brand = brandId && factoryReady() ? await getBrandKit(createServiceClient(), userId, brandId).catch(() => null) : null;
+  const withBrand = (system: string) => (brand ? `${system}\n\n${brandPromptBlock(brand)}` : system);
+
+  if (model?.startsWith(OR_PREFIX)) {
+    return openRouterChat({
+      userId,
+      tier: viewer.tier,
+      modelId: model.slice(OR_PREFIX.length),
+      messages,
+      buildSystem: async (trimmed) => {
+        const recentUserText = trimmed
+          .filter((m) => m.role === "user")
+          .slice(-3)
+          .map((m) => m.text)
+          .join("\n");
+        return withBrand((await buildSystemPrompt({ tier: viewer.tier, recentUserText, projectType, tool })).system);
+      },
+      maxOutputTokens: maxTokensFor(chainKindForTier(viewer.tier)),
+      signal: req.signal,
+    });
+  }
 
   const own = await getUserKey(userId);
   let key: string;
@@ -121,6 +142,8 @@ export async function POST(req: Request) {
     remaining = Math.max(0, limit - take.used);
   }
 
+  const { messages: trimmed } = fitHistory(messages, historyBudget(kind));
+
   const recentUserText = trimmed
     .filter((m) => m.role === "user")
     .slice(-3)
@@ -131,12 +154,11 @@ export async function POST(req: Request) {
     .map((m) => m.text)
     .join("\n");
   const { system: baseSystem } = await buildSystemPrompt({ tier: viewer.tier, recentUserText, allUserText, projectType, tool });
-  // The user's chosen brand kit (their own only) overrides default palettes, fonts and tone.
-  const brand = brandId && factoryReady() ? await getBrandKit(createServiceClient(), userId, brandId).catch(() => null) : null;
-  const system = brand ? `${baseSystem}\n\n${brandPromptBlock(brand)}` : baseSystem;
+  const system = withBrand(baseSystem);
   const contents: GeminiContent[] = trimmed.map((m) => ({ role: m.role, parts: [{ text: m.text }] }));
 
   const result = await streamWithFallback({
+    thoughts: true,
     key,
     chain,
     system,

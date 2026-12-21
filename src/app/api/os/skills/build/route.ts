@@ -4,7 +4,10 @@ import { getBrandKit } from "@/lib/omek/brand/store";
 import { z } from "zod";
 import { NO_STORE } from "@/lib/omek/auth";
 import { streamWithFallback, type GeminiContent } from "@/lib/omek/ai/gemini";
-import { maxTokensFor, modelLabel } from "@/lib/omek/ai/models";
+import { fitHistory } from "@/lib/omek/ai/conversations";
+import { historyBudget, maxTokensFor, modelLabel } from "@/lib/omek/ai/models";
+import { OR_PREFIX } from "@/lib/omek/ai/model-options";
+import { openRouterChat } from "@/lib/omek/ai/openrouter-chat";
 import { refundTaste } from "@/lib/omek/ai/quota";
 import { openAiSession } from "@/lib/omek/ai/session";
 import { buildSkillBuilderSystem } from "@/lib/omek/factory/builder";
@@ -16,14 +19,15 @@ import { clientIp, rateLimitAsync as rateLimit } from "@/lib/rate-limit";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
-export const maxDuration = 180;
+export const maxDuration = 300;
 
 const chatSchema = z.object({
   messages: z
-    .array(z.object({ role: z.enum(["user", "model"]), text: z.string().trim().min(1).max(60000) }))
+    .array(z.object({ role: z.enum(["user", "model"]), text: z.string().trim().min(1).max(120000) }))
     .min(1)
-    .max(24),
+    .max(600),
   brandId: z.string().uuid().nullish(),
+  model: z.string().max(120).nullish(),
 });
 
 function err(status: number, code: string, message: string) {
@@ -42,7 +46,7 @@ export async function POST(req: Request) {
 
   const parsed = chatSchema.safeParse(await req.json().catch(() => null));
   if (!parsed.success) return err(400, "bad_input", "ההודעה ארוכה מדי או ריקה");
-  const { messages, brandId } = parsed.data;
+  const { messages, brandId, model } = parsed.data;
   const last = messages[messages.length - 1];
   if (last.role !== "user" || last.text.length > 12000) return err(400, "bad_input", "ההודעה האחרונה צריכה להיות שלך, עד 12,000 תווים");
 
@@ -55,17 +59,36 @@ export async function POST(req: Request) {
     return err(422, "not_here", `את זה לא בונים כאן (${verdict.label}). אפשר לבנות כמעט כל דבר אחר: אתר, אפליקציה, משחק, סרטון או מותג.`);
   }
 
-  let total = 0;
-  const trimmed: typeof messages = [];
-  for (let i = messages.length - 1; i >= 0; i--) {
-    total += messages[i].text.length;
-    if (total > 90000 && trimmed.length) break;
-    trimmed.unshift(messages[i]);
+  // The user's chosen brand kit (their own only) overrides default palettes, fonts and tone.
+  const brand = brandId && factoryReady() ? await getBrandKit(createServiceClient(), userId, brandId).catch(() => null) : null;
+  const withBrand = (system: string) => (brand ? `${system}\n\n${brandPromptBlock(brand)}` : system);
+
+  if (model?.startsWith(OR_PREFIX)) {
+    return openRouterChat({
+      userId,
+      tier: viewer.tier,
+      modelId: model.slice(OR_PREFIX.length),
+      messages,
+      buildSystem: async (trimmed) =>
+        withBrand(
+          await buildSkillBuilderSystem({
+            tier: viewer.tier,
+            recentUserText: trimmed
+              .filter((m) => m.role === "user")
+              .slice(-3)
+              .map((m) => m.text)
+              .join("\n"),
+          }),
+        ),
+      maxOutputTokens: 16384,
+      signal: req.signal,
+    });
   }
-  while (trimmed.length && trimmed[0].role !== "user") trimmed.shift();
 
   const session = await openAiSession(userId, viewer.tier);
   if (!session.ok) return err(session.status, session.code, session.message);
+
+  const { messages: trimmed } = fitHistory(messages, historyBudget(session.kind));
 
   const recentUserText = trimmed
     .filter((m) => m.role === "user")
@@ -77,12 +100,11 @@ export async function POST(req: Request) {
     .map((m) => m.text)
     .join("\n");
   const baseSystem = await buildSkillBuilderSystem({ tier: viewer.tier, recentUserText, allUserText });
-  // The user's chosen brand kit (their own only) overrides default palettes, fonts and tone.
-  const brand = brandId && factoryReady() ? await getBrandKit(createServiceClient(), userId, brandId).catch(() => null) : null;
-  const system = brand ? `${baseSystem}\n\n${brandPromptBlock(brand)}` : baseSystem;
+  const system = withBrand(baseSystem);
   const contents: GeminiContent[] = trimmed.map((m) => ({ role: m.role, parts: [{ text: m.text }] }));
 
   const result = await streamWithFallback({
+    thoughts: true,
     key: session.key,
     chain: session.chain,
     system,
