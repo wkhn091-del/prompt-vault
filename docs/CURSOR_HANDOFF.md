@@ -23,6 +23,9 @@
 | Migration של האדריכל | `supabase/migrations/20261221090000_omek_ai_assistant.sql` |
 | Migration של מפעל הסקילים | `supabase/migrations/20261221120000_omek_skill_factory.sql` |
 | קוד מפעל הסקילים | `src/lib/omek/factory/*`, `src/app/api/os/admin/skills/route.ts`, `src/components/omek/AdminFactoryPanel.tsx` |
+| סרטון → סקיל (שלב 4) | `src/lib/omek/factory/video-*.ts`, `src/app/api/os/admin/video-skill/route.ts`, `src/components/omek/VideoToSkillCard.tsx` |
+| סטנדרט 10 | `src/lib/omek/standard.ts`, `src/components/omek/TenMeter.tsx` |
+| שכבת האנימציה של ה-OS | `src/components/omek/OsMotion.tsx`, סוף `src/app/globals.css` |
 | אתר → סקיל (שלב 3) | `src/lib/omek/factory/site-*.ts`, `src/app/api/os/admin/site-skill/route.ts`, `src/components/omek/SiteToSkillCard.tsx` |
 | SiteForge | `siteforge/src/app/omek-os`, `siteforge/src/app/api/tier`, `siteforge/src/lib/omek-tier.ts`, `siteforge/src/components/omek/OmekOsProduct.tsx` |
 | תוכנית מלאה | `docs/OMEK_OS_PLAN.md` |
@@ -129,6 +132,15 @@ Supabase → Authentication → URL Configuration → Redirect URLs: להוסי�
 3. "כתיבת הסקיל" (צריך `GEMINI_API_KEY` או מפתח אישי מחובר): הסקיל נכנס לתור "ממתין לבדיקה".
 4. "אתר חי" מקבל רק https, וחוסם כתובות פנימיות (localhost, 127.0.0.1, 169.254.x). זה מכוון.
 5. חבילת 8 הסקילים שנכתבו מהאתרים של רוזן: `github-skills-bundle.json` (או ה-ZIP) מתיקיית הקבצים של הפרויקט. גוררים לכרטיס "גוררים לכאן סקילים" ומקבלים 8 סקילים בתור, כל אחד בציון 100.
+
+## שלב 5ב: בדיקת "סרטון → סקיל"
+
+1. המיגרציה של המפעל יוצרת גם bucket פרטי בשם `omek-videos` ב-Supabase Storage. לוודא שהוא קיים (Storage → Buckets) ושהוא **לא** Public.
+2. `/admin/vault` → "מפעל הסקילים" → כרטיס "סרטון שאהבת הופך לסקיל".
+3. קישור YouTube **ציבורי** (watch, shorts או youtu.be) → "להשתמש" → "ניתוח הסרטון". אמור להופיע כרטיס עם יחס, אורך, חיתוכים לדקה, פלטה, הוק ושוטים. זה לוקח עד 3 דקות.
+4. "כתיבת הסקיל": הסקיל נכנס לתור "ממתין לבדיקה".
+5. העלאת קובץ: MP4, MOV או WebM. בתוכנית החינמית של Supabase המגבלה היא 50MB לקובץ, גם אם ה-bucket מוגדר ל-500MB. הקובץ נמחק מהאחסון ומ-Gemini מיד אחרי הניתוח.
+6. אם הניתוח נכשל עם קובץ: מפתח ה-Gemini צריך הרשאה ל-Files API (מפתח רגיל מ-AI Studio מאפשר).
 
 ## שלב 6: רשימת בדיקות לפני שרוזן מאשר
 - כל הנתיבים מחזירים 200: `/`, `/tools`, `/websites`, `/animations`, `/backgrounds`, `/mcp`, `/login`, `/library`, `/forge`, `/planner`, `/skills`, `/studio`, `/upgrade`, `/admin/vault`.

@@ -81,3 +81,11 @@ create table if not exists public.omek_skill_events (
 create index if not exists omek_skill_events_user_idx on public.omek_skill_events (user_id, created_at desc);
 create index if not exists omek_skill_events_skill_idx on public.omek_skill_events (skill_id, created_at desc);
 alter table public.omek_skill_events enable row level security;
+
+-- Video → skill: a private bucket for the videos the studio uploads to learn
+-- from. Only the server (service role) reads or writes it; uploads go through
+-- one-time signed URLs, and each file is removed right after Gemini reads it.
+-- Note: on the Supabase free plan the per-file limit is 50MB regardless of this setting.
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('omek-videos', 'omek-videos', false, 524288000, array['video/mp4', 'video/quicktime', 'video/webm'])
+on conflict (id) do nothing;

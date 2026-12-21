@@ -17,6 +17,7 @@ import {
 } from "@/lib/omek/factory/catalog";
 import { copyPlainText } from "./protected-copy";
 import { SiteToSkillCard } from "./SiteToSkillCard";
+import { VideoToSkillCard } from "./VideoToSkillCard";
 import { CountUp } from "./CountUp";
 
 type Say = (m: string, t?: "ok" | "warn") => void;
@@ -100,6 +101,7 @@ export function AdminFactoryPanel({ say }: { say: Say }) {
       <FactoryHeader counts={counts} />
       <ImportCard say={say} onDone={() => void load()} />
       <SiteToSkillCard say={say} onDone={() => void load()} />
+      <VideoToSkillCard say={say} onDone={() => void load()} />
 
       <section className="os-panel rounded-[24px] p-4 sm:p-5">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
