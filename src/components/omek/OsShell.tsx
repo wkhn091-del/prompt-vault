@@ -12,6 +12,7 @@ import { useOsViewer } from "./useOsViewer";
 const NAV = [
   { id: "library", href: "/library", label: "ספרייה", hint: "פורמטים, סקילים ושיעורים" },
   { id: "forge", href: "/forge", label: "המפעל", hint: "חבילת בנייה ב-30 שניות" },
+  { id: "planner", href: "/planner", label: "המתכנן", hint: "בריף ללקוח, תוכנית ופרומפטים" },
   { id: "studio", href: "/studio", label: "סטודיו", hint: "דמו, בדיקה וסגירה" },
   { id: "upgrade", href: "/upgrade", label: "מסלולים", hint: "חינם, קורס ופרו" },
 ] as const;
@@ -22,7 +23,7 @@ type OsShellProps = {
   /** Kept for call-site compatibility; every OS page shares one warm skin. */
   accent?: OsAccent;
   children: React.ReactNode;
-  active: "library" | "forge" | "studio" | "upgrade" | "admin";
+  active: "library" | "forge" | "planner" | "studio" | "upgrade" | "admin";
 };
 
 /** Shared chrome for every Omek OS page, in the /websites academy language. */

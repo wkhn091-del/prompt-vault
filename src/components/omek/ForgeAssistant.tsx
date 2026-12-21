@@ -110,6 +110,13 @@ export function ForgeAssistant({ projectType, tool }: { projectType?: string | n
       try {
         const raw = sessionStorage.getItem(STORE);
         if (raw) setMessages((JSON.parse(raw) as Msg[]).slice(-24));
+        // A brief handed over from the planner lands in the composer, ready to send.
+        const draft = sessionStorage.getItem("omek-architect-draft");
+        if (draft) {
+          sessionStorage.removeItem("omek-architect-draft");
+          setInput(draft.slice(0, 12000));
+          window.setTimeout(() => taRef.current?.focus(), 200);
+        }
       } catch {
         /* ignore */
       }

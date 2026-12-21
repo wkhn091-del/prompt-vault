@@ -15,7 +15,8 @@
 | Migration של Omek OS | `supabase/migrations/20261220120000_omek_os.sql` |
 | ספריית הצד-שרת | `src/lib/omek/*` |
 | ממשקי API | `src/app/api/os/*` (me, library, asset, forge, studio, crm, redeem, tokens, preview, admin/*) |
-| עמודים | `src/app/library`, `src/app/forge`, `src/app/studio`, `src/app/upgrade`, `src/app/admin/vault` |
+| עמודים | `src/app/library`, `src/app/forge`, `src/app/planner`, `src/app/studio`, `src/app/upgrade`, `src/app/admin/vault` |
+| המתכנן (בריף ללקוח) | `src/lib/omek/planner.ts`, `src/lib/omek/planner-catalog.ts`, `src/app/api/os/planner/route.ts`, `src/components/omek/PlannerApp.tsx` |
 | רכיבים | `src/components/omek/*` |
 | כלי MCP חדשים | `src/lib/omek/mcp-tools.ts` (נרשמים מתוך `src/app/api/mcp/route.ts`) |
 | האדריכל (עוזר AI ב-/forge) | `src/lib/omek/ai/*`, `src/app/api/os/assistant/route.ts`, `src/app/api/os/assistant/key/route.ts`, `src/components/omek/ForgeAssistant.tsx`, `src/components/omek/KeyWizard.tsx` |
@@ -110,8 +111,9 @@ Supabase → Authentication → URL Configuration → Redirect URLs: להוסי�
 5. `/admin/vault` → "סרטונים וחומרים": להעלות סרטון קצר ולחבר אליו פורמט ב-"חיבור סרטון לחומרים".
 
 ## שלב 6: רשימת בדיקות לפני שרוזן מאשר
-- כל הנתיבים מחזירים 200: `/`, `/tools`, `/websites`, `/animations`, `/backgrounds`, `/mcp`, `/login`, `/library`, `/forge`, `/studio`, `/upgrade`, `/admin/vault`.
+- כל הנתיבים מחזירים 200: `/`, `/tools`, `/websites`, `/animations`, `/backgrounds`, `/mcp`, `/login`, `/library`, `/forge`, `/planner`, `/studio`, `/upgrade`, `/admin/vault`.
 - `/websites`: ב-View Source ובקבצי ה-JS אין טקסט מלא של פורמט. "העתקה" מושכת מ-`/api/os/asset/<id>?body=1` רק למשתמש עם הרשאה (בלי התחברות מחזיר 401).
+- `/planner`: לעבור את 6 השלבים (למשל מערכת תורים + Claude Code), לוודא שמתקבלים פרומפטים לפי הסדר, קבצים לכלי והורדה כקובץ. במסלול החינמי 2 שלבים פתוחים והשאר נעולים.
 - `/forge` → האדריכל: שיחה מלאה עם מפתח אישי, כרטיס פורמט, העתקה, הורדה כקובץ, עצירה באמצע, ושיחה חדשה. ב-Network לוודא שהמפתח לא מופיע באף תשובה מהשרת.
 - `/forge` → בנייה מהירה בשלושה תרחישים: דף נחיתה לקליניקה (Cursor), משחק מובייל (Claude Code), רילס (כלי וידאו). בכל אחד: 5 לשוניות (פרומפט־על, קובץ חוקים, סקיל לפרויקט, מפת שלבים, מוכן למכור) וחומרים מהכספת.
 - MCP: `tools/list` מחזיר 7 כלים (4 הישנים + `search_vault_assets`, `compile_build_blueprint`, `run_ready_to_sell_checklist`).

@@ -43,7 +43,7 @@ export type ForgeBlueprint = {
 /** Stages every blueprint should cover, in order. */
 const CORE_STAGES: WorkStage[] = ["spec", "design", "build", "qa"];
 
-const STACK: Record<ProjectType, string> = {
+export const STACK: Record<ProjectType, string> = {
   landing_page: "Next.js (App Router) + TypeScript + Tailwind, RTL מלא, קובץ תוכן אחד (content.ts), טופס + וואטסאפ, פריסה ל־Vercel.",
   business_site: "Next.js + TypeScript + Tailwind, Sanity או קובצי תוכן לניהול, ניתוב לכל שירות, SEO מלא (metadata, sitemap, schema), פריסה ל־Vercel.",
   "3d_site": "Next.js + React Three Fiber + drei, מודלי GLB דחוסים (Draco/Meshopt), fallback סטטי, אנימציות גלילה עם GSAP/ScrollTrigger.",
@@ -54,7 +54,7 @@ const STACK: Record<ProjectType, string> = {
   sales: "דמו חי על Vercel, הצעת מחיר מתבנית, תסריט שיחה, כרטיסי התנגדויות ורילס לפני/אחרי.",
 };
 
-const PRINCIPLES: Record<ProjectType, string[]> = {
+export const PRINCIPLES: Record<ProjectType, string[]> = {
   landing_page: [
     "עיצוב שלא נראה כמו AI: כיוון אסתטי אחד ברור, טיפוגרפיה מכוונת (Heebo/Assistant לעברית + גופן תצוגה אחד), בלי גרדיאנט סגול ברירת מחדל ובלי אייקונים גנריים בכל כרטיס.",
     "מסר אחד, פעולה אחת: כותרת שמדברת בשפת הלקוח, CTA קבוע לוואטסאפ, הוכחה חברתית מעל הקפל.",
@@ -98,7 +98,7 @@ const PRINCIPLES: Record<ProjectType, string[]> = {
 };
 
 /** Style chips → a concrete art direction, so the model commits to one look. */
-const DESIGN_DIRECTIONS: Record<string, string> = {
+export const DESIGN_DIRECTIONS: Record<string, string> = {
   "יוקרתי": "יוקרה שקטה: רקע כהה חם או קרם עמוק, צבע מבטא אחד (זהב/נחושת), טיפוגרפיה גדולה עם ריווח נדיב, תמונות אמיתיות ברזולוציה גבוהה, אנימציות איטיות ועדינות (400–700ms).",
   "מינימליסטי": "מינימליזם מדויק: הרבה אוויר, רשת קבועה, 2 צבעים + אפור אחד, גופן אחד בשני משקלים, בלי צללים כבדים, כל אלמנט מצדיק את קיומו.",
   "חם ומשפחתי": "חם ומזמין: פלטה טבעית (חול, טרקוטה, ירוק זית), פינות מעוגלות, צילומי אנשים אמיתיים, שפה אישית בגוף ראשון.",
@@ -110,7 +110,7 @@ const DESIGN_DIRECTIONS: Record<string, string> = {
 };
 
 /** Measurable finish line per type. */
-const DONE: Record<ProjectType, string[]> = {
+export const DONE: Record<ProjectType, string[]> = {
   landing_page: ["Lighthouse בנייד: Performance 90+, Accessibility 95+, SEO 100", "טופס ווואטסאפ נבדקו עם פנייה אמיתית", "אין גלילה לצדדים ב־375px", "כל הטקסטים אמיתיים, בלי Lorem ובלי placeholder"],
   business_site: ["Lighthouse בנייד 90+ בכל דף", "metadata, sitemap.xml, robots.txt ו־schema לעסק", "כל דף שירות עם H1 ייחודי ו־CTA", "תוכן ניתן לעריכה בלי מפתח"],
   "3d_site": ["60fps בדסקטופ ו־30+ בנייד בינוני", "fallback סטטי כש־WebGL חסר ו־prefers-reduced-motion מכובד", "מודלים דחוסים, משקל דף ראשון מתחת ל־3MB", "קובץ קרדיטים לכל מודל"],
@@ -121,7 +121,7 @@ const DONE: Record<ProjectType, string[]> = {
   sales: ["הדמו חי על קישור ציבורי ועובר את שער מוכן למכור", "הצעת מחיר מוכנה עם 3 חבילות", "תסריט שיחה וכרטיסי התנגדויות מודפסים", "צעד הבא ותאריך נקבעים בשיחה"],
 };
 
-const ROLE: Record<ProjectType, string> = {
+export const ROLE: Record<ProjectType, string> = {
   landing_page: "מעצב מוצר ומפתח פרונטאנד בכיר בסטודיו בוטיק, שמתמחה בדפי נחיתה שממירים",
   business_site: "מפתח Next.js בכיר ומומחה SEO מקומי, שבונה אתרי עסק שמביאים פניות",
   "3d_site": "מפתח קריאייטיב בכיר ל־WebGL ו־React Three Fiber",
@@ -132,7 +132,7 @@ const ROLE: Record<ProjectType, string> = {
   sales: "יועץ מכירות ומפתח דמו בסטודיו בוטיק",
 };
 
-function designDirection(style?: string): string {
+export function designDirection(style?: string): string {
   const picked = (style ?? "")
     .split(/[,،·]/)
     .map((x) => x.trim())
@@ -150,7 +150,7 @@ function slugify(input: ForgeInput): string {
   return latin || `omek-${input.type.replace(/_/g, "-")}`;
 }
 
-function stageGuide(assets: IndexEntry[]): string {
+export function stageGuide(assets: IndexEntry[]): string {
   const order: WorkStage[] = ["spec", "design", "build", "qa", "marketing", "sales"];
   const lines: string[] = [];
   for (const st of order) {
@@ -161,7 +161,7 @@ function stageGuide(assets: IndexEntry[]): string {
   return lines.join("\n");
 }
 
-function criticalGate(type: ProjectType): string {
+export function criticalGate(type: ProjectType): string {
   const gate = getReadyToSellGate(type);
   const items = gate.sections.flatMap((sec) => sec.items.filter((i) => i.critical).map((i) => `- [ ] ${i.label} (${i.how})`));
   return items.join("\n");
@@ -229,7 +229,7 @@ ${stageGuide(assets) || "- אין חומרים מקושרים"}
 const MAX_BODY = 6000;
 const MAX_APPENDIX = 36000;
 
-function pickAssets(
+export function pickAssets(
   all: IndexEntry[],
   input: ForgeInput,
   tier: AccessTier,
@@ -294,7 +294,7 @@ function pickAssets(
   return picked.slice(0, Math.max(5, Math.min(8, picked.length)));
 }
 
-function pickVideos(all: IndexEntry[], input: ForgeInput): IndexEntry[] {
+export function pickVideos(all: IndexEntry[], input: ForgeInput): IndexEntry[] {
   const terms = expandTerms(`${input.description} ${input.style ?? ""}`);
   return all
     .filter((e) => e.kind === "video" && e.projectTypes.includes(input.type))
@@ -304,7 +304,7 @@ function pickVideos(all: IndexEntry[], input: ForgeInput): IndexEntry[] {
     .map((x) => x.e);
 }
 
-function businessBlock(b?: BusinessDetails): string {
+export function businessBlock(b?: BusinessDetails): string {
   if (!b || !Object.values(b).some((v) => (Array.isArray(v) ? v.length : v))) return "";
   const lines = ["## פרטי העסק (אמיתיים — אל תמציא)"];
   if (b.name) lines.push(`- שם: ${b.name}`);
