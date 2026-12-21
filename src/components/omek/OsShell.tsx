@@ -15,6 +15,7 @@ const NAV = [
   { id: "forge", href: "/forge", label: "המפעל", hint: "חבילת בנייה ב-30 שניות" },
   { id: "planner", href: "/planner", label: "המתכנן", hint: "בריף ללקוח, תוכנית ופרומפטים" },
   { id: "skills", href: "/skills", label: "בונה הסקילים", hint: "סקיל מקצועי ל-Claude ול-Cursor" },
+  { id: "brand", href: "/brand", label: "ערכת מותג", hint: "צבעים, גופנים וטון לכל פורמט" },
   { id: "studio", href: "/studio", label: "סטודיו", hint: "דמו, בדיקה וסגירה" },
   { id: "upgrade", href: "/upgrade", label: "מסלולים", hint: "חינם, קורס ופרו" },
 ] as const;
@@ -25,7 +26,7 @@ type OsShellProps = {
   /** Kept for call-site compatibility; every OS page shares one warm skin. */
   accent?: OsAccent;
   children: React.ReactNode;
-  active: "library" | "forge" | "planner" | "skills" | "studio" | "upgrade" | "admin";
+  active: "library" | "forge" | "planner" | "skills" | "brand" | "studio" | "upgrade" | "admin";
 };
 
 /** Shared chrome for every Omek OS page, in the /websites academy language. */

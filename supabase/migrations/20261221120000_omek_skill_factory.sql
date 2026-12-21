@@ -89,3 +89,16 @@ alter table public.omek_skill_events enable row level security;
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 values ('omek-videos', 'omek-videos', false, 524288000, array['video/mp4', 'video/quicktime', 'video/webm'])
 on conflict (id) do nothing;
+
+-- ─── Brand kits: a user's brand (colours, type, voice) that every format and skill can use ───
+-- Server-only (service role). One row per kit; data holds the validated kit JSON.
+create table if not exists public.omek_brand_kits (
+  id uuid primary key default gen_random_uuid(),
+  owner_id uuid not null references auth.users (id) on delete cascade,
+  name text not null check (char_length(name) between 1 and 80),
+  data jsonb not null,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+create index if not exists omek_brand_kits_owner_idx on public.omek_brand_kits (owner_id, updated_at desc);
+alter table public.omek_brand_kits enable row level security;

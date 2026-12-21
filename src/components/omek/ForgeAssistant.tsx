@@ -9,6 +9,7 @@ import {
   Copy,
   Download,
   KeyRound,
+  Palette,
   Lock,
   RotateCcw,
   Sparkles,
@@ -19,6 +20,7 @@ import { KeyWizard } from "./KeyWizard";
 import { SkillDraftCard } from "./SkillDraftCard";
 import { TenMeter } from "./TenMeter";
 import { gradeCard, improvePrompt } from "@/lib/omek/standard";
+import { ACTIVE_BRAND_KEY, BRAND_CHANGED } from "@/lib/omek/brand/kit";
 import { copyPlainText } from "./protected-copy";
 
 /** auto: a follow-up the app sent by itself (the Pro pass to 10), shown as a small note, not a bubble. */
@@ -212,6 +214,38 @@ export function ForgeAssistant({
 
   const firstUserText = messages.find((m) => m.role === "user")?.text ?? "";
 
+  // The brand kit the AI writes with (the user's own, chosen here or on /brand).
+  const [brands, setBrands] = useState<{ id: string; name: string }[]>([]);
+  const [brandId, setBrandId] = useState<string | null>(null);
+  useEffect(() => {
+    if (!status?.signedIn) return;
+    let live = true;
+    const sync = async () => {
+      const stored = window.localStorage.getItem(ACTIVE_BRAND_KEY);
+      try {
+        const r = await authFetch("/api/os/brand", { cache: "no-store" });
+        const d = (await r.json().catch(() => ({}))) as { kits?: { id: string; name: string }[] };
+        if (!live) return;
+        const list = (d.kits ?? []).map((k) => ({ id: k.id, name: k.name }));
+        setBrands(list);
+        setBrandId(stored && list.some((k) => k.id === stored) ? stored : null);
+      } catch {
+        /* no brands: the chat works without one */
+      }
+    };
+    void sync();
+    window.addEventListener(BRAND_CHANGED, sync);
+    return () => {
+      live = false;
+      window.removeEventListener(BRAND_CHANGED, sync);
+    };
+  }, [status?.signedIn]);
+  function pickBrand(id: string | null) {
+    if (id) window.localStorage.setItem(ACTIVE_BRAND_KEY, id);
+    else window.localStorage.removeItem(ACTIVE_BRAND_KEY);
+    setBrandId(id);
+  }
+
   // Pro (and admin) get one automatic pass to 10 after each finished format or skill.
   const autoTen = status?.tier === "pro" || status?.tier === "admin";
   const autoRef = useRef<string | null>(null);
@@ -239,7 +273,7 @@ export function ForgeAssistant({
       const res = await authFetch(V.endpoint, {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ messages: next.map(({ role, text }) => ({ role, text })), projectType: projectType ?? null, tool: tool ?? null }),
+        body: JSON.stringify({ messages: next.map(({ role, text }) => ({ role, text })), projectType: projectType ?? null, tool: tool ?? null, brandId }),
         signal: ctrl.signal,
       });
       if (!res.ok || !res.body) {
@@ -340,6 +374,28 @@ export function ForgeAssistant({
                 "חיבור מפתח Gemini"
               )}
             </button>
+          )}
+          {status?.signedIn && (
+            brands.length ? (
+              <label className="inline-flex h-9 items-center gap-1.5 rounded-full border border-white/[0.12] bg-white/[0.03] ps-3 pe-1 text-[12px] text-white/60 [font-family:var(--font-heebo),sans-serif]">
+                <Palette className="size-3.5 text-[#ffb08a]" />
+                <select
+                  value={brandId ?? ""}
+                  onChange={(e) => pickBrand(e.target.value || null)}
+                  className="h-8 max-w-[150px] rounded-full bg-transparent pe-2 text-[12px] font-semibold text-white/85 outline-none"
+                  aria-label="ערכת המותג שה-AI כותב לפיה"
+                >
+                  <option value="" className="bg-[#120e0b]">בלי מותג</option>
+                  {brands.map((b) => (
+                    <option key={b.id} value={b.id} className="bg-[#120e0b]">{b.name}</option>
+                  ))}
+                </select>
+              </label>
+            ) : (
+              <a href="/brand" className="inline-flex h-9 items-center gap-1.5 rounded-full border border-white/[0.1] px-3 text-[12px] text-white/50 transition hover:text-white [font-family:var(--font-heebo),sans-serif]">
+                <Palette className="size-3.5" /> ערכת מותג
+              </a>
+            )
           )}
           {status?.signedIn && !connected && status.taste?.available && (
             <span className="inline-flex h-9 items-center rounded-full border border-white/[0.1] px-3 text-[12px] text-white/50 [font-family:var(--font-heebo),sans-serif]">

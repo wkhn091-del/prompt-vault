@@ -24,6 +24,7 @@
 | Migration של מפעל הסקילים | `supabase/migrations/20261221120000_omek_skill_factory.sql` |
 | קוד מפעל הסקילים | `src/lib/omek/factory/*`, `src/app/api/os/admin/skills/route.ts`, `src/components/omek/AdminFactoryPanel.tsx` |
 | סרטון → סקיל (שלב 4) | `src/lib/omek/factory/video-*.ts`, `src/app/api/os/admin/video-skill/route.ts`, `src/components/omek/VideoToSkillCard.tsx` |
+| ערכת מותג (שלב 5) | `src/lib/omek/brand/*`, `src/app/api/os/brand/*`, `src/app/brand/page.tsx`, `src/components/omek/BrandApp.tsx` |
 | סטנדרט 10 | `src/lib/omek/standard.ts`, `src/components/omek/TenMeter.tsx` |
 | שכבת האנימציה של ה-OS | `src/components/omek/OsMotion.tsx`, סוף `src/app/globals.css` |
 | אתר → סקיל (שלב 3) | `src/lib/omek/factory/site-*.ts`, `src/app/api/os/admin/site-skill/route.ts`, `src/components/omek/SiteToSkillCard.tsx` |
@@ -141,6 +142,15 @@ Supabase → Authentication → URL Configuration → Redirect URLs: להוסי�
 4. "כתיבת הסקיל": הסקיל נכנס לתור "ממתין לבדיקה".
 5. העלאת קובץ: MP4, MOV או WebM. בתוכנית החינמית של Supabase המגבלה היא 50MB לקובץ, גם אם ה-bucket מוגדר ל-500MB. הקובץ נמחק מהאחסון ומ-Gemini מיד אחרי הניתוח.
 6. אם הניתוח נכשל עם קובץ: מפתח ה-Gemini צריך הרשאה ל-Files API (מפתח רגיל מ-AI Studio מאפשר).
+
+## שלב 5ג: בדיקת ערכת מותג
+
+1. המיגרציה של המפעל יוצרת גם את הטבלה `omek_brand_kits` (RLS פעיל, בלי policies, רק השרת ניגש).
+2. `/brand` מחובר: "מתיאור" → לכתוב משפט על עסק → "ליצור עם AI" → הערכה מתמלאת והתצוגה המקדימה מתעדכנת.
+3. "מאתר קיים": קישור https לאתר חי או `https://github.com/owner/repo`.
+4. "שמירת הערכה": הראשונה הופכת לפעילה. מגבלות: חינם 1, קורס 3, פרו 20.
+5. ב-`/forge` וב-`/skills` מופיעה בחירת מותג ליד מפתח ה-Gemini. פורמט חדש אמור לכלול את קודי הצבע והגופנים של הערכה.
+6. הורדות: BRAND.md, brand.css (משתנים ו-@theme של Tailwind v4), JSON.
 
 ## שלב 6: רשימת בדיקות לפני שרוזן מאשר
 - כל הנתיבים מחזירים 200: `/`, `/tools`, `/websites`, `/animations`, `/backgrounds`, `/mcp`, `/login`, `/library`, `/forge`, `/planner`, `/skills`, `/studio`, `/upgrade`, `/admin/vault`.

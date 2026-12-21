@@ -1,4 +1,8 @@
 import { NextResponse } from "next/server";
+import { brandPromptBlock } from "@/lib/omek/brand/kit";
+import { getBrandKit } from "@/lib/omek/brand/store";
+import { factoryReady } from "@/lib/omek/factory/store";
+import { createServiceClient } from "@/lib/supabase";
 import { z } from "zod";
 import { NO_STORE } from "@/lib/omek/auth";
 import { buildSystemPrompt } from "@/lib/omek/ai/assistant";
@@ -56,6 +60,7 @@ const chatSchema = z.object({
     .max(24),
   projectType: z.enum(PROJECT_TYPES).nullish(),
   tool: z.string().max(40).nullish(),
+  brandId: z.string().uuid().nullish(),
 });
 
 function err(status: number, code: string, message: string) {
@@ -79,7 +84,7 @@ export async function POST(req: Request) {
     return err(400, "bad_json", "בקשה לא תקינה");
   }
   if (!parsed.success) return err(400, "bad_input", "ההודעה ארוכה מדי או ריקה");
-  const { messages, projectType, tool } = parsed.data;
+  const { messages, projectType, tool, brandId } = parsed.data;
   if (messages[messages.length - 1].role !== "user") return err(400, "bad_input", "ההודעה האחרונה צריכה להיות שלך");
 
   // Keep the conversation within a sane size: newest messages first.
@@ -125,7 +130,10 @@ export async function POST(req: Request) {
     .filter((m) => m.role === "user")
     .map((m) => m.text)
     .join("\n");
-  const { system } = await buildSystemPrompt({ tier: viewer.tier, recentUserText, allUserText, projectType, tool });
+  const { system: baseSystem } = await buildSystemPrompt({ tier: viewer.tier, recentUserText, allUserText, projectType, tool });
+  // The user's chosen brand kit (their own only) overrides default palettes, fonts and tone.
+  const brand = brandId && factoryReady() ? await getBrandKit(createServiceClient(), userId, brandId).catch(() => null) : null;
+  const system = brand ? `${baseSystem}\n\n${brandPromptBlock(brand)}` : baseSystem;
   const contents: GeminiContent[] = trimmed.map((m) => ({ role: m.role, parts: [{ text: m.text }] }));
 
   const result = await streamWithFallback({
