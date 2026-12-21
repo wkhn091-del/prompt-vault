@@ -122,6 +122,7 @@ export async function POST(req: Request) {
   const contents: GeminiContent[] = trimmed.map((m) => ({ role: m.role, parts: [{ text: m.text }] }));
 
   const result = await streamWithFallback({
+    thoughts: true,
     key,
     chain,
     system,

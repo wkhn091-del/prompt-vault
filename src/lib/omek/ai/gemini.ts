@@ -1,4 +1,5 @@
 import "server-only";
+import { THOUGHT_CLOSE, THOUGHT_OPEN } from "./stream-protocol";
 
 const BASE = "https://generativelanguage.googleapis.com/v1beta";
 
@@ -49,8 +50,10 @@ export async function listModels(
 
 type StreamMeta = { finishReason?: string };
 
-/** Yields visible text from a Gemini SSE stream (thought parts are skipped). */
-async function* sseTexts(res: Response, meta: StreamMeta = {}): AsyncGenerator<string> {
+type Chunk = { text: string; thought: boolean };
+
+/** Yields text from a Gemini SSE stream, flagging thought-summary parts. */
+async function* sseTexts(res: Response, meta: StreamMeta = {}): AsyncGenerator<Chunk> {
   const reader = res.body!.getReader();
   const dec = new TextDecoder();
   let buf = "";
@@ -78,8 +81,7 @@ async function* sseTexts(res: Response, meta: StreamMeta = {}): AsyncGenerator<s
       const reason = json.candidates?.[0]?.finishReason;
       if (reason) meta.finishReason = reason;
       for (const p of json.candidates?.[0]?.content?.parts ?? []) {
-        if (p.thought) continue;
-        if (typeof p.text === "string" && p.text) yield p.text;
+        if (typeof p.text === "string" && p.text) yield { text: p.text, thought: Boolean(p.thought) };
       }
     }
   }
@@ -97,6 +99,8 @@ export async function streamWithFallback(opts: {
   contents: GeminiContent[];
   maxOutputTokens: number;
   signal?: AbortSignal;
+  /** Stream thought summaries too, wrapped in THOUGHT_OPEN / THOUGHT_CLOSE. */
+  thoughts?: boolean;
 }): Promise<StreamResult> {
   const attempts: Attempt[] = [];
   const startedAt = Date.now();
@@ -105,7 +109,7 @@ export async function streamWithFallback(opts: {
    * Opens one streaming request. The timeout is an idle timer, reset on
    * every chunk, so a long answer that keeps flowing is never cut.
    */
-  async function open(model: string, contents: GeminiContent[]) {
+  async function open(model: string, contents: GeminiContent[], thoughts: boolean) {
     const ctrl = new AbortController();
     let timer: ReturnType<typeof setTimeout> | undefined;
     const bump = () => {
@@ -121,7 +125,12 @@ export async function streamWithFallback(opts: {
       body: JSON.stringify({
         systemInstruction: { parts: [{ text: opts.system }] },
         contents,
-        generationConfig: { temperature: 0.7, topP: 0.95, maxOutputTokens: opts.maxOutputTokens },
+        generationConfig: {
+          temperature: 0.7,
+          topP: 0.95,
+          maxOutputTokens: opts.maxOutputTokens,
+          ...(thoughts ? { thinkingConfig: { includeThoughts: true } } : {}),
+        },
       }),
       cache: "no-store",
       signal: ctrl.signal,
@@ -136,8 +145,15 @@ export async function streamWithFallback(opts: {
   for (const model of opts.chain) {
     if (opts.signal?.aborted) break;
     let conn: Awaited<ReturnType<typeof open>>;
+    let thoughts = Boolean(opts.thoughts);
     try {
-      conn = await open(model, opts.contents);
+      conn = await open(model, opts.contents, thoughts);
+      // Some models reject thought summaries; ask again without them.
+      if (conn.res.status === 400 && thoughts) {
+        conn.done();
+        thoughts = false;
+        conn = await open(model, opts.contents, false);
+      }
     } catch {
       attempts.push({ model, status: 0 });
       continue;
@@ -158,7 +174,7 @@ export async function streamWithFallback(opts: {
 
     let meta: StreamMeta = {};
     let iter = sseTexts(res, meta);
-    let first: IteratorResult<string>;
+    let first: IteratorResult<Chunk>;
     try {
       first = await iter.next();
     } catch {
@@ -173,8 +189,14 @@ export async function streamWithFallback(opts: {
     }
 
     const enc = new TextEncoder();
-    let written = first.value;
+    let written = "";
     let continuations = 0;
+    /** Answer text is counted for "continue"; thoughts ride wrapped in markers. */
+    const encode = (c: Chunk) => {
+      if (c.thought) return enc.encode(`${THOUGHT_OPEN}${c.text}${THOUGHT_CLOSE}`);
+      written += c.text;
+      return enc.encode(c.text);
+    };
 
     /** Asks the same model to pick up exactly where the answer stopped. */
     const resume = async (): Promise<boolean> => {
@@ -183,11 +205,17 @@ export async function streamWithFallback(opts: {
       continuations += 1;
       conn.done();
       try {
-        const next = await open(model, [
-          ...opts.contents,
-          { role: "model", parts: [{ text: written }] },
-          { role: "user", parts: [{ text: CONTINUE_PROMPT }] },
-        ]);
+        const next = await open(
+          model,
+          written
+            ? [
+                ...opts.contents,
+                { role: "model", parts: [{ text: written }] },
+                { role: "user", parts: [{ text: CONTINUE_PROMPT }] },
+              ]
+            : opts.contents,
+          thoughts,
+        );
         if (!next.res.ok) {
           next.done();
           return false;
@@ -204,7 +232,7 @@ export async function streamWithFallback(opts: {
     const stream = new ReadableStream<Uint8Array>({
       start(controller) {
         conn.bump();
-        controller.enqueue(enc.encode(first.value));
+        controller.enqueue(encode(first.value));
       },
       async pull(controller) {
         for (;;) {
@@ -212,8 +240,7 @@ export async function streamWithFallback(opts: {
             const next = await iter.next();
             if (!next.done) {
               conn.bump();
-              written += next.value;
-              controller.enqueue(enc.encode(next.value));
+              controller.enqueue(encode(next.value));
               return;
             }
             if (meta.finishReason === "MAX_TOKENS" && (await resume())) continue;

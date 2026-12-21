@@ -24,11 +24,13 @@ import {
   X,
 } from "lucide-react";
 import { authFetch } from "@/lib/auth-fetch";
+import { splitThoughts } from "@/lib/omek/ai/stream-protocol";
 import { KeyWizard } from "./KeyWizard";
 import { SkillDraftCard } from "./SkillDraftCard";
 import { copyPlainText } from "./protected-copy";
 
-type Msg = { role: "user" | "model"; text: string };
+/** `thoughts` / `thinkMs` live only in this tab; they are never sent or saved. */
+type Msg = { role: "user" | "model"; text: string; thoughts?: string; thinkMs?: number };
 
 type Status = {
   signedIn: boolean;
@@ -52,7 +54,15 @@ const VARIANTS = {
     tagline: "כותבים מה רוצים, והוא בונה את הפורמט הכי חזק שיש",
     emptyTitle: "מה בונים היום?",
     emptySub: "האדריכל שואל רק מה שחשוב, ומחזיר פורמט מלא להדבקה ב־Cursor, Claude Code, Gemini או כלי הווידאו שלכם.",
-    thinking: "האדריכל חושב…",
+    thinking: "האדריכל חושב",
+    stages: [
+      "קורא את הבקשה",
+      "מזהה מה באמת צריך לבנות",
+      "בוחר את מבנה הפורמט",
+      "מנסח חוקים ושלבים",
+      "כותב את הפורמט המלא",
+      "מלטש לפני שליחה",
+    ],
     placeholder: "תארו מה אתם רוצים לבנות…",
     footnote: "האדריכל יכול לטעות, כדאי לעבור על הפורמט",
     loginNext: "/forge",
@@ -65,7 +75,15 @@ const VARIANTS = {
     tagline: "רעיון במשפט אחד, וסקיל מקצועי ל-Claude Code ול-Cursor",
     emptyTitle: "איזה סקיל בונים?",
     emptySub: "כותבים מה רוצים לבנות. בונה הסקילים שואל רק מה שחשוב, ומחזיר סקיל מלא עם פרומפט פתיחה, מוכן ל-Claude Code או ל-Cursor.",
-    thinking: "בונה הסקילים עובד…",
+    thinking: "בונה הסקילים חושב",
+    stages: [
+      "קורא את הרעיון",
+      "מגדיר מתי הסקיל נדלק",
+      "בונה את שלבי העבודה",
+      "כותב חוקים ובדיקות",
+      "מכין פרומפט פתיחה",
+      "מלטש לפני שליחה",
+    ],
     placeholder: "למשל: משחק מכוניות למובייל, אתר למספרה יוקרתית, סרטון השקה למוצר…",
     footnote: "סקיל טוב נבדק לפני שבונים איתו. אפשר לבקש שינויים בכל שלב",
     loginNext: "/skills",
@@ -230,6 +248,7 @@ export function ForgeAssistant({
   const [error, setError] = useState<{ code: string; message: string } | null>(null);
   const [wizard, setWizard] = useState(false);
   const [level, setLevel] = useState<string | null>(null);
+  const [thinkStart, setThinkStart] = useState(0);
   const abortRef = useRef<AbortController | null>(null);
   const listRef = useRef<HTMLDivElement>(null);
   const taRef = useRef<HTMLTextAreaElement>(null);
@@ -278,8 +297,9 @@ export function ForgeAssistant({
 
   /** Saves the active conversation locally at once, then to the cloud. */
   const persist = useCallback(
-    (id: string, msgs: Msg[]) => {
-      if (!msgs.length) return;
+    (id: string, all: Msg[]) => {
+      if (!all.length) return;
+      const msgs: Msg[] = all.map(({ role, text }) => ({ role, text }));
       const now = new Date().toISOString();
       const existing = cacheRef.current.convs.find((c) => c.id === id);
       const conv: LocalConv = {
@@ -473,6 +493,8 @@ export function ForgeAssistant({
       activeRef.current = id;
       setActiveId(id);
     }
+    const startedAt = Date.now();
+    setThinkStart(startedAt);
     setMessages([...next, { role: "model", text: "" }]);
     setInput("");
     jumpRef.current = true;
@@ -481,11 +503,19 @@ export function ForgeAssistant({
     const ctrl = new AbortController();
     abortRef.current = ctrl;
     let acc = "";
+    let answer = "";
+    let thoughts = "";
+    let thinkMs: number | undefined;
+    const reply = (): Msg => ({ role: "model", text: answer, thoughts: thoughts || undefined, thinkMs });
     try {
       const res = await authFetch(V.endpoint, {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ messages: next, projectType: projectType ?? null, tool: tool ?? null }),
+        body: JSON.stringify({
+          messages: next.map(({ role, text: t }) => ({ role, text: t })),
+          projectType: projectType ?? null,
+          tool: tool ?? null,
+        }),
         signal: ctrl.signal,
       });
       if (!res.ok || !res.body) {
@@ -503,10 +533,13 @@ export function ForgeAssistant({
         const { done, value } = await reader.read();
         if (done) break;
         acc += dec.decode(value, { stream: true });
-        const snapshot = acc;
-        if (activeRef.current === id) setMessages([...next, { role: "model", text: snapshot }]);
+        const split = splitThoughts(acc);
+        answer = split.answer;
+        thoughts = split.thoughts;
+        if (thinkMs === undefined && answer.trim()) thinkMs = Date.now() - startedAt;
+        if (activeRef.current === id) setMessages([...next, reply()]);
       }
-      if (!acc.trim()) {
+      if (!answer.trim()) {
         if (activeRef.current === id) setMessages(next);
         setError({ code: "empty", message: "לא הגיעה תשובה. נסו שוב." });
       }
@@ -515,11 +548,11 @@ export function ForgeAssistant({
       if ((e as Error)?.name !== "AbortError") {
         setError({ code: "network", message: "החיבור נקטע. אפשר ללחוץ על 'תשובה חדשה' או לכתוב 'תמשיך'." });
       }
-      if (activeRef.current === id) setMessages(acc.trim() ? [...next, { role: "model", text: acc }] : next);
+      if (activeRef.current === id) setMessages(answer.trim() ? [...next, reply()] : next);
     } finally {
       setBusy(false);
       abortRef.current = null;
-      if (acc.trim()) persist(id, [...next, { role: "model", text: acc }]);
+      if (answer.trim()) persist(id, [...next, reply()]);
     }
   }
 
@@ -720,6 +753,10 @@ export function ForgeAssistant({
                     <AssistantMessage
                       key={i}
                       thinking={V.thinking}
+                      stages={V.stages}
+                      startedAt={thinkStart}
+                      thoughts={m.thoughts}
+                      thinkMs={m.thinkMs}
                       text={m.text}
                       streaming={busy && i === lastModel}
                       interactive={!busy && i === lastModel}
@@ -1092,9 +1129,134 @@ function UserMessage({ text, editing, canEdit, onEdit }: { text: string; editing
   );
 }
 
+/** Latest "**Heading**" a thought summary opened with, used as the live step title. */
+function thoughtSteps(thoughts: string): string[] {
+  const steps: string[] = [];
+  for (const m of thoughts.matchAll(/\*\*([^*\n]{3,90})\*\*/g)) steps.push(m[1].trim());
+  return steps;
+}
+
+function useElapsed(from: number, running: boolean): number {
+  const [now, setNow] = useState(() => Date.now());
+  useEffect(() => {
+    if (!running) return;
+    const t = window.setInterval(() => setNow(Date.now()), 250);
+    return () => window.clearInterval(t);
+  }, [running]);
+  return from ? Math.max(0, now - from) : 0;
+}
+
+function seconds(ms: number): string {
+  const s = Math.max(1, Math.round(ms / 1000));
+  return s < 60 ? `${s} שניות` : `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")} דקות`;
+}
+
+/** Animated core: a rotating conic ring around a breathing spark. */
+function ThinkingOrb({ active }: { active: boolean }) {
+  return (
+    <span className="relative inline-flex size-7 shrink-0 items-center justify-center" aria-hidden>
+      <span
+        className={`absolute inset-0 rounded-full opacity-90 ${active ? "animate-[omek-orb-spin_2.4s_linear_infinite]" : ""}`}
+        style={{
+          background: "conic-gradient(from 0deg, #ff7a45, #ffb86b, #c084fc, #60a5fa, #ff7a45)",
+          WebkitMask: "radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 2px))",
+          mask: "radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 2px))",
+        }}
+      />
+      <span
+        className={`absolute inset-[5px] rounded-full bg-[radial-gradient(circle_at_35%_30%,#ffd2b0,#ff8a4c_45%,#7c3aed_100%)] ${
+          active ? "animate-[omek-orb-breathe_1.6s_ease-in-out_infinite]" : "opacity-70"
+        }`}
+      />
+      {active && <span className="absolute inset-[-6px] rounded-full bg-[#ff8a4c]/20 blur-md animate-[omek-orb-breathe_1.6s_ease-in-out_infinite]" />}
+    </span>
+  );
+}
+
+function ThinkingPanel({
+  thoughts,
+  thinkMs,
+  startedAt,
+  live,
+  label,
+  stages,
+}: {
+  thoughts?: string;
+  thinkMs?: number;
+  startedAt: number;
+  live: boolean;
+  label: string;
+  stages: readonly string[];
+}) {
+  const [open, setOpen] = useState(false);
+  const elapsed = useElapsed(startedAt, live);
+  const steps = useMemo(() => thoughtSteps(thoughts ?? ""), [thoughts]);
+  const bodyRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = bodyRef.current;
+    if (el && live) el.scrollTop = el.scrollHeight;
+  }, [thoughts, live]);
+
+  if (!live && !thoughts) return null;
+
+  const stage = stages[Math.min(stages.length - 1, Math.floor(elapsed / 4500))];
+  const title = live ? steps[steps.length - 1] ?? stage : `חשב במשך ${seconds(thinkMs ?? 0)}`;
+  const clean = (thoughts ?? "").replace(/\*\*([^*\n]+)\*\*/g, "$1").trim();
+  const showBody = live ? Boolean(clean) : open;
+
+  return (
+    <div className="max-w-full" aria-live="polite">
+      <button
+        type="button"
+        onClick={() => !live && clean && setOpen((v) => !v)}
+        className={`group/think flex max-w-full items-center gap-2.5 rounded-xl py-1 text-start ${!live && clean ? "cursor-pointer" : "cursor-default"}`}
+        aria-expanded={!live ? open : undefined}
+      >
+        <ThinkingOrb active={live} />
+        <span className="min-w-0">
+          <span
+            className={`block truncate text-[13.5px] font-medium [font-family:var(--font-heebo),sans-serif] ${
+              live
+                ? "bg-[linear-gradient(90deg,rgba(255,255,255,0.45)_0%,#fff_45%,#ffb27a_55%,rgba(255,255,255,0.45)_100%)] bg-[length:220%_100%] bg-clip-text text-transparent animate-[omek-shimmer_2.2s_linear_infinite]"
+                : "text-white/55 group-hover/think:text-white/80"
+            }`}
+            dir="auto"
+          >
+            {title}
+          </span>
+          {live && (
+            <span className="block text-[11px] tabular-nums text-white/35 [font-family:var(--font-heebo),sans-serif]">
+              {label} · {seconds(elapsed)}
+            </span>
+          )}
+        </span>
+        {!live && clean && (
+          <ChevronDown className={`size-3.5 shrink-0 text-white/40 transition ${open ? "rotate-180" : ""}`} />
+        )}
+      </button>
+      {showBody && (
+        <div
+          ref={bodyRef}
+          dir="auto"
+          className={`mt-2 overflow-y-auto whitespace-pre-wrap border-s-2 border-[#ff9a6c]/30 ps-3 text-[12.5px] leading-relaxed text-white/45 [font-family:var(--font-heebo),sans-serif] ${
+            live ? "max-h-28 [mask-image:linear-gradient(to_bottom,transparent,#000_35%)]" : "max-h-72"
+          }`}
+        >
+          {clean}
+        </div>
+      )}
+    </div>
+  );
+}
+
 function AssistantMessage({
   text,
   thinking,
+  stages,
+  startedAt,
+  thoughts,
+  thinkMs,
   streaming,
   interactive,
   isLast,
@@ -1102,6 +1264,10 @@ function AssistantMessage({
   onRegenerate,
 }: {
   thinking: string;
+  stages: readonly string[];
+  startedAt: number;
+  thoughts?: string;
+  thinkMs?: number;
   text: string;
   streaming: boolean;
   interactive: boolean;
@@ -1112,18 +1278,14 @@ function AssistantMessage({
   const segments = useMemo(() => parse(text), [text]);
   if (!text) {
     return (
-      <div className="flex items-center gap-2 py-2" aria-live="polite">
-        <span className="flex gap-1">
-          {[0, 1, 2].map((d) => (
-            <span key={d} className="size-2 animate-bounce rounded-full bg-[#ff9a6c]" style={{ animationDelay: `${d * 140}ms` }} />
-          ))}
-        </span>
-        <span className="text-[13px] text-white/45 [font-family:var(--font-heebo),sans-serif]">{thinking}</span>
+      <div className="py-1">
+        <ThinkingPanel thoughts={thoughts} startedAt={startedAt} live={streaming} label={thinking} stages={stages} />
       </div>
     );
   }
   return (
     <div className="group space-y-3">
+      {thoughts && <ThinkingPanel thoughts={thoughts} thinkMs={thinkMs} startedAt={startedAt} live={false} label={thinking} stages={stages} />}
       {segments.map((s, i) => {
         if (s.kind === "text") return <RichText key={i} text={s.text} interactive={interactive} onPick={onPick} />;
         if (s.kind === "launch") {

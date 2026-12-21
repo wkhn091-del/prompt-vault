@@ -421,6 +421,40 @@ body {
   }
 }
 
+/* Omek OS chat: thinking indicator */
+@keyframes omek-orb-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes omek-orb-breathe {
+  0%,
+  100% {
+    transform: scale(0.88);
+    opacity: 0.75;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+}
+
+@keyframes omek-shimmer {
+  from {
+    background-position: 110% 0;
+  }
+  to {
+    background-position: -110% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [class*="animate-[omek-"] {
+    animation: none !important;
+  }
+}
+
 .dashboard-orb {
   background:
     radial-gradient(circle at 15% 10%, rgba(56, 229, 255, 0.22), transparent 42%),
