@@ -25,6 +25,7 @@
 | קוד מפעל הסקילים | `src/lib/omek/factory/*`, `src/app/api/os/admin/skills/route.ts`, `src/components/omek/AdminFactoryPanel.tsx` |
 | סרטון → סקיל (שלב 4) | `src/lib/omek/factory/video-*.ts`, `src/app/api/os/admin/video-skill/route.ts`, `src/components/omek/VideoToSkillCard.tsx` |
 | ערכת מותג (שלב 5) | `src/lib/omek/brand/*`, `src/app/api/os/brand/*`, `src/app/brand/page.tsx`, `src/components/omek/BrandApp.tsx` |
+| Max (שלב 6) | `src/lib/omek/max/pipeline.ts`, `src/app/api/os/max/route.ts`, `src/app/max/page.tsx`, `src/components/omek/MaxApp.tsx` |
 | סטנדרט 10 | `src/lib/omek/standard.ts`, `src/components/omek/TenMeter.tsx` |
 | שכבת האנימציה של ה-OS | `src/components/omek/OsMotion.tsx`, סוף `src/app/globals.css` |
 | אתר → סקיל (שלב 3) | `src/lib/omek/factory/site-*.ts`, `src/app/api/os/admin/site-skill/route.ts`, `src/components/omek/SiteToSkillCard.tsx` |
@@ -151,6 +152,15 @@ Supabase → Authentication → URL Configuration → Redirect URLs: להוסי�
 4. "שמירת הערכה": הראשונה הופכת לפעילה. מגבלות: חינם 1, קורס 3, פרו 20.
 5. ב-`/forge` וב-`/skills` מופיעה בחירת מותג ליד מפתח ה-Gemini. פורמט חדש אמור לכלול את קודי הצבע והגופנים של הערכה.
 6. הורדות: BRAND.md, brand.css (משתנים ו-@theme של Tailwind v4), JSON.
+
+## שלב 5ד: בדיקת Max (פרו בלבד)
+
+1. `/max` עם משתמש פרו (או אדמין). משתמש בלי פרו רואה מסך נעול עם קישור למסלולים.
+2. לכתוב תיאור של עסק, לבחור מה בונים, ולהקיש "להריץ את Max". ארבעה שלבים רצים ברצף, כל אחד בבקשה נפרדת (עד 5 דקות לשלב): ערכת מותג, סקיל לבנייה, סקיל לסרטון השקה, תוכנית השקה.
+3. אם יש ערכת מותג פעילה, Max משתמש בה. אחרת הוא יוצר אחת (היא לא נשמרת לבד).
+4. כל סקיל עובר את סטנדרט 10, ואם חסר משהו Max משלים פעם אחת לבד. זה מכפיל את הקריאות ל-Gemini.
+5. "הורדת החבילה (ZIP)": BRAND.md, brand.css, שני סקילים ב-.claude/skills, LAUNCH-PLAN.md ו-START.md.
+6. "שמירה ל«הסקילים שלי»" משתמשת במכסת השמירות החודשית הרגילה.
 
 ## שלב 6: רשימת בדיקות לפני שרוזן מאשר
 - כל הנתיבים מחזירים 200: `/`, `/tools`, `/websites`, `/animations`, `/backgrounds`, `/mcp`, `/login`, `/library`, `/forge`, `/planner`, `/skills`, `/studio`, `/upgrade`, `/admin/vault`.
