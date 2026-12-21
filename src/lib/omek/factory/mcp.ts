@@ -11,6 +11,7 @@ import {
   importSkill,
   listAdminSkills,
   listPublishedSkills,
+  listOwnedSkills,
   listUserSkillSlugs,
   loadSkillForDelivery,
   logSkillEvent,
@@ -99,10 +100,11 @@ export function registerFactoryTools(server: McpServer, resolveCaller: (ctx: unk
       if (!factoryReady()) return json(NOT_READY, true);
       const { tier, userId } = await resolveCaller(ctx);
       const db = createServiceClient();
-      const found = await loadSkillForDelivery(db, args.slug.toLowerCase(), { allowUnpublished: tier === "admin" });
+      const found = await loadSkillForDelivery(db, args.slug.toLowerCase(), { allowUnpublished: tier === "admin", userId });
       if (!found) return json({ error: `No published skill named "${args.slug}". Use search_skills first.` }, true);
-      const open = tierAllows(tier, found.skill.access);
-      if (open && userId && tier !== "admin") {
+      const own = Boolean(found.skill.owner_id);
+      const open = own || tierAllows(tier, found.skill.access);
+      if (open && !own && userId && tier !== "admin") {
         const used = await deliveredToday(userId);
         if (used >= DAILY_GET_LIMIT[tier]) {
           return json({ error: "Daily skill limit reached for your plan. It resets within 24 hours.", tier, limit: DAILY_GET_LIMIT[tier] }, true);
@@ -147,14 +149,19 @@ export function registerFactoryTools(server: McpServer, resolveCaller: (ctx: unk
     "list_my_skills",
     {
       title: "My Omek OS skills",
-      description: "Skills you have pulled before, newest first, so you can pull the latest version again.",
+      description: "Skills you built with the Omek OS skill builder, and library skills you pulled before. Pull any of them again with get_skill.",
       inputSchema: z.object({}),
     },
     async (_args, ctx) => {
       if (!factoryReady()) return json(NOT_READY, true);
       const { userId } = await resolveCaller(ctx);
       if (!userId) return json({ error: "Connect your Omek OS account to see your skills." }, true);
-      return json({ skills: await listUserSkillSlugs(createServiceClient(), userId) });
+      const db = createServiceClient();
+      const [built, pulled] = await Promise.all([listOwnedSkills(db, userId), listUserSkillSlugs(db, userId)]);
+      return json({
+        built: built.map((s) => ({ slug: s.slug, title: s.title, kind: s.kind, createdAt: s.created_at })),
+        pulled,
+      });
     },
   );
 

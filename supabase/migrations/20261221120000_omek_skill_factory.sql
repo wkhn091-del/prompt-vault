@@ -1,4 +1,5 @@
--- Omek OS — skill factory (phase 1): skills, versions, building blocks and an audit log.
+-- Omek OS — skill factory: library skills, private skills from the skill builder,
+-- versions, building blocks and an audit log.
 -- Run once in the Supabase SQL Editor, after 20261220120000_omek_os.sql.
 -- Safe to re-run: every statement is idempotent. Touches no existing table.
 -- All tables are server-only: RLS is on with no policies, so only the service role reads or writes.
@@ -18,7 +19,9 @@ create table if not exists public.omek_skills (
   tags text[] not null default '{}',
   access text not null default 'pro' check (access in ('free', 'course', 'pro')),
   status text not null default 'review' check (status in ('draft', 'review', 'published', 'archived')),
-  source_kind text not null default 'upload' check (source_kind in ('drive', 'upload', 'ai', 'factory')),
+  source_kind text not null default 'upload' check (source_kind in ('drive', 'upload', 'ai', 'factory', 'user')),
+  -- null = a library skill (admin-reviewed). A user id = a private skill that user built with the skill builder.
+  owner_id uuid references auth.users (id) on delete cascade,
   source_ref text,
   current_version integer not null default 1 check (current_version > 0),
   quality_score integer not null default 0 check (quality_score between 0 and 100),
@@ -30,6 +33,7 @@ create table if not exists public.omek_skills (
 );
 create index if not exists omek_skills_status_idx on public.omek_skills (status);
 create index if not exists omek_skills_kind_idx on public.omek_skills (kind);
+create index if not exists omek_skills_owner_idx on public.omek_skills (owner_id) where owner_id is not null;
 alter table public.omek_skills enable row level security;
 
 -- ─── Versions (full text; never overwritten, a change adds a version) ────
@@ -70,7 +74,7 @@ create table if not exists public.omek_skill_events (
   skill_id uuid references public.omek_skills (id) on delete set null,
   user_id uuid references auth.users (id) on delete set null,
   action text not null
-    check (action in ('import', 'new_version', 'submit', 'status', 'edit', 'get_skill', 'download', 'blocked')),
+    check (action in ('import', 'new_version', 'submit', 'status', 'edit', 'get_skill', 'download', 'blocked', 'save')),
   meta jsonb not null default '{}'::jsonb,
   created_at timestamptz not null default now()
 );

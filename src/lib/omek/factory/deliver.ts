@@ -50,8 +50,12 @@ export function buildSkillPackage(input: {
   preview: boolean;
 }): SkillPackage {
   const mark = licenseeMark(input.userId);
+  // A launch prompt saved with the skill (builder skills) wins over the generic one.
+  const launchFile = input.files.find((f) => f.path === "LAUNCH.md");
+  const files = input.files.filter((f) => f.path !== "LAUNCH.md");
+  const launch = (tool: SkillTool) => launchFile?.content.trim() || launchPrompt(input.title, input.slug, tool);
   const md = input.preview ? previewOf(input.skillMd) : watermark(input.skillMd, input.slug, input.version, mark);
-  const extras = input.preview ? [] : input.files;
+  const extras = input.preview ? [] : files;
   const desc = (input.summary || input.title).replace(/\s+/g, " ").slice(0, 300);
 
   if (input.tool === "cursor") {
@@ -65,7 +69,7 @@ export function buildSkillPackage(input: {
       version: input.version,
       preview: input.preview,
       files: [{ path: `.cursor/rules/${input.slug}.mdc`, content: mdc }, ...extras.map((f) => ({ path: `${refDir}/${f.path}`, content: f.content }))],
-      launchPrompt: launchPrompt(input.title, input.slug, "cursor"),
+      launchPrompt: launch("cursor"),
       install: [
         "שומרים את הקבצים בתיקיית הפרויקט בדיוק בנתיבים שמופיעים כאן.",
         `ב-Cursor פותחים צ'אט חדש במצב Agent, ומצרפים את הכלל ‎@${input.slug}.`,
@@ -81,7 +85,7 @@ export function buildSkillPackage(input: {
     version: input.version,
     preview: input.preview,
     files: [{ path: `${dir}/SKILL.md`, content: md }, ...extras.map((f) => ({ path: `${dir}/${f.path}`, content: f.content }))],
-    launchPrompt: launchPrompt(input.title, input.slug, "claude_code"),
+    launchPrompt: launch("claude_code"),
     install: [
       "שומרים את התיקייה בתוך הפרויקט, בנתיב שמופיע כאן (או ב-~/.claude/skills לכל הפרויקטים).",
       "פותחים Claude Code בתיקיית הפרויקט. הסקיל נטען לבד כשהבקשה מתאימה לו.",

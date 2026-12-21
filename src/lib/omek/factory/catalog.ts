@@ -76,6 +76,7 @@ export type AdminSkillRow = {
   status: SkillStatus;
   source_kind: string;
   source_ref: string | null;
+  owner_id: string | null;
   current_version: number;
   quality_score: number;
   quality_report: QualityReport | Record<string, never>;
@@ -97,3 +98,27 @@ export type ImportResult = {
   issues?: QualityIssue[];
   error?: string;
 };
+
+/** Skills a user may save from the builder per calendar month. Max joins later. */
+export const BUILDER_MONTHLY: Record<"free" | "course" | "pro" | "admin", number> = {
+  free: 1,
+  course: 10,
+  pro: 40,
+  admin: 10_000,
+};
+
+/** What the customer screens get for a library skill (never the text). */
+export type LibrarySkill = {
+  slug: string;
+  title: string;
+  summary: string | null;
+  kind: SkillKind;
+  domain: string | null;
+  styles: string[];
+  version: number;
+  quality: number;
+  plan: SkillAccess;
+  locked: boolean;
+};
+
+export type OwnedSkill = { slug: string; title: string; summary: string | null; kind: SkillKind; version: number; quality: number; createdAt: string };

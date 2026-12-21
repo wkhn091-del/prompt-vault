@@ -1,5 +1,5 @@
 import "server-only";
-import { createHash } from "crypto";
+import { createHash, randomBytes } from "crypto";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { createServiceClient, hasSupabaseEnv } from "@/lib/supabase";
 import type { AdminSkillRow, ImportResult, QualityIssue, SkillAccess, SkillKind, SkillStatus } from "./catalog";
@@ -13,7 +13,7 @@ export function factoryReady(): boolean {
 }
 
 export const SKILL_COLUMNS =
-  "id, slug, title, summary, kind, domain, styles, tags, access, status, source_kind, source_ref, current_version, quality_score, quality_report, created_at, updated_at, published_at";
+  "id, slug, title, summary, kind, domain, styles, tags, access, status, source_kind, source_ref, owner_id, current_version, quality_score, quality_report, created_at, updated_at, published_at";
 
 export async function logSkillEvent(
   db: SupabaseClient,
@@ -35,7 +35,9 @@ function hashOf(md: string, files: SkillFile[]): string {
 
 type ImportOpts = {
   userId: string | null;
-  sourceKind: "drive" | "upload" | "ai" | "factory";
+  sourceKind: "drive" | "upload" | "ai" | "factory" | "user";
+  /** Set for a private skill a user saved from the skill builder. */
+  ownerId?: string | null;
   sourceRef?: string | null;
   stripContacts: boolean;
   autoPublish: boolean;
@@ -78,11 +80,15 @@ export async function importSkill(db: SupabaseClient, input: SkillInput, opts: I
 
   const parsed = parseSkill({ fileName: file, main, extras });
   const contentHash = hashOf(parsed.skillMd, parsed.files);
-  const slug = parsed.slug || `skill-${contentHash.slice(0, 8)}`;
+  const owner = opts.ownerId ?? null;
+  const base = (parsed.slug || `skill-${contentHash.slice(0, 8)}`).slice(0, owner ? 62 : 80);
+  // Private skills never merge with someone else's: each save gets its own slug.
+  const slug = owner ? `${base}-${randomBytes(3).toString("hex")}` : base;
   parsed.slug = slug;
+  if (owner) parsed.skillMd = parsed.skillMd.replace(/^(---\s*\nname:\s*).*$/m, `$1${slug}`);
   const quality = scoreSkill(parsed, issues);
 
-  const dup = await db
+  const dup = owner ? { data: null, error: null } : await db
     .from("omek_skill_versions")
     .select("skill_id, version, omek_skills!inner(slug, title, status)")
     .eq("content_hash", contentHash)
@@ -94,9 +100,9 @@ export async function importSkill(db: SupabaseClient, input: SkillInput, opts: I
   }
   if (dup.error) throw new Error(dup.error.message);
 
-  const status: SkillStatus = opts.autoPublish && quality.score >= 50 ? "published" : "review";
+  const status: SkillStatus = owner || (opts.autoPublish && quality.score >= 50) ? "published" : "review";
   const now = new Date().toISOString();
-  const existing = await db.from("omek_skills").select("id, current_version, status").eq("slug", slug).maybeSingle();
+  const existing = owner ? { data: null, error: null } : await db.from("omek_skills").select("id, current_version, status").eq("slug", slug).is("owner_id", null).maybeSingle();
   if (existing.error) throw new Error(existing.error.message);
 
   let skillId: string;
@@ -131,8 +137,9 @@ export async function importSkill(db: SupabaseClient, input: SkillInput, opts: I
         domain: parsed.domain,
         styles: parsed.styles,
         tags: parsed.tags,
-        access: opts.access ?? "pro",
+        access: owner ? "free" : (opts.access ?? "pro"),
         status,
+        owner_id: owner,
         source_kind: opts.sourceKind,
         source_ref: opts.sourceRef ?? file,
         current_version: 1,
@@ -167,7 +174,7 @@ export async function importSkill(db: SupabaseClient, input: SkillInput, opts: I
   await logSkillEvent(db, {
     skillId,
     userId: opts.userId,
-    action: version === 1 ? (opts.sourceKind === "ai" ? "submit" : "import") : "new_version",
+    action: owner ? "save" : version === 1 ? (opts.sourceKind === "ai" ? "submit" : "import") : "new_version",
     meta: { file, version, score: quality.score, source: opts.sourceKind },
   });
   publishedCache = null;
@@ -178,7 +185,12 @@ export async function listAdminSkills(
   db: SupabaseClient,
   f: { status?: SkillStatus | "all"; kind?: SkillKind; q?: string; limit?: number },
 ): Promise<AdminSkillRow[]> {
-  let q = db.from("omek_skills").select(SKILL_COLUMNS).order("updated_at", { ascending: false }).limit(Math.min(f.limit ?? 200, 500));
+  let q = db
+    .from("omek_skills")
+    .select(SKILL_COLUMNS)
+    .is("owner_id", null)
+    .order("updated_at", { ascending: false })
+    .limit(Math.min(f.limit ?? 200, 500));
   if (f.status && f.status !== "all") q = q.eq("status", f.status);
   if (f.kind) q = q.eq("kind", f.kind);
   if (f.q) {
@@ -243,6 +255,7 @@ export async function listPublishedSkills(): Promise<PublishedSkill[]> {
       .from("omek_skills")
       .select("id, slug, title, summary, kind, domain, styles, tags, access, current_version, quality_score, updated_at")
       .eq("status", "published")
+      .is("owner_id", null)
       .order("quality_score", { ascending: false })
       .limit(2000);
     if (error || !data) return [];
@@ -267,12 +280,19 @@ export function searchSkills(rows: PublishedSkill[], f: { q?: string; kind?: Ski
     .map((x) => x.r);
 }
 
-export async function loadSkillForDelivery(db: SupabaseClient, slug: string, opts: { allowUnpublished: boolean }) {
-  let q = db.from("omek_skills").select(SKILL_COLUMNS).eq("slug", slug);
-  if (!opts.allowUnpublished) q = q.eq("status", "published");
-  const s = await q.maybeSingle();
+/**
+ * A skill ready to hand out: library skills once published (admin sees all),
+ * private skills only to their owner.
+ */
+export async function loadSkillForDelivery(db: SupabaseClient, slug: string, opts: { allowUnpublished: boolean; userId: string | null }) {
+  const s = await db.from("omek_skills").select(SKILL_COLUMNS).eq("slug", slug).maybeSingle();
   if (s.error || !s.data) return null;
   const skill = s.data as AdminSkillRow;
+  if (skill.owner_id) {
+    if (skill.owner_id !== opts.userId) return null;
+  } else if (skill.status !== "published" && !opts.allowUnpublished) {
+    return null;
+  }
   const v = await db
     .from("omek_skill_versions")
     .select("version, skill_md, files")
@@ -296,4 +316,31 @@ export async function listUserSkillSlugs(db: SupabaseClient, userId: string): Pr
     if (!seen.has(row.omek_skills.slug)) seen.set(row.omek_skills.slug, { ...row.omek_skills, at: row.created_at });
   }
   return Array.from(seen.values());
+}
+
+/** Skills a user built and saved with the skill builder, newest first. */
+export async function listOwnedSkills(db: SupabaseClient, userId: string) {
+  const { data, error } = await db
+    .from("omek_skills")
+    .select("id, slug, title, summary, kind, domain, current_version, quality_score, created_at")
+    .eq("owner_id", userId)
+    .neq("status", "archived")
+    .order("created_at", { ascending: false })
+    .limit(200);
+  if (error) throw new Error(error.message);
+  return (data || []) as Pick<AdminSkillRow, "id" | "slug" | "title" | "summary" | "kind" | "domain" | "current_version" | "quality_score" | "created_at">[];
+}
+
+/** Skills saved from the builder since the start of this calendar month (UTC). */
+export async function countMonthlySaves(db: SupabaseClient, userId: string): Promise<number> {
+  const now = new Date();
+  const since = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1)).toISOString();
+  const { count, error } = await db
+    .from("omek_skill_events")
+    .select("id", { count: "exact", head: true })
+    .eq("user_id", userId)
+    .eq("action", "save")
+    .gte("created_at", since);
+  if (error) throw new Error(error.message);
+  return count ?? 0;
 }

@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { authFetch } from "@/lib/auth-fetch";
 import { KeyWizard } from "./KeyWizard";
+import { SkillDraftCard } from "./SkillDraftCard";
 import { copyPlainText } from "./protected-copy";
 
 type Msg = { role: "user" | "model"; text: string };
@@ -29,7 +30,39 @@ type Status = {
   level?: string;
 };
 
-const STORE = "omek-architect-v1";
+const VARIANTS = {
+  architect: {
+    endpoint: "/api/os/assistant",
+    store: "omek-architect-v1",
+    name: "האדריכל",
+    tagline: "כותבים מה רוצים, והוא בונה את הפורמט הכי חזק שיש",
+    emptyTitle: "מה בונים היום?",
+    emptySub: "האדריכל שואל רק מה שחשוב, ומחזיר פורמט מלא להדבקה ב־Cursor, Claude Code, Gemini או כלי הווידאו שלכם.",
+    thinking: "האדריכל חושב…",
+    placeholder: "תארו מה אתם רוצים לבנות…",
+    footnote: "האדריכל יכול לטעות, כדאי לעבור על הפורמט",
+  },
+  skills: {
+    endpoint: "/api/os/skills/build",
+    store: "omek-skill-builder-v1",
+    name: "בונה הסקילים",
+    tagline: "רעיון במשפט אחד, וסקיל מקצועי ל-Claude Code ול-Cursor",
+    emptyTitle: "איזה סקיל בונים?",
+    emptySub: "כותבים מה רוצים לבנות. בונה הסקילים שואל רק מה שחשוב, ומחזיר סקיל מלא עם פרומפט פתיחה, מוכן ל-Claude Code או ל-Cursor.",
+    thinking: "בונה הסקילים עובד…",
+    placeholder: "למשל: משחק מכוניות למובייל, אתר למספרה יוקרתית, סרטון השקה למוצר…",
+    footnote: "סקיל טוב נבדק לפני שבונים איתו. אפשר לבקש שינויים בכל שלב",
+  },
+} as const;
+
+export type AssistantVariant = keyof typeof VARIANTS;
+
+const SKILL_STARTERS = [
+  "סקיל ל-Claude Code שבונה משחק מכוניות למובייל, ריאליסטי, בשלבים קטנים",
+  "סקיל לאתר פרימיום למספרה בטבריה עם הזמנת תור בוואטסאפ",
+  "סקיל לסרטון השקה של 30 שניות למוצר, בקוד, עם כתוביות בעברית",
+  "סקיל לאפליקציית ניהול לידים לסטודיו, כהה ויוקרתית",
+];
 
 const STARTERS = [
   "פורמט לדף נחיתה פרימיום לקליניקה לאסתטיקה בטבריה, עם תור בוואטסאפ",
@@ -38,12 +71,20 @@ const STARTERS = [
   "פורמט ל־Cursor לאתר עסקי לעורך דין עם SEO מקומי מלא",
 ];
 
-/** Splits a reply into text and :::format blocks (open blocks render as "building"). */
-type Segment = { kind: "text"; text: string } | { kind: "format"; title: string; body: string; done: boolean };
+/** Splits a reply into text and :::format / :::skill / :::launch blocks (open blocks render as "building"). */
+type Segment =
+  | { kind: "text"; text: string }
+  | { kind: "format" | "skill" | "launch"; title: string; name: string; body: string; done: boolean };
+
+function attrs(raw: string): Record<string, string> {
+  const out: Record<string, string> = {};
+  for (const m of raw.matchAll(/(\w+)="([^"\n]*)"/g)) out[m[1]] = m[2];
+  return out;
+}
 
 function parse(text: string): Segment[] {
   const out: Segment[] = [];
-  const re = /^:::format(?:\s+title="([^"\n]*)")?\s*$/m;
+  const re = /^:::(format|skill|launch)((?:\s+\w+="[^"\n]*")*)\s*$/m;
   let rest = text;
   for (;;) {
     const m = re.exec(rest);
@@ -53,13 +94,16 @@ function parse(text: string): Segment[] {
     }
     const before = rest.slice(0, m.index);
     if (before.trim()) out.push({ kind: "text", text: before });
+    const kind = m[1] as "format" | "skill" | "launch";
+    const a = attrs(m[2] || "");
+    const title = a.title || (kind === "skill" ? "הסקיל" : kind === "launch" ? "פרומפט פתיחה" : "הפורמט");
     const after = rest.slice(m.index + m[0].length);
     const end = /^:::\s*$/m.exec(after);
     if (!end) {
-      out.push({ kind: "format", title: m[1] || "הפורמט", body: after.replace(/^\n/, ""), done: false });
+      out.push({ kind, title, name: a.name || "", body: after.replace(/^\n/, ""), done: false });
       break;
     }
-    out.push({ kind: "format", title: m[1] || "הפורמט", body: after.slice(0, end.index).replace(/^\n/, "").trimEnd(), done: true });
+    out.push({ kind, title, name: a.name || "", body: after.slice(0, end.index).replace(/^\n/, "").trimEnd(), done: true });
     rest = after.slice(end.index + end[0].length);
   }
   return out;
@@ -79,7 +123,18 @@ function inline(line: string): React.ReactNode[] {
 }
 
 /** The AI architect inside /forge: converse, then get a world-class format. */
-export function ForgeAssistant({ projectType, tool }: { projectType?: string | null; tool?: string | null }) {
+export function ForgeAssistant({
+  projectType,
+  tool,
+  variant = "architect",
+}: {
+  projectType?: string | null;
+  tool?: string | null;
+  variant?: AssistantVariant;
+}) {
+  const V = VARIANTS[variant];
+  const STORE = V.store;
+  const starters = variant === "skills" ? SKILL_STARTERS : STARTERS;
   const [status, setStatus] = useState<Status | null>(null);
   const [messages, setMessages] = useState<Msg[]>([]);
   const [input, setInput] = useState("");
@@ -122,7 +177,7 @@ export function ForgeAssistant({ projectType, tool }: { projectType?: string | n
       }
     }, 0);
     return () => window.clearTimeout(id);
-  }, [loadStatus]);
+  }, [loadStatus, STORE]);
 
   useEffect(() => {
     try {
@@ -141,7 +196,7 @@ export function ForgeAssistant({ projectType, tool }: { projectType?: string | n
       const users = el.querySelectorAll<HTMLElement>("[data-msg='user']");
       (users[users.length - 1] ?? el).scrollIntoView({ behavior: "smooth", block: "start" });
     }
-  }, [messages, busy]);
+  }, [messages, busy, STORE]);
 
   useEffect(() => {
     const ta = taRef.current;
@@ -164,7 +219,7 @@ export function ForgeAssistant({ projectType, tool }: { projectType?: string | n
     const ctrl = new AbortController();
     abortRef.current = ctrl;
     try {
-      const res = await authFetch("/api/os/assistant", {
+      const res = await authFetch(V.endpoint, {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ messages: next, projectType: projectType ?? null, tool: tool ?? null }),
@@ -220,7 +275,7 @@ export function ForgeAssistant({ projectType, tool }: { projectType?: string | n
   const lastModel = messages.length && messages[messages.length - 1].role === "model" ? messages.length - 1 : -1;
 
   return (
-    <section className="os-panel relative overflow-clip rounded-[28px]" dir="rtl" aria-label="האדריכל">
+    <section className="os-panel relative overflow-clip rounded-[28px]" dir="rtl" aria-label={V.name}>
       <div className="pointer-events-none absolute -top-24 right-10 h-56 w-80 rounded-full bg-[#ff7a45]/20 blur-[90px]" aria-hidden />
       <div className="pointer-events-none absolute -bottom-24 left-0 h-48 w-72 rounded-full bg-[#ffb35c]/10 blur-[90px]" aria-hidden />
 
@@ -233,8 +288,8 @@ export function ForgeAssistant({ projectType, tool }: { projectType?: string | n
           </span>
         </span>
         <div className="min-w-0 flex-1 [font-family:var(--font-heebo),sans-serif]">
-          <h2 className="text-[18px] font-extrabold leading-tight text-white sm:text-[20px]">האדריכל</h2>
-          <p className="truncate text-[12px] text-white/45">כותבים מה רוצים, והוא בונה את הפורמט הכי חזק שיש</p>
+          <h2 className="text-[18px] font-extrabold leading-tight text-white sm:text-[20px]">{V.name}</h2>
+          <p className="truncate text-[12px] text-white/45">{V.tagline}</p>
         </div>
         <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto">
           {status?.signedIn && (
@@ -287,13 +342,13 @@ export function ForgeAssistant({ projectType, tool }: { projectType?: string | n
           <div className="os-fade flex flex-col items-center py-6 text-center sm:py-10">
             <p className="text-[12px] font-semibold text-[#ff9a6c] [font-family:var(--font-heebo),sans-serif]">מתחילים במשפט אחד</p>
             <h3 className="os-title mt-2 max-w-lg text-[26px] font-extrabold [font-family:var(--font-heebo),sans-serif] sm:text-[34px]">
-              מה בונים היום?
+              {V.emptyTitle}
             </h3>
             <p className="mt-2 max-w-md text-[14px] leading-relaxed text-white/45 [font-family:var(--font-heebo),sans-serif]">
-              האדריכל שואל רק מה שחשוב, ומחזיר פורמט מלא להדבקה ב־Cursor, Claude Code, Gemini או כלי הווידאו שלכם.
+              {V.emptySub}
             </p>
             <div className="mt-6 grid w-full max-w-2xl gap-2 sm:grid-cols-2">
-              {STARTERS.map((s) => (
+              {starters.map((s) => (
                 <button
                   key={s}
                   type="button"
@@ -318,6 +373,7 @@ export function ForgeAssistant({ projectType, tool }: { projectType?: string | n
               ) : (
                 <AssistantMessage
                   key={i}
+                  thinking={V.thinking}
                   text={m.text}
                   streaming={busy && i === lastModel}
                   interactive={!busy && i === lastModel}
@@ -355,7 +411,7 @@ export function ForgeAssistant({ projectType, tool }: { projectType?: string | n
       >
         {status && !status.signedIn ? (
           <a
-            href="/login?next=/forge"
+            href={variant === "skills" ? "/login?next=/skills" : "/login?next=/forge"}
             className="flex min-h-[52px] items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#ff7a45] to-[#ffb35c] text-[14px] font-extrabold text-[#1a0e08] [font-family:var(--font-heebo),sans-serif]"
           >
             <Lock className="size-4" /> מתחברים ומתחילים
@@ -380,7 +436,7 @@ export function ForgeAssistant({ projectType, tool }: { projectType?: string | n
               }}
               rows={1}
               maxLength={12000}
-              placeholder="תארו מה אתם רוצים לבנות…"
+              placeholder={V.placeholder}
               className="max-h-[200px] min-h-[44px] flex-1 resize-none bg-transparent px-3 py-2.5 text-[16px] leading-relaxed text-white outline-none placeholder:text-white/30 [font-family:var(--font-heebo),sans-serif] sm:text-[15px]"
             />
             {busy ? (
@@ -405,7 +461,7 @@ export function ForgeAssistant({ projectType, tool }: { projectType?: string | n
           </form>
         )}
         <p className="mt-2 text-center text-[11px] text-white/30 [font-family:var(--font-heebo),sans-serif]">
-          Enter לשליחה · Shift+Enter לשורה חדשה · האדריכל יכול לטעות, כדאי לעבור על הפורמט
+          Enter לשליחה · Shift+Enter לשורה חדשה · {V.footnote}
         </p>
       </div>
 
@@ -429,10 +485,12 @@ export function ForgeAssistant({ projectType, tool }: { projectType?: string | n
 
 function AssistantMessage({
   text,
+  thinking,
   streaming,
   interactive,
   onPick,
 }: {
+  thinking: string;
   text: string;
   streaming: boolean;
   interactive: boolean;
@@ -447,19 +505,34 @@ function AssistantMessage({
             <span key={d} className="size-2 animate-bounce rounded-full bg-[#ff9a6c]" style={{ animationDelay: `${d * 140}ms` }} />
           ))}
         </span>
-        <span className="text-[13px] text-white/45 [font-family:var(--font-heebo),sans-serif]">האדריכל חושב…</span>
+        <span className="text-[13px] text-white/45 [font-family:var(--font-heebo),sans-serif]">{thinking}</span>
       </div>
     );
   }
   return (
     <div className="space-y-3">
-      {segments.map((s, i) =>
-        s.kind === "format" ? (
-          <FormatCard key={i} title={s.title} body={s.body} done={s.done} />
-        ) : (
-          <RichText key={i} text={s.text} interactive={interactive} onPick={onPick} />
-        ),
-      )}
+      {segments.map((s, i) => {
+        if (s.kind === "text") return <RichText key={i} text={s.text} interactive={interactive} onPick={onPick} />;
+        if (s.kind === "launch") {
+          // A launch prompt that follows a skill rides inside the skill card.
+          return segments[i - 1]?.kind === "skill" ? null : <FormatCard key={i} title={s.title} body={s.body} done={s.done} />;
+        }
+        if (s.kind === "skill") {
+          const next = segments[i + 1];
+          const launch = next && next.kind === "launch" ? next : null;
+          return (
+            <SkillDraftCard
+              key={i}
+              title={s.title}
+              name={s.name}
+              body={s.body}
+              launch={launch?.body ?? ""}
+              done={s.done && (!launch || launch.done) && !streaming}
+            />
+          );
+        }
+        return <FormatCard key={i} title={s.title} body={s.body} done={s.done} />;
+      })}
       {streaming && <span className="inline-block h-4 w-1.5 animate-pulse rounded-sm bg-[#ff9a6c]" aria-hidden />}
     </div>
   );
