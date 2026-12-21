@@ -12,6 +12,7 @@ import {
   Upload,
   Users,
   Video,
+  Lock,
 } from "lucide-react";
 import { authFetch } from "@/lib/auth-fetch";
 import { createBrowserClient } from "@/lib/supabase";
@@ -87,9 +88,24 @@ export function AdminVaultApp() {
         {!viewer.ready ? (
           <div className="h-48 animate-pulse rounded-[24px] border border-white/[0.06] bg-gradient-to-b from-[#16120f] to-[#0c0a09]" />
         ) : !viewer.features.admin ? (
-          <p className="os-panel rounded-[24px] p-6 text-[15px] text-white/60 [font-family:var(--font-heebo),sans-serif]">
-            המסך הזה פתוח רק לאדמין.
-          </p>
+          <div className="os-panel relative overflow-hidden rounded-[28px] px-6 py-14 text-center sm:py-20">
+            <div className="pointer-events-none absolute -top-20 left-1/2 h-48 w-96 -translate-x-1/2 rounded-full bg-[#ff7a45]/15 blur-[80px]" aria-hidden />
+            <span className="relative mx-auto flex size-14 items-center justify-center rounded-2xl border border-[#d4af7a]/30 bg-[#d4af7a]/[0.08] text-[#f0d9a8]">
+              <Lock className="size-6" />
+            </span>
+            <h2 className="os-title relative mt-5 text-[26px] font-extrabold [font-family:var(--font-heebo),sans-serif] sm:text-[32px]">
+              המסך הזה פתוח לאדמין בלבד
+            </h2>
+            <p className="relative mx-auto mt-2 max-w-md text-[14px] leading-relaxed text-white/50 [font-family:var(--font-heebo),sans-serif]">
+              כאן מנהלים את התכנים, קודי הגישה ומסלולי התלמידים. אם זה החשבון שלך, ודאו שהמייל שלך מוגדר כאדמין.
+            </p>
+            <a
+              href="/library"
+              className="relative mt-6 inline-flex min-h-[46px] items-center gap-2 rounded-xl bg-gradient-to-r from-[#ff7a45] to-[#ffb35c] px-6 text-[14px] font-extrabold text-[#1a0e08] shadow-[0_12px_30px_-14px_rgba(255,122,69,0.95)] transition hover:brightness-110 [font-family:var(--font-heebo),sans-serif]"
+            >
+              חזרה לספרייה
+            </a>
+          </div>
         ) : (
           <>
             <div className="-mx-1 mb-8 flex gap-2 overflow-x-auto px-1 pb-1 scrollbar-none" role="tablist">

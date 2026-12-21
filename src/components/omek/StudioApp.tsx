@@ -22,11 +22,12 @@ import { PROJECT_TYPES, type ProjectType } from "@/lib/omek/types";
 import type { ClientAsset } from "./AssetCard";
 import { AssetDrawer } from "./AssetDrawer";
 import { BlueprintView, requestBlueprint, type Blueprint } from "./ForgeApp";
-import { OsHero, OsShell } from "./OsShell";
+import { HeroSteps, OsHero, OsShell } from "./OsShell";
 import { OsToast } from "./OsToast";
 import { copyPlainText } from "./protected-copy";
 import { ACCENTS } from "./theme";
 import { UpgradeCard } from "./UpgradeCard";
+import { LockedShowcase } from "./LockedShowcase";
 import { useOsViewer } from "./useOsViewer";
 
 const skin = ACCENTS.studio;
@@ -57,9 +58,20 @@ export function StudioApp() {
           eyebrow="סטודיו · מאפיון ועד סגירה"
           title="מדמו ללקוח משלם"
           sub="מאפיון קצר או מליד ב־CRM לדמו מוכן: חבילת בנייה, בדיקת מוכן למכור לפני הזום, ותסריט שיחה, כרטיסי התנגדויות ורילס לפני ואחרי."
+          side={
+            <HeroSteps
+              label="הדרך ללקוח משלם"
+              items={[
+                { title: "אפיון", hint: "פרטי העסק או ליד מה־CRM" },
+                { title: "דמו", hint: "חבילת בנייה על העסק האמיתי" },
+                { title: "בדיקה", hint: "שער מוכן למכור לפני הזום" },
+                { title: "סגירה", hint: "תסריט, התנגדויות ורילס" },
+              ]}
+            />
+          }
         />
 
-        <div className="-mx-1 mb-8 flex gap-2 overflow-x-auto px-1 pb-1 scrollbar-none" dir="rtl" role="tablist">
+        <div className="-mx-1 mb-8 flex gap-2 overflow-x-auto px-1 pb-2 pt-1 scrollbar-none" dir="rtl" role="tablist">
           {([
             ["demo", "דמו ללקוח", Wand2],
             ["gate", "שער מוכן למכור", ClipboardCheck],
@@ -81,11 +93,11 @@ export function StudioApp() {
         </div>
 
         {tab === "gate" ? (
-          course || !viewer.ready ? <GatePanel onToast={showToast} /> : <UpgradeCard required="course" />
+          course || !viewer.ready ? <GatePanel onToast={showToast} /> : <LockedShowcase required="course" title="שער מוכן למכור נפתח במסלול קורס" preview="gate" />
         ) : !viewer.ready ? (
           <div className="h-64 animate-pulse rounded-[24px] border border-white/[0.06] bg-gradient-to-b from-[#16120f] to-[#0c0a09]" />
         ) : !pro ? (
-          <div className="max-w-xl"><UpgradeCard required="pro" title="הסטודיו נפתח במסלול Pro" /></div>
+          <LockedShowcase required="pro" title="הסטודיו נפתח במסלול Pro" preview={tab === "kit" ? "kit" : "demo"} />
         ) : tab === "demo" ? (
           <DemoPanel biz={biz} setBiz={setBiz} isAdmin={viewer.features.admin} onToast={showToast} />
         ) : (

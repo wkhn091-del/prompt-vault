@@ -27,7 +27,7 @@ import { PROJECT_TYPE_LABELS } from "@/lib/omek/taxonomy";
 import { PROJECT_TYPES, type ProjectType } from "@/lib/omek/types";
 import { AssetCard, type ClientAsset } from "./AssetCard";
 import { AssetDrawer } from "./AssetDrawer";
-import { OsHero, OsShell } from "./OsShell";
+import { HeroSteps, OsHero, OsShell } from "./OsShell";
 import { OsToast } from "./OsToast";
 import { copyPlainText } from "./protected-copy";
 import { ACCENTS } from "./theme";
@@ -183,6 +183,18 @@ export function ForgeApp() {
           eyebrow="המפעל · ארכיטקט פרומפטים"
           title="מרעיון לחבילת בנייה"
           sub="מספרים לאדריכל מה רוצים לבנות והוא בונה איתכם את הפורמט הכי חזק שיש, או מרכיבים בלחיצה חבילה מלאה מהכספת: פרומפט־על, קובץ חוקים, סקיל, מפת שלבים ושער מוכן למכור."
+          side={
+            <HeroSteps
+              label="בכל חבילה"
+              items={[
+                { title: "פרומפט־על", hint: "עם כיוון עיצובי והגדרת סיום" },
+                { title: "קובץ חוקים", hint: "CLAUDE.md, ‎.cursorrules או AGENTS.md" },
+                { title: "סקיל לפרויקט", hint: "SKILL.md או חוק Cursor" },
+                { title: "מפת שלבים", hint: "מאפיון ועד בדיקה" },
+                { title: "שער מוכן למכור", hint: "הסעיפים הקריטיים לפני מסירה" },
+              ]}
+            />
+          }
         >
           <p className="mt-6 text-[11px] font-semibold text-[#ff9a6c]/90 [font-family:var(--font-heebo),sans-serif]">התחלה מהירה</p>
           <div className="mt-2 -mx-1 flex flex-nowrap gap-2 overflow-x-auto px-1 pb-1 scrollbar-none sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
@@ -201,9 +213,9 @@ export function ForgeApp() {
 
         <div className="mb-7 inline-flex w-full rounded-2xl border border-white/[0.08] bg-black/40 p-1 sm:w-auto" role="tablist" dir="rtl">
           {([
-            ["ai", "האדריכל: שיחה עם AI", Sparkles],
-            ["quick", "בנייה מהירה מהכספת", Hammer],
-          ] as const).map(([id, label, Icon]) => (
+            ["ai", "האדריכל: שיחה עם AI", "האדריכל AI", Sparkles],
+            ["quick", "בנייה מהירה מהכספת", "בנייה מהירה", Hammer],
+          ] as const).map(([id, label, short, Icon]) => (
             <button
               key={id}
               type="button"
@@ -216,7 +228,9 @@ export function ForgeApp() {
                   : "text-white/55 hover:text-white"
               }`}
             >
-              <Icon className="size-4" /> {label}
+              <Icon className="size-4 shrink-0" />
+              <span className="sm:hidden">{short}</span>
+              <span className="hidden sm:inline">{label}</span>
             </button>
           ))}
         </div>

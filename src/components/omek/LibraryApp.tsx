@@ -18,7 +18,7 @@ import {
 } from "@/lib/omek/types";
 import { AssetCard, type ClientAsset } from "./AssetCard";
 import { AssetDrawer } from "./AssetDrawer";
-import { OsHero, OsShell } from "./OsShell";
+import { HeroStats, OsHero, OsShell } from "./OsShell";
 import { OsToast } from "./OsToast";
 import { ACCENTS } from "./theme";
 import { UpgradeCard } from "./UpgradeCard";
@@ -36,6 +36,7 @@ type LibraryResponse = {
     kinds: Record<AssetKind, number>;
   };
   catalogSize: number;
+  catalogKinds?: Record<AssetKind, number>;
 };
 
 const PAGE = 36;
@@ -139,6 +140,17 @@ export function LibraryApp() {
           eyebrow={`ספרייה · ${data?.catalogSize ?? "…"} חומרים`}
           title="כל השיטה במקום אחד"
           sub="פורמטים, סקריפטי השיטה, סקילים, שיעורים ותבניות עסקיות. בוחרים סוג פרויקט ושלב, צופים בשיעור, ומעתיקים את מה שצריך."
+          side={
+            <HeroStats
+              label="בכספת עכשיו"
+              stats={[
+                { n: data?.catalogKinds?.format ?? "…", label: "פורמטים" },
+                { n: data?.catalogKinds?.skill ?? "…", label: "סקילים" },
+                { n: data?.catalogKinds?.video ?? "…", label: "שיעורים" },
+                { n: data?.catalogKinds?.template ?? "…", label: "תבניות עסקיות" },
+              ]}
+            />
+          }
         />
 
         <div className="relative mb-6 min-w-0">

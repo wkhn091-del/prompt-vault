@@ -107,7 +107,7 @@ export function OsShell({ active, children }: OsShellProps) {
           </div>
         </aside>
 
-        <main className="relative mobile-dock-clear mobile-pad-x w-full min-w-0 max-w-full overflow-x-clip pb-24 pt-5 sm:px-6 sm:pt-8 lg:px-10 lg:pt-10">
+        <main className="relative mobile-dock-clear w-full min-w-0 max-w-full overflow-x-clip px-4 pb-24 pt-5 sm:px-6 sm:pt-8 lg:px-10 lg:pt-10">
           <div
             className="pointer-events-none absolute inset-x-3 top-2 bottom-4 -z-10 academy-stage sm:inset-x-4 lg:inset-x-6"
             aria-hidden
@@ -126,27 +126,78 @@ export function OsHero({
   title,
   sub,
   children,
+  side,
 }: {
   accent?: OsAccent;
   eyebrow: string;
   title: string;
   sub: string;
   children?: React.ReactNode;
+  /** Optional panel shown beside the title on wide screens (below it on phones). */
+  side?: React.ReactNode;
 }) {
   return (
     <header className="os-fade mb-9 min-w-0 w-full" dir="rtl">
-      <p className="inline-flex items-center gap-2 text-[12px] font-semibold text-[#ff9a6c] [font-family:var(--font-heebo),sans-serif]">
-        <span className="h-px w-7 bg-gradient-to-l from-[#ff7a45] to-transparent" aria-hidden />
-        {eyebrow}
-      </p>
-      <h1 className="os-title mt-3 text-[clamp(2.2rem,4.8vw,3.6rem)] font-extrabold [font-family:var(--font-heebo),sans-serif]">
-        {title}
-      </h1>
-      <p className="mt-3 max-w-xl text-[14px] leading-relaxed text-white/50 [font-family:var(--font-heebo),sans-serif] sm:text-[15px]">
-        {sub}
-      </p>
-      {children}
+      <div className={side ? "grid items-end gap-6 xl:grid-cols-[minmax(0,1fr)_340px] xl:gap-10" : ""}>
+        <div className="min-w-0">
+          <p className="inline-flex items-center gap-2 text-[12px] font-semibold text-[#ff9a6c] [font-family:var(--font-heebo),sans-serif]">
+            <span className="h-px w-7 bg-gradient-to-l from-[#ff7a45] to-transparent" aria-hidden />
+            {eyebrow}
+          </p>
+          <h1 className="os-title mt-3 text-[clamp(2.2rem,4.8vw,3.6rem)] font-extrabold [font-family:var(--font-heebo),sans-serif]">
+            {title}
+          </h1>
+          <p className="mt-3 max-w-xl text-[14px] leading-relaxed text-white/50 [font-family:var(--font-heebo),sans-serif] sm:text-[15px]">
+            {sub}
+          </p>
+          {children}
+        </div>
+        {side && <div className="hidden min-w-0 xl:block">{side}</div>}
+      </div>
       <div className="os-hairline mt-8" aria-hidden />
     </header>
+  );
+}
+
+/** A small numbered list panel for the hero side slot. */
+export function HeroSteps({ label, items }: { label: string; items: { title: string; hint: string }[] }) {
+  return (
+    <div className="os-panel relative overflow-hidden rounded-[24px] p-4 sm:p-5">
+      <div className="pointer-events-none absolute -top-14 left-6 h-28 w-48 rounded-full bg-[#ff7a45]/15 blur-3xl" aria-hidden />
+      <p className="relative mb-3 text-[11px] font-semibold text-[#ff9a6c]/90 [font-family:var(--font-heebo),sans-serif]">{label}</p>
+      <ol className="relative space-y-2">
+        {items.map((it, i) => (
+          <li key={it.title} className="flex items-center gap-3 rounded-xl border border-white/[0.06] bg-black/25 px-3 py-2.5">
+            <span className="os-num size-7 shrink-0 rounded-full font-mono text-[11px]" dir="ltr">
+              {String(i + 1).padStart(2, "0")}
+            </span>
+            <span className="min-w-0 [font-family:var(--font-heebo),sans-serif]">
+              <span className="block truncate text-[13px] font-bold text-white">{it.title}</span>
+              <span className="block truncate text-[11px] text-white/40">{it.hint}</span>
+            </span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
+/** Big-number tiles for the hero side slot. */
+export function HeroStats({ label, stats }: { label: string; stats: { n: number | string; label: string }[] }) {
+  return (
+    <div className="os-panel relative overflow-hidden rounded-[24px] p-4 sm:p-5">
+      <div className="pointer-events-none absolute -top-14 left-6 h-28 w-48 rounded-full bg-[#ff7a45]/15 blur-3xl" aria-hidden />
+      <p className="relative mb-3 text-[11px] font-semibold text-[#ff9a6c]/90 [font-family:var(--font-heebo),sans-serif]">{label}</p>
+      <div className="relative grid grid-cols-2 gap-2">
+        {stats.map((s) => (
+          <div key={s.label} className="rounded-xl border border-white/[0.06] bg-black/25 px-3 py-3">
+            <p className="bg-gradient-to-l from-[#ff7a45] to-[#ffb35c] bg-clip-text font-mono text-[26px] font-bold leading-none text-transparent" dir="ltr">
+              {s.n}
+            </p>
+            <p className="mt-1.5 text-[12px] text-white/50 [font-family:var(--font-heebo),sans-serif]">{s.label}</p>
+          </div>
+        ))}
+      </div>
+    </div>
   );
 }

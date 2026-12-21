@@ -67,6 +67,7 @@ export async function GET(req: Request) {
       facets: { types: typeCounts, stages: stageCounts, kinds: kindCounts },
       viewer: { tier: viewer.tier, signedIn: viewer.signedIn },
       catalogSize: all.length,
+      catalogKinds: Object.fromEntries(ASSET_KINDS.map((k) => [k, all.filter((e) => e.kind === k).length])),
     },
     { headers: NO_STORE },
   );

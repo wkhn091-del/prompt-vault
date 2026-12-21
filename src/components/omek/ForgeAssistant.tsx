@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import {
   ArrowUp,
   Check,
@@ -90,6 +91,7 @@ export function ForgeAssistant({ projectType, tool }: { projectType?: string | n
   const listRef = useRef<HTMLDivElement>(null);
   const taRef = useRef<HTMLTextAreaElement>(null);
   const loadedRef = useRef(false);
+  const jumpRef = useRef(false);
 
   const loadStatus = useCallback(async () => {
     try {
@@ -122,7 +124,16 @@ export function ForgeAssistant({ projectType, tool }: { projectType?: string | n
       /* ignore */
     }
     const el = listRef.current;
-    if (el) el.scrollTo({ top: el.scrollHeight, behavior: busy ? "auto" : "smooth" });
+    if (!el) return;
+    // Wide screens: the list scrolls inside its frame. Phones: the page scrolls.
+    const inner = getComputedStyle(el).overflowY === "auto" && el.scrollHeight > el.clientHeight + 1;
+    if (inner) {
+      el.scrollTo({ top: el.scrollHeight, behavior: busy ? "auto" : "smooth" });
+    } else if (jumpRef.current) {
+      jumpRef.current = false;
+      const users = el.querySelectorAll<HTMLElement>("[data-msg='user']");
+      (users[users.length - 1] ?? el).scrollIntoView({ behavior: "smooth", block: "start" });
+    }
   }, [messages, busy]);
 
   useEffect(() => {
@@ -141,6 +152,7 @@ export function ForgeAssistant({ projectType, tool }: { projectType?: string | n
     const next: Msg[] = [...messages, { role: "user", text: clean }];
     setMessages([...next, { role: "model", text: "" }]);
     setInput("");
+    jumpRef.current = true;
     setBusy(true);
     const ctrl = new AbortController();
     abortRef.current = ctrl;
@@ -201,7 +213,7 @@ export function ForgeAssistant({ projectType, tool }: { projectType?: string | n
   const lastModel = messages.length && messages[messages.length - 1].role === "model" ? messages.length - 1 : -1;
 
   return (
-    <section className="os-panel relative overflow-hidden rounded-[28px]" dir="rtl" aria-label="האדריכל">
+    <section className="os-panel relative overflow-clip rounded-[28px]" dir="rtl" aria-label="האדריכל">
       <div className="pointer-events-none absolute -top-24 right-10 h-56 w-80 rounded-full bg-[#ff7a45]/20 blur-[90px]" aria-hidden />
       <div className="pointer-events-none absolute -bottom-24 left-0 h-48 w-72 rounded-full bg-[#ffb35c]/10 blur-[90px]" aria-hidden />
 
@@ -263,7 +275,7 @@ export function ForgeAssistant({ projectType, tool }: { projectType?: string | n
       </div>
 
       {/* Conversation */}
-      <div ref={listRef} className="relative max-h-[62svh] min-h-[300px] overflow-y-auto overscroll-contain px-4 py-5 sm:max-h-[640px] sm:px-6">
+      <div ref={listRef} className="relative min-h-[260px] px-4 py-5 sm:px-6 lg:max-h-[min(680px,calc(100svh-300px))] lg:overflow-y-auto">
         {messages.length === 0 ? (
           <div className="os-fade flex flex-col items-center py-6 text-center sm:py-10">
             <p className="text-[12px] font-semibold text-[#ff9a6c] [font-family:var(--font-heebo),sans-serif]">מתחילים במשפט אחד</p>
@@ -291,7 +303,7 @@ export function ForgeAssistant({ projectType, tool }: { projectType?: string | n
           <div className="space-y-5">
             {messages.map((m, i) =>
               m.role === "user" ? (
-                <div key={i} className="flex justify-start">
+                <div key={i} data-msg="user" className="flex scroll-mt-28 justify-start">
                   <div className="max-w-[88%] whitespace-pre-wrap break-words rounded-2xl rounded-tr-md border border-[#ff7a45]/25 bg-gradient-to-b from-[#ff7a45]/[0.14] to-[#ff7a45]/[0.06] px-4 py-2.5 text-[14px] leading-relaxed text-white [font-family:var(--font-heebo),sans-serif] sm:max-w-[75%]">
                     {m.text}
                   </div>
@@ -327,7 +339,13 @@ export function ForgeAssistant({ projectType, tool }: { projectType?: string | n
       )}
 
       {/* Composer */}
-      <div className="relative border-t border-[#ff7a45]/12 bg-black/30 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:p-4">
+      <div
+        className={`z-20 border-t border-[#ff7a45]/12 p-3 sm:p-4 lg:static lg:bg-black/30 lg:backdrop-blur-none ${
+          messages.length > 0
+            ? "sticky bottom-[calc(4.6rem+env(safe-area-inset-bottom))] bg-[#0d0a08]/95 backdrop-blur-xl lg:bottom-auto"
+            : "relative bg-black/30"
+        }`}
+      >
         {status && !status.signedIn ? (
           <a
             href="/login?next=/forge"
@@ -384,7 +402,7 @@ export function ForgeAssistant({ projectType, tool }: { projectType?: string | n
         </p>
       </div>
 
-      {status?.signedIn && (
+      {status?.signedIn && typeof document !== "undefined" && createPortal(
         <KeyWizard
           key={wizard ? "open" : "closed"}
           open={wizard}
@@ -395,7 +413,8 @@ export function ForgeAssistant({ projectType, tool }: { projectType?: string | n
             setError(null);
             void loadStatus();
           }}
-        />
+        />,
+        document.body,
       )}
     </section>
   );
