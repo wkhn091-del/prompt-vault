@@ -15,7 +15,7 @@ import { clientIp, rateLimitAsync as rateLimit } from "@/lib/rate-limit";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
-export const maxDuration = 180;
+export const maxDuration = 300;
 
 const chatSchema = z.object({
   messages: z

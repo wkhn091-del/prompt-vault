@@ -21,7 +21,7 @@ import { clientIp, rateLimitAsync as rateLimit } from "@/lib/rate-limit";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
-export const maxDuration = 120;
+export const maxDuration = 300;
 
 function serverKey(): string | null {
   const k = process.env.GEMINI_API_KEY?.trim();
