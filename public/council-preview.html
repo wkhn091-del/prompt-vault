@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>תצוגה חיה</title>
+<style>
+  html,body{margin:0;height:100%;background:#0b0908;color:#ffffffaa;font:14px/1.6 system-ui,sans-serif}
+  body{display:grid;place-items:center}
+</style>
+</head>
+<body>
+<p>טוען תצוגה…</p>
+<script>
+/* War-room live preview. Framed only by /council in a sandbox without
+   allow-same-origin; the parent sends the generated HTML once. */
+(function () {
+  var done = false;
+  window.addEventListener("message", function (e) {
+    if (done || e.source !== window.parent || !e.data || e.data.type !== "omek-preview" || typeof e.data.html !== "string") return;
+    done = true;
+    document.open();
+    document.write(e.data.html);
+    document.close();
+  });
+  window.parent.postMessage({ type: "omek-preview-ready" }, "*");
+})();
+</script>
+</body>
+</html>

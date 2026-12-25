@@ -14,7 +14,9 @@ import { getFullIndex, forViewer } from "./index";
 import type { IndexEntry } from "./static-index";
 import {
   PLANNER_TOOL_INFO,
+  briefFor,
   productById,
+  type BriefKind,
   type PlannerFile,
   type PlannerInput,
   type PlannerPackage,
@@ -43,16 +45,19 @@ function slug(input: PlannerInput, product: PlannerProduct): string {
   return latin || `omek-${product.id}`;
 }
 
+/** The brief, under the labels this project type uses (a game never gets "עיר / אזור"). */
 function bizLines(input: PlannerInput): string {
-  const b = input.business;
-  const lines = [
-    b.name && `- שם העסק: ${b.name}`,
-    b.field && `- תחום: ${b.field}`,
-    b.city && `- עיר / אזור: ${b.city}`,
-    b.audience && `- קהל יעד: ${b.audience}`,
-    b.goal && `- הפעולה האחת שהגולש צריך לעשות: ${b.goal}`,
-  ].filter(Boolean);
-  return lines.join("\n");
+  return briefFor(input.productId)
+    .fields.map((f) => {
+      const v = input.business[f.key]?.trim();
+      return v ? `- ${f.label}: ${v}` : "";
+    })
+    .filter(Boolean)
+    .join("\n");
+}
+
+function styleBlock(input: PlannerInput): string {
+  return `${designDirection(input.styles.join(", "))}${input.colors ? `\nצבעים שביקשו: ${input.colors}` : ""}${input.reference ? `\nרפרנס: ${input.reference}` : ""}`;
 }
 
 function featureSpecs(product: PlannerProduct, ids: string[]): { label: string; spec: string }[] {
@@ -72,7 +77,7 @@ function refFor(assets: IndexEntry[], stage: WorkStage, full: boolean, used: Set
 
 function context(input: PlannerInput, product: PlannerProduct): string {
   return [
-    `# הפרויקט: ${product.label}${input.business.name ? ` ל${input.business.name}` : ""}`,
+    `# הפרויקט: ${product.label}${input.business.name ? ` · ${input.business.name}` : ""}`,
     "",
     input.business.description,
     "",
@@ -95,9 +100,8 @@ function rulesContent(input: PlannerInput, product: PlannerProduct): string {
 ## סטאק
 ${STACK[type]}
 
-## כיוון עיצובי
-${designDirection(input.styles.join(", "))}
-${input.colors ? `\nצבעים שהלקוח ביקש: ${input.colors}` : ""}${input.reference ? `\nרפרנס מהלקוח: ${input.reference}` : ""}
+## ${briefFor(input.productId).style.heading}
+${styleBlock(input)}
 
 ## יכולות שהוזמנו
 ${feats.length ? feats.map((f) => `- **${f.label}:** ${f.spec}`).join("\n") : "- לפי המבנה בלבד"}
@@ -110,7 +114,7 @@ ${PRINCIPLES[type].map((p) => `- ${p}`).join("\n")}
 - אחרי כל שלב: build נקי, בדיקת TypeScript ו־lint, ובדיקה בנייד ב־375px.
 - לא מוחקים קבצים קיימים ולא משנים מבנה בלי סיבה כתובה.
 - אין מפתחות או סודות בקוד צד־לקוח. משתנים רק בקובץ סביבה שלא נכנס ל־git.
-- לא ממציאים פרטי עסק, מחירים או המלצות. משאירים [סוגריים מרובעים] למילוי.
+- לא ממציאים פרטים, מחירים, נתונים או המלצות. משאירים [סוגריים מרובעים] למילוי.
 - בסוף כל שלב: סיכום קצר של מה נבנה, מה נבדק ומה נשאר.
 
 ## הגדרת סיום
@@ -133,6 +137,92 @@ ${accept.map((a) => `- [ ] ${a}`).join("\n")}
 הרץ build, בדיקת TypeScript ו־lint ותקן הכול. הצג סיכום: מה נבנה, אילו קבצים השתנו, ומה נבדק. עצור וחכה לשלב הבא.`;
 }
 
+type Step = { title: string; goal: string; task: string; accept: string[]; stage: WorkStage };
+
+function setupStep(kind: BriefKind, rules: string): Step {
+  switch (kind) {
+    case "video":
+      return {
+        title: "קונספט ותסריט",
+        goal: "רעיון אחד חזק ותסריט שוט־אחר־שוט",
+        stage: "spec",
+        task: "כתוב 3 רעיונות להוק, בחר אחד ונמק. אחר כך תסריט מלא: לכל שוט משך, מה רואים, תנועת מצלמה, טקסט על המסך וקריינות.",
+        accept: ["הוק שעוצר גלילה ב־1.5 שניות", "כל שוט 1–2 שניות", "CTA אחד ברור בסוף"],
+      };
+    case "game":
+      return {
+        title: "הקמה ולולאת משחק",
+        goal: "שלד משחק שרץ ב־60fps לפני כל תוכן",
+        stage: "spec",
+        task: `הקם את הפרויקט לפי הסטאק. צור את ${rules} עם כל החוקים, מבנה תיקיות (scenes, systems, assets), קובץ קונפיג אחד לכל מספרי הכיוונון (מהירות, קושי, ניקוד), וקנבס משחק ריק עם לולאת fixed timestep ומונה FPS. אל תבנה עדיין שלבים או ארט.`,
+        accept: ["המשחק עולה בלי שגיאות בדפדפן ובטלפון", `קיים ${rules}`, "הלולאה רצה ב־60fps יציב", "קובץ קונפיג אחד לכל המספרים"],
+      };
+    case "agent":
+      return {
+        title: "הקמה וקובץ חוקים",
+        goal: "שלד סוכן מאובטח לפני כל יכולת",
+        stage: "spec",
+        task: `הקם את הפרויקט לפי הסטאק. צור את ${rules} עם כל החוקים, קובץ אחד לפרומפט המערכת של הסוכן, endpoint שרת אחד לשיחה, משתני סביבה למפתחות, ולוג לכל קריאה. אל תחבר עדיין כלים או ערוצים.`,
+        accept: ["השרת עולה בלי שגיאות", `קיים ${rules}`, "מפתחות רק במשתני סביבה בשרת", "פרומפט המערכת בקובץ אחד"],
+      };
+    default:
+      return {
+        title: "הקמה וקובץ חוקים",
+        goal: "שלד פרויקט נקי שעובד לפי החוקים",
+        stage: "spec",
+        task: `הקם את הפרויקט לפי הסטאק. צור את ${rules} עם כל החוקים, מבנה תיקיות, קובץ תוכן אחד לכל הטקסטים, ועמוד ריק שעובד ב־RTL. אל תבנה עדיין עיצוב או מסכים.`,
+        accept: ["הפרויקט עולה בלי שגיאות", `קיים ${rules}`, "dir=\"rtl\" ו־lang=\"he\" מוגדרים", "קובץ תוכן אחד לטקסטים"],
+      };
+  }
+}
+
+function designStep(kind: BriefKind, style: string): Step {
+  switch (kind) {
+    case "video":
+      return {
+        title: "סגנון ויזואלי",
+        goal: "שפה ויזואלית עקבית לכל השוטים",
+        stage: "design",
+        task: `הגדר Style Bible: פלטה, תאורה, עדשה, תנועת מצלמה, גופן כתוביות, ותיאור קבוע לכל דמות. כתוב לכל שוט פרומפט מלא לכלי הווידאו, באנגלית, עם אותו תיאור דמות בכל שוט.\n\nהכיוון:\n${style}`,
+        accept: ["אותו תיאור דמות בכל שוט", "יחס 9:16 בכל הפרומפטים", "אזור בטוח לכתוביות"],
+      };
+    case "game":
+      return {
+        title: "סגנון ארט ו־HUD",
+        goal: "זהות חזותית אחת לעולם, לדמויות ולממשק",
+        stage: "design",
+        task: `כתוב Art Bible קצר: פלטה בקודי HEX, איך נראים הדמויות או הרכבים והעולם, תאורה ואפקטים (חלקיקים, רעידות, hitstop). בנה רכיבי HUD: ניקוד, טיימר או חיים, כפתור Pause, ומסכי ניצחון והפסד, עם גופן קריא בעברית. צור סצנת תצוגה שמציגה את כולם.\n\nהכיוון:\n${style}`,
+        accept: ["כל נכס תואם לסגנון הארט", "ה־HUD קריא בטלפון גם בתנועה", "כל נכס ברישיון CC0/CC-BY עם קרדיט", "אפקט משוב לכל פעולה של השחקן"],
+      };
+    case "agent":
+      return {
+        title: "אישיות, טון וגבולות",
+        goal: "איך הסוכן מדבר, מה מותר לו ומה אסור",
+        stage: "design",
+        task: `כתוב את פרומפט המערכת: תפקיד, אישיות וטון, אורך תשובה, איך מסרבים, מתי מעבירים לנציג, ו־5 דוגמאות שיחה (טובה, גבולית, סירוב). אם יש ממשק שיחה: צבעים, גופן ורכיבי הודעה.\n\nהאישיות:\n${style}`,
+        accept: ["הטון עקבי בכל 5 הדוגמאות", "יש משפט סירוב ומשפט העברה לנציג", "אין הבטחות שהסוכן לא יכול לקיים", "תוכן חיצוני מוגדר כמידע ולא כהוראה"],
+      };
+    default:
+      return {
+        title: "מערכת עיצוב",
+        goal: "טוקנים ורכיבי בסיס, לפני כל מסך",
+        stage: "design",
+        task: `הגדר טוקנים: פלטה בקודי HEX, זוג גופנים (Heebo / Assistant / Rubik / Frank Ruhl Libre לעברית), סקאלת ריווח, רדיוסים וצללים, ומשכי תנועה. בנה רכיבי בסיס: כפתור (3 גדלים), כרטיס, שדה טופס, כותרת סקשן ותגית. צור עמוד /styleguide שמציג את כולם.\n\nהכיוון:\n${style}`,
+        accept: ["אין צבע או גודל שלא מגיע מהטוקנים", "ניגודיות AA לכל טקסט", "/styleguide מציג את כל הרכיבים", "בלי גרדיאנט סגול ברירת מחדל ובלי אייקונים גנריים"],
+      };
+  }
+}
+
+const WEB_ACCEPT = ["נראה מעולה ב־375px וב־1440px", "אין גלילה לצדדים", "כל כפתור 44px לפחות", "טקסטים אמיתיים או [סוגריים] למילוי"];
+const SCREEN_ACCEPT: Record<BriefKind, string[]> = {
+  business: WEB_ACCEPT,
+  site3d: [...WEB_ACCEPT.slice(0, 2), "60fps בדסקטופ ו־30+ בנייד", "fallback סטטי כש־WebGL חסר"],
+  app: [...WEB_ACCEPT.slice(0, 3), "מצב טעינה, ריק ושגיאה במסך"],
+  game: ["רץ ב־60fps בטלפון בינוני", "שליטה נוחה ביד אחת במגע", "ניצחון, הפסד ו־Pause עובדים", "אין באגים כשמשחקים שוב ושוב"],
+  agent: ["מתנהג לפי הגבולות בפרומפט המערכת", "נבדק עם 3 תרחישים אמיתיים", "שגיאות ברורות בעברית", "אין פעולת כתיבה בלי אישור"],
+  video: ["השוטים מסונכרנים לקצב", "כתוביות בתוך האזור הבטוח"],
+};
+
 function buildPrompts(
   input: PlannerInput,
   product: PlannerProduct,
@@ -146,43 +236,27 @@ function buildPrompts(
   );
   const light = feats.filter((f) => !heavy.includes(f));
   const video = product.type === "video_reels";
-  const steps: { title: string; goal: string; task: string; accept: string[]; stage: WorkStage }[] = [];
+  const steps: Step[] = [];
 
-  steps.push({
-    title: video ? "קונספט ותסריט" : "הקמה וקובץ חוקים",
-    goal: video ? "רעיון אחד חזק ותסריט שוט־אחר־שוט" : "שלד פרויקט נקי שעובד לפי החוקים",
-    stage: "spec",
-    task: video
-      ? `כתוב 3 רעיונות להוק, בחר אחד ונמק. אחר כך תסריט מלא: לכל שוט משך, מה רואים, תנועת מצלמה, טקסט על המסך וקריינות.`
-      : `הקם את הפרויקט לפי הסטאק. צור את ${rules} עם כל החוקים, מבנה תיקיות, קובץ תוכן אחד לכל הטקסטים, ועמוד ריק שעובד ב־RTL. אל תבנה עדיין עיצוב או מסכים.`,
-    accept: video
-      ? ["הוק שעוצר גלילה ב־1.5 שניות", "כל שוט 1–2 שניות", "CTA אחד ברור בסוף"]
-      : ["הפרויקט עולה בלי שגיאות", `קיים ${rules}`, "dir=\"rtl\" ו־lang=\"he\" מוגדרים", "קובץ תוכן אחד לטקסטים"],
-  });
-
-  steps.push({
-    title: video ? "סגנון ויזואלי" : "מערכת עיצוב",
-    goal: video ? "שפה ויזואלית עקבית לכל השוטים" : "טוקנים ורכיבי בסיס, לפני כל מסך",
-    stage: "design",
-    task: video
-      ? `הגדר Style Bible: פלטה, תאורה, עדשה, תנועת מצלמה, גופן כתוביות, ותיאור קבוע לכל דמות. כתוב לכל שוט פרומפט מלא לכלי הווידאו, באנגלית, עם אותו תיאור דמות בכל שוט.`
-      : `הגדר טוקנים: פלטה בקודי HEX, זוג גופנים (Heebo / Assistant / Rubik / Frank Ruhl Libre לעברית), סקאלת ריווח, רדיוסים וצללים, ומשכי תנועה. בנה רכיבי בסיס: כפתור (3 גדלים), כרטיס, שדה טופס, כותרת סקשן ותגית. צור עמוד /styleguide שמציג את כולם.\n\nהכיוון:\n${designDirection(input.styles.join(", "))}${input.colors ? `\nצבעים שהלקוח ביקש: ${input.colors}` : ""}`,
-    accept: video
-      ? ["אותו תיאור דמות בכל שוט", "יחס 9:16 בכל הפרומפטים", "אזור בטוח לכתוביות"]
-      : ["אין צבע או גודל שלא מגיע מהטוקנים", "ניגודיות AA לכל טקסט", "/styleguide מציג את כל הרכיבים", "בלי גרדיאנט סגול ברירת מחדל ובלי אייקונים גנריים"],
-  });
+  const kind = briefFor(input.productId).kind;
+  const style = styleBlock(input);
+  steps.push(setupStep(kind, rules));
+  steps.push(designStep(kind, style));
 
   for (const sc of product.screens) {
     steps.push({
       title: sc.title,
       goal: sc.spec,
       stage: "build",
-      task: video
-        ? `צור את החלק "${sc.title}": ${sc.spec} לכל שוט: פרומפט לכלי הווידאו, משך, טקסט על המסך וקריינות.`
-        : `בנה את "${sc.title}": ${sc.spec}\nהשתמש רק ברכיבים ובטוקנים ממערכת העיצוב, ובטקסטים מקובץ התוכן. Mobile-first ב־375px ואז דסקטופ.`,
-      accept: video
-        ? ["השוטים מסונכרנים לקצב", "כתוביות בתוך האזור הבטוח"]
-        : ["נראה מעולה ב־375px וב־1440px", "אין גלילה לצדדים", "כל כפתור 44px לפחות", "טקסטים אמיתיים או [סוגריים] למילוי"],
+      task:
+        kind === "video"
+          ? `צור את החלק "${sc.title}": ${sc.spec} לכל שוט: פרומפט לכלי הווידאו, משך, טקסט על המסך וקריינות.`
+          : kind === "game"
+            ? `בנה את "${sc.title}": ${sc.spec}\nכל מספר של כיוונון (מהירות, קושי, ניקוד) מגיע מקובץ הקונפיג, וכל נכס לפי סגנון הארט. בדוק בטלפון אמיתי ואז בדסקטופ.`
+            : kind === "agent"
+              ? `בנה את "${sc.title}": ${sc.spec}\nכל הוראה לסוכן מגיעה מקובץ הפרומפט, כל כלי עם סכמת קלט, וכל פעולת כתיבה מחכה לאישור אדם.`
+              : `בנה את "${sc.title}": ${sc.spec}\nהשתמש רק ברכיבים ובטוקנים ממערכת העיצוב, ובטקסטים מקובץ התוכן. Mobile-first ב־375px ואז דסקטופ.`,
+      accept: SCREEN_ACCEPT[kind],
     });
   }
 
@@ -325,7 +399,10 @@ export async function compilePlan(
     audience: input.business.audience,
     style: input.styles.join(", "),
     tool: "claude_code",
-    business: { name: input.business.name, field: input.business.field, city: input.business.city },
+    business:
+      briefFor(input.productId).kind === "business"
+        ? { name: input.business.name, field: input.business.field, city: input.business.city }
+        : { name: input.business.name },
   };
   const assets = pickAssets(all, forgeInput, tier, opts.preview);
   const raw = buildPrompts(input, product, assets, !opts.preview);

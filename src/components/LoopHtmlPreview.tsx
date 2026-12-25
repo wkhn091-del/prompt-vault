@@ -2,8 +2,17 @@
 
 import { useEffect, useRef, useState, type SyntheticEvent } from "react";
 import { usePageVisible } from "@/hooks/usePageVisible";
+import {
+  INLINE_SANDBOX,
+  KIT_SANDBOX,
+  isTrustedKitSrc,
+  kitSlugFromSrc,
+  useKitFileStatus,
+} from "@/lib/kit-frame";
 import { requestHtmlSlot } from "@/lib/live-html-budget";
+import { kitPosterSrc } from "@/lib/live-registry";
 import { buildLoopDirectorScript } from "@/lib/loop-director";
+import { KitFrameOverlay } from "./KitFrameOverlay";
 
 type LoopHtmlPreviewProps = {
   html?: string | null;
@@ -19,17 +28,6 @@ type LoopHtmlPreviewProps = {
 
 const DESIGN_W = 1440;
 const DESIGN_H = 900;
-
-function isTrustedKitSrc(src: string): boolean {
-  // Kits are gated via /api/kit (and /kits rewrite). Both are same-origin.
-  return src.startsWith("/kits/") || src.startsWith("/api/kit/");
-}
-
-function slugFromSrc(src: string): string | null {
-  const m =
-    src.match(/\/api\/kit\/([^/]+)\//) || src.match(/\/kits\/([^/]+)\//);
-  return m?.[1] ?? null;
-}
 
 function withBaseAndDirector(
   html: string,
@@ -88,13 +86,16 @@ export function LoopHtmlPreview({
   const [offset, setOffset] = useState({ x: 0, y: 0 });
   const startHot = mode === "modal" || eager;
   const [near, setNear] = useState(startHot);
-  const [live, setLive] = useState(startHot);
+  const [slotLive, setLive] = useState(startHot);
+  const live = slotLive || startHot;
   const [srcDoc, setSrcDoc] = useState<string | null>(null);
   const pageVisible = usePageVisible();
 
-  const resolvedSlug = slug || (src ? slugFromSrc(src) : null);
+  const resolvedSlug = slug || kitSlugFromSrc(src);
   const slotId = `loop-${resolvedSlug || title}-${mode}`;
-  const useLiveSrc = Boolean(src && isTrustedKitSrc(src));
+  const useLiveSrc = isTrustedKitSrc(src);
+  const fileStatus = useKitFileStatus(useLiveSrc ? src : null);
+  const [loadedKey, setLoadedKey] = useState<string | null>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -123,11 +124,7 @@ export function LoopHtmlPreview({
   }, [html, speed, resolvedSlug, compact, useLiveSrc]);
 
   useEffect(() => {
-    if (startHot) {
-      setNear(true);
-      setLive(true);
-      return;
-    }
+    if (startHot) return;
     const wrap = shellRef.current;
     if (!wrap) return;
     const io = new IntersectionObserver(
@@ -169,44 +166,47 @@ export function LoopHtmlPreview({
 
   // Never gate on scale — a 0-size first paint used to leave the modal black forever
   // when LIVE_SRC pointed at /api/kit but only /kits/ was treated as trusted.
+  const missing = useLiveSrc && fileStatus === "missing";
   const frameReady =
-    pageVisible && live && (useLiveSrc ? Boolean(src) : Boolean(srcDoc));
+    !missing && pageVisible && live && (useLiveSrc ? Boolean(src) : Boolean(srcDoc));
+  const frameKey = useLiveSrc ? src || "kit" : "srcdoc";
+  const posterUrl = resolvedSlug ? kitPosterSrc(resolvedSlug) : null;
 
   return (
     <div
       ref={shellRef}
+      dir="ltr"
       className={`relative h-full w-full overflow-hidden bg-[#0d0d10] ${className}`}
     >
       {!frameReady ? (
-        <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-[#141416] px-4 text-center">
-          <div className="size-6 animate-pulse rounded-full bg-white/12" />
-          {!pageVisible && (
-            <p className="text-[11px] font-medium text-white/35">
+        <>
+          <KitFrameOverlay state={missing ? "missing" : "loading"} posterUrl={posterUrl} />
+          {!pageVisible && !missing && (
+            <p className="absolute inset-x-0 top-3 z-[3] text-center text-[11px] font-medium text-white/60">
               Paused · tab in background
             </p>
           )}
-        </div>
+        </>
       ) : (
         <iframe
-          key={useLiveSrc ? src || "kit" : "srcdoc"}
+          key={frameKey}
           title={`${title} · demo`}
           {...(useLiveSrc && src
             ? {
                 src,
-                onLoad: (e: SyntheticEvent<HTMLIFrameElement>) =>
+                onLoad: (e: SyntheticEvent<HTMLIFrameElement>) => {
+                  setLoadedKey(frameKey);
                   injectDirector(
                     e.currentTarget,
                     speed,
                     resolvedSlug,
                     compact,
-                  ),
+                  );
+                },
               }
-            : { srcDoc: srcDoc! })}
-          sandbox={
-            useLiveSrc
-              ? "allow-scripts allow-same-origin"
-              : "allow-scripts"
-          }
+            : { srcDoc: srcDoc!, onLoad: () => setLoadedKey(frameKey) })}
+          // Our own /kits files get a real origin; inline HTML never does (stored XSS).
+          sandbox={useLiveSrc ? KIT_SANDBOX : INLINE_SANDBOX}
           referrerPolicy="no-referrer"
           loading="eager"
           style={{
@@ -221,6 +221,9 @@ export function LoopHtmlPreview({
             transformOrigin: "top left",
           }}
         />
+      )}
+      {frameReady && (
+        <KitFrameOverlay state={loadedKey === frameKey ? "ready" : "loading"} posterUrl={posterUrl} />
       )}
       <div className="pointer-events-none absolute inset-0 z-[1]" aria-hidden />
     </div>

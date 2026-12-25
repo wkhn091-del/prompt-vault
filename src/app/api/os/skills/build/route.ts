@@ -6,8 +6,7 @@ import { NO_STORE } from "@/lib/omek/auth";
 import { streamWithFallback, type GeminiContent } from "@/lib/omek/ai/gemini";
 import { fitHistory } from "@/lib/omek/ai/conversations";
 import { historyBudget, maxTokensFor, modelLabel } from "@/lib/omek/ai/models";
-import { OR_PREFIX } from "@/lib/omek/ai/model-options";
-import { openRouterChat } from "@/lib/omek/ai/openrouter-chat";
+import { routeArchitectChat } from "@/lib/omek/ai/architect-chat";
 import { refundTaste } from "@/lib/omek/ai/quota";
 import { openAiSession } from "@/lib/omek/ai/session";
 import { buildSkillBuilderSystem } from "@/lib/omek/factory/builder";
@@ -63,27 +62,22 @@ export async function POST(req: Request) {
   const brand = brandId && factoryReady() ? await getBrandKit(createServiceClient(), userId, brandId).catch(() => null) : null;
   const withBrand = (system: string) => (brand ? `${system}\n\n${brandPromptBlock(brand)}` : system);
 
-  if (model?.startsWith(OR_PREFIX)) {
-    return openRouterChat({
-      userId,
-      tier: viewer.tier,
-      modelId: model.slice(OR_PREFIX.length),
-      messages,
-      buildSystem: async (trimmed) =>
-        withBrand(
-          await buildSkillBuilderSystem({
-            tier: viewer.tier,
-            recentUserText: trimmed
-              .filter((m) => m.role === "user")
-              .slice(-3)
-              .map((m) => m.text)
-              .join("\n"),
-          }),
-        ),
-      maxOutputTokens: 16384,
-      signal: req.signal,
-    });
-  }
+  const routed = await routeArchitectChat({
+    req,
+    userId,
+    tier: viewer.tier,
+    model,
+    messages,
+    buildSystem: async (trimmed) => {
+      const userTexts = trimmed.filter((m) => m.role === "user").map((m) => m.text);
+      return withBrand(
+        await buildSkillBuilderSystem({ tier: viewer.tier, recentUserText: userTexts.slice(-3).join("\n"), allUserText: userTexts.join("\n") }),
+      );
+    },
+    maxOutputTokens: 16384,
+    signal: req.signal,
+  });
+  if (routed) return routed;
 
   const session = await openAiSession(userId, viewer.tier);
   if (!session.ok) return err(session.status, session.code, session.message);

@@ -15,8 +15,8 @@ const schema = z.object({
   productId: z.string().max(40),
   business: z.object({
     name: text(80),
-    field: text(80),
-    city: text(60),
+    field: text(200),
+    city: text(200),
     audience: text(200),
     goal: text(200),
     description: z.string().trim().min(3).max(1200),

@@ -1,6 +1,15 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { kitPosterSrc } from "@/lib/live-registry";
+import {
+  INLINE_SANDBOX,
+  KIT_SANDBOX,
+  isTrustedKitSrc,
+  kitSlugFromSrc,
+  useKitFileStatus,
+} from "@/lib/kit-frame";
+import { KitFrameOverlay } from "./KitFrameOverlay";
 
 type ScaledLivePreviewProps = {
   /** Inline HTML (srcDoc). Prefer `src` for large kit files. */
@@ -8,7 +17,7 @@ type ScaledLivePreviewProps = {
   /** URL to HTML file — loads on demand, better for big kits. */
   src?: string;
   title: string;
-  /** Card: non-interactive. Modal: interactive. Both scale 1440×900 into the box. */
+  /** Card: non-interactive, fills the box. Modal: interactive, whole 1440×900 page visible. */
   mode?: "card" | "modal";
   className?: string;
 };
@@ -24,21 +33,24 @@ export function ScaledLivePreview({
   className = "",
 }: ScaledLivePreviewProps) {
   const shellRef = useRef<HTMLDivElement>(null);
-  const [scale, setScale] = useState(0);
+  const [fit, setFit] = useState({ scale: 0, x: 0, y: 0 });
+  const [loadedKey, setLoadedKey] = useState<string | null>(null);
+  const trusted = isTrustedKitSrc(src);
+  const fileStatus = useKitFileStatus(trusted ? src : null);
+  const slug = trusted ? kitSlugFromSrc(src) : null;
+  const frameKey = src || `doc:${html?.length ?? 0}`;
 
   useEffect(() => {
     const el = shellRef.current;
     if (!el) return;
 
     const update = () => {
-      const cardWidth = el.clientWidth;
-      const cardHeight = el.clientHeight;
-      if (cardWidth <= 0 || cardHeight <= 0) return;
-      if (mode === "card") {
-        setScale(cardWidth / DESIGN_W);
-      } else {
-        setScale(Math.min(cardWidth / DESIGN_W, cardHeight / DESIGN_H));
-      }
+      const w = el.clientWidth;
+      const h = el.clientHeight;
+      if (w <= 0 || h <= 0) return;
+      // Card: cover (no empty corner). Modal: contain (the whole page is reachable).
+      const scale = mode === "card" ? Math.max(w / DESIGN_W, h / DESIGN_H) : Math.min(w / DESIGN_W, h / DESIGN_H);
+      setFit({ scale, x: (w - DESIGN_W * scale) / 2, y: mode === "card" ? 0 : (h - DESIGN_H * scale) / 2 });
     };
 
     update();
@@ -50,32 +62,39 @@ export function ScaledLivePreview({
   const interactive = mode === "modal";
   if (!html && !src) return null;
 
+  const missing = trusted && fileStatus === "missing";
+  const overlay = missing ? "missing" : loadedKey === frameKey ? "ready" : "loading";
+
   return (
     <div
       ref={shellRef}
+      dir="ltr"
       className={`relative h-full w-full overflow-hidden bg-[#0d0d10] ${className}`}
     >
-      {scale > 0 && (
+      {fit.scale > 0 && !missing && (
         <iframe
+          key={frameKey}
           title={title}
           {...(src ? { src } : { srcDoc: html })}
-          // Never combine allow-scripts with allow-same-origin (stored XSS escape).
-          sandbox="allow-scripts"
+          // Our own /kits files get a real origin; inline HTML never does (stored XSS).
+          sandbox={trusted ? KIT_SANDBOX : INLINE_SANDBOX}
           referrerPolicy="no-referrer"
-          loading="lazy"
+          loading={interactive ? "eager" : "lazy"}
+          onLoad={() => setLoadedKey(frameKey)}
           style={{
             position: "absolute",
-            top: 0,
-            left: 0,
+            top: fit.y,
+            left: fit.x,
             width: DESIGN_W,
             height: DESIGN_H,
             border: 0,
             pointerEvents: interactive ? "auto" : "none",
-            transform: `scale(${scale})`,
+            transform: `scale(${fit.scale})`,
             transformOrigin: "top left",
           }}
         />
       )}
+      <KitFrameOverlay state={overlay} posterUrl={slug ? kitPosterSrc(slug) : null} />
     </div>
   );
 }

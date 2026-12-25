@@ -1195,7 +1195,7 @@
         sauceMat.onBeforeCompile = (shader) => {
           shader.fragmentShader = shader.fragmentShader.replace(
             "#include <emissivemap_fragment>",
-            "#include <emissivemap_fragment>\\ntotalEmissiveRadiance *= pow( clamp( dot( normal, normalize( vViewPosition ) ), 0.0, 1.0 ), 2.6 );",
+            "#include <emissivemap_fragment>\ntotalEmissiveRadiance *= pow( clamp( dot( normal, normalize( vViewPosition ) ), 0.0, 1.0 ), 2.6 );",
           );
         };
         const sauceMesh = new THREE.Mesh(new THREE.LatheGeometry(saucePts, 128), sauceMat);
@@ -1732,7 +1732,7 @@
       }
 
       function triggerSwitch() {
-        if (switching || reducedMotion) return;
+        if (switching || reducedMotion || !heroTexA) return;
         targetFlavour = currentFlavour === "solar" ? "flare" : "solar";
         switching = true;
         swappedInSwitch = false;

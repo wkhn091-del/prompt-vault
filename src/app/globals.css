@@ -22,6 +22,22 @@
   box-sizing: border-box;
 }
 
+/* Native dropdown lists ignore translucent select backgrounds on Windows and fall back to grey. */
+select option,
+select optgroup {
+  background-color: var(--surface-2);
+  color: var(--foreground);
+}
+
+select optgroup {
+  color: var(--muted);
+  font-weight: 700;
+}
+
+select option:disabled {
+  color: #5a5a62;
+}
+
 html {
   color-scheme: dark;
   /* Stop iOS rubber-band covering sticky UI oddly */

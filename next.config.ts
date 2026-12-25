@@ -6,6 +6,9 @@ const supabaseHost =
     "",
   ) || "";
 
+/** The war room's Local Bridge on the user's own computer (bridge/server.mjs). */
+const localBridge = "http://127.0.0.1:4789 http://localhost:4789";
+
 const academyOrigin =
   process.env.NEXT_PUBLIC_ACADEMY_URL?.replace(/\/$/, "") ||
   "https://siteforge-mu-five.vercel.app";
@@ -25,15 +28,34 @@ const contentSecurityPolicy = [
   "script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com",
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https://images.higgs.ai https://*.cloudfront.net https://*.supabase.co https://*.r2.dev",
-  "media-src 'self' blob: https://*.cloudfront.net https://*.supabase.co https://*.r2.dev https://pub-86dc5b5484314368ac5436a674b0d919.r2.dev",
+  `media-src 'self' blob: https://*.cloudfront.net https://*.supabase.co https://*.r2.dev https://pub-86dc5b5484314368ac5436a674b0d919.r2.dev ${localBridge}`,
   `connect-src 'self' ${academyOrigin} ${
     supabaseHost
       ? `https://${supabaseHost} wss://${supabaseHost}`
       : "https://*.supabase.co wss://*.supabase.co"
-  } https://challenges.cloudflare.com`,
+  } https://challenges.cloudflare.com ${localBridge}`,
   "font-src 'self' data:",
   "worker-src 'self' blob:",
   "frame-src 'self' https://challenges.cloudflare.com",
+].join("; ");
+
+/**
+ * The war room's live preview: generated sites load Google Fonts, CDN libraries
+ * and remote images. The page is only ever framed by us, inside an iframe
+ * sandbox without allow-same-origin, so it cannot reach the user's session.
+ */
+const councilPreviewCsp = [
+  "default-src 'self' data: blob:",
+  "base-uri 'self'",
+  "frame-ancestors 'self'",
+  "object-src 'none'",
+  "script-src 'self' 'unsafe-inline' https:",
+  "style-src 'self' 'unsafe-inline' https:",
+  "img-src 'self' data: blob: https:",
+  "media-src 'self' data: blob: https:",
+  "font-src 'self' data: https:",
+  "connect-src 'self' https:",
+  "form-action 'none'",
 ].join("; ");
 
 const kitEmbedCsp = [
@@ -41,14 +63,15 @@ const kitEmbedCsp = [
   "base-uri 'self'",
   "frame-ancestors 'self'",
   "object-src 'none'",
-  "script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' https://cdn.jsdelivr.net",
+  "script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' https://cdn.jsdelivr.net https://unpkg.com",
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
   "img-src 'self' data: blob: https:",
   "media-src 'self' data: blob: https:",
-  "font-src 'self' data: https://fonts.gstatic.com",
-  `connect-src 'self' https://cdn.jsdelivr.net ${
+  "font-src 'self' data: https://fonts.gstatic.com https://reel-ref-try-the-look.vercel.app",
+  // blob:/data: — GLB loaders fetch the model blobs they create (Butterly).
+  `connect-src 'self' data: blob: https://cdn.jsdelivr.net https://unpkg.com ${
     supabaseHost ? `https://${supabaseHost}` : "https://*.supabase.co"
-  } https://*.cloudfront.net`,
+  } https://*.cloudfront.net https://images.higgs.ai https://*.r2.dev https://motionsites-ai.github.io https://reel-ref-try-the-look.vercel.app`,
   "worker-src 'self' blob:",
 ].join("; ");
 
@@ -105,6 +128,14 @@ const demoPageHeaders = [
   noAiRobotsTag,
 ];
 
+const councilPreviewHeaders = [
+  { key: "X-Frame-Options", value: "SAMEORIGIN" },
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  { key: "Referrer-Policy", value: "no-referrer" },
+  { key: "Content-Security-Policy", value: councilPreviewCsp },
+  noAiRobotsTag,
+];
+
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   productionBrowserSourceMaps: false,
@@ -135,8 +166,16 @@ const nextConfig: NextConfig = {
       },
       {
         source:
-          "/((?!kits(?:/|$)|embers-foundry\\.html$|krung-travel\\.html$).*)",
+          "/((?!kits(?:/|$)|embers-foundry\\.html$|krung-travel\\.html$|council-preview\\.html$|facet-glass-hero\\.html$|maren\\.html$|novu-london\\.html$).*)",
         headers: securityHeaders,
+      },
+      {
+        source: "/:demo(facet-glass-hero|maren|novu-london).html",
+        headers: kitEmbedHeaders,
+      },
+      {
+        source: "/council-preview.html",
+        headers: councilPreviewHeaders,
       },
       {
         source: "/kits/:path*",

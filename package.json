@@ -7,6 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "bridge": "node bridge/server.mjs",
     "seed": "tsx --env-file=.env.local scripts/seed.ts",
     "ingest:blendy": "tsx --env-file=.env.local scripts/ingest-blendy.ts"
   },
@@ -31,6 +32,7 @@
     "@types/sanitize-html": "^2.16.2",
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
+    "playwright": "1.65.2",
     "tailwindcss": "4.3.3",
     "tsx": "^4.23.15",
     "typescript": "^5"

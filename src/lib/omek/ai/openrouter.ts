@@ -108,7 +108,7 @@ export async function verifyOpenRouterKey(key: string): Promise<"ok" | "bad_key"
   }
 }
 
-type Delta = { content?: string | null; reasoning?: string | null };
+type Delta = { content?: string | null; reasoning?: string | null; reasoning_content?: string | null };
 type Meta = { finish?: string };
 
 async function* sse(res: Response, meta: Meta): AsyncGenerator<{ text: string; thought: boolean }> {
@@ -135,7 +135,8 @@ async function* sse(res: Response, meta: Meta): AsyncGenerator<{ text: string; t
       if (json.error) throw new Error("upstream-error");
       const c = json.choices?.[0];
       if (c?.finish_reason) meta.finish = c.finish_reason;
-      if (c?.delta?.reasoning) yield { text: c.delta.reasoning, thought: true };
+      const thought = c?.delta?.reasoning ?? c?.delta?.reasoning_content;
+      if (thought) yield { text: thought, thought: true };
       if (c?.delta?.content) yield { text: c.delta.content, thought: false };
     }
   }
@@ -153,10 +154,39 @@ export async function streamOpenRouter(opts: {
   maxOutputTokens: number;
   signal?: AbortSignal;
 }): Promise<StreamResult> {
+  return streamChatCompletions({
+    ...opts,
+    url: `${BASE}/chat/completions`,
+    headers: {
+      authorization: `Bearer ${opts.key}`,
+      "x-title": "Omek OS",
+      "http-referer": process.env.NEXT_PUBLIC_APP_URL || "https://prompt-vault-tan.vercel.app",
+    },
+    extraBody: () => ({ temperature: 0.7, reasoning: { exclude: false } }),
+  });
+}
+
+type ChatTurn = { role: "system" | "assistant" | "user"; content: string };
+
+/**
+ * Any OpenAI-compatible /chat/completions endpoint (OpenRouter, OpenAI, xAI),
+ * with the same idle timeout, model fallback and length continuation.
+ */
+export async function streamChatCompletions(opts: {
+  url: string;
+  headers: Record<string, string>;
+  models: string[];
+  system: string;
+  contents: GeminiContent[];
+  maxOutputTokens: number;
+  signal?: AbortSignal;
+  /** Per-provider body fields (token limit name, temperature, reasoning…). */
+  extraBody?: (model: string, maxTokens: number) => Record<string, unknown>;
+}): Promise<StreamResult> {
   const startedAt = Date.now();
   const attempts: { model: string; status: number }[] = [];
 
-  async function open(model: string, extra: { role: "assistant" | "user"; content: string }[]) {
+  async function open(model: string, extra: { role: "assistant" | "user"; content: string }[], maxTokens = opts.maxOutputTokens) {
     const ctrl = new AbortController();
     let timer: ReturnType<typeof setTimeout> | undefined;
     const bump = () => {
@@ -166,25 +196,20 @@ export async function streamOpenRouter(opts: {
     const onAbort = () => ctrl.abort();
     opts.signal?.addEventListener("abort", onAbort, { once: true });
     bump();
-    const res = await fetch(`${BASE}/chat/completions`, {
+    const messages: ChatTurn[] = [
+      { role: "system", content: opts.system },
+      ...opts.contents.map((c) => ({ role: c.role === "model" ? ("assistant" as const) : ("user" as const), content: c.parts.map((p) => p.text).join("") })),
+      ...extra,
+    ];
+    const res = await fetch(opts.url, {
       method: "POST",
-      headers: {
-        "content-type": "application/json",
-        authorization: `Bearer ${opts.key}`,
-        "x-title": "Omek OS",
-        "http-referer": process.env.NEXT_PUBLIC_APP_URL || "https://prompt-vault-tan.vercel.app",
-      },
+      headers: { "content-type": "application/json", ...opts.headers },
       body: JSON.stringify({
         model,
         stream: true,
-        max_tokens: opts.maxOutputTokens,
-        temperature: 0.7,
-        reasoning: { exclude: false },
-        messages: [
-          { role: "system", content: opts.system },
-          ...opts.contents.map((c) => ({ role: c.role === "model" ? "assistant" : "user", content: c.parts.map((p) => p.text).join("") })),
-          ...extra,
-        ],
+        max_tokens: maxTokens,
+        ...(opts.extraBody?.(model, maxTokens) ?? {}),
+        messages,
       }),
       cache: "no-store",
       signal: ctrl.signal,
@@ -199,8 +224,16 @@ export async function streamOpenRouter(opts: {
   for (const model of opts.models) {
     if (opts.signal?.aborted) break;
     let conn: Awaited<ReturnType<typeof open>>;
+    let maxTok = opts.maxOutputTokens;
     try {
-      conn = await open(model, []);
+      conn = await open(model, [], maxTok);
+      // Some models cap output lower than we ask for: retry once with a safe limit.
+      if (conn.res.status === 400 && maxTok > 4096) {
+        conn.done();
+        void conn.res.body?.cancel().catch(() => {});
+        maxTok = 4096;
+        conn = await open(model, [], maxTok);
+      }
     } catch {
       attempts.push({ model, status: 0 });
       continue;
@@ -244,6 +277,7 @@ export async function streamOpenRouter(opts: {
         const next = await open(
           model,
           written ? [{ role: "assistant", content: written }, { role: "user", content: CONTINUE_PROMPT }] : [],
+          maxTok,
         );
         if (!next.res.ok) {
           next.done();

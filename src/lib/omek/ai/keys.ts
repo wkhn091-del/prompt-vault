@@ -69,7 +69,28 @@ export async function saveUserKey(userId: string, key: string, models: string[])
   }
 }
 
-export type ExtraProvider = "openrouter";
+/** Providers stored in omek_ai_provider_keys (Gemini keeps its own table). */
+export type ExtraProvider = "openrouter" | "anthropic" | "openai" | "xai";
+export const EXTRA_PROVIDERS: ExtraProvider[] = ["openrouter", "anthropic", "openai", "xai"];
+
+/** Which extra providers this user connected, in one query. */
+export async function getProviderStatuses(userId: string): Promise<Record<ExtraProvider, { hasKey: boolean; last4: string }>> {
+  const out = Object.fromEntries(EXTRA_PROVIDERS.map((p) => [p, { hasKey: false, last4: "" }])) as Record<
+    ExtraProvider,
+    { hasKey: boolean; last4: string }
+  >;
+  if (!ready()) return out;
+  try {
+    const { data } = await createServiceClient().from("omek_ai_provider_keys").select("provider, last4").eq("user_id", userId);
+    for (const row of data ?? []) {
+      const p = row.provider as ExtraProvider;
+      if (p in out) out[p] = { hasKey: true, last4: String(row.last4 ?? "") };
+    }
+  } catch {
+    /* treated as not connected */
+  }
+  return out;
+}
 
 export async function getProviderKeyStatus(
   userId: string,

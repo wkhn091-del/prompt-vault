@@ -25,10 +25,12 @@ import {
   X,
 } from "lucide-react";
 import { authFetch } from "@/lib/auth-fetch";
-import { AUTO_MODEL, type ModelsResponse } from "@/lib/omek/ai/model-options";
+import { AUTO_MODEL, OR_PREFIX, parseModelId, type ModelsResponse, type ProviderId, type SubscriptionTarget } from "@/lib/omek/ai/model-options";
 import { splitThoughts } from "@/lib/omek/ai/stream-protocol";
 import { ModelPicker } from "./ModelPicker";
 import { KeyWizard } from "./KeyWizard";
+import { ProviderHub, type HubTab } from "./ProviderHub";
+import { HandoffCard } from "./HandoffCard";
 import { SkillDraftCard } from "./SkillDraftCard";
 import { TenMeter } from "./TenMeter";
 import { gradeCard, improvePrompt } from "@/lib/omek/standard";
@@ -38,8 +40,26 @@ import { copyPlainText } from "./protected-copy";
 /**
  * auto: a follow-up the app sent by itself (the Pro pass to 10), shown as a small note, not a bubble.
  * `thoughts` / `thinkMs` live only in this tab; they are never sent or saved.
+ * `handoff`: a subscription-mode turn waiting for the user to paste the answer (text stays empty until then).
  */
-type Msg = { role: "user" | "model"; text: string; auto?: boolean; thoughts?: string; thinkMs?: number };
+type Msg = {
+  role: "user" | "model";
+  text: string;
+  auto?: boolean;
+  thoughts?: string;
+  thinkMs?: number;
+  handoff?: { package: string; target: SubscriptionTarget };
+};
+
+/** Which provider tab an error should open in the provider hub. */
+function hubTabFor(code: string, provider: ProviderId | undefined, model: string): HubTab | null {
+  if (provider) return provider;
+  if (code === "need_openrouter_key" || code === "bad_openrouter_key" || code === "or_credits") return "openrouter";
+  if (code === "need_key" || code === "taste_over" || code === "bad_key" || code === "own_quota") {
+    return model.startsWith(OR_PREFIX) ? "openrouter" : "gemini";
+  }
+  return null;
+}
 
 type Status = {
   signedIn: boolean;
@@ -254,8 +274,9 @@ export function ForgeAssistant({
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
   const [loadingConv, setLoadingConv] = useState(false);
-  const [error, setError] = useState<{ code: string; message: string } | null>(null);
+  const [error, setError] = useState<{ code: string; message: string; provider?: ProviderId } | null>(null);
   const [wizard, setWizard] = useState(false);
+  const [hub, setHub] = useState<HubTab | null>(null);
   const [level, setLevel] = useState<string | null>(null);
   const [thinkStart, setThinkStart] = useState(0);
   const [models, setModels] = useState<ModelsResponse | null>(null);
@@ -334,8 +355,8 @@ export function ForgeAssistant({
   /** Saves the active conversation locally at once, then to the cloud. */
   const persist = useCallback(
     (id: string, all: Msg[]) => {
-      if (!all.length) return;
-      const msgs: Msg[] = all.map(({ role, text }) => ({ role, text }));
+      const msgs: Msg[] = all.filter((m) => m.text.trim()).map(({ role, text }) => ({ role, text }));
+      if (!msgs.length) return;
       const now = new Date().toISOString();
       const existing = cacheRef.current.convs.find((c) => c.id === id);
       const conv: LocalConv = {
@@ -575,7 +596,8 @@ export function ForgeAssistant({
     if (!clean || busy) return;
     setError(null);
     setEditing(null);
-    const history = opts.base ?? messages;
+    // A handoff the user never answered is dropped, so the history stays user/model alternating.
+    const history = (opts.base ?? messages).filter((m) => m.text.trim());
     const next: Msg[] = [...history, { role: "user", text: clean, ...(opts.auto ? { auto: true } : {}) }];
     const id = activeRef.current ?? newId();
     if (!activeRef.current) {
@@ -610,10 +632,21 @@ export function ForgeAssistant({
         signal: ctrl.signal,
       });
       if (!res.ok || !res.body) {
-        const body = (await res.json().catch(() => ({}))) as { error?: string; message?: string };
+        const body = (await res.json().catch(() => ({}))) as { error?: string; message?: string; provider?: ProviderId };
         if (activeRef.current === id) setMessages(next);
-        setError({ code: body.error || "error", message: body.message || "משהו השתבש. נסו שוב." });
+        setError({ code: body.error || "error", message: body.message || "משהו השתבש. נסו שוב.", provider: body.provider });
         if (body.error === "need_key" || body.error === "taste_over") void loadStatus();
+        return;
+      }
+      if (res.headers.get("content-type")?.includes("application/json")) {
+        // Subscription mode: the server packed the turn for the user's own Claude / ChatGPT / Gemini.
+        const body = (await res.json().catch(() => ({}))) as { package?: string; target?: SubscriptionTarget };
+        if (!body.package || !body.target) {
+          if (activeRef.current === id) setMessages(next);
+          setError({ code: "error", message: "משהו השתבש. נסו שוב." });
+          return;
+        }
+        if (activeRef.current === id) setMessages([...next, { role: "model", text: "", handoff: { package: body.package, target: body.target } }]);
         return;
       }
       const lvl = res.headers.get("x-omek-level");
@@ -656,6 +689,17 @@ export function ForgeAssistant({
       abortRef.current = null;
       if (answer.trim()) persist(id, [...next, reply()]);
     }
+  }
+
+  /** The answer the user brought back from their subscription replaces the handoff card. */
+  function acceptHandoff(index: number, text: string) {
+    const answer = text.trim();
+    if (!answer || busy) return;
+    const all = messages.map((m, i): Msg => (i === index ? { role: "model", text: answer } : m));
+    setMessages(all);
+    setError(null);
+    jumpRef.current = true;
+    if (activeRef.current) persist(activeRef.current, all);
   }
 
   function stop() {
@@ -763,12 +807,12 @@ export function ForgeAssistant({
             </div>
             <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto">
               {signedIn && (
-                <ModelPicker data={models} value={model} onChange={chooseModel} onKeyChanged={() => void loadModels()} />
+                <ModelPicker data={models} value={model} onChange={chooseModel} onConnect={(tab) => setHub(tab ?? parseModelId(model)?.provider ?? "openrouter")} />
               )}
-              {signedIn && model === AUTO_MODEL && (
+              {signedIn && (
                 <button
                   type="button"
-                  onClick={() => setWizard(true)}
+                  onClick={() => setHub(parseModelId(model)?.provider ?? (connected ? "gemini" : "openrouter"))}
                   className={`inline-flex h-9 items-center gap-1.5 rounded-full border px-3 text-[12px] font-semibold transition [font-family:var(--font-heebo),sans-serif] ${
                     connected
                       ? "border-[#ff7a45]/30 bg-[#ff7a45]/[0.08] text-[#ffb08a] hover:bg-[#ff7a45]/[0.14]"
@@ -776,13 +820,7 @@ export function ForgeAssistant({
                   }`}
                 >
                   <KeyRound className="size-3.5" />
-                  {connected ? (
-                    <>
-                      מפתח אישי <span dir="ltr" className="font-mono">••{status?.ownKey?.last4}</span>
-                    </>
-                  ) : (
-                    "חיבור מפתח Gemini"
-                  )}
+                  {connected || (models && Object.values(models.providers).some((p) => p.connected)) ? "הספקים שלי" : "חבר ספק / מנוי"}
                 </button>
               )}
               {signedIn && (
@@ -883,6 +921,14 @@ export function ForgeAssistant({
                       canEdit={!busy}
                       onEdit={() => startEdit(i)}
                     />
+                  ) : m.handoff && !m.text ? (
+                    <HandoffCard
+                      key={i}
+                      pkg={m.handoff.package}
+                      target={m.handoff.target}
+                      disabled={busy}
+                      onAnswer={(t) => acceptHandoff(i, t)}
+                    />
                   ) : (
                     <AssistantMessage
                       key={i}
@@ -909,15 +955,19 @@ export function ForgeAssistant({
           {error && (
             <div className="relative mx-4 mb-3 flex flex-wrap items-center gap-3 rounded-2xl border border-[#ffb35c]/30 bg-[#ff7a45]/[0.07] px-4 py-3 sm:mx-6">
               <p className="min-w-0 flex-1 text-[13px] leading-relaxed text-white/80 [font-family:var(--font-heebo),sans-serif]">{error.message}</p>
-              {(error.code === "need_key" || error.code === "taste_over" || error.code === "bad_key" || error.code === "own_quota") && (
-                <button
-                  type="button"
-                  onClick={() => setWizard(true)}
-                  className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#ff7a45] to-[#ffb35c] px-3.5 text-[12px] font-bold text-[#1a0e08] [font-family:var(--font-heebo),sans-serif]"
-                >
-                  <KeyRound className="size-3.5" /> {connected ? "ניהול המפתח" : "חיבור מפתח"}
-                </button>
-              )}
+              {(() => {
+                const tab = hubTabFor(error.code, error.provider, model);
+                if (!tab) return null;
+                return (
+                  <button
+                    type="button"
+                    onClick={() => setHub(tab)}
+                    className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#ff7a45] to-[#ffb35c] px-3.5 text-[12px] font-bold text-[#1a0e08] [font-family:var(--font-heebo),sans-serif]"
+                  >
+                    <KeyRound className="size-3.5" /> {models?.providers[tab === "subscription" ? "gemini" : tab].connected ? "ניהול המפתח" : "חיבור מפתח"}
+                  </button>
+                );
+              })()}
               {model !== AUTO_MODEL && (
                 <button
                   type="button"
@@ -1062,9 +1112,31 @@ export function ForgeAssistant({
           onChanged={() => {
             setError(null);
             void loadStatus();
+            void loadModels();
           }}
         />,
         document.body,
+      )}
+
+      {signedIn && hub && (
+        <ProviderHub
+          data={models}
+          tab={hub}
+          onClose={() => setHub(null)}
+          onChanged={() => {
+            setError(null);
+            void loadStatus();
+            void loadModels();
+          }}
+          onPick={(id) => {
+            chooseModel(id);
+            setError(null);
+          }}
+          onOpenGeminiGuide={() => {
+            setHub(null);
+            setWizard(true);
+          }}
+        />
       )}
     </section>
   );

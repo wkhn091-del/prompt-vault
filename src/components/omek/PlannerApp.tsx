@@ -32,6 +32,7 @@ import {
   PLANNER_STYLES,
   PLANNER_TOOLS,
   PLANNER_TOOL_INFO,
+  briefFor,
   productById,
   type PlannerInput,
   type PlannerPackage,
@@ -59,7 +60,7 @@ const ICONS: Record<string, typeof Box> = {
   reels: Film,
 };
 
-const STEPS = ["מה בונים", "על העסק", "סגנון", "יכולות", "כלי", "החבילה"] as const;
+const BRIEF_MAX = { name: 80, field: 200, city: 200, audience: 200, goal: 200 } as const;
 
 type Draft = Omit<PlannerInput, "tool"> & { tool: PlannerTool | null };
 
@@ -96,7 +97,13 @@ export function PlannerApp() {
         const raw = sessionStorage.getItem(STORE);
         if (raw) {
           const saved = JSON.parse(raw) as { step: number; d: Draft };
-          setD({ ...EMPTY, ...saved.d, business: { ...EMPTY.business, ...saved.d.business } });
+          const options = briefFor(saved.d.productId ?? "").style.options;
+          setD({
+            ...EMPTY,
+            ...saved.d,
+            business: { ...EMPTY.business, ...saved.d.business },
+            styles: (saved.d.styles ?? []).filter((s) => options.includes(s)),
+          });
           setStep(Math.min(saved.step, 4));
         }
       } catch {
@@ -115,6 +122,9 @@ export function PlannerApp() {
   }, [step, d]);
 
   const product = d.productId ? productById(d.productId) : undefined;
+  const brief = briefFor(d.productId);
+  const steps = ["מה בונים", brief.step, brief.style.step, "יכולות", "כלי", "החבילה"];
+  const styleOptions = PLANNER_STYLES.filter((s) => brief.style.options.includes(s.id));
 
   const canNext = useMemo(() => {
     if (step === 0) return Boolean(product);
@@ -128,9 +138,25 @@ export function PlannerApp() {
     window.setTimeout(() => document.getElementById("planner-top")?.scrollIntoView({ behavior: "smooth", block: "start" }), 30);
   }
 
+  /** Switching to another kind of project drops the brief, styles and features that belong to the old one. */
   function pickProduct(id: string) {
+    if (id === d.productId) return;
     const p = productById(id);
-    setD((prev) => ({ ...prev, productId: id, features: prev.productId === id ? prev.features : p?.defaults ?? [] }));
+    const next = briefFor(id);
+    const sameKind = Boolean(d.productId) && briefFor(d.productId).kind === next.kind;
+    const typed = Object.values(d.business).some((v) => (v ?? "").trim());
+    const styles = d.styles.filter((s) => next.style.options.includes(s));
+    setD({
+      ...d,
+      productId: id,
+      business: sameKind ? d.business : EMPTY.business,
+      styles,
+      features: p?.defaults ?? [],
+    });
+    setResult(null);
+    if (d.productId && ((!sameKind && typed) || styles.length < d.styles.length)) {
+      setToast({ msg: `עברנו ל${p?.label ?? "סוג חדש"}: השדות, הסגנונות והיכולות הותאמו מחדש`, tone: "ok" });
+    }
   }
 
   async function generate() {
@@ -160,13 +186,10 @@ export function PlannerApp() {
   function toArchitect() {
     if (!product) return;
     const lines = [
-      `אני רוצה לבנות ${product.label}${d.business.name ? ` ל${d.business.name}` : ""}.`,
+      `אני רוצה לבנות ${product.label}${d.business.name ? ` · ${d.business.name}` : ""}.`,
       d.business.description,
-      d.business.field && `תחום: ${d.business.field}`,
-      d.business.city && `עיר: ${d.business.city}`,
-      d.business.audience && `קהל: ${d.business.audience}`,
-      d.business.goal && `הפעולה האחת: ${d.business.goal}`,
-      d.styles.length ? `סגנון: ${d.styles.join(", ")}` : "",
+      ...brief.fields.filter((f) => f.key !== "name").map((f) => (d.business[f.key] ?? "").trim() && `${f.label}: ${d.business[f.key]}`),
+      d.styles.length ? `${brief.style.title}: ${d.styles.join(", ")}` : "",
       d.colors && `צבעים: ${d.colors}`,
       d.features.length ? `יכולות: ${product.features.filter((f) => d.features.includes(f.id)).map((f) => f.label).join(", ")}` : "",
       d.tool ? `אני עובד עם ${PLANNER_TOOL_INFO[d.tool].label}.` : "",
@@ -202,12 +225,12 @@ export function PlannerApp() {
 
         {/* Stepper */}
         <ol id="planner-top" className="mb-6 grid scroll-mt-40 grid-cols-6 gap-1.5 sm:gap-2" aria-label="שלבים">
-          {STEPS.map((s, i) => {
+          {steps.map((s, i) => {
             const done = i < step;
             const on = i === step;
             const reachable = i <= step || (i === 5 && result);
             return (
-              <li key={s} className="min-w-0">
+              <li key={i} className="min-w-0">
                 <button
                   type="button"
                   disabled={!reachable}
@@ -228,7 +251,7 @@ export function PlannerApp() {
           })}
         </ol>
         <p className="-mt-3 mb-5 text-[12px] font-semibold text-white/60 sm:hidden [font-family:var(--font-heebo),sans-serif]">
-          שלב {step + 1} מתוך 6: {STEPS[step]}
+          שלב {step + 1} מתוך 6: {steps[step]}
         </p>
 
         {step < 5 && (
@@ -271,57 +294,40 @@ export function PlannerApp() {
 
             {step === 1 && (
               <div className="relative">
-                <StepTitle n={2} title="על העסק" sub="פרטים אמיתיים יוצרים חבילה מדויקת. מה שלא ידוע נשאר [בסוגריים] למילוי." />
+                <StepTitle n={2} title={brief.step} sub={brief.sub} />
                 <div className="grid gap-4 sm:grid-cols-2">
                   <label className="block sm:col-span-2">
-                    <span className={label}>מה רוצים לבנות, במשפט או שניים *</span>
+                    <span className={label}>{brief.description.label}</span>
                     <textarea
                       rows={3}
                       maxLength={1200}
                       value={d.business.description}
                       onChange={(e) => setD({ ...d, business: { ...d.business, description: e.target.value } })}
-                      placeholder="לדוגמה: מערכת תורים למספרה בטבריה, עם תזכורות בוואטסאפ ותשלום מקדמה"
+                      placeholder={brief.description.placeholder}
                       className={`${input} resize-none`}
                     />
                   </label>
-                  {(
-                    [
-                      ["name", "שם העסק", "סטודיו לוטוס"],
-                      ["field", "תחום", "מספרה, קליניקה, עורך דין…"],
-                      ["city", "עיר / אזור", "טבריה"],
-                      ["audience", "קהל יעד", "נשים 25–50 באזור"],
-                    ] as const
-                  ).map(([k, l, ph]) => (
-                    <label key={k} className="block">
-                      <span className={label}>{l}</span>
+                  {brief.fields.map((f) => (
+                    <label key={f.key} className={`block ${f.wide ? "sm:col-span-2" : ""}`}>
+                      <span className={label}>{f.label}</span>
                       <input
-                        value={d.business[k] ?? ""}
-                        maxLength={k === "audience" ? 200 : 80}
-                        onChange={(e) => setD({ ...d, business: { ...d.business, [k]: e.target.value } })}
-                        placeholder={ph}
+                        value={d.business[f.key] ?? ""}
+                        maxLength={BRIEF_MAX[f.key]}
+                        onChange={(e) => setD({ ...d, business: { ...d.business, [f.key]: e.target.value } })}
+                        placeholder={f.placeholder}
                         className={input}
                       />
                     </label>
                   ))}
-                  <label className="block sm:col-span-2">
-                    <span className={label}>הפעולה האחת שהגולש צריך לעשות</span>
-                    <input
-                      value={d.business.goal ?? ""}
-                      maxLength={200}
-                      onChange={(e) => setD({ ...d, business: { ...d.business, goal: e.target.value } })}
-                      placeholder="לקבוע תור, להשאיר פרטים, לקנות…"
-                      className={input}
-                    />
-                  </label>
                 </div>
               </div>
             )}
 
             {step === 2 && (
               <div className="relative">
-                <StepTitle n={3} title="סגנון עיצובי" sub="בוחרים עד שניים. כל סגנון הופך להחלטות מדויקות של צבע, גופן ותנועה." />
-                <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-                  {PLANNER_STYLES.map((s) => {
+                <StepTitle n={3} title={brief.style.title} sub={brief.style.sub} />
+                <div className={`grid grid-cols-2 gap-2.5 ${styleOptions.length === 4 ? "sm:grid-cols-4" : "sm:grid-cols-3"}`}>
+                  {styleOptions.map((s) => {
                     const on = d.styles.includes(s.id);
                     return (
                       <button
@@ -350,12 +356,19 @@ export function PlannerApp() {
                 </div>
                 <div className="mt-5 grid gap-4 sm:grid-cols-2">
                   <label className="block">
-                    <span className={label}>צבעים שהלקוח ביקש (לא חובה)</span>
-                    <input value={d.colors ?? ""} maxLength={120} onChange={(e) => setD({ ...d, colors: e.target.value })} placeholder="שחור וזהב, או קודי HEX" className={input} />
+                    <span className={label}>{brief.colors.label}</span>
+                    <input value={d.colors ?? ""} maxLength={120} onChange={(e) => setD({ ...d, colors: e.target.value })} placeholder={brief.colors.placeholder} className={input} />
                   </label>
                   <label className="block">
-                    <span className={label}>אתר שהלקוח אוהב (לא חובה)</span>
-                    <input value={d.reference ?? ""} maxLength={200} dir="ltr" onChange={(e) => setD({ ...d, reference: e.target.value })} placeholder="example.com" className={`${input} text-left`} />
+                    <span className={label}>{brief.reference.label}</span>
+                    <input
+                      value={d.reference ?? ""}
+                      maxLength={200}
+                      dir={brief.reference.ltr ? "ltr" : "rtl"}
+                      onChange={(e) => setD({ ...d, reference: e.target.value })}
+                      placeholder={brief.reference.placeholder}
+                      className={`${input} ${brief.reference.ltr ? "text-left" : ""}`}
+                    />
                   </label>
                 </div>
               </div>
