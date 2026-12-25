@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="he" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>נגן הסרטון</title>
+<style>
+  html,body{margin:0;height:100%;background:#0b0908;color:#ffffffaa;font:13px/1.6 system-ui,sans-serif;overflow:hidden}
+  #root{position:absolute;inset:0;display:grid;place-items:center}
+  .msg{max-width:80%;text-align:center}
+  .err{color:#ffb08a;white-space:pre-wrap;direction:ltr;font:12px/1.5 ui-monospace,monospace;text-align:left}
+</style>
+</head>
+<body>
+<div id="root"><p class="msg">טוען נגן…</p></div>
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@19.1.0",
+    "react/": "https://esm.sh/react@19.1.0/",
+    "react-dom": "https://esm.sh/*react-dom@19.1.0",
+    "react-dom/": "https://esm.sh/*react-dom@19.1.0/",
+    "scheduler": "https://esm.sh/scheduler@0.26.0",
+    "remotion": "https://esm.sh/*remotion@4.0.551",
+    "remotion/": "https://esm.sh/*remotion@4.0.551/",
+    "@remotion/player": "https://esm.sh/*@remotion/player@4.0.551"
+  }
+}
+</script>
+<script type="module">
+/* War-room video player. Framed only by /council in a sandbox without
+   allow-same-origin; the parent sends the director's Remotion code once. */
+const root = document.getElementById("root");
+const tell = (type, extra) => window.parent.postMessage({ type, ...extra }, "*");
+const fail = (message) => {
+  root.innerHTML = "";
+  const p = document.createElement("p");
+  p.className = "msg err";
+  p.textContent = message;
+  root.append(p);
+  tell("omek-video-error", { message: String(message).slice(0, 600) });
+};
+
+let libs;
+async function load() {
+  const [React, ReactDOM, Remotion, PlayerMod, Sucrase] = await Promise.all([
+    import("react"),
+    import("react-dom/client"),
+    import("remotion"),
+    import("@remotion/player"),
+    import("https://esm.sh/sucrase@3.35.1"),
+  ]);
+  return { React: React.default ?? React, ReactDOM, Remotion, Player: PlayerMod.Player, transform: Sucrase.transform };
+}
+
+function compile(code) {
+  const { React, Remotion, transform } = libs;
+  const js = transform(code, { transforms: ["typescript", "jsx", "imports"], jsxRuntime: "classic", production: true }).code;
+  const mod = { exports: {} };
+  const require = (name) => {
+    if (name === "react") return React;
+    if (name === "remotion") return Remotion;
+    throw new Error(`ייבוא לא נתמך בנגן: ${name}`);
+  };
+  new Function("require", "module", "exports", "React", js)(require, mod, mod.exports, React);
+  if (typeof mod.exports.default !== "function") throw new Error("הקוד לא מייצא export default של קומפוננטה.");
+  return mod.exports;
+}
+
+async function play(data) {
+  try {
+    libs ??= await load();
+  } catch (e) {
+    return fail(`לא הצלחתי לטעון את הנגן: ${e?.message || e}`);
+  }
+  let mod;
+  try {
+    mod = compile(data.code);
+  } catch (e) {
+    return fail(`שגיאה בקוד של המודל:\n${e?.message || e}`);
+  }
+  const { React, ReactDOM, Player } = libs;
+  const fps = Number(data.fps) || 30;
+  const own = Number(mod.durationInFrames);
+  const durationInFrames = Number.isFinite(own) && own > 0 ? Math.min(Math.round(own), fps * 120) : Math.max(1, Number(data.durationInFrames) || fps * 10);
+  const width = Number(data.width) || 1080;
+  const height = Number(data.height) || 1920;
+
+  class Boundary extends React.Component {
+    constructor(p) { super(p); this.state = { err: null }; }
+    static getDerivedStateFromError(err) { return { err }; }
+    componentDidCatch(err) { tell("omek-video-error", { message: String(err?.message || err).slice(0, 600) }); }
+    render() {
+      return this.state.err
+        ? React.createElement("p", { className: "msg err" }, `הסרטון קרס בזמן ניגון:\n${this.state.err.message}`)
+        : this.props.children;
+    }
+  }
+
+  root.innerHTML = "";
+  ReactDOM.createRoot(root).render(
+    React.createElement(Boundary, null,
+      React.createElement(Player, {
+        component: mod.default,
+        durationInFrames,
+        fps,
+        compositionWidth: width,
+        compositionHeight: height,
+        controls: true,
+        loop: true,
+        autoPlay: true,
+        clickToPlay: true,
+        style: { width: "100%", height: "100%" },
+      }),
+    ),
+  );
+  tell("omek-video-playing", { durationInFrames, fps });
+}
+
+let done = false;
+window.addEventListener("message", (e) => {
+  if (done || e.source !== window.parent || e.data?.type !== "omek-video" || typeof e.data.code !== "string") return;
+  done = true;
+  void play(e.data);
+});
+window.addEventListener("error", (e) => tell("omek-video-error", { message: String(e.message).slice(0, 600) }));
+window.addEventListener("unhandledrejection", (e) => tell("omek-video-error", { message: String(e.reason?.message || e.reason).slice(0, 600) }));
+tell("omek-video-ready");
+</script>
+</body>
+</html>

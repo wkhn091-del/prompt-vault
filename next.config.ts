@@ -58,6 +58,9 @@ const councilPreviewCsp = [
   "form-action 'none'",
 ].join("; ");
 
+/** The video player compiles the director's TSX at runtime; it is only framed with sandbox="allow-scripts". */
+const councilVideoCsp = councilPreviewCsp.replace("script-src 'self' 'unsafe-inline' https:", "script-src 'self' 'unsafe-inline' 'unsafe-eval' https:");
+
 const kitEmbedCsp = [
   "default-src 'self' data: blob:",
   "base-uri 'self'",
@@ -98,6 +101,19 @@ const securityHeaders = [
   noAiRobotsTag,
 ];
 
+/** Omek AI: media comes from any connector (Kolbo, Higgsfield, …) and dictation needs the mic. */
+const hubCsp = contentSecurityPolicy
+  .replace(/img-src [^;]+/, "img-src 'self' data: blob: https:")
+  .replace(/media-src [^;]+/, `media-src 'self' data: blob: https: ${localBridge}`);
+
+const hubHeaders = securityHeaders.map((h) =>
+  h.key === "Content-Security-Policy"
+    ? { ...h, value: hubCsp }
+    : h.key === "Permissions-Policy"
+      ? { ...h, value: "camera=(), microphone=(self), geolocation=()" }
+      : h,
+);
+
 const kitEmbedHeaders = [
   { key: "X-Frame-Options", value: "SAMEORIGIN" },
   { key: "X-Content-Type-Options", value: "nosniff" },
@@ -136,6 +152,8 @@ const councilPreviewHeaders = [
   noAiRobotsTag,
 ];
 
+const councilVideoHeaders = councilPreviewHeaders.map((h) => (h.key === "Content-Security-Policy" ? { ...h, value: councilVideoCsp } : h));
+
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   productionBrowserSourceMaps: false,
@@ -166,8 +184,12 @@ const nextConfig: NextConfig = {
       },
       {
         source:
-          "/((?!kits(?:/|$)|embers-foundry\\.html$|krung-travel\\.html$|council-preview\\.html$|facet-glass-hero\\.html$|maren\\.html$|novu-london\\.html$).*)",
+          "/((?!kits(?:/|$)|ai$|embers-foundry\\.html$|krung-travel\\.html$|council-preview\\.html$|council-video\\.html$|facet-glass-hero\\.html$|maren\\.html$|novu-london\\.html$).*)",
         headers: securityHeaders,
+      },
+      {
+        source: "/ai",
+        headers: hubHeaders,
       },
       {
         source: "/:demo(facet-glass-hero|maren|novu-london).html",
@@ -176,6 +198,10 @@ const nextConfig: NextConfig = {
       {
         source: "/council-preview.html",
         headers: councilPreviewHeaders,
+      },
+      {
+        source: "/council-video.html",
+        headers: councilVideoHeaders,
       },
       {
         source: "/kits/:path*",

@@ -74,11 +74,40 @@ async function which(cmd) {
 
 const firstLine = (s) => (s || "").split(/\r?\n/).find((l) => l.trim())?.trim().slice(0, 80) || null;
 
+const REMOTION_VERSION = "4.0.551";
+const AUTO_REMOTION = join(homedir(), ".omek-bridge", "remotion");
+const hasRemotionCli = (p) => existsSync(join(p, "node_modules", "@remotion", "cli"));
+
 function remotionProject() {
   const p = process.env.OMEK_REMOTION_PROJECT;
-  if (p && existsSync(join(p, "node_modules", "@remotion", "cli"))) return resolve(p);
-  if (existsSync(join(process.cwd(), "node_modules", "@remotion", "cli"))) return process.cwd();
+  if (p && hasRemotionCli(p)) return resolve(p);
+  if (hasRemotionCli(process.cwd())) return process.cwd();
+  if (hasRemotionCli(AUTO_REMOTION)) return AUTO_REMOTION;
   return null;
+}
+
+let installing = null;
+/** First Remotion render on a machine without a project: install a private one once. */
+function ensureRemotion() {
+  const ready = remotionProject();
+  if (ready) return Promise.resolve(ready);
+  installing ??= (async () => {
+    await mkdir(AUTO_REMOTION, { recursive: true });
+    const pkg = {
+      name: "omek-bridge-remotion",
+      private: true,
+      dependencies: { remotion: REMOTION_VERSION, "@remotion/cli": REMOTION_VERSION, react: "19.1.0", "react-dom": "19.1.0" },
+    };
+    await writeFile(join(AUTO_REMOTION, "package.json"), JSON.stringify(pkg, null, 2), "utf8");
+    console.log("  מתקין Remotion בפעם הראשונה (דקה או שתיים)…");
+    const r = await run("npm", ["install", "--no-audit", "--no-fund", "--loglevel=error"], { timeout: 600_000, cwd: AUTO_REMOTION });
+    if (!r.ok || !hasRemotionCli(AUTO_REMOTION)) throw new Error(`התקנת Remotion נכשלה: ${(r.err || r.out).slice(-400)}`);
+    cache = null;
+    return AUTO_REMOTION;
+  })().finally(() => {
+    installing = null;
+  });
+  return installing;
 }
 
 /** Login can't be checked without spending quota; these files are a strong hint. */
@@ -107,15 +136,16 @@ async function detect(force = false) {
     one("ffmpeg", "FFmpeg", null, ["-version"]),
   ]);
   const project = remotionProject();
-  const remotionBin = await which("remotion");
+  const npm = await which("npm");
   const remotion = {
     id: "remotion",
     label: "Remotion",
     subscription: null,
-    installed: Boolean(project || remotionBin),
-    version: null,
+    installed: Boolean(project),
+    version: project === AUTO_REMOTION ? REMOTION_VERSION : null,
     auth: "unknown",
     project,
+    canInstall: Boolean(npm),
   };
   const tools = { claude, codex, gemini, ffmpeg, remotion };
   cache = { at: Date.now(), tools };
@@ -474,7 +504,16 @@ async function renderRemotion(code, spec, project, outFile) {
   await writeFile(join(dir, "Video.tsx"), code, "utf8");
   await writeFile(
     join(dir, "index.tsx"),
-    `import React from "react";\nimport { Composition, registerRoot } from "remotion";\nimport Video from "./Video";\nconst Root = () => <Composition id="OmekVideo" component={Video} durationInFrames={${frames}} fps={${spec.fps}} width={${spec.width}} height={${spec.height}} />;\nregisterRoot(Root);\n`,
+    [
+      `import React from "react";`,
+      `import { Composition, registerRoot } from "remotion";`,
+      `import * as M from "./Video";`,
+      `const own = Number((M as { durationInFrames?: number }).durationInFrames);`,
+      `const frames = Number.isFinite(own) && own > 0 ? Math.min(Math.round(own), ${spec.fps * 120}) : ${frames};`,
+      `const Root = () => <Composition id="OmekVideo" component={M.default} durationInFrames={frames} fps={${spec.fps}} width={${spec.width}} height={${spec.height}} />;`,
+      `registerRoot(Root);`,
+      ``,
+    ].join("\n"),
     "utf8",
   );
   const r = await new Promise((done) => {
@@ -520,8 +559,8 @@ async function renderVideo(req, res) {
   }
   const spec = cleanSpec(body.spec || body);
   const tools = await detect();
-  const project = tools.remotion.project;
-  const useRemotion = body.engine !== "ffmpeg" && typeof body.remotionCode === "string" && body.remotionCode.includes("remotion") && project;
+  const useRemotion =
+    body.engine !== "ffmpeg" && typeof body.remotionCode === "string" && body.remotionCode.includes("remotion") && (tools.remotion.project || tools.remotion.canInstall);
   if (!useRemotion && !spec.scenes.length) return json(res, 400, { error: "no_scenes", message: "אין סצנות לרינדור" });
   if (!useRemotion && !tools.ffmpeg.installed) return json(res, 400, { error: "no_ffmpeg", message: "FFmpeg לא מותקן במחשב הזה" });
   if (rendering) return json(res, 429, { error: "busy", message: "רינדור אחר רץ כרגע. נסו שוב בעוד רגע." });
@@ -533,7 +572,7 @@ async function renderVideo(req, res) {
   try {
     await mkdir(dir, { recursive: true });
     await mkdir(OUT_DIR, { recursive: true });
-    if (useRemotion) await renderRemotion(body.remotionCode, spec.scenes.length ? spec : { ...spec, scenes: [{ seconds: 10 }] }, project, out);
+    if (useRemotion) await renderRemotion(body.remotionCode, spec.scenes.length ? spec : { ...spec, scenes: [{ seconds: 10 }] }, await ensureRemotion(), out);
     else await renderScenes(spec, dir, out);
     json(res, 200, { ok: true, engine: useRemotion ? "remotion" : "ffmpeg", file, url: `http://127.0.0.1:${PORT}/outputs/${file}` });
   } catch (e) {
@@ -599,8 +638,9 @@ const server = createServer(async (req, res) => {
         tools,
         capabilities: {
           chat,
-          render: tools.ffmpeg.installed || Boolean(tools.remotion.project),
-          remotion: Boolean(tools.remotion.project),
+          render: tools.ffmpeg.installed || Boolean(tools.remotion.project) || tools.remotion.canInstall,
+          remotion: Boolean(tools.remotion.project) || tools.remotion.canInstall,
+          remotionReady: Boolean(tools.remotion.project),
         },
       });
     }

@@ -93,7 +93,7 @@ const FORMAT: Record<DeliverableId, string> = {
   video: [
     "The deliverable has exactly three parts, in this order:",
     "1. A heading `## תסריט וסטוריבורד` with every scene: seconds, what we see, on-screen text, voice-over, camera/motion.",
-    "2. A ```tsx fence with a Remotion component: `export default function Video()`, imports only from \"remotion\" (AbsoluteFill, Sequence, useCurrentFrame, useVideoConfig, interpolate, spring) and \"react\". 1080x1920, 30fps, no external assets, Hebrew text with direction rtl.",
+    "2. A ```tsx fence with a Remotion component: `export default function Video()` plus `export const durationInFrames = <total frames>`, imports only from \"remotion\" (AbsoluteFill, Sequence, useCurrentFrame, useVideoConfig, interpolate, spring, Easing) and \"react\". 1080x1920, 30fps, no external assets, Hebrew text with direction rtl. This component IS the video people will watch: real motion design (animated type, layered shapes and gradients, transitions between scenes, a clear brand palette), never static title cards.",
     '3. A ```json fence: {"fps":30,"width":1080,"height":1920,"scenes":[{"text":"…","sub":"…","seconds":3,"bg":"#111111","fg":"#ffffff"}]} — the same scenes, for a quick local render. Colors are 6-digit hex.',
   ].join("\n"),
   app: [

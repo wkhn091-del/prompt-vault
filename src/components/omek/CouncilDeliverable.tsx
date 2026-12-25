@@ -11,6 +11,7 @@ import {
   latestDeliverable,
   type CouncilEntry,
   type DeliverableId,
+  type VideoSpec,
 } from "@/lib/omek/council";
 import { renderOnBridge, type BridgeState } from "@/lib/omek/council-client";
 import { copyPlainText } from "./protected-copy";
@@ -216,24 +217,75 @@ function SitePreview({ html }: { html: string }) {
   );
 }
 
+/** Plays the director's Remotion component live, in a sandbox without the site's origin. */
+function LivePlayer({ code, spec }: { code: string; spec: VideoSpec | null }) {
+  const frame = useRef<HTMLIFrameElement>(null);
+  const [state, setState] = useState<"loading" | "playing" | "error">("loading");
+  const [err, setErr] = useState<string | null>(null);
+  const width = spec?.width ?? 1080;
+  const height = spec?.height ?? 1920;
+  const fps = spec?.fps ?? 30;
+  const frames = spec ? Math.round(spec.scenes.reduce((n, s) => n + s.seconds, 0) * fps) : fps * 10;
+
+  useEffect(() => {
+    const onMsg = (e: MessageEvent) => {
+      if (e.source !== frame.current?.contentWindow) return;
+      const t = e.data?.type;
+      if (t === "omek-video-ready") frame.current?.contentWindow?.postMessage({ type: "omek-video", code, fps, width, height, durationInFrames: frames }, "*");
+      else if (t === "omek-video-playing") setState("playing");
+      else if (t === "omek-video-error") {
+        setState("error");
+        setErr(String(e.data.message || ""));
+      }
+    };
+    window.addEventListener("message", onMsg);
+    return () => window.removeEventListener("message", onMsg);
+  }, [code, fps, width, height, frames]);
+
+  return (
+    <div className="flex flex-col items-center gap-2">
+      <div className="relative w-full max-w-[min(100%,calc(62svh*var(--ar)))] overflow-hidden rounded-xl border border-white/[0.1] bg-black" style={{ aspectRatio: `${width} / ${height}`, ["--ar" as string]: width / height }}>
+        <iframe
+          key={code.length + code.slice(-48)}
+          ref={frame}
+          title="נגן הסרטון של המודל"
+          src="/council-video.html"
+          sandbox="allow-scripts"
+          className="absolute inset-0 size-full"
+        />
+      </div>
+      <p className="text-[11.5px] text-white/45">
+        {state === "playing" ? "מנוגן חי מהקוד שהמודל כתב" : state === "error" ? "הנגן נתקל בשגיאה בקוד של המודל" : "טוען את הסרטון…"}
+      </p>
+      {state === "error" && err && (
+        <p className="max-w-full whitespace-pre-wrap text-start font-mono text-[11px] text-[#ffb08a]" dir="ltr">
+          {err}
+        </p>
+      )}
+    </div>
+  );
+}
+
 function VideoPanel({ text, bridge, onToast }: { text: string; bridge: BridgeState; onToast: (m: string, t?: "ok" | "warn") => void }) {
   const [tab, setTab] = useState<"story" | "code">("story");
-  const [busy, setBusy] = useState(false);
+  const [busy, setBusy] = useState<false | "remotion" | "ffmpeg">(false);
   const [video, setVideo] = useState<{ url: string; engine: string } | null>(null);
   const [err, setErr] = useState<string | null>(null);
   const story = extractStoryboard(text);
   const code = extractRemotion(text);
   const scenes = extractScenes(text);
   const online = bridge.status === "online";
-  const canRender = online && bridge.health.capabilities.render && (Boolean(scenes) || (Boolean(code) && bridge.health.capabilities.remotion));
+  const caps = online ? bridge.health.capabilities : null;
+  const canRemotion = Boolean(code && caps?.remotion);
+  const canFfmpeg = Boolean(scenes && caps?.render && bridge.status === "online" && bridge.health.tools.ffmpeg.installed);
 
-  async function render() {
-    setBusy(true);
+  async function render(engine: "auto" | "ffmpeg") {
+    setBusy(engine === "ffmpeg" ? "ffmpeg" : "remotion");
     setErr(null);
     try {
-      const v = await renderOnBridge({ spec: scenes, remotionCode: code, engine: "auto" });
+      const v = await renderOnBridge({ spec: scenes, remotionCode: engine === "ffmpeg" ? null : code, engine });
       setVideo(v);
-      onToast(v.engine === "remotion" ? "הסרטון רונדר ב-Remotion" : "הסרטון רונדר ב-FFmpeg");
+      onToast(v.engine === "remotion" ? "הסרטון רונדר מהקוד של המודל" : "נוצרה גרסת כרטיסים פשוטה");
     } catch (e) {
       setErr((e as Error).message);
     } finally {
@@ -271,24 +323,38 @@ function VideoPanel({ text, bridge, onToast }: { text: string; bridge: BridgeSta
       </div>
 
       <div className="rounded-2xl border border-[#ff7a45]/20 bg-[#ff7a45]/[0.04] p-3.5">
-        {canRender ? (
-          <div className="flex flex-wrap items-center gap-3">
-            <button type="button" className={btnHot} disabled={busy} onClick={() => void render()}>
-              <Clapperboard className={`size-4 ${busy ? "animate-pulse" : ""}`} />
-              {busy ? "מרנדר במחשב שלך…" : "רנדר סרטון MP4 עכשיו"}
-            </button>
-            <p className="text-[12px] text-white/50">
-              {bridge.status === "online" && bridge.health.capabilities.remotion && code ? "ירונדר בפרויקט ה-Remotion שלך." : `${scenes?.scenes.length ?? 0} סצנות, רינדור מהיר ב-FFmpeg במחשב שלך.`}
-            </p>
-          </div>
+        {code ? (
+          !video && <LivePlayer code={code} spec={scenes} />
         ) : (
-          <p className="text-[12px] leading-relaxed text-white/50">
-            {online
-              ? "כדי לרנדר צריך FFmpeg במחשב (או פרויקט Remotion), ותוצר עם רשימת סצנות."
-              : "חברו את ה-Bridge עם FFmpeg או Remotion כדי לרנדר MP4 ישירות מכאן. בינתיים אפשר להעתיק את קוד ה-Remotion."}
-          </p>
+          <p className="text-[12px] leading-relaxed text-white/50">המודל לא החזיר קוד Remotion, אז אין סרטון חי לנגן. הריצו סבב נוסף ובקשו מהבמאי את קוד הסרטון.</p>
         )}
-        {err && <p className="mt-2 text-[12px] text-[#ffb08a]">{err}</p>}
+
+        <div className="mt-3 flex flex-wrap items-center gap-3">
+          {canRemotion ? (
+            <>
+              <button type="button" className={btnHot} disabled={Boolean(busy)} onClick={() => void render("auto")}>
+                <Clapperboard className={`size-4 ${busy === "remotion" ? "animate-pulse" : ""}`} />
+                {busy === "remotion" ? "מרנדר את הסרטון של המודל…" : "רנדר MP4 מהקוד של המודל"}
+              </button>
+              <p className="text-[12px] text-white/50">
+                {busy === "remotion" && !caps?.remotionReady
+                  ? "בפעם הראשונה ה-Bridge מתקין Remotion ודפדפן רינדור. זה לוקח כמה דקות."
+                  : "רינדור Remotion במחשב שלך, בדיוק כמו בנגן."}
+              </p>
+            </>
+          ) : code ? (
+            <p className="text-[12px] leading-relaxed text-white/50">
+              {online ? "כדי להוריד MP4 צריך Node.js במחשב (בשביל Remotion)." : "חברו את ה-Bridge כדי להוריד את הסרטון כ-MP4. הנגן למעלה עובד גם בלי."}
+            </p>
+          ) : null}
+          {canFfmpeg && (!canRemotion || err) && (
+            <button type="button" className={btn} disabled={Boolean(busy)} onClick={() => void render("ffmpeg")}>
+              <Clapperboard className={`size-4 ${busy === "ffmpeg" ? "animate-pulse" : ""}`} />
+              {busy === "ffmpeg" ? "מרנדר…" : "גרסת כרטיסים פשוטה (FFmpeg)"}
+            </button>
+          )}
+        </div>
+        {err && <p className="mt-2 whitespace-pre-wrap text-[12px] text-[#ffb08a]">{err}</p>}
         {video && (
           <div className="mt-3 flex flex-col items-center gap-2">
             <video src={video.url} controls playsInline className="max-h-[60svh] rounded-xl border border-white/[0.1] bg-black" />

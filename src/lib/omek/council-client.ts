@@ -21,7 +21,7 @@ export type BridgeHealth = {
   version: string;
   platform: string;
   tools: Record<BridgeProvider | "ffmpeg" | "remotion", BridgeTool>;
-  capabilities: { chat: BridgeProvider[]; render: boolean; remotion: boolean };
+  capabilities: { chat: BridgeProvider[]; render: boolean; remotion: boolean; remotionReady?: boolean };
 };
 export type BridgeModel = { provider: BridgeProvider; model: string; label: string; subscription: string | null };
 export type BridgeState =
