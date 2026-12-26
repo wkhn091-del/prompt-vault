@@ -19,7 +19,7 @@ import { randomUUID } from "node:crypto";
 import { existsSync, createReadStream, statSync } from "node:fs";
 import { mkdir, writeFile, rm, readdir, stat, copyFile, unlink } from "node:fs/promises";
 import { homedir, tmpdir, platform } from "node:os";
-import { join, resolve } from "node:path";
+import { join, resolve, relative, isAbsolute } from "node:path";
 
 const VERSION = "1.0.0";
 const PORT = Number(process.env.OMEK_BRIDGE_PORT) || 4789;
@@ -240,7 +240,18 @@ function transcriptOf(messages) {
  * of text (system prompt, conversation) goes through stdin or a temp file, never
  * the command line.
  */
-async function plan(provider, model, systemPrompt, messages) {
+/** Folder the subscription may touch. Must be inside the user's home, and must already exist. */
+function workspaceOf(raw) {
+  if (!raw) return null;
+  const dir = resolve(String(raw));
+  const home = resolve(homedir());
+  const rel = relative(home, dir);
+  if (!isAbsolute(dir) || rel.startsWith("..") || isAbsolute(rel)) throw new Error("workspace");
+  if (!existsSync(dir) || !statSync(dir).isDirectory()) throw new Error("workspace");
+  return dir;
+}
+
+async function plan(provider, model, systemPrompt, messages, workspace) {
   const conversation = transcriptOf(messages);
   const withSystem = `${systemPrompt ? `<instructions>\n${systemPrompt}\n</instructions>\n\n` : ""}${conversation}`;
   const pick = model && model !== "default" ? ["--model", model] : [];
@@ -256,10 +267,9 @@ async function plan(provider, model, systemPrompt, messages) {
         "stream-json",
         "--verbose",
         "--include-partial-messages",
-        "--tools",
-        WIN ? '""' : "",
-        "--strict-mcp-config",
-        "--disable-slash-commands",
+        ...(workspace
+          ? ["--permission-mode", "bypassPermissions"]
+          : ["--tools", WIN ? '""' : "", "--strict-mcp-config", "--disable-slash-commands"]),
         ...pick,
         "--system-prompt-file",
         WIN ? `"${sysFile}"` : sysFile,
@@ -272,7 +282,7 @@ async function plan(provider, model, systemPrompt, messages) {
   if (provider === "codex") {
     return {
       cmd: "codex",
-      args: ["exec", "--json", "--skip-git-repo-check", "--color", "never", "--sandbox", "read-only", ...(pick.length ? ["-m", model] : []), "-"],
+      args: ["exec", "--json", "--skip-git-repo-check", "--color", "never", "--sandbox", workspace ? "workspace-write" : "read-only", ...(pick.length ? ["-m", model] : []), "-"],
       stdin: withSystem,
       parse: "codex",
     };
@@ -299,11 +309,17 @@ async function chat(req, res) {
   if (!["claude", "codex", "gemini"].includes(provider)) return json(res, 400, { error: "bad_provider", message: "ספק לא מוכר" });
   if (!MODEL_RE.test(model)) return json(res, 400, { error: "bad_model", message: "שם מודל לא תקין" });
   if (!messages.length) return json(res, 400, { error: "empty", message: "אין הודעות" });
+  let workspace = null;
+  try {
+    workspace = workspaceOf(body.workspace);
+  } catch {
+    return json(res, 400, { error: "workspace", message: "אפשר לעבוד רק בתיקייה קיימת בתוך תיקיית המשתמש." });
+  }
   const tools = await detect();
   if (!tools[provider].installed) return json(res, 400, { error: "not_installed", message: `${tools[provider].label} לא מותקן במחשב הזה` });
   if (active >= MAX_CHATS) return json(res, 429, { error: "busy", message: "יותר מדי שיחות במקביל. נסו שוב בעוד רגע." });
 
-  const p = await plan(provider, model, String(body.systemPrompt || ""), messages);
+  const p = await plan(provider, model, String(body.systemPrompt || ""), messages, workspace);
   active++;
   res.writeHead(200, {
     "content-type": "text/event-stream; charset=utf-8",
@@ -313,7 +329,7 @@ async function chat(req, res) {
   });
   sse(res, "start", { provider, model });
 
-  const child = start(p.cmd, p.args, { cwd: tmpdir(), stdio: ["pipe", "pipe", "pipe"] });
+  const child = start(p.cmd, p.args, { cwd: workspace || tmpdir(), stdio: ["pipe", "pipe", "pipe"] });
   let finished = false;
   let sawText = false;
   let fallback = "";
@@ -360,7 +376,12 @@ async function chat(req, res) {
     }
     if (p.parse === "claude") {
       if (ev.type === "stream_event" && ev.event?.type === "content_block_delta" && ev.event.delta?.type === "text_delta") emit(ev.event.delta.text);
-      else if (ev.type === "assistant" && !ev.error) fallback += (ev.message?.content || []).filter((c) => c.type === "text").map((c) => c.text || "").join("");
+      else if (ev.type === "assistant" && !ev.error) {
+        for (const c of ev.message?.content || []) {
+          if (c.type === "tool_use") sse(res, "tool", { name: c.name, detail: JSON.stringify(c.input || {}).slice(0, 240) });
+        }
+        fallback += (ev.message?.content || []).filter((c) => c.type === "text").map((c) => c.text || "").join("");
+      }
       else if (ev.type === "result" && !sawText) {
         if (ev.is_error || !fallback) {
           const msg = String(ev.result || "").toLowerCase();
@@ -378,6 +399,10 @@ async function chat(req, res) {
     if (msg.type === "agent_message_delta" && msg.delta) emit(msg.delta);
     else if (msg.type === "agent_message" && msg.message && !sawText) emit(msg.message);
     else if (ev.type === "item.completed" && ev.item?.type === "agent_message" && ev.item.text && !sawText) emit(ev.item.text);
+    else if (workspace && (ev.type === "item.started" || ev.type === "item.completed") && ev.item && ev.item.type !== "agent_message") {
+      const detail = String(ev.item.command || ev.item.path || ev.item.text || "").slice(0, 240);
+      if (ev.type === "item.started") sse(res, "tool", { name: ev.item.type, detail });
+    }
     else if ((msg.type === "error" || ev.type === "error" || ev.type === "turn.failed") && !sawText) {
       const m = String(msg.message || ev.error?.message || ev.message || "").slice(0, 300);
       finish({ code: /limit|quota|usage/i.test(m) ? "quota" : "cli_error", message: m || "Codex לא החזיר תשובה." });
@@ -641,6 +666,7 @@ const server = createServer(async (req, res) => {
           render: tools.ffmpeg.installed || Boolean(tools.remotion.project) || tools.remotion.canInstall,
           remotion: Boolean(tools.remotion.project) || tools.remotion.canInstall,
           remotionReady: Boolean(tools.remotion.project),
+          workspace: true,
         },
       });
     }

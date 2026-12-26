@@ -38,8 +38,9 @@ function cleanMessages(raw: unknown): HubMessage[] {
             id: String(t?.id ?? "").slice(0, 80),
             name: String(t?.name ?? "").slice(0, 80),
             label: String(t?.label ?? "").slice(0, 200),
-            status: t?.status === "error" ? "error" : "done",
+            status: t?.status === "error" || t?.status === "denied" || t?.status === "ask" || t?.status === "running" ? t.status : "done",
             note: t?.note ? String(t.note).slice(0, 300) : undefined,
+            detail: t?.detail ? String(t.detail).slice(0, 300) : undefined,
           }))
         : undefined,
       model: typeof x.model === "string" ? x.model.slice(0, 80) : undefined,

@@ -12,7 +12,7 @@ const base = {
 };
 
 const schema = z.discriminatedUnion("action", [
-  z.object({ action: z.literal("prepare"), agent: z.string().max(40).default("assistant"), ...base }),
+  z.object({ action: z.literal("prepare"), agent: z.string().max(40).default("assistant"), brief: z.string().max(12_000).default(""), ...base }),
   z.object({ action: z.literal("run"), name: z.string().min(1).max(80), args: z.record(z.string(), z.unknown()).default({}), ...base }),
 ]);
 
@@ -28,7 +28,7 @@ export async function POST(req: Request) {
   const body = parsed.data;
   const ctx = await buildToolContext({ userId: gate.userId, origin: requestOrigin(req), imageEngine: body.imageEngine, timezone: validTimezone(body.timezone) });
   if (body.action === "prepare") {
-    const system = hubSystemPrompt(body.agent, `${toolsSystemBlock(ctx, new Date())}\n\n${textProtocolBlock(ctx.specs)}`);
+    const system = hubSystemPrompt(body.agent, `${toolsSystemBlock(ctx, new Date())}\n\n${textProtocolBlock(ctx.specs)}`, body.brief);
     return hubJson({ system, tools: ctx.specs.map((s) => s.name) });
   }
   if (!ctx.specs.some((s) => s.name === body.name)) return hubJson({ result: `Unknown tool ${body.name}.`, media: [], label: body.name, ok: false });

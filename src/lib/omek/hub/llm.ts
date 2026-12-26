@@ -330,6 +330,8 @@ export async function runAgent(opts: {
   ctx: ToolContext;
   emit: (e: HubEvent) => void;
   signal: AbortSignal;
+  /** Stop after the model asks for tools, so the browser can get the user's approval first. */
+  deferTools?: boolean;
 }): Promise<AgentResult> {
   const { resolved: r, system, ctx, signal } = opts;
   let started = false;
@@ -362,6 +364,10 @@ export async function runAgent(opts: {
     }
     if ("error" in res) return { ok: false, ...errorFor(r, res.error, res.message), started };
     if (!res.calls.length) return { ok: true };
+    if (opts.deferTools) {
+      for (const c of res.calls) opts.emit({ t: "call", call: { id: c.id, name: c.name, label: toolLabel(ctx, c.name, c.args), args: c.args } });
+      return { ok: true };
+    }
     msgs.push({ role: "assistant", text: res.text, calls: res.calls });
     if (res.text && !res.text.endsWith("\n")) emit({ t: "text", d: "\n\n" });
     for (const c of res.calls) {

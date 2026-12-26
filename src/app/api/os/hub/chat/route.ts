@@ -17,6 +17,9 @@ const schema = z.object({
   agent: z.string().max(40).default("assistant"),
   imageEngine: z.enum(["auto", "openai", "gemini", "xai", "kolbo", "higgsfield"]).default("auto"),
   timezone: z.string().max(64).default("Asia/Jerusalem"),
+  approve: z.boolean().default(true),
+  brief: z.string().max(12_000).default(""),
+  toolNotes: z.array(z.object({ name: z.string().max(80), result: z.string().max(12_000) })).max(16).default([]),
   messages: z
     .array(
       z.object({
@@ -52,7 +55,10 @@ export async function POST(req: Request) {
 
   const timezone = validTimezone(body.timezone);
   const ctx = await buildToolContext({ userId, origin: requestOrigin(req), imageEngine: body.imageEngine, timezone });
-  const system = hubSystemPrompt(body.agent, toolsSystemBlock(ctx, new Date()));
+  const system = hubSystemPrompt(body.agent, toolsSystemBlock(ctx, new Date()), body.brief);
+  const messages = body.toolNotes.length
+    ? [...body.messages, { role: "user" as const, text: body.toolNotes.map((n) => `TOOL_RESULT (${n.name}):\n${n.result}`).join("\n\n") }]
+    : body.messages;
   const enc = new TextEncoder();
   const retryable = new Set(["credits", "model", "bad_key", "busy"]);
 
@@ -77,7 +83,7 @@ export async function POST(req: Request) {
         }
         let result: AgentResult;
         try {
-          result = await runAgent({ resolved, system, messages: body.messages, ctx, emit, signal: req.signal });
+          result = await runAgent({ resolved, system, messages, ctx, emit, signal: req.signal, deferTools: body.approve });
         } catch (e) {
           result = { ok: false, code: "server", message: `שגיאה: ${String((e as Error)?.message || e).slice(0, 200)}`, started: true };
         }

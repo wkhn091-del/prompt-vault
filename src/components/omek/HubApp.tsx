@@ -30,16 +30,17 @@ import {
 import { authFetch } from "@/lib/auth-fetch";
 import type { ModelsResponse } from "@/lib/omek/ai/model-options";
 import { probeBridge, type BridgeProvider, type BridgeState } from "@/lib/omek/council-client";
-import { HubError, hubFetch, streamBridge, streamCloud, uploadImage } from "@/lib/omek/hub/client";
+import { HubError, hubFetch, streamBridge, streamCloud, streamWorkspace, uploadImage, type AskFn } from "@/lib/omek/hub/client";
 import { HUB_AGENTS, HUB_LIMITS, IMAGE_ENGINES, type HubChatSummary, type HubEvent, type HubMessage, type HubReminder, type ImageEngine } from "@/lib/omek/hub/types";
 import { RichText } from "./CouncilDeliverable";
-import { ConnectorsPanel, EnginePicker, RemindersPanel, engineLabel, hubCloudOptions } from "./HubPanels";
+import { ConnectorsPanel, EnginePicker, RemindersPanel, SetupPanel, engineLabel, hubCloudOptions, type HubSetup } from "./HubPanels";
 import { ProviderHub } from "./ProviderHub";
 import { useOsViewer } from "./useOsViewer";
 
 type UiMessage = HubMessage & { error?: { code: string; message: string } };
 type Attachment = { id: string; url: string | null; preview: string };
-type Panel = "engine" | "connectors" | "reminders" | "keys" | null;
+type Panel = "engine" | "connectors" | "reminders" | "keys" | "setup" | null;
+type PendingAsk = { label: string; detail: string; resolve: (ok: boolean) => void };
 
 const font = "[font-family:var(--font-heebo),sans-serif]";
 const PREFS = "omek-ai-prefs-v1";
@@ -53,12 +54,21 @@ const SUGGESTIONS: Record<string, string[]> = {
   creator: ["צור תמונה של חנות פרחים בוטיק בשקיעה, צילום קולנועי", "לוגו מינימליסטי לחברת קפה בשם 'עומק'", "פוסטר לאירוע מוזיקה אלקטרונית בסגנון רטרו"],
 };
 
-type Prefs = { engine: string | null; agent: string; imageEngine: ImageEngine; speak: boolean };
+type Prefs = { engine: string | null; agent: string; imageEngine: ImageEngine; speak: boolean } & HubSetup;
 
 function loadPrefs(): Prefs {
-  const base: Prefs = { engine: null, agent: "assistant", imageEngine: "auto", speak: false };
+  const base: Prefs = { engine: null, agent: "assistant", imageEngine: "auto", speak: false, instructions: "", skills: [], team: [], workspace: "", computer: false };
   try {
-    return { ...base, ...(JSON.parse(localStorage.getItem(PREFS) ?? "{}") as Partial<Prefs>) };
+    const saved = JSON.parse(localStorage.getItem(PREFS) ?? "{}") as Partial<Prefs>;
+    return {
+      ...base,
+      ...saved,
+      skills: Array.isArray(saved.skills) ? saved.skills.slice(0, 6) : [],
+      team: Array.isArray(saved.team) ? saved.team.slice(0, 3) : [],
+      instructions: typeof saved.instructions === "string" ? saved.instructions : "",
+      workspace: typeof saved.workspace === "string" ? saved.workspace : "",
+      computer: Boolean(saved.computer),
+    };
   } catch {
     return base;
   }
@@ -113,7 +123,7 @@ function recognitionCtor(): (new () => Recognition) | null {
 
 export function HubApp() {
   const viewer = useOsViewer();
-  const [prefs, setPrefs] = useState<Prefs>({ engine: null, agent: "assistant", imageEngine: "auto", speak: false });
+  const [prefs, setPrefs] = useState<Prefs>({ engine: null, agent: "assistant", imageEngine: "auto", speak: false, instructions: "", skills: [], team: [], workspace: "", computer: false });
   const [models, setModels] = useState<ModelsResponse | null>(null);
   const [bridge, setBridge] = useState<BridgeState>({ status: "checking" });
   const [chats, setChats] = useState<HubChatSummary[]>([]);
@@ -132,6 +142,22 @@ export function HubApp() {
   const [copied, setCopied] = useState<number | null>(null);
   const [imageMode, setImageMode] = useState(false);
   const [dragging, setDragging] = useState(false);
+  const [pending, setPending] = useState<PendingAsk | null>(null);
+
+  const pendingRef = useRef<PendingAsk | null>(null);
+
+  const askUser: AskFn = (ask) =>
+    new Promise((resolve) => {
+      const next = { label: ask.label, detail: ask.detail, resolve };
+      pendingRef.current = next;
+      setPending(next);
+    });
+
+  const answerAsk = (ok: boolean) => {
+    pendingRef.current?.resolve(ok);
+    pendingRef.current = null;
+    setPending(null);
+  };
 
   const abortRef = useRef<AbortController | null>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -319,7 +345,7 @@ export function HubApp() {
 
   const persist = async (list: UiMessage[], id: string | null) => {
     const clean: HubMessage[] = list
-      .filter((m) => m.text.trim() || m.images?.length || m.media?.length)
+      .filter((m) => m.text.trim() || m.images?.length || m.media?.length || m.tools?.length)
       .map(({ role, text, images, media, tools, model }) => ({ role, text, images, media, tools, model }));
     if (!clean.length) return;
     try {
@@ -372,20 +398,73 @@ export function HubApp() {
     abortRef.current = ctrl;
     const startedIn = chatId;
     try {
-      if (engine.startsWith("bridge:")) {
-        const [, provider, ...rest] = engine.split(":");
-        await streamBridge({
-          provider: provider as BridgeProvider,
-          model: rest.join(":"),
-          label: engineLabel(engine, bridge, models),
-          agent: prefs.agent,
-          imageEngine: prefs.imageEngine,
-          messages: history,
-          signal: ctrl.signal,
-          onEvent,
-        });
+      let brief = prefs.instructions.trim();
+      if (prefs.skills.length) {
+        const loaded = await hubFetch<{ brief: string }>("/api/os/hub/skills", { method: "POST", body: JSON.stringify({ slugs: prefs.skills }), signal: ctrl.signal });
+        brief = [brief, loaded.brief].filter(Boolean).join("\n\n").slice(0, 12_000);
+      }
+      const runEngine = async (id: string, msgs: UiMessage[], sink: (e: HubEvent) => void) => {
+        if (id.startsWith("bridge:")) {
+          const [, provider, ...rest] = id.split(":");
+          await streamBridge({
+            provider: provider as BridgeProvider,
+            model: rest.join(":"),
+            label: engineLabel(id, bridge, models),
+            agent: prefs.agent,
+            imageEngine: prefs.imageEngine,
+            messages: msgs,
+            brief,
+            signal: ctrl.signal,
+            onEvent: sink,
+            ask: askUser,
+          });
+        } else {
+          await streamCloud({ engine: id, agent: prefs.agent, imageEngine: prefs.imageEngine, messages: msgs, brief, signal: ctrl.signal, onEvent: sink, ask: askUser });
+        }
+      };
+
+      const provider = engine.startsWith("bridge:") ? engine.split(":")[1] : "";
+      if (prefs.computer && prefs.workspace.trim()) {
+        if (provider !== "claude" && provider !== "codex") {
+          onEvent({ t: "text", d: "גישה למחשב עובדת רק עם Claude Code או Codex דרך ה-Bridge. בחרו אחד מהם, או כבו את הגישה למחשב." });
+        } else {
+          const allowed = await askUser({
+            id: "workspace",
+            name: "workspace",
+            label: "לאשר עבודה על המחשב בתיקייה הזו?",
+            detail: prefs.workspace.trim(),
+          });
+          if (!allowed) onEvent({ t: "text", d: "לא אישרת גישה לתיקייה, אז לא נגעתי במחשב." });
+          else {
+            const [, , ...rest] = engine.split(":");
+            await streamWorkspace({
+              provider: provider as BridgeProvider,
+              model: rest.join(":"),
+              label: engineLabel(engine, bridge, models),
+              workspace: prefs.workspace.trim(),
+              brief,
+              messages: history,
+              signal: ctrl.signal,
+              onEvent,
+            });
+          }
+        }
+      } else if (prefs.team.length) {
+        const notes: string[] = [];
+        for (const id of [engine, ...prefs.team.filter((t) => t !== engine)].slice(0, 4)) {
+          onEvent({ t: "text", d: `${notes.length ? "\n\n" : ""}**${engineLabel(id, bridge, models)}**\n\n` });
+          let piece = "";
+          await runEngine(id, history, (e) => {
+            if (e.t === "text") piece += e.d;
+            onEvent(e);
+          });
+          notes.push(`${engineLabel(id, bridge, models)}:\n${piece}`);
+        }
+        onEvent({ t: "text", d: "\n\n**סיכום משותף**\n\n" });
+        const summary = `סכם לתוכנית אחת משותפת לפי הדעות האלה:\n\n${notes.join("\n\n")}`.slice(0, HUB_LIMITS.messageChars);
+        await runEngine(engine, [...history, { role: "user", text: summary }], onEvent);
       } else {
-        await streamCloud({ engine, agent: prefs.agent, imageEngine: prefs.imageEngine, messages: history, signal: ctrl.signal, onEvent });
+        await runEngine(engine, history, onEvent);
       }
     } catch (e) {
       if ((e as Error).name !== "AbortError") {
@@ -413,7 +492,10 @@ export function HubApp() {
     void send({ text: u.text, images: u.images ?? [], base: ms.slice(0, lastUser) });
   };
 
-  const stop = () => abortRef.current?.abort();
+  const stop = () => {
+    answerAsk(false);
+    abortRef.current?.abort();
+  };
 
   /* ---------- attachments ---------- */
 
@@ -551,6 +633,7 @@ export function HubApp() {
         ))}
       </nav>
       <div className="grid gap-1 border-t border-white/[0.06] p-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]">
+        <SideBtn icon={<Sparkles className="size-4" />} label="הוראות, סקילים וצוות" onClick={() => setPanel("setup")} />
         <SideBtn icon={<Plug className="size-4" />} label="חיבורים (Kolbo, Higgsfield, MCP)" onClick={() => setPanel("connectors")} />
         <SideBtn icon={<Bell className="size-4" />} label={`תזכורות${openReminders ? ` · ${openReminders}` : ""}`} onClick={() => setPanel("reminders")} />
         <SideBtn icon={<Sparkles className="size-4" />} label="מפתחות API ומנויים" onClick={() => setPanel("keys")} />
@@ -612,6 +695,13 @@ export function HubApp() {
               </option>
             ))}
           </select>
+          <button
+            type="button"
+            onClick={() => setPanel("setup")}
+            className="hidden max-w-[220px] truncate rounded-full border border-white/10 px-2.5 py-1 text-[11.5px] text-white/55 hover:bg-white/[0.06] hover:text-white/80 md:inline"
+          >
+            {prefs.team.length ? `צוות · ${prefs.team.length + 1}` : prefs.skills.length ? `${prefs.skills.length} סקילים` : prefs.computer ? "מחשב" : "הוראות וסקילים"}
+          </button>
           <span className="ms-auto flex items-center gap-1">
             <IconBtn label={prefs.speak ? "הקראה אוטומטית פעילה" : "הקראה אוטומטית כבויה"} onClick={() => savePrefs({ speak: !prefs.speak })} active={prefs.speak}>
               {prefs.speak ? <Volume2 className="size-[18px]" /> : <VolumeX className="size-[18px]" />}
@@ -637,6 +727,7 @@ export function HubApp() {
                 </span>
                 <h1 className="mt-5 text-[26px] font-black leading-tight sm:text-[32px]">במה אפשר לעזור?</h1>
                 <p className="mt-2 text-[14px] text-white/50">{agent.blurb}</p>
+                <p className="mt-2 text-[12.5px] text-white/35">כל פעולה מופיעה כאן, ורצה רק אחרי שתאשרו.</p>
               </div>
               <div className="mt-7 flex flex-wrap justify-center gap-2">
                 {HUB_AGENTS.map((a) => (
@@ -705,6 +796,25 @@ export function HubApp() {
 
         <div className="shrink-0 px-2 pb-[max(0.6rem,env(safe-area-inset-bottom))] pt-1 sm:px-4">
           <div className="mx-auto max-w-3xl">
+            {pending && (
+              <div className="mb-2 rounded-2xl border border-[#ff7a45]/35 bg-[#1a120e] px-4 py-3 shadow-[0_12px_40px_-24px_rgba(255,122,69,0.8)]">
+                <p className="text-[13px] font-semibold text-white">לאשר את הפעולה?</p>
+                <p className="mt-1 text-[13px] text-[#ffcfb8]">{pending.label}</p>
+                {pending.detail && (
+                  <p className="mt-1 break-all text-[12px] text-white/45" dir="ltr">
+                    {pending.detail}
+                  </p>
+                )}
+                <div className="mt-3 flex gap-2">
+                  <button type="button" onClick={() => answerAsk(true)} className="rounded-full bg-[#ff7a45] px-4 py-1.5 text-[13px] font-bold text-[#1a0e08]">
+                    לאשר
+                  </button>
+                  <button type="button" onClick={() => answerAsk(false)} className="rounded-full bg-white/10 px-4 py-1.5 text-[13px] font-semibold text-white">
+                    לא עכשיו
+                  </button>
+                </div>
+              </div>
+            )}
             <div className={`rounded-[26px] border bg-[#151211] shadow-[0_-10px_40px_-20px_rgba(0,0,0,0.8)] transition ${dragging ? "border-[#ff7a45]" : "border-white/10 focus-within:border-white/20"}`}>
               {attachments.length > 0 && (
                 <div className="flex gap-2 overflow-x-auto px-3 pt-3">
@@ -796,7 +906,7 @@ export function HubApp() {
                 </span>
               </div>
             </div>
-            <p className="mt-1.5 hidden text-center text-[11px] text-white/30 sm:block">Omek AI יכול לטעות. כדאי לבדוק מידע חשוב.</p>
+            <p className="mt-1.5 hidden text-center text-[11px] text-white/30 sm:block">שום פעולה לא רצה לפני אישור. Omek AI יכול לטעות.</p>
           </div>
         </div>
 
@@ -842,6 +952,19 @@ export function HubApp() {
       )}
       {panel === "connectors" && <ConnectorsPanel onClose={() => setPanel(null)} onToast={notify} />}
       {panel === "reminders" && <RemindersPanel reminders={reminders} onChanged={loadReminders} onClose={() => setPanel(null)} onToast={notify} />}
+      {panel === "setup" && (
+        <SetupPanel
+          setup={{ instructions: prefs.instructions, skills: prefs.skills, team: prefs.team, workspace: prefs.workspace, computer: prefs.computer }}
+          engines={[
+            ...(bridge.status === "online" ? bridge.models.map((m) => ({ id: `bridge:${m.provider}:${m.model}`, label: m.label })) : []),
+            ...hubCloudOptions(models).slice(0, 12).map((o) => ({ id: o.id, label: o.id === "auto" ? "אוטומטי" : o.label })),
+          ]}
+          bridgeOnline={bridge.status === "online"}
+          onSave={(next) => savePrefs(next)}
+          onClose={() => setPanel(null)}
+          onToast={notify}
+        />
+      )}
       {panel === "keys" && (
         <ProviderHub
           data={models}
@@ -949,20 +1072,23 @@ function MessageView({
         {m.model && <span className="text-[11.5px] text-white/35">{m.model}</span>}
       </div>
       {m.tools?.length ? (
-        <div className="mb-2 flex flex-wrap gap-1.5">
-          {m.tools.map((t) => (
-            <span
-              key={t.id}
-              title={t.note}
-              className={`inline-flex max-w-full items-center gap-1.5 rounded-full border px-2.5 py-1 text-[12px] ${
-                t.status === "error" ? "border-rose-400/30 bg-rose-400/10 text-rose-200" : "border-white/10 bg-white/[0.04] text-white/65"
-              }`}
-            >
-              {t.status === "running" ? <Loader2 className="size-3 animate-spin" /> : t.status === "done" ? <Check className="size-3 text-emerald-300" /> : <Wrench className="size-3" />}
-              <span className="truncate">{t.label}</span>
-            </span>
+        <ol className="mb-3 grid gap-1.5">
+          {m.tools.map((t, i) => (
+            <li key={t.id} className="rounded-2xl border border-white/[0.07] bg-white/[0.025] px-3 py-2">
+              <div className="flex items-center gap-2 text-[12.5px]">
+                <span className="font-mono text-[10px] text-white/30">{String(i + 1).padStart(2, "0")}</span>
+                {t.status === "running" || t.status === "ask" ? <Loader2 className="size-3.5 animate-spin text-[#ff9a6c]" /> : t.status === "done" ? <Check className="size-3.5 text-emerald-300" /> : <Wrench className="size-3.5 text-white/40" />}
+                <span className="min-w-0 flex-1 truncate text-white/80">{t.label}</span>
+                <span className="shrink-0 text-[11px] text-white/35">{t.status === "ask" ? "ממתין לאישור" : t.status === "running" ? "עובד" : t.status === "done" ? "בוצע" : t.status === "denied" ? "לא אושר" : "נכשל"}</span>
+              </div>
+              {(t.detail || t.note) && (
+                <p className="mt-1 truncate text-[11.5px] text-white/40" dir="auto">
+                  {t.note || t.detail}
+                </p>
+              )}
+            </li>
           ))}
-        </div>
+        </ol>
       ) : null}
       {thinking && (
         <div className="flex items-center gap-1.5 py-2" aria-label="חושב">

@@ -207,14 +207,18 @@ export function validTimezone(tz: string): string {
   }
 }
 
-export function hubSystemPrompt(agentId: string, toolsBlock: string): string {
+export function hubSystemPrompt(agentId: string, toolsBlock: string, extra = ""): string {
   const agent = HUB_AGENTS.find((a) => a.id === agentId) ?? HUB_AGENTS[0];
   return [
     "You are Omek AI, an all-in-one assistant inside the Omek studio.",
     agent.prompt,
     "Reply in the user's language (Hebrew by default, right-to-left friendly). Use Markdown: short paragraphs, lists, tables and fenced code blocks when useful.",
+    "Before any tool that creates, edits, sends, spends credits, or changes files, say in one sentence what you are about to do. The app will ask the user to approve it. If the user denies it, do not retry that action.",
+    extra,
     toolsBlock,
-  ].join("\n\n");
+  ]
+    .filter(Boolean)
+    .join("\n\n");
 }
 
 /**

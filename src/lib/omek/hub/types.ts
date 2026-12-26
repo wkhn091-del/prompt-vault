@@ -1,7 +1,7 @@
 /** Omek AI (the all-in-one chat) — shapes shared by the browser and the server. */
 
 export type HubMedia = { kind: "image" | "video"; url: string; alt?: string };
-export type HubToolEvent = { id: string; name: string; label: string; status: "running" | "done" | "error"; note?: string };
+export type HubToolEvent = { id: string; name: string; label: string; status: "running" | "done" | "error" | "ask" | "denied"; note?: string; detail?: string };
 
 export type HubMessage = {
   role: "user" | "assistant";
@@ -23,6 +23,7 @@ export type HubEvent =
   | { t: "model"; label: string }
   | { t: "text"; d: string }
   | { t: "tool"; tool: HubToolEvent }
+  | { t: "call"; call: { id: string; name: string; label: string; args: Record<string, unknown> } }
   | { t: "media"; media: HubMedia }
   | { t: "error"; code: string; message: string }
   | { t: "done"; chatId?: string | null };

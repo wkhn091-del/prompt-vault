@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { Bell, CalendarPlus, Check, Cpu, KeyRound, Link2, Loader2, Plug, RefreshCw, Trash2, X } from "lucide-react";
 import type { ModelOption, ModelsResponse } from "@/lib/omek/ai/model-options";
@@ -10,7 +10,127 @@ import { CONNECTOR_PRESETS, type HubConnector, type HubReminder } from "@/lib/om
 
 const font = "[font-family:var(--font-heebo),sans-serif]";
 
-export function Sheet({ title, onClose, children, wide = false }: { title: string; onClose: () => void; children: React.ReactNode; wide?: boolean }) {
+export type HubSetup = {
+  instructions: string;
+  skills: string[];
+  team: string[];
+  workspace: string;
+  computer: boolean;
+};
+
+export function SetupPanel({
+  setup,
+  engines,
+  bridgeOnline,
+  onSave,
+  onClose,
+  onToast,
+}: {
+  setup: HubSetup;
+  engines: { id: string; label: string }[];
+  bridgeOnline: boolean;
+  onSave: (next: HubSetup) => void;
+  onClose: () => void;
+  onToast: (msg: string) => void;
+}) {
+  const [draft, setDraft] = useState(setup);
+  const [skills, setSkills] = useState<{ slug: string; title: string; summary: string; mine: boolean }[] | null>(null);
+  useEffect(() => {
+    hubFetch<{ skills: { slug: string; title: string; summary: string; mine: boolean }[] }>("/api/os/hub/skills")
+      .then((r) => setSkills(r.skills))
+      .catch((e: Error) => {
+        setSkills([]);
+        onToast(e.message);
+      });
+  }, [onToast]);
+
+  const toggleSkill = (slug: string) =>
+    setDraft((d) => ({ ...d, skills: d.skills.includes(slug) ? d.skills.filter((s) => s !== slug) : [...d.skills, slug].slice(0, 6) }));
+  const toggleTeam = (id: string) =>
+    setDraft((d) => ({ ...d, team: d.team.includes(id) ? d.team.filter((s) => s !== id) : [...d.team, id].slice(0, 3) }));
+
+  return (
+    <Sheet title="הוראות, סקילים וצוות" onClose={onClose} wide>
+      <label className="grid gap-1.5 text-[12px] font-semibold text-[#ff9a6c]">
+        הוראות קבועות
+        <textarea
+          value={draft.instructions}
+          onChange={(e) => setDraft({ ...draft, instructions: e.target.value.slice(0, 4000) })}
+          rows={4}
+          placeholder="למשל: תמיד תשאל לפני שאתה משנה משהו. תענה בעברית קצרה."
+          className="rounded-2xl border border-white/10 bg-black/40 px-3 py-2.5 text-[14px] font-normal text-white outline-none focus:border-[#ff7a45]/60"
+        />
+      </label>
+
+      <p className="mb-2 mt-5 text-[12px] font-semibold text-[#ff9a6c]">סקילים לשיחה הזו · עד 6</p>
+      {skills === null ? (
+        <p className="text-[13px] text-white/45">טוען סקילים…</p>
+      ) : skills.length === 0 ? (
+        <p className="text-[13px] text-white/45">אין עדיין סקילים זמינים. אפשר לבנות בבונה הסקילים.</p>
+      ) : (
+        <div className="grid max-h-48 gap-1.5 overflow-y-auto">
+          {skills.map((s) => (
+            <button
+              key={s.slug}
+              type="button"
+              onClick={() => toggleSkill(s.slug)}
+              className={`rounded-xl border px-3 py-2 text-right ${draft.skills.includes(s.slug) ? "border-[#ff7a45]/60 bg-[#ff7a45]/10" : "border-white/[0.07] bg-white/[0.02]"}`}
+            >
+              <span className="block text-[13.5px] font-semibold text-white">{s.title}</span>
+              <span className="block truncate text-[12px] text-white/45">{s.mine ? "שלי · " : ""}{s.summary}</span>
+            </button>
+          ))}
+        </div>
+      )}
+
+      <p className="mb-1 mt-5 text-[12px] font-semibold text-[#ff9a6c]">צוות על פרויקט · עד 3 מנועים, בנוסף למנוע הראשי</p>
+      <p className="mb-2 text-[12px] leading-relaxed text-white/40">כל מנוע עונה בתורו, ואז המנוע הראשי מחבר תוכנית אחת. גם בצוות, כל פעולה מחכה לאישור.</p>
+      <div className="grid max-h-40 gap-1.5 overflow-y-auto">
+        {engines.map((e) => (
+          <button
+            key={e.id}
+            type="button"
+            onClick={() => toggleTeam(e.id)}
+            className={`rounded-xl border px-3 py-2 text-right text-[13px] ${draft.team.includes(e.id) ? "border-[#ff7a45]/60 bg-[#ff7a45]/10 text-white" : "border-white/[0.07] text-white/70"}`}
+          >
+            {e.label}
+          </button>
+        ))}
+      </div>
+
+      <div className="mt-5 rounded-2xl border border-white/[0.08] p-4">
+        <label className="flex items-center gap-2 text-[14px] font-semibold text-white">
+          <input type="checkbox" checked={draft.computer} onChange={(e) => setDraft({ ...draft, computer: e.target.checked })} />
+          גישה למחשב דרך המנוי
+        </label>
+        <p className="mt-1.5 text-[12.5px] leading-relaxed text-white/50">
+          עובד רק כשה-Bridge פתוח, ורק עם Claude Code או Codex. לפני כל עבודה תופיע בקשת אישור. התיקייה חייבת להיות בתוך תיקיית המשתמש.
+          {bridgeOnline ? "" : " ה-Bridge כבוי עכשיו."} Cursor ו-Grok Bot מותקנים כאפליקציה, בלי כלי שורת פקודה שאפשר להפעיל מכאן.
+        </p>
+        <input
+          dir="ltr"
+          value={draft.workspace}
+          onChange={(e) => setDraft({ ...draft, workspace: e.target.value })}
+          placeholder="C:\Users\user\project"
+          className="mt-3 w-full rounded-xl border border-white/10 bg-black/40 px-3 py-2.5 text-[13px] text-white outline-none focus:border-[#ff7a45]/60"
+        />
+      </div>
+
+      <button
+        type="button"
+        onClick={() => {
+          onSave(draft);
+          onClose();
+        }}
+        className="mt-5 w-full rounded-xl bg-gradient-to-r from-[#ff7a45] to-[#ffb35c] py-2.5 text-[14px] font-bold text-[#1a0e08]"
+      >
+        שמירה
+      </button>
+    </Sheet>
+  );
+}
+
+export function Sheet({ title, onClose, children, wide = false }: { title: string; onClose: () => void; children: ReactNode; wide?: boolean }) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
     window.addEventListener("keydown", onKey);
@@ -115,6 +235,9 @@ export function EnginePicker({
           </button>
         </div>
       )}
+      <p className="mt-3 text-[12px] leading-relaxed text-white/40">
+        Claude Code מתחבר דרך ה-Bridge אם הוא מותקן ומחובר. ChatGPT ו-Gemini מתחברים כך רק אם Codex או Gemini CLI מותקנים. Grok נכנס דרך מפתח xAI. Cursor במחשב הזה הוא עורך, בלי סוכן שאפשר להפעיל מכאן.
+      </p>
 
       <div className="mb-2 mt-5 flex items-center justify-between">
         <p className="text-[12px] font-semibold text-[#ff9a6c]">מפתחות API</p>
