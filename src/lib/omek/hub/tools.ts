@@ -85,6 +85,7 @@ export async function buildToolContext(opts: { userId: string; origin: string; i
   if (opts.imageEngine === "kolbo" || opts.imageEngine === "higgsfield") {
     const wanted = opts.imageEngine;
     const has = rows.some((r) => r.name.toLowerCase().includes(wanted));
+    // Connected: that service's own tools create the media. Not connected: keep generate_image so the model can say to connect it.
     if (has) specs.splice(specs.findIndex((s) => s.name === "generate_image"), 1);
   }
   return { ...opts, specs, remote, connectorNotes: notes };
@@ -129,6 +130,10 @@ export async function runTool(ctx: ToolContext, name: string, args: Record<strin
   const label = toolLabel(ctx, name, args);
   try {
     if (name === "generate_image") {
+      if (ctx.imageEngine === "kolbo" || ctx.imageEngine === "higgsfield") {
+        const label = ctx.imageEngine === "kolbo" ? "Kolbo" : "Higgsfield";
+        return { result: `Image failed: ${label} is not connected. Open Connectors and sign in to ${label}, then try again.`, media: [], label, ok: false };
+      }
       const shape = (["square", "portrait", "landscape"].includes(str(args.shape)) ? str(args.shape) : "square") as ImageShape;
       const sources = Array.isArray(args.source_images) ? args.source_images.filter((u): u is string => typeof u === "string") : [];
       const r = await createImage({ userId: ctx.userId, prompt: str(args.prompt, 4000), engine: ctx.imageEngine, shape, sourceUrls: sources });
@@ -182,7 +187,12 @@ export function toolsSystemBlock(ctx: ToolContext, now: Date): string {
     "Generated images are already shown to the user, so do not repeat their URLs unless asked.",
   ];
   if (ctx.imageEngine === "kolbo" || ctx.imageEngine === "higgsfield") {
-    lines.push(`The user prefers ${ctx.imageEngine} for images and video: use that connector's generation/edit tools (they spend the user's credits there).`);
+    const connected = ctx.connectorNotes.some((n) => n.toLowerCase().includes(ctx.imageEngine) && n.includes("tools"));
+    lines.push(
+      connected
+        ? `The user prefers ${ctx.imageEngine} for images and video: use that connector's generation/edit tools (they spend the user's credits there).`
+        : `The user prefers ${ctx.imageEngine} for images, but it is not connected. Tell them to open Connectors and sign in. Do not pretend an image was created.`,
+    );
   }
   if (ctx.connectorNotes.length) lines.push(`Connected services: ${ctx.connectorNotes.join("; ")}.`);
   return lines.join("\n");

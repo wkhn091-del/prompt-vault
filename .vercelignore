@@ -6,3 +6,22 @@
 /scripts
 *.mp4
 .git
+
+# Local work areas / other projects — never part of this deployment
+/.tmp
+/film
+/graphify-out
+/siteforge
+/liora-aesthetics
+/maren
+/noa-ellsworth
+/butterly
+/fernhollow
+/exports
+/_hiven-ours
+/.claude
+/.agents
+/.cursor
+.next
+node_modules
+*.sst

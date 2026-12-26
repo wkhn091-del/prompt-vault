@@ -106,7 +106,16 @@ async function xai(key: string, prompt: string): Promise<Gen> {
 
 function failure(engine: string, g: Extract<Gen, { ok: false }>): ImageResult {
   if (g.status === 401 || g.status === 403) return { ok: false, code: "bad_key", message: `${engine} לא מקבל את המפתח השמור. אפשר להחליף אותו בחלון הספקים.` };
-  if (g.status === 402 || g.status === 429) return { ok: false, code: "credits", message: `אין מספיק קרדיט או מכסה ב-${engine} כרגע.` };
+  if (g.status === 402 || g.status === 429) {
+    return {
+      ok: false,
+      code: "credits",
+      message:
+        engine === "Gemini"
+          ? "למפתח Gemini אין מכסת תמונות כרגע. מנוי Gemini באפליקציה לא מייצר תמונות באתר: צריך מפתח API עם חיוב, או לחבר את Kolbo / Higgsfield."
+          : `אין מספיק קרדיט או מכסה ב-${engine} כרגע.`,
+    };
+  }
   return { ok: false, code: "failed", message: `${engine}: ${g.message || "יצירת התמונה נכשלה"}` };
 }
 

@@ -116,6 +116,8 @@ export type ConnectorSecret = {
   tokens?: Record<string, unknown>;
   verifier?: string;
   discovery?: Record<string, unknown>;
+  /** Callback URL the OAuth client was registered with. A different host must register again. */
+  redirect?: string;
 };
 
 export type ConnectorRow = HubConnector & { userId: string; headerName: string | null; secret: ConnectorSecret; oauthState: string | null };

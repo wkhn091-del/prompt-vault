@@ -78,7 +78,7 @@ export class DbOAuthProvider implements OAuthClientProvider {
     return this.row.secret.client as never;
   }
   async saveClientInformation(info: unknown) {
-    await this.persist({ client: info as Record<string, unknown> });
+    await this.persist({ client: info as Record<string, unknown>, redirect: this.redirect });
   }
   tokens() {
     return this.row.secret.tokens as never;
@@ -116,8 +116,31 @@ export function callbackUrl(origin: string): string {
   return `${origin}/api/os/hub/connectors/callback`;
 }
 
+function registeredRedirects(row: ConnectorRow): string[] {
+  const uris = row.secret.client?.redirect_uris;
+  if (Array.isArray(uris)) return uris.filter((u): u is string => typeof u === "string");
+  return row.secret.redirect ? [row.secret.redirect] : [];
+}
+
+/** A client registered on localhost cannot authorize the live site, and the reverse. */
+async function dropStaleClient(row: ConnectorRow, redirect: string): Promise<void> {
+  if (!row.secret.client) return;
+  const known = registeredRedirects(row);
+  if (known.includes(redirect)) return;
+  const next = { ...row.secret };
+  delete next.client;
+  delete next.tokens;
+  delete next.verifier;
+  delete next.discovery;
+  delete next.redirect;
+  row.secret = next;
+  await updateConnector(row.id, { secret: next, status: "pending" });
+}
+
 /** Starts (or silently completes) OAuth. Returns the URL to send the user to, or null when already authorized. */
 export async function beginOAuth(row: ConnectorRow, origin: string): Promise<string | null> {
+  const redirect = callbackUrl(origin);
+  await dropStaleClient(row, redirect);
   const state = crypto.randomUUID();
   await updateConnector(row.id, { oauthState: state, status: "pending" });
   const provider = new DbOAuthProvider(row, callbackUrl(origin), state);
